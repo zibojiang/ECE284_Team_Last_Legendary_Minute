@@ -1,0 +1,4 @@
+# Rebuildable XSim databases and waveforms. Keep selected results and test sources.
+/work/
+__pycache__/
+*.pyc

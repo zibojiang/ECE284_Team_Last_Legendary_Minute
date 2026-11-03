@@ -1,0 +1,46 @@
+load_state_dict strict: <All keys matched successfully>
+features.25: BatchNorm2d(8, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+features.26: ReLU()
+features.27: QuantConv2d(
+  8, 8, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+  (input_quant): LearnedStepQuantizer()
+  (weight_quant): LearnedStepQuantizer()
+)
+features.28: Identity()
+features.29: ReLU()
+features.30: QuantConv2d(
+  8, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+  (input_quant): LearnedStepQuantizer()
+  (weight_quant): LearnedStepQuantizer()
+)
+features.31: BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+module types: {'VGG16': 1, 'Sequential': 1, 'QuantConv2d': 13, 'LearnedStepQuantizer': 28, 'BatchNorm2d': 12, 'ReLU': 13, 'MaxPool2d': 5, 'Identity': 1, 'AvgPool2d': 1, 'QuantLinear': 1}
+conv count: 13
+quantizer features.0.input_quant {'bits': 4, 'signed': True}
+quantizer features.0.weight_quant {'bits': 4, 'signed': True}
+quantizer features.3.input_quant {'bits': 4, 'signed': False}
+quantizer features.3.weight_quant {'bits': 4, 'signed': True}
+quantizer features.7.input_quant {'bits': 4, 'signed': False}
+quantizer features.7.weight_quant {'bits': 4, 'signed': True}
+quantizer features.10.input_quant {'bits': 4, 'signed': False}
+quantizer features.10.weight_quant {'bits': 4, 'signed': True}
+quantizer features.14.input_quant {'bits': 4, 'signed': False}
+quantizer features.14.weight_quant {'bits': 4, 'signed': True}
+quantizer features.17.input_quant {'bits': 4, 'signed': False}
+quantizer features.17.weight_quant {'bits': 4, 'signed': True}
+quantizer features.20.input_quant {'bits': 4, 'signed': False}
+quantizer features.20.weight_quant {'bits': 4, 'signed': True}
+quantizer features.24.input_quant {'bits': 4, 'signed': False}
+quantizer features.24.weight_quant {'bits': 4, 'signed': True}
+quantizer features.27.input_quant {'bits': 4, 'signed': False}
+quantizer features.27.weight_quant {'bits': 4, 'signed': True}
+quantizer features.30.input_quant {'bits': 4, 'signed': False}
+quantizer features.30.weight_quant {'bits': 4, 'signed': True}
+quantizer features.34.input_quant {'bits': 4, 'signed': False}
+quantizer features.34.weight_quant {'bits': 4, 'signed': True}
+quantizer features.37.input_quant {'bits': 4, 'signed': False}
+quantizer features.37.weight_quant {'bits': 4, 'signed': True}
+quantizer features.40.input_quant {'bits': 4, 'signed': False}
+quantizer features.40.weight_quant {'bits': 4, 'signed': True}
+quantizer classifier.input_quant {'bits': 4, 'signed': False}
+quantizer classifier.weight_quant {'bits': 4, 'signed': True}

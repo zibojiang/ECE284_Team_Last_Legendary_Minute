@@ -1,0 +1,7 @@
+xvlog: PASS
+xelab: PASS
+xsim_positive: PASS
+vcd_written: True
+xsim_bad_psum_must_fail: FAIL_AS_EXPECTED
+iverilog: NOT_INSTALLED (not run)
+SUBMISSION_PASS folder=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_Verification\work\submission\run-20261103T072559Z-18af77\hardware

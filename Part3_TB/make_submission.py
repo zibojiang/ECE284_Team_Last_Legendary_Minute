@@ -1,0 +1,121 @@
+"""Assemble a submission-style hardware folder and run it from its own sim/ directory.
+
+Layout (last year's TA convention; git-ignored location, default Part4_Verification/work/submission/):
+  hardware/verilog/    core_tb.v + every RTL file of Part2_RTL/filelists/core.f (flat copies)
+  hardware/datafiles/  one sample in 2025 template names (activation_tile0.txt, weight_itile0_otile0_kij*.txt,
+                       out.txt) + acc_address.txt (+ psum_kij.txt / psum_acc.txt for +check_intermediate)
+  hardware/datafiles_2026_names/  the same sample with 2026 names (input.txt, weight.txt, psum.txt)
+  hardware/sim/filelist  plain relative paths (../verilog/*.v), no absolute paths
+Why 2025 names in datafiles/: if a grader drops 2026-named files (input.txt, weight.txt, psum.txt) in,
+core_tb.v switches to them completely; if a grader drops 2025-named files in, they replace ours.
+
+Then, from hardware/sim: XSim compile (Verilog-2001, no --sv) of exactly the filelist entries, elaborate,
+run (VCD on, as a grader would), and require CORE_TB_PASS; then corrupt one bit of datafiles/out.txt and
+require CORE_TB_FAIL; restore. iverilog/vvp are used too when on PATH.
+The template header forbids distribution: keep the produced folder and the repository private.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import uuid
+
+ROOT = Path(__file__).resolve().parents[1]
+FILELIST = ROOT / "Part2_RTL/filelists/core.f"
+VECTORS = ROOT / "Part4_Verification/vectors/course-template-best"
+
+
+def tool(bin_dir, name):
+    if bin_dir:
+        for ext in (".bat", ".exe", ""):
+            if (Path(bin_dir) / (name + ext)).exists():
+                return str(Path(bin_dir) / (name + ext))
+    found = shutil.which(name)
+    if not found:
+        raise SystemExit(f"SUBMISSION_FAIL tool not found: {name}")
+    return found
+
+
+def run(cmd, cwd, log):
+    proc = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                          errors="replace", timeout=900)
+    Path(log).write_text(" ".join(cmd) + "\n" + proc.stdout, encoding="utf-8")
+    return proc.returncode, proc.stdout
+
+
+def verdict(text):
+    bad = any(m in text for m in ("CORE_TB_FAIL", "MISMATCH", "FILE_ERROR", "WATCHDOG", "Data ERROR"))
+    return "PASS" if ("CORE_TB_PASS" in text and not bad) else "FAIL"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--vivado-bin", default=os.environ.get("VIVADO_BIN"))
+    parser.add_argument("--sample", default="sample-00000")
+    parser.add_argument("--out-root", type=Path, default=ROOT / "Part4_Verification/work/submission")
+    args = parser.parse_args(argv)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6]
+    hw = args.out_root.resolve() / ("run-" + stamp) / "hardware"
+    verilog, data, data26, sim = hw / "verilog", hw / "datafiles", hw / "datafiles_2026_names", hw / "sim"
+    for d in (verilog, sim):
+        d.mkdir(parents=True)
+    rtl = [ROOT / l.strip() for l in FILELIST.read_text(encoding="utf-8").splitlines()
+           if l.strip() and not l.strip().startswith("#")]
+    names = []
+    for src in rtl + [ROOT / "Part3_TB/core_tb.v"]:
+        shutil.copy2(src, verilog / src.name)
+        names.append("../verilog/" + src.name)
+    (sim / "filelist").write_text("\n".join(names) + "\n", encoding="ascii", newline="\n")
+    shutil.copytree(VECTORS / args.sample / "v2025", data)
+    shutil.copytree(VECTORS / args.sample / "v2026", data26)
+    (hw / "README.txt").write_text(
+        "cd sim\n"
+        "Icarus:  iverilog -g2001 -o compiled $(cat filelist) && vvp compiled\n"
+        "XSim:    xvlog $(cat filelist) && xelab work.core_tb -s core_tb_sim && xsim core_tb_sim -R\n"
+        "PASS line: CORE_TB_PASS ... ; failure: CORE_TB_FAIL errors=N\n"
+        "Optional: +check_intermediate (iverilog: vvp compiled +check_intermediate;\n"
+        "          xsim: -testplusarg check_intermediate) also checks every raw psum and accumulated value.\n"
+        "datafiles/ uses 2025 names; dropping input.txt/weight.txt/psum.txt (2026 names) in switches to them.\n",
+        encoding="ascii", newline="\n")
+    entries = (sim / "filelist").read_text(encoding="ascii").split()
+    assert all(not Path(e).is_absolute() for e in entries)
+    results = {}
+    xvlog, xelab, xsim = (tool(args.vivado_bin, n) for n in ("xvlog", "xelab", "xsim"))
+    rc, out = run([xvlog, *entries], sim, sim / "xvlog.log")
+    results["xvlog"] = "PASS" if rc == 0 and "ERROR" not in out else f"FAIL rc={rc}"
+    rc, out = run([xelab, "work.core_tb", "-s", "core_tb_sim", "--mt", "off"], sim, sim / "xelab.log")
+    results["xelab"] = "PASS" if rc == 0 and "ERROR" not in out else f"FAIL rc={rc}"
+    rc, out = run([xsim, "core_tb_sim", "-R"], sim, sim / "xsim_positive.log")
+    results["xsim_positive"] = verdict(out)
+    results["vcd_written"] = (sim / "core_tb.vcd").exists()
+    original = (data / "out.txt").read_text(encoding="ascii")
+    lines = original.splitlines()
+    lines[3 + 7] = lines[3 + 7][:-1] + ("1" if lines[3 + 7][-1] == "0" else "0")
+    (data / "out.txt").write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
+    rc, out = run([xsim, "core_tb_sim", "-R"], sim, sim / "xsim_bad_psum.log")
+    results["xsim_bad_psum_must_fail"] = "FAIL_AS_EXPECTED" if verdict(out) == "FAIL" and "CORE_TB_FAIL" in out else "UNEXPECTED_PASS"
+    (data / "out.txt").write_text(original, encoding="ascii", newline="\n")
+    iverilog, vvp = shutil.which("iverilog"), shutil.which("vvp")
+    if iverilog and vvp:
+        rc, out = run([iverilog, "-g2001", "-o", "compiled", *entries], sim, sim / "iverilog.log")
+        results["iverilog"] = "PASS" if rc == 0 else f"FAIL rc={rc}"
+        rc, out = run([vvp, "compiled"], sim, sim / "vvp_positive.log")
+        results["vvp_positive"] = verdict(out)
+    else:
+        results["iverilog"] = "NOT_INSTALLED (not run)"
+    ok = (results["xvlog"] == "PASS" and results["xelab"] == "PASS" and results["xsim_positive"] == "PASS"
+          and results["xsim_bad_psum_must_fail"] == "FAIL_AS_EXPECTED"
+          and results.get("vvp_positive", "PASS") == "PASS")
+    for k, v in results.items():
+        print(f"{k}: {v}")
+    print(f"SUBMISSION_{'PASS' if ok else 'FAIL'} folder={hw}")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

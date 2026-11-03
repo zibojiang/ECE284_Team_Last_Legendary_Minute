@@ -1,0 +1,21 @@
+F:\Vivado\Vivado\2018.3\bin\xvlog.bat ../verilog/course_ws_pe.v ../verilog/course_ws_array.v ../verilog/course_l0.v ../verilog/course_ofifo.v ../verilog/course_sfu.v ../verilog/corelet.v ../verilog/sram_32b_w2048.v ../verilog/course_sram.v ../verilog/core.v ../verilog/core_tb.v
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/submission/run-20261103T071952Z-f55e61/hardware/verilog/course_ws_pe.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ws_pe
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/submission/run-20261103T071952Z-f55e61/hardware/verilog/course_ws_array.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ws_array
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/submission/run-20261103T071952Z-f55e61/hardware/verilog/course_l0.v" into library work
+INFO: [VRFC 10-311] analyzing module course_l0
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/submission/run-20261103T071952Z-f55e61/hardware/verilog/course_ofifo.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ofifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/submission/run-20261103T071952Z-f55e61/hardware/verilog/course_sfu.v" into library work
+INFO: [VRFC 10-311] analyzing module course_sfu
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/submission/run-20261103T071952Z-f55e61/hardware/verilog/corelet.v" into library work
+INFO: [VRFC 10-311] analyzing module corelet
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/submission/run-20261103T071952Z-f55e61/hardware/verilog/sram_32b_w2048.v" into library work
+INFO: [VRFC 10-311] analyzing module sram_32b_w2048
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/submission/run-20261103T071952Z-f55e61/hardware/verilog/course_sram.v" into library work
+INFO: [VRFC 10-311] analyzing module course_sram
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/submission/run-20261103T071952Z-f55e61/hardware/verilog/core.v" into library work
+INFO: [VRFC 10-311] analyzing module core
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/submission/run-20261103T071952Z-f55e61/hardware/verilog/core_tb.v" into library work
+INFO: [VRFC 10-311] analyzing module core_tb

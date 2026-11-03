@@ -1,0 +1,6 @@
+unittest rc=0 secs=2
+part2_checks rc=2 secs=58
+part3_vgg rc=0 secs=108
+part3_numeric rc=0 secs=17
+ALL_DONE
+part2_checks_sourcedir rc=0

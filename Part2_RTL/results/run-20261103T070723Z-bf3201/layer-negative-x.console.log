@@ -1,0 +1,18 @@
+COMMAND ["F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat", "course_vgg_sim", "--tclbatch", "layer-negative-x.tcl", "--log", "layer-negative-x.xsim.log", "--testplusarg", "DATA=stimuli/a8e060d77dcdb194", "--testplusarg", "PREFIX=layer-negative-x", "--testplusarg", "HEIGHT=4", "--testplusarg", "WIDTH=4", "--testplusarg", "INJECT_X=1"]
+
+****** xsim v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/course_vgg_sim/xsim_script.tcl
+# xsim {course_vgg_sim} -testplusarg DATA=stimuli/a8e060d77dcdb194 -testplusarg PREFIX=layer-negative-x -testplusarg HEIGHT=4 -testplusarg WIDTH=4 -testplusarg INJECT_X=1 -autoloadwcfg -tclbatch {layer-negative-x.tcl}
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+source layer-negative-x.tcl
+## run all
+Fatal: VGG_UNKNOWN_OUTPUT
+Time: 65360 ns  Iteration: 0  Process: /tb_course_vgg/Initial137_81  File: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_vgg.sv
+$finish called at time : 65360 ns : File "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_vgg.sv" Line 201
+## quit
+INFO: [Common 17-206] Exiting xsim at Mon Nov  2 23:08:43 2026...
