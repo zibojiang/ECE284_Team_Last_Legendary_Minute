@@ -1,0 +1,39 @@
+== compile
+rc=0
+== sample0
+CORE_TB_CYCLES total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129
+CORE_TB_PASS errors=0 checks=64 activation=input.txt weight=weight.txt expected=psum.txt expected_final=relu check_intermediate=0
+16
+== inter
+CORE_TB_INFO files: activation=input.txt weight=weight.txt expected=psum.txt data_dir=../datafiles/ check_intermediate=1
+CORE_TB_INFO expected_final=relu
+CORE_TB_CYCLES total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129
+CORE_TB_PASS errors=0 checks=420 activation=input.txt weight=weight.txt expected=psum.txt expected_final=relu check_intermediate=1
+== sample1 folder
+CORE_TB_INFO files: activation=input.txt weight=weight.txt expected=psum.txt data_dir=../datafiles/ check_intermediate=0
+CORE_TB_INFO expected_final=relu
+CORE_TB_CYCLES total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129
+CORE_TB_PASS errors=0 checks=64 activation=input.txt weight=weight.txt expected=psum.txt expected_final=relu check_intermediate=0
+== sample2 dropin
+CORE_TB_INFO files: activation=input.txt weight=weight.txt expected=psum.txt data_dir=../datafiles/ check_intermediate=0
+CORE_TB_INFO expected_final=relu
+CORE_TB_CYCLES total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129
+CORE_TB_PASS errors=0 checks=64 activation=input.txt weight=weight.txt expected=psum.txt expected_final=relu check_intermediate=0
+== 2025 names
+CORE_TB_INFO files: activation=activation_tile0.txt weight=weight_itile0_otile0_kij*.txt expected=out.txt data_dir=../datafiles/ check_intermediate=0
+CORE_TB_INFO expected_final=relu
+CORE_TB_CYCLES total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129
+CORE_TB_PASS errors=0 checks=64 activation=activation_tile0.txt weight=weight_itile0_otile0_kij*.txt expected=out.txt expected_final=relu check_intermediate=0
+== neg bad psum
+CORE_TB_INFO files: activation=input.txt weight=weight.txt expected=psum.txt data_dir=../datafiles/ check_intermediate=0
+CORE_TB_INFO expected_final=relu
+ 8-th output featuremap Data ERROR!!
+CORE_TB_CYCLES total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129
+CORE_TB_FAIL errors=4 checks=64
+== neg other image
+CORE_TB_INFO files: activation=input.txt weight=weight.txt expected=psum.txt data_dir=../datafiles/ check_intermediate=0
+CORE_TB_INFO expected_final=relu
+CORE_TB_CYCLES total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129
+CORE_TB_FAIL errors=64 checks=64
+== neg missing psum
+CORE_TB_FAIL errors=1 reason=missing_expected_file (need exactly one of psum.txt, out.txt in ../datafiles/)

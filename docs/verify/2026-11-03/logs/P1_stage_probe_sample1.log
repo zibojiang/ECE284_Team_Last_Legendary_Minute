@@ -1,0 +1,82 @@
+VCD info: dumpfile core_tb.vcd opened for output.
+CORE_TB_INFO files: activation=input.txt weight=weight.txt expected=psum.txt data_dir=../datafiles/ check_intermediate=0
+CORE_TB_INFO expected_final=relu
+STAMP reset_done kij=-1 cycles=12
+STAMP act_l1_done kij=-1 cycles=49
+STAMP kij_reset_done kij=0 cycles=62
+STAMP kernel_l1_done kij=0 cycles=71
+STAMP kernel_l0_done kij=0 cycles=80
+STAMP kernel_pe_done kij=0 cycles=88
+STAMP intermission_done kij=0 cycles=99
+STAMP nij_loop_done kij=0 cycles=927
+STAMP kij_reset_done kij=1 cycles=940
+STAMP kernel_l1_done kij=1 cycles=949
+STAMP kernel_l0_done kij=1 cycles=958
+STAMP kernel_pe_done kij=1 cycles=966
+STAMP intermission_done kij=1 cycles=977
+STAMP nij_loop_done kij=1 cycles=1805
+STAMP kij_reset_done kij=2 cycles=1818
+STAMP kernel_l1_done kij=2 cycles=1827
+STAMP kernel_l0_done kij=2 cycles=1836
+STAMP kernel_pe_done kij=2 cycles=1844
+STAMP intermission_done kij=2 cycles=1855
+STAMP nij_loop_done kij=2 cycles=2683
+STAMP kij_reset_done kij=3 cycles=2696
+STAMP kernel_l1_done kij=3 cycles=2705
+STAMP kernel_l0_done kij=3 cycles=2714
+STAMP kernel_pe_done kij=3 cycles=2722
+STAMP intermission_done kij=3 cycles=2733
+STAMP nij_loop_done kij=3 cycles=3561
+STAMP kij_reset_done kij=4 cycles=3574
+STAMP kernel_l1_done kij=4 cycles=3583
+STAMP kernel_l0_done kij=4 cycles=3592
+STAMP kernel_pe_done kij=4 cycles=3600
+STAMP intermission_done kij=4 cycles=3611
+STAMP nij_loop_done kij=4 cycles=4439
+STAMP kij_reset_done kij=5 cycles=4452
+STAMP kernel_l1_done kij=5 cycles=4461
+STAMP kernel_l0_done kij=5 cycles=4470
+STAMP kernel_pe_done kij=5 cycles=4478
+STAMP intermission_done kij=5 cycles=4489
+STAMP nij_loop_done kij=5 cycles=5317
+STAMP kij_reset_done kij=6 cycles=5330
+STAMP kernel_l1_done kij=6 cycles=5339
+STAMP kernel_l0_done kij=6 cycles=5348
+STAMP kernel_pe_done kij=6 cycles=5356
+STAMP intermission_done kij=6 cycles=5367
+STAMP nij_loop_done kij=6 cycles=6195
+STAMP kij_reset_done kij=7 cycles=6208
+STAMP kernel_l1_done kij=7 cycles=6217
+STAMP kernel_l0_done kij=7 cycles=6226
+STAMP kernel_pe_done kij=7 cycles=6234
+STAMP intermission_done kij=7 cycles=6245
+STAMP nij_loop_done kij=7 cycles=7073
+STAMP kij_reset_done kij=8 cycles=7086
+STAMP kernel_l1_done kij=8 cycles=7095
+STAMP kernel_l0_done kij=8 cycles=7104
+STAMP kernel_pe_done kij=8 cycles=7112
+STAMP intermission_done kij=8 cycles=7123
+STAMP nij_loop_done kij=8 cycles=7951
+STAMP stages1to5_done kij=-1 cycles=7951
+############ Verification Start during accumulation #############
+STAMP stage6_done kij=-1 cycles=8176
+############ Stage 7: ReLU in SFU and store back #############
+STAMP stage7_done kij=-1 cycles=8256
+############ Read-back of stored accumulation and ReLU outputs #############
+CORE_TB_CYCLES total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129
+PROBE wait_ofifo_valid_cycles n=324 sum=5832 min=18 max=18
+PROBE xmem_write_act n=36 addr=0..35
+PROBE xmem_write_wgt n=72 addr=1024..1031
+PROBE l0_weight_write n=72
+PROBE kernel_shift_to_pe n=72
+PROBE l0_act_write n=324
+PROBE exec_start n=324
+PROBE array_push_ofifo n=324
+PROBE ofifo_pop n=324 pmem_write_raw n=324 addr=0..323
+PROBE sfu_acc_identity n=176 sfu_acc_relu n=16
+PROBE pmem_write_acc512 n=16 negative_lanes=41
+PROBE pmem_write_relu768 n=16 negative_lanes=0
+PROBE ififo_bits_active_cycles n=0 l0_rd_cycles n=396
+############ No error detected ##############
+########### Project Completed !! ############
+CORE_TB_PASS errors=0 checks=64 activation=input.txt weight=weight.txt expected=psum.txt expected_final=relu check_intermediate=0

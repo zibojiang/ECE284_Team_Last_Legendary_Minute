@@ -77,7 +77,7 @@ def main(argv=None):
     shutil.copytree(VECTORS / args.sample / "v2025", data25)
     (hw / "README.txt").write_text(
         "cd sim\n"
-        "Icarus:  iverilog -g2001 -o compiled $(cat filelist) && vvp compiled\n"
+        "Icarus:  iverilog -o compiled -c filelist && vvp compiled\n"
         "XSim:    xvlog $(cat filelist) && xelab work.core_tb -s core_tb_sim && xsim core_tb_sim -R\n"
         "PASS line: CORE_TB_PASS ... ; failure: CORE_TB_FAIL errors=N\n"
         "Optional: +check_intermediate (iverilog: vvp compiled +check_intermediate;\n"
@@ -117,7 +117,8 @@ def main(argv=None):
         shutil.copy2(VECTORS / args.sample / "v2026" / f, data / f)
     iverilog, vvp = shutil.which("iverilog"), shutil.which("vvp")
     if iverilog and vvp:
-        rc, out = run([iverilog, "-g2001", "-o", "compiled", *entries], sim, sim / "iverilog.log")
+        # exactly the course/grader flow (no flags), see docs/verify/2026-11-03/VERIFY_REPORT.md
+        rc, out = run([iverilog, "-o", "compiled", "-c", "filelist"], sim, sim / "iverilog.log")
         results["iverilog"] = "PASS" if rc == 0 else f"FAIL rc={rc}"
         rc, out = run([vvp, "compiled"], sim, sim / "vvp_positive.log")
         results["vvp_positive"] = verdict(out)

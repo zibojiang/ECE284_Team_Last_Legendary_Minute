@@ -1,0 +1,41 @@
+pos_0_v2026                        expect=PASS iverilog=PASS(err=0,chk=64) xsim=PASS(err=0,chk=64) same=True OK
+pos_0_v2026_inter                  expect=PASS iverilog=PASS(err=0,chk=420) xsim=PASS(err=0,chk=420) same=True OK
+pos_0_v2025                        expect=PASS iverilog=PASS(err=0,chk=64) xsim=PASS(err=0,chk=64) same=True OK
+pos_1_v2026                        expect=PASS iverilog=PASS(err=0,chk=64) xsim=PASS(err=0,chk=64) same=True OK
+pos_1_v2026_inter                  expect=PASS iverilog=PASS(err=0,chk=420) xsim=PASS(err=0,chk=420) same=True OK
+pos_1_v2025                        expect=PASS iverilog=PASS(err=0,chk=64) xsim=PASS(err=0,chk=64) same=True OK
+pos_2_v2026                        expect=PASS iverilog=PASS(err=0,chk=64) xsim=PASS(err=0,chk=64) same=True OK
+pos_2_v2026_inter                  expect=PASS iverilog=PASS(err=0,chk=420) xsim=PASS(err=0,chk=420) same=True OK
+pos_2_v2025                        expect=PASS iverilog=PASS(err=0,chk=64) xsim=PASS(err=0,chk=64) same=True OK
+pos_0_v2025_inter                  expect=PASS iverilog=PASS(err=0,chk=420) xsim=PASS(err=0,chk=420) same=True OK
+pos_1_readme_names                 expect=PASS iverilog=PASS(err=0,chk=64) xsim=PASS(err=0,chk=64) same=True OK
+pos_0_crlf_all_files               expect=PASS iverilog=PASS(err=0,chk=420) xsim=PASS(err=0,chk=420) same=True OK
+pos_0_v2025_crlf                   expect=PASS iverilog=PASS(err=0,chk=64) xsim=PASS(err=0,chk=64) same=True OK
+pos_0_no_headers                   expect=PASS iverilog=PASS(err=0,chk=420) xsim=PASS(err=0,chk=420) same=True OK
+pos_0_pre_relu_expected            expect=PASS iverilog=PASS(err=0,chk=64) xsim=PASS(err=0,chk=64) same=True OK
+neg_bad_psum_bit                   expect=FAIL iverilog=FAIL(err=4,chk=64) xsim=FAIL(err=4,chk=64) same=True OK
+neg_bad_psum_v2025                 expect=FAIL iverilog=FAIL(err=4,chk=64) xsim=FAIL(err=4,chk=64) same=True OK
+neg_bad_weight_l40_b31             expect=FAIL iverilog=FAIL(err=20,chk=64) xsim=FAIL(err=20,chk=64) same=True OK
+neg_bad_act_l14_b31                expect=FAIL iverilog=FAIL(err=36,chk=64) xsim=FAIL(err=36,chk=64) same=True OK
+neg_truncated_psum                 expect=FAIL iverilog=FAIL(err=5,chk=64) xsim=FAIL(err=5,chk=64) same=True OK
+neg_extra_psum_line                expect=FAIL iverilog=FAIL(err=1,chk=64) xsim=FAIL(err=1,chk=64) same=True OK
+neg_other_image_psum_s1            expect=FAIL iverilog=FAIL(err=64,chk=64) xsim=FAIL(err=64,chk=64) same=True OK
+neg_other_image_psum_s2_v2025      expect=FAIL iverilog=FAIL(err=64,chk=64) xsim=FAIL(err=64,chk=64) same=True OK
+neg_non_binary_psum_line           expect=FAIL iverilog=FAIL(err=4,chk=64) xsim=FAIL(err=4,chk=64) same=True OK
+neg_missing_psum                   expect=FAIL iverilog=FAIL(err=1,chk=None) xsim=FAIL(err=1,chk=None) same=True OK
+neg_missing_input                  expect=FAIL iverilog=FAIL(err=1,chk=None) xsim=FAIL(err=1,chk=None) same=True OK
+neg_missing_weight                 expect=FAIL iverilog=FAIL(err=1,chk=None) xsim=FAIL(err=1,chk=None) same=True OK
+neg_missing_acc_address            expect=FAIL iverilog=FAIL(err=1,chk=None) xsim=FAIL(err=1,chk=None) same=True OK
+neg_missing_kij5_v2025             expect=FAIL iverilog=FAIL(err=1,chk=None) xsim=FAIL(err=1,chk=None) same=True OK
+neg_missing_all_datafiles          expect=FAIL iverilog=FAIL(err=1,chk=None) xsim=FAIL(err=1,chk=None) same=True OK
+neg_ambiguous_activation           expect=FAIL iverilog=FAIL(err=1,chk=None) xsim=FAIL(err=1,chk=None) same=True OK
+neg_ambiguous_expected             expect=FAIL iverilog=FAIL(err=1,chk=None) xsim=FAIL(err=1,chk=None) same=True OK
+neg_missing_psum_kij_inter         expect=FAIL iverilog=FAIL(err=325,chk=420) xsim=FAIL(err=325,chk=420) same=True OK
+M1_pe_r2c7_weight_bit0_flip        default=FAIL(err=8) inter=FAIL(err=52) OK
+M2_swap_output_columns_0_1         default=FAIL(err=60) inter=FAIL(err=204) OK
+M3_sfu_drops_kij4                  default=FAIL(err=52) inter=FAIL(err=78) OK
+M4_relu_disabled                   default=FAIL(err=32) inter=FAIL(err=32) OK
+M5_storeback_data_zero             default=FAIL(err=48) inter=FAIL(err=64) OK
+M6_activation_signed               default=FAIL(err=48) inter=FAIL(err=108) OK
+M7_ofifo_pop_stuck                 default=FAIL(err=56) inter=FAIL(err=165) OK
+REGRESS_PASS tag=before logs=docs\verify\2026-11-03\logs\regress_before

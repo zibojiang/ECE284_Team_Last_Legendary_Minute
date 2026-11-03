@@ -1,0 +1,12 @@
+$ iverilog -o compiled -c filelist
+rc=0
+$ iverilog -Wall -o compiled_wall -c filelist
+../verilog/sram_32b_w2048.v:3: warning: timescale for sram_32b_w2048 inherited from another file.
+../verilog/corelet.v:1: ...: The inherited timescale is here.
+rc=0
+$ iverilog -g2001 -Wall -o compiled_2001 -c filelist
+../verilog/sram_32b_w2048.v:3: warning: timescale for sram_32b_w2048 inherited from another file.
+../verilog/corelet.v:1: ...: The inherited timescale is here.
+rc=0
+$ iverilog -g2005 -o c05 -c filelist
+rc=0

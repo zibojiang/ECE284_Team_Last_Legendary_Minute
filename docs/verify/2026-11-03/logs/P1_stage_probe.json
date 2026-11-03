@@ -1,0 +1,101 @@
+{
+ "sample-00000": {
+  "pass": true,
+  "segments": {
+   "reset_initial": 12,
+   "S1a_activation_to_xmem": 37,
+   "kij_reset": 117,
+   "S1b_kernel_to_xmem": 81,
+   "S2a_kernel_xmem_to_L0": 81,
+   "S2b_kernel_L0_to_PE": 72,
+   "intermission": 99,
+   "S3_4_5_per_nij_loop": 7452,
+   "tail_after_kij_loop": 0,
+   "S6_accumulate_storeback": 225,
+   "S7_relu_storeback": 80,
+   "readback_and_end": 129,
+   "total": 8385
+  },
+  "probe": {
+   "wait_ofifo_valid_cycles": "n=324 sum=5832 min=18 max=18",
+   "xmem_write_act": "n=36 addr=0..35",
+   "xmem_write_wgt": "n=72 addr=1024..1031",
+   "l0_weight_write": "n=72",
+   "kernel_shift_to_pe": "n=72",
+   "l0_act_write": "n=324",
+   "exec_start": "n=324",
+   "array_push_ofifo": "n=324",
+   "ofifo_pop": "n=324 pmem_write_raw n=324 addr=0..323",
+   "sfu_acc_identity": "n=176 sfu_acc_relu n=16",
+   "pmem_write_acc512": "n=16 negative_lanes=61",
+   "pmem_write_relu768": "n=16 negative_lanes=0",
+   "ififo_bits_active_cycles": "n=0 l0_rd_cycles n=396"
+  }
+ },
+ "sample-00001": {
+  "pass": true,
+  "segments": {
+   "reset_initial": 12,
+   "S1a_activation_to_xmem": 37,
+   "kij_reset": 117,
+   "S1b_kernel_to_xmem": 81,
+   "S2a_kernel_xmem_to_L0": 81,
+   "S2b_kernel_L0_to_PE": 72,
+   "intermission": 99,
+   "S3_4_5_per_nij_loop": 7452,
+   "tail_after_kij_loop": 0,
+   "S6_accumulate_storeback": 225,
+   "S7_relu_storeback": 80,
+   "readback_and_end": 129,
+   "total": 8385
+  },
+  "probe": {
+   "wait_ofifo_valid_cycles": "n=324 sum=5832 min=18 max=18",
+   "xmem_write_act": "n=36 addr=0..35",
+   "xmem_write_wgt": "n=72 addr=1024..1031",
+   "l0_weight_write": "n=72",
+   "kernel_shift_to_pe": "n=72",
+   "l0_act_write": "n=324",
+   "exec_start": "n=324",
+   "array_push_ofifo": "n=324",
+   "ofifo_pop": "n=324 pmem_write_raw n=324 addr=0..323",
+   "sfu_acc_identity": "n=176 sfu_acc_relu n=16",
+   "pmem_write_acc512": "n=16 negative_lanes=41",
+   "pmem_write_relu768": "n=16 negative_lanes=0",
+   "ififo_bits_active_cycles": "n=0 l0_rd_cycles n=396"
+  }
+ },
+ "sample-00002": {
+  "pass": true,
+  "segments": {
+   "reset_initial": 12,
+   "S1a_activation_to_xmem": 37,
+   "kij_reset": 117,
+   "S1b_kernel_to_xmem": 81,
+   "S2a_kernel_xmem_to_L0": 81,
+   "S2b_kernel_L0_to_PE": 72,
+   "intermission": 99,
+   "S3_4_5_per_nij_loop": 7452,
+   "tail_after_kij_loop": 0,
+   "S6_accumulate_storeback": 225,
+   "S7_relu_storeback": 80,
+   "readback_and_end": 129,
+   "total": 8385
+  },
+  "probe": {
+   "wait_ofifo_valid_cycles": "n=324 sum=5832 min=18 max=18",
+   "xmem_write_act": "n=36 addr=0..35",
+   "xmem_write_wgt": "n=72 addr=1024..1031",
+   "l0_weight_write": "n=72",
+   "kernel_shift_to_pe": "n=72",
+   "l0_act_write": "n=324",
+   "exec_start": "n=324",
+   "array_push_ofifo": "n=324",
+   "ofifo_pop": "n=324 pmem_write_raw n=324 addr=0..323",
+   "sfu_acc_identity": "n=176 sfu_acc_relu n=16",
+   "pmem_write_acc512": "n=16 negative_lanes=29",
+   "pmem_write_relu768": "n=16 negative_lanes=0",
+   "ififo_bits_active_cycles": "n=0 l0_rd_cycles n=396"
+  }
+ }
+}

@@ -175,7 +175,7 @@ task check_vec;
 endtask
 
 task file_error;
-  input [8*40:1] what;
+  input [8*64:1] what;  // 2026-11-03: was 8*40, truncated the 41-char "expected output file has extra data lines"
   begin
     error = error + 1;
     $display("FILE_ERROR %0s", what);
@@ -594,7 +594,7 @@ initial begin
   //////////////////////////////////
 
 
-  ////////// team: Stage 7 — ReLU in SFU and store back /////////
+  ////////// team: Stage 7 - ReLU in SFU and store back /////////
   $display("############ Stage 7: ReLU in SFU and store back #############");
   for (o=0; o<len_onij; o=o+1) begin
     #0.5 clk = 1'b0; reset = 1;

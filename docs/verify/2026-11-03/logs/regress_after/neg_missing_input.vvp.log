@@ -1,0 +1,3 @@
+$ vvp compiled
+VCD info: dumpfile core_tb.vcd opened for output.
+CORE_TB_FAIL errors=1 reason=missing_activation_file (need exactly one of input.txt, activation.txt, activation_tile0.txt in ../datafiles/)
