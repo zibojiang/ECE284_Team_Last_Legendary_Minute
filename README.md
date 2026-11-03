@@ -1,81 +1,135 @@
+# ECE 284 Final Project · Team Last Legendary Minute
 
-## ECE 284 Final Project
+4-bit量化VGG16（CIFAR-10）在 **8×8 weight-stationary systolic array** 上的软硬件协同实现：QAT训练 → 整数golden导出 → RTL → 仿真验证 → Quartus FPGA实现 → Alpha优化 → 报告。
 
-**Team:** Last Legendary Minute
+> 本页是仓库入口，只放"是什么、在哪、怎么跑"。详细的逐项证据与历史记录见 [PROJECT_STATUS.md](PROJECT_STATUS.md) 和 [docs/REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md)。
 
-### Project Goals
+## Status (2026-11-02)
 
-1. VGG16 4-bit quantization-aware training
-2. 8×8 systolic array accelerator
-3. RTL verification
-4. FPGA implementation using Quartus Prime
+| Part | 目录 | 当前状态 |
+| --- | --- | --- |
+| 1 VGGnet | [Part1_VGGnet](Part1_VGGnet/README.md) | ✅ W4A4 QAT通过：validation **91.96%**，test **91.79%**；8→8层、去BN、整数恢复误差 < 1e-5（2026-11-02复测：[rechecks](Part1_VGGnet/artifacts/rechecks/overnight-20261102/)）；缺notebook PDF导出 |
+| 2 RTL | [Part2_RTL](Part2_RTL/README.md) | ✅ 课程模板接口的 `core`/`corelet`（`inst[33:0]` 总线，L0 / 8×8 PE / OFIFO / SFU + HW7 SRAM，11-bit地址，Verilog-2001）；原命令总线设计保留为 `cmd_core`/`cmd_corelet` 且回归通过 |
+| 3 TB | [Part3_TB](Part3_TB/README.md) | ✅ 课程 `core_tb.v` 模板全部占位已填，七阶段（含SFU累加/ReLU写回）+ 读回检查；提交目录式 `sim/filelist` 相对路径运行通过（XSim；本机无iverilog） |
+| 4 Verification | [Part4_Verification](Part4_Verification/README.md) | ✅ 模板格式向量（两种命名）3张图 × 每图420项检查零mismatch；错误psum/错误weight/截断psum均FAIL；[证据](Part4_Verification/evidence/)。单元测试26/29（3项Part5预检因corelet端口变更而失败，见Part5） |
+| 5 FPGA | [Part5_FPGA](Part5_FPGA/README.md) | 🟡 corelet已换成模板接口版本：Part5 SDC/compile.tcl端口列表**待同步**（其预检单元测试目前失败），频率/功耗待测 |
+| 6 Alpha | [Part6_Alpha](Part6_Alpha/README.md) | 🟡 Padding-skip调度：每图 6606 → 4934 cycles（−25.3%），SRAM流量 −26.2%；无硬件代价数据 |
+| 7 Report | [Part7_Presentation_Report](Part7_Presentation_Report/README.md) | ⬜ 尚未开始最终报告/展示 |
 
-### Collaboration
+**下一步：** Part5同步新corelet端口并跑Quartus 19.1 → 安装iverilog复跑模板TB → Part6 Alpha → Part7报告。夜间记录：[docs/overnight/2026-11-02/](docs/overnight/2026-11-02/MORNING_REPORT.md)。
 
-All new features should be developed on separate branches and merged into `main` through Pull Requests.
+## Repository layout
 
-#### 1. Clone the Repository（首次下载仓库）
-
-在终端中执行：
-
-```powershell
-git clone https://github.com/zibojiang/ECE284_Team_Last_Legendary_Minute.git
+```text
+Part1_VGGnet/               PyTorch模型、QAT、训练/评估/导出、复现notebook
+Part2_RTL/                  唯一一份RTL源码（rtl/）、filelists、自检TB、run_checks.py
+Part3_TB/                   整层/数值TB、filelists、仿真启动器 run.py
+Part4_Verification/         整数golden、性能模型、验证脚本、测试、导出向量
+Part5_FPGA/                 Quartus配置（compile.tcl / corelet.sdc）与输入包生成
+Part6_Alpha/                padding-skip实验配置（复用Part2–4，不另存RTL）
+Part7_Presentation_Report/  报告与展示材料
+docs/                       要求矩阵、迁移记录、来源说明
+ece284fa25-main/            课程参考资料（2025 HW，未纳入版本库）
 ```
 
-#### 2. Create a Branch（创建新分支）
+完整目录树与各Part依赖关系见 [README_STRUCTURE.md](README_STRUCTURE.md)。RTL只在 `Part2_RTL/rtl/` 维护，其他Part通过相对路径引用。
 
-先进入仓库目录，切换到 main 并更新：
+## Prerequisites
+
+| 用途 | 工具 |
+| --- | --- |
+| Part1 训练/评估 | Python 3 + PyTorch、torchvision、NumPy、Matplotlib、Jupyter |
+| Part2–4 仿真 | Python 3（+ NumPy）、Vivado/XSim **2018.3** |
+| Part5 FPGA | Quartus Prime **19.1** + Cyclone IV GX 器件库 |
+
+**数据和权重不在Git里。** CIFAR-10（`Part1_VGGnet/data/`）和 checkpoint（`Part1_VGGnet/artifacts/runs/**/*.pt`，约107 MB）需要另行拷贝，并按 [Part1 README](Part1_VGGnet/README.md) 中的SHA256核对。只做向量→RTL回归时不需要它们。
+
+## Quick start
+
+以下命令在**仓库根目录**运行；把 Python / Vivado 路径换成你自己的安装位置（也可以设置 `VIVADO_BIN` 或加入 PATH）。
 
 ```powershell
+$py     = 'F:\Anaconda\python.exe'               # 标准Python + NumPy
+$torch  = 'F:\Anaconda\envs\pytorch\python.exe'  # 带PyTorch的环境
+$vivado = 'F:\Vivado\Vivado\2018.3\bin'
+```
+
+**Part1 — 复验模型**：打开 [Part1_VGGnet/ECE284_Part1.ipynb](Part1_VGGnet/ECE284_Part1.ipynb)，选PyTorch kernel后 Run All（默认 `MODE="verify"`，不会重新训练）。命令行版本：
+
+```powershell
+Set-Location Part1_VGGnet   # Part1模块必须在此目录下运行
+& $torch -B -m software.training.evaluate --checkpoint artifacts/runs/vgg16_qat_w4a4_20261031_011045/best.pt --data-root data --split validation --output artifacts/rechecks/validation.json
+Set-Location ..
+```
+
+**Part2 — RTL全套检查**（编译、SRAM/集成测试、当前模型3图整层比对、负向探针）：
+
+```powershell
+& $py -B Part2_RTL/run_checks.py --vivado-bin $vivado
+```
+
+**Part3/4 — 课程模板TB（主交付）**：生成模板格式向量（已生成在 `Part4_Verification/vectors/course-template-best/`），逐图运行 `Part3_TB/core_tb.v` 并做负向检查；再组装提交目录式文件夹从其 `sim/` 运行：
+
+```powershell
+& $py -B Part4_Verification/scripts/run_template_tb.py --vivado-bin $vivado
+& $py -B Part3_TB/make_submission.py --vivado-bin $vivado
+```
+
+**Part3/4 — 单元测试与原命令总线整层A/B仿真**：
+
+```powershell
+& $py -B -m unittest discover -s Part4_Verification/tests -v
+& $py -B Part3_TB/run.py --manifest Part4_Verification/vectors/vgg-one-epoch/manifest.json --vivado-bin $vivado --compare-padding-skip --check-performance --check-failure-paths
+& $py -B Part3_TB/run.py --numeric --vivado-bin $vivado --check-failure-paths
+```
+
+**Part5 — 生成Quartus输入包**（只做本地检查，不启动综合）：
+
+```powershell
+& $py -B -m Part5_FPGA.scripts.prepare_course_quartus
+```
+
+然后在生成的 `Part5_FPGA/work/run-*/` 中执行 `quartus_sh -t compile.tcl`。没有Quartus时输出 `LOCAL_TOOL_NOT_FOUND` 属正常，不代表FPGA完成。
+
+运行输出写入各Part的 `work/`（已被Git忽略）；需要保留的报告放在 `Part2_RTL/results/` 或 `Part4_Verification/evidence/`。
+
+## Documentation
+
+- [PROJECT_STATUS.md](PROJECT_STATUS.md) — 按Part的验收状态与历史记录
+- [docs/REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md) — 课程要求 ↔ 代码/证据对照
+- [docs/MIGRATION_2026.md](docs/MIGRATION_2026.md) — 旧目录清理与文件来源hash
+- [docs/SOURCES.md](docs/SOURCES.md) — 外部来源与许可边界
+- `ECE 284 Final Project要求.docx` — 今年项目要求原文（最终ZIP提交结构仍待老师正式说明）
+
+## Collaboration
+
+所有新功能在独立分支上开发，通过Pull Request合并到 `main`。
+
+```powershell
+# 1. 首次克隆
+git clone https://github.com/zibojiang/ECE284_Team_Last_Legendary_Minute.git
 cd ECE284_Team_Last_Legendary_Minute
+
+# 2. 从最新main创建任务分支
 git switch main
 git pull --ff-only origin main
-```
-
-然后为新任务创建分支：
-
-```powershell
 git switch -c feat/my-task
-```
 
-#### 3. Commit Changes（提交修改）
-
-完成修改后，检查并暂存需要提交的文件：
-
-```powershell
+# 3. 提交（只add实际修改的文件）
 git status
-git add README.md
-git commit -m "docs: update README"
-```
+git add <changed files>
+git commit -m "part3: adapt core_tb interface"
 
-注意：`README.md` 仅为示例，请替换成实际修改的文件。
-
-#### 4. Push Branch（上传分支）
-
-```powershell
+# 4. 推送分支
 git push -u origin feat/my-task
 ```
 
-#### 5. Create a Pull Request（创建合并请求）
+5. 在GitHub上 **Pull requests → New pull request**，选择 `base: main`、`compare: feat/my-task`，请另一位组员审核后再合并。
+6. 合并后同步本地：`git switch main; git pull --ff-only origin main`。
 
-1. 打开 GitHub 仓库。
-2. 点击 **Pull requests → New pull request**。
-3. 选择 `base: main` 和 `compare: feat/my-task`。
-4. 点击 **Create pull request**。
-5. 请另一位组员审核修改后再合并。
+### Team rules
 
-#### 6. Update Local Main（同步最新代码）
-
-Pull Request 合并后，在没有未提交修改的情况下执行：
-
-```powershell
-git switch main
-git pull --ff-only origin main
-```
-
-### Team Rules
-
-- Do not push untested features directly to `main`.
-- Keep one branch per task.
-- Explain changes and verification results in Pull Requests.
-- Do not commit passwords, datasets, or large temporary build files.
+- 不要把未测试的修改直接推到 `main`；一个任务一个分支。
+- PR里写清楚改了什么、跑了哪些检查、结果如何。
+- 不要提交密码、数据集、checkpoint（`.pt`）或 `work/` 下的仿真/EDA产物。
+- 报告中的数字必须来自实际运行；没测的频率/功耗写"待测"，不要填估计值。

@@ -8,10 +8,10 @@
 
 - 设计说明（接口、时序、memory map、16-bit psum 证明）：[PART3_DESIGN.md](../docs/overnight/2026-11-02/PART3_DESIGN.md)
 - RTL：唯一来源 `Part2_RTL/rtl/`，filelist [Part2_RTL/filelists/core.f](../Part2_RTL/filelists/core.f)（模板 `core`）。
-- 数据文件从 `` `DATA_DIR ``（默认 `../datafiles/`，即在 `sim/` 下运行）读取；有 `input.txt` 则用2026命名（`input.txt / weight.txt / psum.txt`），否则用2025命名（`activation_tile0.txt / weight_itile0_otile0_kij0..8.txt / out.txt`）；两者共用 `acc_address.txt`。
+- 数据文件从 `` `DATA_DIR ``（默认 `../datafiles/`，即在 `sim/` 下运行）读取。每个角色**必须恰好存在一个**可接受的文件名，否则 `CORE_TB_FAIL reason=ambiguous_.../missing_...`（不会静默忽略TA放入的文件）：activation = `input.txt | activation.txt | activation_tile0.txt`；weight = `weight.txt`（72行，kij优先）`| weight_itile0_otile0_kij0..8.txt`；expected = `psum.txt | out.txt`；另需 `acc_address.txt`。以 `#` 开头的行和空行全部跳过（表头行数不限、可含空格、CRLF可）。提交目录 `datafiles/` 使用 Part4 命名 `input.txt / weight.txt / psum.txt`。
 - 结果行：`CORE_TB_PASS errors=0 checks=N ...` 或 `CORE_TB_FAIL errors=N`；另有模板原有的 "No error detected / Project Completed" 行与 `CORE_TB_CYCLES`。
 - `+check_intermediate`：另检查全部324个raw psum（`psum_kij.txt`）和16个累加值（`psum_acc.txt`）。
-- 用2025命名时 XSim 会打印 `WARNING: file ../datafiles/input.txt could not be opened`，这是命名方案探测，属正常。
+- XSim 会对不存在的候选文件名打印 `WARNING: file ../datafiles/... could not be opened`，这是文件名探测，属正常。
 
 运行（仓库根目录）：
 
@@ -20,7 +20,7 @@
 & 'F:\Anaconda\python.exe' -B Part3_TB/make_submission.py --vivado-bin 'F:\Vivado\Vivado\2018.3\bin'
 ```
 
-第一条：3张图 × 2种命名 + TA默认模式 + 负向（错误psum、错误weight、截断psum必须FAIL）。第二条：在 git-ignored 的 `Part4_Verification/work/submission/` 组装 `hardware/{verilog,datafiles,sim/filelist}`（相对路径），在其 `sim/` 下编译运行，并验证改坏 `out.txt` 后FAIL。本机没有 iverilog；两个脚本在 PATH 上找到 `iverilog/vvp` 时会自动一起跑。
+第一条：3张图 × 2种命名（带 `+check_intermediate`）+ TA默认模式 + 负向（错误psum、错误weight（两个kij）、错误activation、截断psum、换入另一张图的psum、两种文件名歧义，均必须FAIL；每个单比特损坏先由独立Python oracle确认确实改变结果）+ 正向特殊格式（另一张图以README命名 `activation.txt/weight.txt/psum.txt` 放入；带空格注释、空行、CRLF）。第二条：在 git-ignored 的 `Part4_Verification/work/submission/` 组装 `hardware/{verilog,datafiles,sim/filelist}`（相对路径），在其 `sim/` 下编译运行，验证改坏 `psum.txt` 后FAIL、以README命名放入另一张图后PASS。本机没有 iverilog；两个脚本在 PATH 上找到 `iverilog/vvp` 时会自动一起跑。
 
 **分发限制：** 模板header写明不得传播；`core_tb.v` 与组装出的提交目录只能放在私有仓库/私下提交。
 

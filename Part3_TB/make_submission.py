@@ -2,16 +2,18 @@
 
 Layout (last year's TA convention; git-ignored location, default Part4_Verification/work/submission/):
   hardware/verilog/    core_tb.v + every RTL file of Part2_RTL/filelists/core.f (flat copies)
-  hardware/datafiles/  one sample in 2025 template names (activation_tile0.txt, weight_itile0_otile0_kij*.txt,
-                       out.txt) + acc_address.txt (+ psum_kij.txt / psum_acc.txt for +check_intermediate)
-  hardware/datafiles_2026_names/  the same sample with 2026 names (input.txt, weight.txt, psum.txt)
+  hardware/datafiles/  one sample under the course Part4 names: input.txt, weight.txt, psum.txt
+                       + acc_address.txt (+ psum_kij.txt / psum_acc.txt for +check_intermediate)
+  hardware/datafiles_2025_names/  the same sample under the 2025 template names (reference only)
   hardware/sim/filelist  plain relative paths (../verilog/*.v), no absolute paths
-Why 2025 names in datafiles/: if a grader drops 2026-named files (input.txt, weight.txt, psum.txt) in,
-core_tb.v switches to them completely; if a grader drops 2025-named files in, they replace ours.
+core_tb.v accepts exactly one file per role (activation: input.txt | activation.txt | activation_tile0.txt;
+weight: weight.txt | weight_itile0_otile0_kij0..8.txt; expected: psum.txt | out.txt) and FAILS loudly if two
+names for one role are present, so a grader's file is never silently ignored. Replace files by the same name.
 
 Then, from hardware/sim: XSim compile (Verilog-2001, no --sv) of exactly the filelist entries, elaborate,
-run (VCD on, as a grader would), and require CORE_TB_PASS; then corrupt one bit of datafiles/out.txt and
-require CORE_TB_FAIL; restore. iverilog/vvp are used too when on PATH.
+run (VCD on, as a grader would), and require CORE_TB_PASS; then corrupt one bit of datafiles/psum.txt and
+require CORE_TB_FAIL; then drop in another image as activation.txt/weight.txt/psum.txt (course README names)
+and require CORE_TB_PASS; restore. iverilog/vvp are used too when on PATH.
 The template header forbids distribution: keep the produced folder and the repository private.
 """
 from __future__ import annotations
@@ -61,7 +63,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6]
     hw = args.out_root.resolve() / ("run-" + stamp) / "hardware"
-    verilog, data, data26, sim = hw / "verilog", hw / "datafiles", hw / "datafiles_2026_names", hw / "sim"
+    verilog, data, data25, sim = hw / "verilog", hw / "datafiles", hw / "datafiles_2025_names", hw / "sim"
     for d in (verilog, sim):
         d.mkdir(parents=True)
     rtl = [ROOT / l.strip() for l in FILELIST.read_text(encoding="utf-8").splitlines()
@@ -71,8 +73,8 @@ def main(argv=None):
         shutil.copy2(src, verilog / src.name)
         names.append("../verilog/" + src.name)
     (sim / "filelist").write_text("\n".join(names) + "\n", encoding="ascii", newline="\n")
-    shutil.copytree(VECTORS / args.sample / "v2025", data)
-    shutil.copytree(VECTORS / args.sample / "v2026", data26)
+    shutil.copytree(VECTORS / args.sample / "v2026", data)
+    shutil.copytree(VECTORS / args.sample / "v2025", data25)
     (hw / "README.txt").write_text(
         "cd sim\n"
         "Icarus:  iverilog -g2001 -o compiled $(cat filelist) && vvp compiled\n"
@@ -80,7 +82,9 @@ def main(argv=None):
         "PASS line: CORE_TB_PASS ... ; failure: CORE_TB_FAIL errors=N\n"
         "Optional: +check_intermediate (iverilog: vvp compiled +check_intermediate;\n"
         "          xsim: -testplusarg check_intermediate) also checks every raw psum and accumulated value.\n"
-        "datafiles/ uses 2025 names; dropping input.txt/weight.txt/psum.txt (2026 names) in switches to them.\n",
+        "datafiles/: input.txt weight.txt psum.txt acc_address.txt. Replace files BY THE SAME NAME. Exactly one file\n"
+        "per role may exist (activation: input.txt|activation.txt|activation_tile0.txt; weight: weight.txt|\n"
+        "weight_itile0_otile0_kij0..8.txt; expected: psum.txt|out.txt), otherwise CORE_TB_FAIL reason=ambiguous_...\n",
         encoding="ascii", newline="\n")
     entries = (sim / "filelist").read_text(encoding="ascii").split()
     assert all(not Path(e).is_absolute() for e in entries)
@@ -93,13 +97,24 @@ def main(argv=None):
     rc, out = run([xsim, "core_tb_sim", "-R"], sim, sim / "xsim_positive.log")
     results["xsim_positive"] = verdict(out)
     results["vcd_written"] = (sim / "core_tb.vcd").exists()
-    original = (data / "out.txt").read_text(encoding="ascii")
+    original = (data / "psum.txt").read_text(encoding="ascii")
     lines = original.splitlines()
     lines[3 + 7] = lines[3 + 7][:-1] + ("1" if lines[3 + 7][-1] == "0" else "0")
-    (data / "out.txt").write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
+    (data / "psum.txt").write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
     rc, out = run([xsim, "core_tb_sim", "-R"], sim, sim / "xsim_bad_psum.log")
     results["xsim_bad_psum_must_fail"] = "FAIL_AS_EXPECTED" if verdict(out) == "FAIL" and "CORE_TB_FAIL" in out else "UNEXPECTED_PASS"
-    (data / "out.txt").write_text(original, encoding="ascii", newline="\n")
+    (data / "psum.txt").write_text(original, encoding="ascii", newline="\n")
+    # Grader-style drop-in under the course README names (activation.txt replaces our input.txt).
+    (data / "input.txt").rename(sim.parent / "input.txt.saved")
+    shutil.copy2(VECTORS / "sample-00002" / "v2026" / "input.txt", data / "activation.txt")
+    for f in ("weight.txt", "psum.txt"):
+        shutil.copy2(VECTORS / "sample-00002" / "v2026" / f, data / f)
+    rc, out = run([xsim, "core_tb_sim", "-R"], sim, sim / "xsim_dropin_readme_names.log")
+    results["xsim_dropin_readme_names_sample2"] = verdict(out)
+    (data / "activation.txt").unlink()
+    (sim.parent / "input.txt.saved").rename(data / "input.txt")
+    for f in ("weight.txt", "psum.txt"):
+        shutil.copy2(VECTORS / args.sample / "v2026" / f, data / f)
     iverilog, vvp = shutil.which("iverilog"), shutil.which("vvp")
     if iverilog and vvp:
         rc, out = run([iverilog, "-g2001", "-o", "compiled", *entries], sim, sim / "iverilog.log")
@@ -110,6 +125,7 @@ def main(argv=None):
         results["iverilog"] = "NOT_INSTALLED (not run)"
     ok = (results["xvlog"] == "PASS" and results["xelab"] == "PASS" and results["xsim_positive"] == "PASS"
           and results["xsim_bad_psum_must_fail"] == "FAIL_AS_EXPECTED"
+          and results["xsim_dropin_readme_names_sample2"] == "PASS"
           and results.get("vvp_positive", "PASS") == "PASS")
     for k, v in results.items():
         print(f"{k}: {v}")

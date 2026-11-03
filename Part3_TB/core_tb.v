@@ -9,12 +9,16 @@
 // Design note: docs/overnight/2026-11-02/PART3_DESIGN.md
 //
 // Data files are read from `DATA_DIR (default "../datafiles/": run from sim/).
-//   2026 names : input.txt, weight.txt (3 header lines + 9 x 8 lines, kij-major), psum.txt
-//   2025 names : activation_tile0.txt, weight_itile0_otile0_kij0..8.txt, out.txt
-//   both       : acc_address.txt (16 x 9 lines %11b, onij-major, no header)
-// input.txt present -> 2026 names, else 2025 names. psum.txt / out.txt hold the
-// final ReLU outputs; a file with a negative lane is treated as pre-ReLU and is
-// checked right after accumulation instead.
+// Each role accepts several names; exactly ONE must exist (two -> CORE_TB_FAIL
+// reason=ambiguous_..., so a dropped-in grader file is never silently ignored):
+//   activation : input.txt | activation.txt | activation_tile0.txt  (36 lines)
+//   weight     : weight.txt (9 x 8 lines, kij-major) | weight_itile0_otile0_kij0..8.txt
+//   expected   : psum.txt | out.txt  (16 lines, final ReLU output)
+//   always     : acc_address.txt (16 x 9 lines %11b, onij-major, no header)
+// Data lines are binary, MSB first; any line starting with '#' and blank lines are
+// skipped (the template's "three comment lines" are therefore also accepted).
+// An expected file with a negative lane is treated as pre-ReLU and is checked
+// right after accumulation instead.
 // +check_intermediate also checks psum_kij.txt (324 raw psums, read back from
 // psum SRAM) and psum_acc.txt (16 accumulated, pre-ReLU outputs).
 // Define CORE_TB_NO_VCD to skip the VCD dump.
@@ -96,7 +100,12 @@ integer t, i, j, k, kij;
 integer error;
 
 // ---- team additions ----
-integer scheme2026, check_inter, final_pre_relu, checks, wait_cycles, o, a;
+integer weight_single, check_inter, final_pre_relu, checks, wait_cycles, o, a;
+integer f_try, n_found, rv_ok, line_n, line_b, line_done;
+reg [8*32:1] act_name, wgt_name, exp_name;
+reg [8*1024-1:0] line_buf;  // byte k = bits [8k+7:8k]
+reg [7:0] line_c0;
+reg [255:0] rv;
 integer f_aux, f_aux_scan, cycles, c_kij_done, c_raw_done, c_acc_done, c_relu_done;
 reg [psum_bw*col-1:0] exp_final [0:len_onij-1];
 reg [psum_bw*col-1:0] exp_acc   [0:len_onij-1];
@@ -173,6 +182,35 @@ task file_error;
   end
 endtask
 
+// Read the next data line of fd into rv (rv_ok=1). Skips '#' lines and blank
+// lines; rv_ok=0 at end of file or on a line that is not a binary number.
+task read_line_vec;
+  input integer fd;
+  begin
+    rv_ok = 0;
+    line_done = 0;
+    while (!line_done) begin
+      line_buf = 0;
+      line_n = $fgets(line_buf, fd);
+      if (line_n == 0) line_done = 1;
+      else begin
+        line_c0 = 0;
+        for (line_b = 1023; line_b >= 0; line_b = line_b - 1)
+          if (line_c0 == 0 && line_buf[8*line_b +: 8] != 0 && line_buf[8*line_b +: 8] != " " &&
+              line_buf[8*line_b +: 8] != 8'h09 && line_buf[8*line_b +: 8] != 8'h0d &&
+              line_buf[8*line_b +: 8] != 8'h0a)
+            line_c0 = line_buf[8*line_b +: 8];
+        if (line_c0 != 0 && line_c0 != "#") begin
+          rv = 0;
+          if ($sscanf(line_buf, "%b", rv) == 1) rv_ok = 1;
+          else $display("FILE_ERROR line is not a binary number");
+          line_done = 1;
+        end
+      end
+    end
+  end
+endtask
+
 // Read psum SRAM word `addr` through the SFU: reset clears sfp, read, acc once.
 // Returns at a negedge with sfp_out = pmem[addr] (or its ReLU). Leaves inst idle.
 task sfu_read;
@@ -224,33 +262,56 @@ initial begin
   $dumpvars(0,core_tb);
 `endif
 
-  // ---- team: choose the file-naming scheme and load expected outputs ----
+  // ---- team: resolve data file names (one per role) and load expected outputs ----
   check_inter = $test$plusargs("check_intermediate");
-  x_file = $fopen({`DATA_DIR, "input.txt"}, "r");
-  scheme2026 = (x_file != 0);
-  if (!scheme2026) x_file = $fopen({`DATA_DIR, "activation_tile0.txt"}, "r");
-  if (x_file == 0) begin
-    $display("CORE_TB_FAIL errors=1 reason=missing_activation_file data_dir=%0s", `DATA_DIR);
+  x_file = 0; n_found = 0;
+  f_try = $fopen({`DATA_DIR, "input.txt"}, "r");
+  if (f_try != 0) begin n_found = n_found + 1; x_file = f_try; act_name = "input.txt"; end
+  f_try = $fopen({`DATA_DIR, "activation.txt"}, "r");
+  if (f_try != 0) begin n_found = n_found + 1; x_file = f_try; act_name = "activation.txt"; end
+  f_try = $fopen({`DATA_DIR, "activation_tile0.txt"}, "r");
+  if (f_try != 0) begin n_found = n_found + 1; x_file = f_try; act_name = "activation_tile0.txt"; end
+  if (n_found != 1) begin
+    $display("CORE_TB_FAIL errors=1 reason=%0s_activation_file (need exactly one of input.txt, activation.txt, activation_tile0.txt in %0s)",
+             n_found == 0 ? "missing" : "ambiguous", `DATA_DIR);
     $finish;
   end
-  if (scheme2026) out_file = $fopen({`DATA_DIR, "psum.txt"}, "r");
-  else            out_file = $fopen({`DATA_DIR, "out.txt"}, "r");
+  n_found = 0;
+  f_try = $fopen({`DATA_DIR, "weight.txt"}, "r");
+  if (f_try != 0) begin n_found = n_found + 1; $fclose(f_try); weight_single = 1; wgt_name = "weight.txt"; end
+  f_try = $fopen({`DATA_DIR, "weight_itile0_otile0_kij0.txt"}, "r");
+  if (f_try != 0) begin n_found = n_found + 1; $fclose(f_try); weight_single = 0; wgt_name = "weight_itile0_otile0_kij*.txt"; end
+  if (n_found != 1) begin
+    $display("CORE_TB_FAIL errors=1 reason=%0s_weight_file (need exactly one of weight.txt, weight_itile0_otile0_kij0..8.txt in %0s)",
+             n_found == 0 ? "missing" : "ambiguous", `DATA_DIR);
+    $finish;
+  end
+  out_file = 0; n_found = 0;
+  f_try = $fopen({`DATA_DIR, "psum.txt"}, "r");
+  if (f_try != 0) begin n_found = n_found + 1; out_file = f_try; exp_name = "psum.txt"; end
+  f_try = $fopen({`DATA_DIR, "out.txt"}, "r");
+  if (f_try != 0) begin n_found = n_found + 1; out_file = f_try; exp_name = "out.txt"; end
+  if (n_found != 1) begin
+    $display("CORE_TB_FAIL errors=1 reason=%0s_expected_file (need exactly one of psum.txt, out.txt in %0s)",
+             n_found == 0 ? "missing" : "ambiguous", `DATA_DIR);
+    $finish;
+  end
   acc_file = $fopen({`DATA_DIR, "acc_address.txt"}, "r");
-  if (out_file == 0 || acc_file == 0) begin
-    $display("CORE_TB_FAIL errors=1 reason=missing_expected_or_acc_address_file data_dir=%0s", `DATA_DIR);
+  if (acc_file == 0) begin
+    $display("CORE_TB_FAIL errors=1 reason=missing_acc_address_file data_dir=%0s", `DATA_DIR);
     $finish;
   end
-  $display("CORE_TB_INFO scheme=%0s data_dir=%0s check_intermediate=%0d", scheme2026 ? "2026" : "2025", `DATA_DIR, check_inter);
+  $display("CORE_TB_INFO files: activation=%0s weight=%0s expected=%0s data_dir=%0s check_intermediate=%0d",
+           act_name, wgt_name, exp_name, `DATA_DIR, check_inter);
 
-  // Following three lines are to remove the first three comment lines of the file
-  out_scan_file = $fscanf(out_file,"%s", answer);
-  out_scan_file = $fscanf(out_file,"%s", answer);
-  out_scan_file = $fscanf(out_file,"%s", answer);
+  // (template: the first three comment lines are skipped; read_line_vec skips every '#' line)
   for (o=0; o<len_onij; o=o+1) begin
-    out_scan_file = $fscanf(out_file,"%b", answer);
-    if (out_scan_file != 1) file_error("expected output file too short");
-    exp_final[o] = answer;
+    read_line_vec(out_file);
+    if (!rv_ok) file_error("expected output file too short/bad");
+    exp_final[o] = rv[psum_bw*col-1:0];
   end
+  read_line_vec(out_file);
+  if (rv_ok) file_error("expected output file has extra data lines");
   $fclose(out_file);
   final_pre_relu = 0;
   for (o=0; o<len_onij; o=o+1)
@@ -261,31 +322,24 @@ initial begin
     f_aux = $fopen({`DATA_DIR, "psum_kij.txt"}, "r");
     if (f_aux == 0) file_error("missing psum_kij.txt");
     else begin
-      for (k=0; k<3; k=k+1) f_aux_scan = $fscanf(f_aux, "%s", captured_data);
       for (a=0; a<len_kij*len_nij; a=a+1) begin
-        f_aux_scan = $fscanf(f_aux, "%b", answer);
-        if (f_aux_scan != 1) file_error("psum_kij.txt too short");
-        exp_kij[a] = answer;
+        read_line_vec(f_aux);
+        if (!rv_ok) file_error("psum_kij.txt too short/bad");
+        exp_kij[a] = rv[psum_bw*col-1:0];
       end
       $fclose(f_aux);
     end
     f_aux = $fopen({`DATA_DIR, "psum_acc.txt"}, "r");
     if (f_aux == 0) file_error("missing psum_acc.txt");
     else begin
-      for (k=0; k<3; k=k+1) f_aux_scan = $fscanf(f_aux, "%s", captured_data);
       for (o=0; o<len_onij; o=o+1) begin
-        f_aux_scan = $fscanf(f_aux, "%b", answer);
-        if (f_aux_scan != 1) file_error("psum_acc.txt too short");
-        exp_acc[o] = answer;
+        read_line_vec(f_aux);
+        if (!rv_ok) file_error("psum_acc.txt too short/bad");
+        exp_acc[o] = rv[psum_bw*col-1:0];
       end
       $fclose(f_aux);
     end
   end
-
-  // Following three lines are to remove the first three comment lines of the file
-  x_scan_file = $fscanf(x_file,"%s", captured_data);
-  x_scan_file = $fscanf(x_file,"%s", captured_data);
-  x_scan_file = $fscanf(x_file,"%s", captured_data);
 
   //////// Reset /////////
   #0.5 clk = 1'b0;   reset = 1;
@@ -305,8 +359,8 @@ initial begin
 
   /////// Activation data writing to memory ///////
   for (t=0; t<len_nij; t=t+1) begin
-    #0.5 clk = 1'b0;  x_scan_file = $fscanf(x_file,"%32b", D_xmem); WEN_xmem = 0; CEN_xmem = 0; if (t>0) A_xmem = A_xmem + 1;
-                      if (x_scan_file != 1) file_error("activation file too short");
+    #0.5 clk = 1'b0;  read_line_vec(x_file); D_xmem = rv[bw*row-1:0]; WEN_xmem = 0; CEN_xmem = 0; if (t>0) A_xmem = A_xmem + 1;
+                      if (!rv_ok) file_error("activation file too short/bad");
     #0.5 clk = 1'b1;
   end
 
@@ -316,22 +370,13 @@ initial begin
   $fclose(x_file);
   /////////////////////////////////////////////////
 
-  // team: the 2026 scheme keeps all kij in one weight.txt (3 header lines once)
-  if (scheme2026) begin
-    w_file = $fopen({`DATA_DIR, "weight.txt"}, "r");
-    if (w_file == 0) begin
-      $display("CORE_TB_FAIL errors=%0d reason=missing_weight.txt", error + 1);
-      $finish;
-    end
-    w_scan_file = $fscanf(w_file,"%s", captured_data);
-    w_scan_file = $fscanf(w_file,"%s", captured_data);
-    w_scan_file = $fscanf(w_file,"%s", captured_data);
-  end
+  // team: weight.txt keeps all kij in one file (kij-major, 8 lines per kij)
+  if (weight_single) w_file = $fopen({`DATA_DIR, "weight.txt"}, "r");
 
 
   for (kij=0; kij<9; kij=kij+1) begin  // kij loop
 
-    if (!scheme2026) begin
+    if (!weight_single) begin
     case(kij)
      0: w_file_name = {`DATA_DIR, "weight_itile0_otile0_kij0.txt"};
      1: w_file_name = {`DATA_DIR, "weight_itile0_otile0_kij1.txt"};
@@ -350,10 +395,7 @@ initial begin
       $display("CORE_TB_FAIL errors=%0d reason=missing_weight_file kij=%0d", error + 1, kij);
       $finish;
     end
-    // Following three lines are to remove the first three comment lines of the file
-    w_scan_file = $fscanf(w_file,"%s", captured_data);
-    w_scan_file = $fscanf(w_file,"%s", captured_data);
-    w_scan_file = $fscanf(w_file,"%s", captured_data);
+    // (template skipped the first three comment lines here; read_line_vec skips every '#' line)
     end
 
     #0.5 clk = 1'b0;   reset = 1;
@@ -379,8 +421,8 @@ initial begin
     A_xmem = 11'b10000000000;
 
     for (t=0; t<col; t=t+1) begin
-      #0.5 clk = 1'b0;  w_scan_file = $fscanf(w_file,"%32b", D_xmem); WEN_xmem = 0; CEN_xmem = 0; if (t>0) A_xmem = A_xmem + 1;
-                        if (w_scan_file != 1) file_error("weight file too short");
+      #0.5 clk = 1'b0;  read_line_vec(w_file); D_xmem = rv[bw*row-1:0]; WEN_xmem = 0; CEN_xmem = 0; if (t>0) A_xmem = A_xmem + 1;
+                        if (!rv_ok) file_error("weight file too short/bad");
       #0.5 clk = 1'b1;
     end
 
@@ -474,11 +516,11 @@ initial begin
     // execution (stage 5, inside the loop above) to psum SRAM address kij*len_nij+nij.
     /////////////////////////////////////
 
-    if (!scheme2026) $fclose(w_file);
+    if (!weight_single) $fclose(w_file);
 
   end  // end of kij loop
 
-  if (scheme2026) $fclose(w_file);
+  if (weight_single) $fclose(w_file);
   c_kij_done = cycles;
 
 
@@ -511,7 +553,8 @@ initial begin
        answer = exp_final[i-1];
        checks = checks + 1;
        if ((final_pre_relu ? sfp_out : relu_vec(sfp_out)) === answer)
-         $display("%2d-th output featuremap Data matched! :D", i);
+         $display("%2d-th output featuremap Data matched! :D (stage 6 accumulation%0s)", i,
+                  final_pre_relu ? "" : "; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7");
        else begin
          $display("%2d-th output featuremap Data ERROR!!", i);
          $display("sfpout: %b", final_pre_relu ? sfp_out : relu_vec(sfp_out));
@@ -585,8 +628,8 @@ initial begin
   if (error == 0) begin
   	$display("############ No error detected ##############");
   	$display("########### Project Completed !! ############");
-  	$display("CORE_TB_PASS errors=0 checks=%0d scheme=%0s expected_final=%0s check_intermediate=%0d",
-  	         checks, scheme2026 ? "2026" : "2025", final_pre_relu ? "pre_relu" : "relu", check_inter);
+  	$display("CORE_TB_PASS errors=0 checks=%0d activation=%0s weight=%0s expected=%0s expected_final=%0s check_intermediate=%0d",
+  	         checks, act_name, wgt_name, exp_name, final_pre_relu ? "pre_relu" : "relu", check_inter);
   end
   else
   	$display("CORE_TB_FAIL errors=%0d checks=%0d", error, checks);

@@ -4,8 +4,8 @@
 
 - [scripts/gen_template_vectors.py](scripts/gen_template_vectors.py)：从Part1固定checkpoint的现有导出（`Part1_VGGnet/artifacts/notebook_runs/20261031/sample_0000{0,1,2}`，先核对manifest里的SHA256）生成模板格式文本：`v2026/`（`input.txt, weight.txt, psum.txt`）与 `v2025/`（`activation_tile0.txt, weight_itile0_otile0_kij0..8.txt, out.txt`），共用 `acc_address.txt`，另有 `psum_kij.txt`（324个raw psum）和 `psum_acc.txt`（累加未ReLU）。golden用纯Python整数循环独立计算，并与Part1的三份PyTorch导出（`psum_raw.txt` 累加、`psum.txt` ReLU、`kernel_psum.txt` 逐kij）逐值交叉核对；不写入超出 psum_bw 的值。
 - 生成结果：[vectors/course-template-best/](vectors/course-template-best/)（含 `manifest.json`：来源hash、每个文件SHA256、每图 `max_abs_psum` = 225/302/200）。
-- [scripts/run_template_tb.py](scripts/run_template_tb.py)：XSim 用 Verilog-2001（无 `--sv`）编译 `Part2_RTL/filelists/core.f` + `Part3_TB/core_tb.v` 一次，逐图逐命名方案从 `sim/` 运行；正例带 `+check_intermediate`（每图420项检查），另有TA默认模式正例，以及错误psum、错误weight、截断psum三种必须FAIL的负例。iverilog 在PATH上时自动同跑（本机未安装）。
-- 首次全量结果（14/14 符合预期，全部正例0 mismatch）：[evidence/template-tb-20261103T071821Z-3d9544](evidence/template-tb-20261103T071821Z-3d9544/summary.json)。提交目录式运行：[evidence/submission-20261103T071952Z-f55e61](evidence/submission-20261103T071952Z-f55e61/)。
+- [scripts/run_template_tb.py](scripts/run_template_tb.py)：XSim 用 Verilog-2001（无 `--sv`）编译 `Part2_RTL/filelists/core.f` + `Part3_TB/core_tb.v` 一次，逐图逐命名方案从 `sim/` 运行；正例带 `+check_intermediate`（每图420项检查），另有TA默认模式、README命名drop-in、注释/空行/CRLF格式正例，以及错误psum、错误weight（两个kij）、错误activation、截断psum、换入另一张图psum、文件名歧义等必须FAIL的负例。iverilog 在PATH上时自动同跑（本机未安装）。
+- 最终结果（独立审查修复后，22/22 符合预期，全部正例0 mismatch；负例的每个损坏均先由独立Python oracle确认会改变结果）：[evidence/template-tb-20261103T074735Z-16597b](evidence/template-tb-20261103T074735Z-16597b/summary.json)；提交目录式运行（含以README命名放入另一张图PASS、坏psum FAIL）：[evidence/submission-20261103T074904Z-eee801](evidence/submission-20261103T074904Z-eee801/)。审查前的两次运行（14/14）保留：`template-tb-20261103T071821Z-3d9544`、`template-tb-20261103T072500Z-3681d0`、`submission-20261103T071952Z-f55e61`。
 
 ```powershell
 & 'F:\Anaconda\python.exe' -B Part4_Verification/scripts/gen_template_vectors.py --out Part4_Verification/vectors/<new-name>   # 拒绝覆盖非空目录

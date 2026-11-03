@@ -43,8 +43,8 @@ module core #(
     // The datapath is a fixed 8x8 array of 4-bit operands; psum lanes are at
     // most the verified signed-32 width. Stop simulation on other parameters.
     initial begin
-        if (bw != 4 || row != 8 || col != 8 || psum_bw < 2 || psum_bw > 32) begin
-            $display("PARAMETER_ERROR core: requires bw=4 row=8 col=8 and 2<=psum_bw<=32 (got bw=%0d row=%0d col=%0d psum_bw=%0d)",
+        if (bw != 4 || row != 8 || col != 8 || psum_bw < 4 || psum_bw > 32 || (psum_bw % 4) != 0) begin
+            $display("PARAMETER_ERROR core: requires bw=4 row=8 col=8 and psum_bw in 4,8,..,32 (psum SRAM = psum_bw*col bits in 32-bit HW7 banks) (got bw=%0d row=%0d col=%0d psum_bw=%0d)",
                      bw, row, col, psum_bw);
             $finish;
         end

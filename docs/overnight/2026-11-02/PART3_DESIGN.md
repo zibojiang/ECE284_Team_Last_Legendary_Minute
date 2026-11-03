@@ -84,11 +84,15 @@ contains a negative lane it is treated as a pre-ReLU expected file and compared 
 every accumulated value (psum_acc.txt). An error counter counts every mismatch, X/Z (`!==`), short/missing
 file and watchdog; the TB ends with `CORE_TB_PASS ...` or `CORE_TB_FAIL errors=N`.
 
-Files: 2026 scheme `input.txt`, `weight.txt` (3 header lines + 9x8 lines, kij-major), `psum.txt`; 2025 scheme
-`activation_tile0.txt`, `weight_itile0_otile0_kij0..8.txt`, `out.txt`. Both share `acc_address.txt` (no
-header, matching the template loop which reads it without skipping). The TB picks 2026 names if
-`input.txt` exists in the data directory, else 2025 names. Data directory = `` `DATA_DIR `` (default
-`../datafiles/`, i.e. run from `sim/` as the TAs did last year).
+Files (revised after the independent review): each role is resolved separately and exactly one accepted
+name must exist, otherwise `CORE_TB_FAIL reason=ambiguous_...` / `missing_...` — a grader's dropped-in file is
+never silently ignored. Activation: `input.txt` | `activation.txt` | `activation_tile0.txt` (36 lines);
+weight: `weight.txt` (72 lines, kij-major, 8 per kij) | `weight_itile0_otile0_kij0..8.txt`; expected:
+`psum.txt` | `out.txt`. Plus `acc_address.txt` (no header, read by the template loop). Data lines are read with
+`$fgets`; lines starting with `#` and blank lines are skipped (any number of headers, CRLF accepted), a
+non-binary line is a FILE_ERROR, and an expected file with extra data lines is an error. Data directory =
+`` `DATA_DIR `` (default `../datafiles/`, i.e. run from `sim/` as the TAs did last year). The submission
+folder ships the Part4 names (`input.txt`, `weight.txt`, `psum.txt`).
 
 ## 6. 16-bit psum is sufficient (proof)
 
@@ -99,4 +103,6 @@ accumulated psum| per image): 225 / 302 / 200 for samples 0 / 1 / 2
 ([vector manifest](../../../Part4_Verification/vectors/course-template-best/manifest.json), `max_abs_psum`);
 the generator refuses to write any value that does not fit psum_bw. The array and OFIFO stay signed
 32-bit (verified); the 16-bit truncation at pmem write is therefore lossless for this layer. `psum_bw` is a
-parameter of core/corelet/TB.
+parameter of core/corelet/TB. Only psum_bw=16 is functionally verified; psum_bw=32 was compiled, elaborated
+and simulated to time 0+ (8 psum banks, no PARAMETER_ERROR) with a scratch wrapper top on 2026-11-02, but no
+256-bit vectors were run.

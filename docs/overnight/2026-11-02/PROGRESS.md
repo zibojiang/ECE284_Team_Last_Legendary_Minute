@@ -53,9 +53,16 @@ Script: [baseline/run_baseline.sh](baseline/run_baseline.sh); statuses in [basel
   [evidence/submission-20261103T071952Z-f55e61](../../../Part4_Verification/evidence/submission-20261103T071952Z-f55e61/).
 - [x] Phase 1 audit: [AUDIT.md](AUDIT.md); Part1 re-measured tonight (test 91.79 %, validation 91.96 %,
   prehook error 3.15e-7, structure) in `Part1_VGGnet/artifacts/rechecks/overnight-20261102/`.
-- [ ] After-change regression: [after/](after/) (running)
-- [ ] Independent subagent review + clean re-run
-- [ ] Phase 3 wrap-up
+- [x] After-change regression [after/status.txt](after/status.txt): unittest 26/29 (3 expected Part5 preflight), run_checks PASS,
+  Part3 vgg PASS, numeric PASS, template TB 14/14 ([evidence](../../../Part4_Verification/evidence/template-tb-20261103T072500Z-3681d0/summary.json)), submission PASS.
+- [x] Commit 3e0c1b4 (Phase 2 milestone).
+- [x] Independent subagent review + clean re-run: clean clone 14/14 + submission PASS, vectors byte-reproducible;
+  1 confirmed bug (grader drop-in ignored) + 7 risks/nits -> fixed or documented (MORNING_REPORT §6).
+- [x] Second after-run after the fixes [after2/status.txt](after2/status.txt): unittest 26/29 (same 3), run_checks PASS,
+  Part3 vgg/numeric PASS, template TB 22/22 ([evidence](../../../Part4_Verification/evidence/template-tb-20261103T074735Z-16597b/summary.json)),
+  submission PASS ([evidence](../../../Part4_Verification/evidence/submission-20261103T074904Z-eee801/)).
+- [ ] Phase 3 final docs + commit
+- [x] Phase 3 wrap-up docs: README, PROJECT_STATUS, REQUIREMENTS_MATRIX, Part1-4 READMEs, MORNING_REPORT.
 
 ## Decisions
 
@@ -65,7 +72,8 @@ Script: [baseline/run_baseline.sh](baseline/run_baseline.sh); statuses in [basel
 - Bit order: row/col 0 at the LSB of each line (row7/col7 leftmost) — matches the existing RTL lane order and the
   header text we write. Must be re-confirmed against the 2026 template / TA files.
 - psum.txt / out.txt = final ReLU output; a file with negative lanes is treated as pre-ReLU (checked at stage 6).
-- Submission `datafiles/` ships 2025 names so that graders dropping either naming scheme in get their files used.
+- (revised after review) TB resolves one file per role; two accepted names for one role -> FAIL (ambiguous).
+  Submission `datafiles/` ships the Part4 names input.txt/weight.txt/psum.txt.
 - Part5 config NOT edited (scope). Consequence: 3 Part5 preflight unit tests now fail because
   `Part5_FPGA/config/corelet.sdc`/`compile.tcl` and `prepare_course_quartus.read_ports` describe the old corelet ports.
 

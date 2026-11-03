@@ -186,7 +186,8 @@ def generate_sample(folder: Path, out: Path, psum_bw: int) -> dict:
         write(d / "psum_acc.txt", HEADERS["acc"], acc_lines)
         for f in sorted(d.iterdir()):
             written[f"{scheme}/{f.name}"] = sha256(f)
-    return {"source_folder": folder.relative_to(ROOT).as_posix(),
+    source_folder = folder.relative_to(ROOT).as_posix() if folder.is_relative_to(ROOT) else str(folder)
+    return {"source_folder": source_folder,
             "source_manifest_sha256": sha256(manifest_path), "source_files_sha256": files,
             "sample": native["sample"].get("index"), "label": native["sample"].get("label"),
             "max_abs_psum": bound, "negative_accumulated_values": sum(v < 0 for row in acc for v in row),

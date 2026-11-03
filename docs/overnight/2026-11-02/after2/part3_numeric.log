@@ -1,0 +1,3 @@
+Artifacts: F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_Verification\work\numeric\run-20261103T074718Z-5643b8
+PASS exit=0; summary=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_Verification\work\numeric\run-20261103T074718Z-5643b8\summary.json
+{"encoding_pairs_per_mode": 256, "modes": 2, "psum_inputs_per_pair": 7, "pe_scalar_results": 3584, "all_7_8_15_activation_encodings_included": true, "public_core_modes": 2, "activation_encodings": 16, "read_vectors_per_mode": 48, "core_scalar_results": 768, "stages": ["L1", "L0", "array", "OFIFO", "psum SRAM", "SFU accumulation", "SFU ReLU"], "sfu_scalar_results": 24, "phases": ["wrapping_add", "source_relu", "wrapped_add_relu"]}

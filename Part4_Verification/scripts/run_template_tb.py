@@ -4,8 +4,11 @@ For each sample x naming scheme: copy the data files into <run>/datafiles, run t
 XSim snapshot from <run>/sim (the TB reads ../datafiles/ like a submission), and require
 CORE_TB_PASS with no MISMATCH/FILE_ERROR/WATCHDOG lines. Positive cases run with
 +check_intermediate (raw psum, accumulated and ReLU checks); one TA-style case per scheme runs
-without it. Negative cases (TA style, no plusargs) must print CORE_TB_FAIL:
-corrupted expected file, corrupted weight file, truncated expected file.
+without it. Negative cases (TA style, no plusargs) must print CORE_TB_FAIL: corrupted expected /
+weight (two kij) / activation files (each single-bit flip is first confirmed visible by an
+independent Python oracle), truncated expected file, another image's psum.txt dropped in,
+and two ambiguous-name folders. A drop-in of another image under the course README names
+(activation.txt, weight.txt, psum.txt) must PASS. The oracle must agree with every verdict.
 Icarus Verilog is used too when `iverilog`/`vvp` are on PATH (not installed on this host).
 
 Writes work/template/run-*/ (git-ignored) and copies small logs + summary.json into
@@ -73,6 +76,60 @@ def corrupt_line(path: Path, line_index: int, column: int) -> None:
 def truncate(path: Path, keep_data_lines: int) -> None:
     lines = path.read_text(encoding="ascii").splitlines()
     path.write_text("\n".join(lines[:3 + keep_data_lines]) + "\n", encoding="ascii", newline="\n")
+
+
+# ---- independent oracle: is a data folder self-consistent? (any accepted naming) ----
+def _data_lines(path: Path) -> list[str]:
+    return [l.strip() for l in path.read_text(encoding="ascii").splitlines()
+            if l.strip() and not l.strip().startswith("#")]
+
+
+def _signed(v: int, bits: int) -> int:
+    return v - (1 << bits) if v >> (bits - 1) else v
+
+
+def oracle_consistent(d: Path, psum_bw: int = 16) -> bool | None:
+    """True if expected == ReLU(conv(activation, weight)) for the files the TB would pick;
+    None if the folder is not a valid single-choice set (the TB must FAIL on it)."""
+    acts = [d / n for n in ("input.txt", "activation.txt", "activation_tile0.txt") if (d / n).exists()]
+    exps = [d / n for n in ("psum.txt", "out.txt") if (d / n).exists()]
+    single, per_kij = (d / "weight.txt").exists(), (d / "weight_itile0_otile0_kij0.txt").exists()
+    if len(acts) != 1 or len(exps) != 1 or single == per_kij:
+        return None
+    a_lines = _data_lines(acts[0])
+    w_lines = _data_lines(d / "weight.txt") if single else \
+        [l for k in range(9) for l in _data_lines(d / f"weight_itile0_otile0_kij{k}.txt")]
+    e_lines = _data_lines(exps[0])
+    if len(a_lines) != 36 or len(w_lines) != 72 or len(e_lines) != 16:
+        return False
+    act = [[int(l, 2) >> (4 * r) & 15 for r in range(8)] for l in a_lines]                      # [nij][ic]
+    wgt = [[_signed(int(w_lines[8 * k + o], 2) >> (4 * r) & 15, 4) for r in range(8)]
+           for k in range(9) for o in range(8)]                                               # [k*8+oc][ic]
+    for onij in range(16):
+        oi, oj = divmod(onij, 4)
+        exp = [_signed(int(e_lines[onij], 2) >> (psum_bw * c) & ((1 << psum_bw) - 1), psum_bw) for c in range(8)]
+        for oc in range(8):
+            acc = sum(act[(oi + k // 3) * 6 + oj + k % 3][ic] * wgt[k * 8 + oc][ic] for k in range(9) for ic in range(8))
+            want = max(acc, 0) if min(exp) >= 0 else acc
+            if exp[oc] != want:
+                return False
+    return True
+
+
+def corrupt_visible(path: Path, data_dir: Path) -> str:
+    """Flip single bits of `path` until the oracle confirms the folder became inconsistent."""
+    original = path.read_text(encoding="ascii")
+    lines = original.splitlines()
+    data_idx = [i for i, l in enumerate(lines) if l.strip() and not l.startswith("#")]
+    for i in data_idx:
+        for col in range(len(lines[i])):
+            trial = list(lines)
+            trial[i] = lines[i][:col] + ("1" if lines[i][col] == "0" else "0") + lines[i][col + 1:]
+            path.write_text("\n".join(trial) + "\n", encoding="ascii", newline="\n")
+            if oracle_consistent(data_dir) is False:
+                return f"{path.name}: data line {data_idx.index(i)} column {col}"
+    path.write_text(original, encoding="ascii", newline="\n")
+    raise SystemExit(f"RUNNER_FAIL no visible single-bit corruption found in {path}")
 
 
 def classify(text: str) -> dict:
@@ -144,8 +201,9 @@ def main(argv: list[str] | None = None) -> int:
     def case(name: str, src: Path, mutate=None, plusargs: tuple[str, ...] = (), expect_pass: bool = True):
         shutil.rmtree(data)
         shutil.copytree(src, data)
-        if mutate:
-            mutate(data)
+        note = mutate(data) if mutate else None
+        verdict = oracle_consistent(data)
+        oracle_ok = (verdict is True) if expect_pass else (verdict is not True)
         results = {}
         rc, out = run([xsim, "core_tb_sim", "-R", *sum((["-testplusarg", p] for p in plusargs), [])],
                       sim, logs / f"{name}.xsim.log")
@@ -153,9 +211,10 @@ def main(argv: list[str] | None = None) -> int:
         if iverilog and vvp and summary["compile"].get("iverilog") == "PASS":
             rc, out = run([vvp, "core_tb.vvp", *["+" + p for p in plusargs]], sim, logs / f"{name}.vvp.log")
             results["iverilog"] = {"native_exit": rc, **classify(out)}
-        ok = all((r["status"] == "PASS") == expect_pass and (expect_pass or r["fail_marker"])
-                 for r in results.values())
+        ok = oracle_ok and all((r["status"] == "PASS") == expect_pass and (expect_pass or r["fail_marker"])
+                               for r in results.values())
         record = {"case": name, "expect": "PASS" if expect_pass else "FAIL", "plusargs": list(plusargs),
+                  "oracle_consistent": verdict, "mutation": note,
                   "result": "OK" if ok else "UNEXPECTED", "simulators": results}
         summary["cases"].append(record)
         tag = "OK " if ok else "BAD"
@@ -167,19 +226,58 @@ def main(argv: list[str] | None = None) -> int:
     for sample in samples:
         for scheme in ("v2026", "v2025"):
             all_ok &= case(f"{sample}-{scheme}-full", vectors / sample / scheme, plusargs=("check_intermediate",))
-    first = samples[0]
-    for scheme, final, weight in (("v2026", "psum.txt", "weight.txt"),
-                                  ("v2025", "out.txt", "weight_itile0_otile0_kij4.txt")):
+    first, last = samples[0], samples[-1]
+    for scheme, final, act, weights in (
+            ("v2026", "psum.txt", "input.txt", ("weight.txt",)),
+            ("v2025", "out.txt", "activation_tile0.txt", ("weight_itile0_otile0_kij4.txt", "weight_itile0_otile0_kij8.txt"))):
         src = vectors / first / scheme
         all_ok &= case(f"{first}-{scheme}-ta_default", src)
         if args.no_negative:
             continue
+        # every corruption is first confirmed visible by the independent oracle
         all_ok &= case(f"{first}-{scheme}-bad_expected", src, expect_pass=False,
-                       mutate=lambda d, f=final: corrupt_line(d / f, 5, 120))
-        all_ok &= case(f"{first}-{scheme}-bad_weight", src, expect_pass=False,
-                       mutate=lambda d, f=weight: corrupt_line(d / f, 3, 2))
+                       mutate=lambda d, f=final: corrupt_visible(d / f, d))
+        for w in weights:
+            all_ok &= case(f"{first}-{scheme}-bad_weight-{'all_kij' if w == 'weight.txt' else w.split('.')[0][-4:]}", src, expect_pass=False,
+                           mutate=lambda d, f=w: corrupt_visible(d / f, d))
+        all_ok &= case(f"{first}-{scheme}-bad_activation", src, expect_pass=False,
+                       mutate=lambda d, f=act: corrupt_visible(d / f, d))
         all_ok &= case(f"{first}-{scheme}-truncated_expected", src, expect_pass=False,
                        mutate=lambda d, f=final: truncate(d / f, 10))
+    if not args.no_negative:
+        # Grader drop-in cases (course README names: activation.txt, weight.txt, psum.txt)
+        def readme_names(d, s2=vectors / last / "v2026"):
+            for f in ("input.txt", "weight.txt", "psum.txt"):
+                (d / f).unlink()
+            shutil.copy2(s2 / "input.txt", d / "activation.txt")
+            shutil.copy2(s2 / "weight.txt", d / "weight.txt")
+            shutil.copy2(s2 / "psum.txt", d / "psum.txt")
+            return f"{last} files under README names replace ours"
+        all_ok &= case(f"dropin-readme-names-{last}", vectors / first / "v2026", mutate=readme_names)
+        # (all images share the same layer weights, so a weight-only swap is not a negative case)
+        def psum_only(d, s2=vectors / last / "v2026"):
+            shutil.copy2(s2 / "psum.txt", d / "psum.txt")
+            return f"only psum.txt replaced by {last}'s (expected file of another image)"
+        all_ok &= case("dropin-psum-of-other-image", vectors / first / "v2026", expect_pass=False, mutate=psum_only)
+        def messy_format(d):
+            for f in ("input.txt", "weight.txt", "psum.txt"):
+                lines = [l for l in (d / f).read_text(encoding="ascii").splitlines() if not l.startswith("#")]
+                out = ["# header with spaces, as a grader might write it", "#", ""]
+                for i, l in enumerate(lines):
+                    if f == "weight.txt" and i % 8 == 0:
+                        out += [f"# kij {i // 8}", ""]
+                    out.append(l)
+                (d / f).write_bytes(("\r\n".join(out) + "\r\n").encode("ascii"))
+            return "comment lines with spaces, per-kij comments, blank lines, CRLF"
+        all_ok &= case("format-comments-blank-crlf", vectors / first / "v2026", mutate=messy_format)
+        def ambiguous_act(d):
+            shutil.copy2(d / "input.txt", d / "activation.txt")
+            return "activation.txt added next to input.txt"
+        all_ok &= case("ambiguous-activation", vectors / first / "v2026", expect_pass=False, mutate=ambiguous_act)
+        def ambiguous_expected(d, s2=vectors / first / "v2025"):
+            shutil.copy2(s2 / "out.txt", d / "out.txt")
+            return "out.txt added next to psum.txt"
+        all_ok &= case("ambiguous-expected", vectors / first / "v2026", expect_pass=False, mutate=ambiguous_expected)
     summary["status"] = "PASS" if all_ok else "FAIL"
     (work / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     if not args.no_evidence:

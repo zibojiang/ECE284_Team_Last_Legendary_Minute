@@ -30,7 +30,7 @@
 - **psum_bw=16 足够**：|单kij psum| ≤ 8×15×8 = 960，|累加| ≤ 9×960 = 8640 < 32767；今晚实测每图 max |psum| = 225/302/200。阵列/OFIFO 保持已验证的 signed-32，写 psum SRAM 时截断（无损）。`psum_bw` 为参数（2..32）。
 - 位序（需向 TA/2026 模板确认）：每行 MSB 在左，row7…row0 / col7…col0，row/col 0 在最低位。
 - `psum.txt`/`out.txt` = 最终 ReLU 输出；若期望文件含负数 lane，则视为未 ReLU 的累加值，在 stage 6 比较。
-- 提交目录的 `datafiles/` 放 2025 命名（TA 放入 2026 命名文件时 TB 会整体切换过去；放入 2025 命名则直接覆盖我们的）；2026 命名一份放 `datafiles_2026_names/`。
+- 文件名（审查后修订）：每个角色只允许存在一个可接受的名字——activation `input.txt|activation.txt|activation_tile0.txt`，weight `weight.txt|weight_itile0_otile0_kij0..8.txt`，expected `psum.txt|out.txt`；同一角色出现两个名字就直接 `CORE_TB_FAIL reason=ambiguous_...`，**绝不静默忽略 TA 放进来的文件**。`#` 开头的行与空行一律跳过（表头行数不限，CRLF 可）。提交目录 `datafiles/` 用 Part4 命名 `input.txt/weight.txt/psum.txt`，2025 命名一份放 `datafiles_2025_names/`。
 - **模板 header 写明不得传播：仓库必须保持 private**；`core_tb.v` 与提交目录不要放到任何公开位置。
 
 ## 4. 改动的文件
@@ -64,14 +64,37 @@
 | G1 | `python -B Part4_Verification/scripts/gen_template_vectors.py` | GENERATOR_PASS 3 图（交叉核对全部通过） | [vectors manifest](../../../Part4_Verification/vectors/course-template-best/manifest.json) |
 | T1 | `python -B Part4_Verification/scripts/run_template_tb.py --vivado-bin ...` | TEMPLATE_TB_PASS 14/14 符合预期 | [template-tb-20261103T071821Z-3d9544](../../../Part4_Verification/evidence/template-tb-20261103T071821Z-3d9544/summary.json) |
 | S1 | `python -B Part3_TB/make_submission.py --vivado-bin ...` | SUBMISSION_PASS（正例 PASS，坏 psum FAIL；iverilog 未安装未跑） | [submission-20261103T071952Z-f55e61](../../../Part4_Verification/evidence/submission-20261103T071952Z-f55e61/) |
-| A1–A6 | 改动后全套：[after/run_after.sh](after/run_after.sh) | 见 [after/status.txt](after/status.txt)：unittest 26/29（3 项 Part5 预检，预期）、run_checks PASS、Part3 vgg PASS、numeric PASS、模板 TB 与提交目录见下 | [after/](after/) |
-| R1 | 独立子代理审查 + 干净目录复跑 | 见第 6 节 | — |
+| A1 | 改动后 `unittest discover` | 26/29：3 项 `test_course_quartus_inputs`（Part5 预检）失败，原因是 corelet 端口已变而 Part5 配置未同步（今晚不动 Part5） | [after/unittest.log](after/unittest.log) |
+| A2 | 改动后 `Part2_RTL/run_checks.py`（默认 source，已修正路径） | PASS，含新增"模板 core/corelet Verilog-2001 编译展开" | [after/part2_checks.log](after/part2_checks.log) → `Part2_RTL/results/run-20261103T072119Z-1d9b81` |
+| A3 | 改动后 Part3 vgg（cmd_core） | PASS | [after/part3_vgg.log](after/part3_vgg.log) |
+| A4 | 改动后 Part3 numeric（cmd_core） | PASS | [after/part3_numeric.log](after/part3_numeric.log) |
+| A5 | 改动后 `run_template_tb.py` | TEMPLATE_TB_PASS 14/14 | [template-tb-20261103T072500Z-3681d0](../../../Part4_Verification/evidence/template-tb-20261103T072500Z-3681d0/summary.json) |
+| A6 | 改动后 `make_submission.py` | SUBMISSION_PASS | [after/submission.log](after/submission.log) |
+| R1 | 独立子代理审查（fresh clone 复跑 + 向量重生成比对） | clone 中 14/14、SUBMISSION_PASS、60 个向量文件 SHA256 一致；1 个真 bug + 7 项风险，见第 6 节 | — |
+| C1–C6 | 审查修复后全套：[after2/run_after2.sh](after2/run_after2.sh) | unittest 26/29（同样 3 项 Part5 预检）、run_checks PASS（`run-20261103T074353Z-48cd61`）、Part3 vgg PASS、numeric PASS、**模板 TB 22/22**、**SUBMISSION_PASS（含 README 命名 drop-in PASS、坏 psum FAIL）** | [after2/status.txt](after2/status.txt) · [template-tb-20261103T074735Z-16597b](../../../Part4_Verification/evidence/template-tb-20261103T074735Z-16597b/summary.json) · [submission-20261103T074904Z-eee801](../../../Part4_Verification/evidence/submission-20261103T074904Z-eee801/) |
+
+**最终有效结果以 C1–C6 为准**（审查修复之后）。
 
 模板 TB 周期（XSim，`CORE_TB_CYCLES`，TA 默认模式）：stage 1–5 共 7951 拍，stage 6 累加 225 拍，stage 7 ReLU 80 拍，读回 129 拍，总 8385 拍。
 
-## 6. 独立审查
+## 6. 独立审查（子代理，fresh clone，scratch 目录）
 
-（见下方，审查完成后填写）
+审查对象：commit `3e0c1b4`。子代理从本地分支 clone 到 scratch 目录重跑：`run_template_tb.py` 14/14、`make_submission.py` PASS；从 Part1 导出重新生成的 60 个向量文件与 manifest 的 SHA256 逐字节一致。核对通过的点：累加对齐（j 读、j≥1 acc、9 次加、晚一拍写回）、HW7 读延迟与 decode 打拍、weight slot→lane 映射、reset 不动 SRAM、TB 在 posedge 后采样处 sfp 不变（无竞争）、16-bit 证明、`inst[33:0]` 与模板一致、HW7 SRAM 与课程文件一致、cmd_* 只改名。
+
+发现与处理：
+
+| # | 发现 | 处理 |
+| --- | --- | --- |
+| 1 | **真 bug（已复现）**：TA 按课程 README 命名放入 `activation.txt/weight.txt/psum.txt`（或只换 weight+psum）时，旧 TB 只认 `input.txt` 判断方案，于是读了我们自带的 2025 文件，**错误 psum 也 PASS** | 已修：按角色分别解析文件名，歧义直接 FAIL；提交目录改用 Part4 命名；新增 drop-in 正例（README 命名的另一张图 → PASS）、换入另一张图 psum → FAIL、两种歧义 → FAIL |
+| 2 | 2026 weight.txt 布局是猜测（固定 3 行表头） | 已改为 `$fgets` 逐行读，任意 `#` 注释/空行跳过（含每个 kij 一行注释的格式）；顺序（kij 优先）仍需向 TA 确认 |
+| 3 | iverilog 10.2 从未编译过（2-D net 数组、generate 内带初值的 signed wire） | 无法在本机解决（未安装）→ Needs Zibo |
+| 4 | 负例太窄：单比特 weight 翻转可能对结果不可见（审查者找到一个 kij8 的例子） | 已修：独立 Python oracle 先确认每个损坏确实改变结果，再要求 TB FAIL；weight 损坏覆盖两个 kij，另加 activation 损坏 |
+| 5 | 设计偏差：stage 3/4/5 按 nij 交错；busy 时的 execute 被静默丢弃 | 已在设计说明中写明；TB 用 watchdog 捕获；作为 Alpha（流水化）候选 |
+| 6 | stage 6 的 "Data matched" 行里 ReLU 由 TB 计算 | 已在该行注明；硬件 ReLU 在 stage 7 与读回中检查 |
+| 7 | `core.v` 参数检查文字不准（psum_bw 需为 4 的倍数） | 已改 |
+| 8 | 生成器在仓库外 `--source-dir` 时崩溃；长 Windows 路径会让 XSim/copytree 失败 | 生成器已修；长路径为工具限制，记入风险 |
+
+修复后重跑见 [after2/](after2/)。
 
 ## 7. Needs Zibo（只有你能做的）
 
@@ -106,3 +129,5 @@
 - 额外的 `inst_relu` 端口：若 TA 用他们自己的 TB 实例化 core，该输入悬空（X）会影响 stage 7。
 - Part5 结果需在新 corelet 上重新获得；旧冻结 FPGA 数字不能沿用。
 - 阵列未流水化：周期数偏高（正确性不受影响）。
+- Windows 长路径：审查者在很深的 scratch 路径下运行时 xelab 崩溃（rc=0xC0000409）、copytree 报 WinError 3；改用短路径后通过。请在较短的 ASCII 路径下运行。
+- 根 `README.md` 在本分支提交时一并包含了你之前未提交的修改（该文件原本就是 modified 状态）；`README_STRUCTURE.md` 与旧 Part 占位删除没有动、没有提交。

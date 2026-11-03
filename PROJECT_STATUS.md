@@ -1,0 +1,74 @@
+# ECE284 团队工程状态 · 最新更新2026-11-02（夜间）
+
+**2026-11-02夜间（分支 `overnight/2026-11-02`，未push）：Part3/Part4课程模板适配完成。** 新 `core`/`corelet` 采用课程 `core_tb.v` 的 `inst[33:0]` 接口（另加1位 `inst_relu`），[Part3_TB/core_tb.v](Part3_TB/core_tb.v) 为填完全部占位的模板TB，七阶段（含SFU累加写回、ReLU写回）。[模板格式向量](Part4_Verification/vectors/course-template-best/) 3张图×两种命名零mismatch，错误psum/weight与截断psum均FAIL；提交目录式相对 `filelist` 从 `sim/` 运行通过。原命令总线设计更名为 `cmd_core`/`cmd_corelet`，其回归（run_checks、Part3 run.py）仍通过。Part1复测 test 91.79%、validation 91.96%、恢复误差3.15e-7。详情：[夜间报告](docs/overnight/2026-11-02/MORNING_REPORT.md) · [审计](docs/overnight/2026-11-02/AUDIT.md) · [设计说明](docs/overnight/2026-11-02/PART3_DESIGN.md)。
+
+未完成：Part5端口列表同步+Quartus（3项Part5预检单元测试因此失败）；iverilog未安装、未实测。
+
+## 2026-10-31及更早记录
+
+**Part2更新（2026-10-31）：实现与编译/功能验收通过。** 地址通路11-bit，L1一个/psum八个原版2025 HW7 SRAM bank；XSim2018.3完整core及独立corelet编译展开通过。当前Part1固定best的3图×baseline/padding-skip，768 raw＋768 ReLU全部匹配，4项负向探针通过。[Part2说明](Part2_RTL/README.md) · [实际报告](Part2_RTL/results/run-20261101T010213Z-0a8af2/summary.json)。课程2025 core_tb模板适配仍属于Part3待办；变更后的corelet不能沿用旧冻结版Part5数字。
+
+**后续工作主目录为本团队仓库，按Part分别开发。** 本轮采用`Part1_VGGnet`的已训练模型；旧个人工程保留为历史，不自动迁移、commit或push。
+
+Part1当前：固定best178（SHA `cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160`）实际复现validation4598/5000=91.96%、test9179/10000=91.79%；28/28量化器真实W4A4，8→8/后置BN移除通过。固定32图CPU/GPU原生FP32最大恢复误差7.82e-7/1.14e-6，严格1e-5通过。**Part1软件验收通过；当前权重已在本次Part2回归完成三图完整层RTL比对。** 下一项是Part3课程模板接口适配。
+
+[Part1复现入口](Part1_VGGnet/ECE284_Part1.ipynb) · [Part1运行入口](Part1_VGGnet/README.md)。当前团队HEAD为19a3b12、分支part6且已有dirty状态；本轮不切分支、不回滚旧差异，未提交。其余Part未在本轮重审；下方10-14“无Quartus结果”等文字仅是旧迁移快照，不覆盖后来个人已验收的冻结FPGA结果。
+
+## 以下为2026-10-14迁移历史原文
+
+**本轮已完成目录迁移、选择性接入和团队环境功能回归；课程尚未全部达标。**
+
+本地分支：`chore/align-2026-project`，从干净的 `docs/team-workflow` 创建；HEAD仍为 `b0ad8623d31ba41dabe339c991ec94cd1717bce6`。本轮修改均未暂存、未commit、未push，remote未改。个人工程只读。七个Part是团队开发结构，最终ZIP布局仍待今年正式说明；Word末尾2025 Deliverables不作为2026确认规则。
+
+完整的“要求、路径、入口、证据、个人历史、团队接入、本轮复验、缺口”见 [验收矩阵](docs/REQUIREMENTS_MATRIX.md)。[迁移记录](docs/MIGRATION_2026.md) 包含旧目录逐项处理和52条导入映射；[机器可查hash清单](docs/migration/import-manifest.json) 记录实际工作树来源，不能仅用个人工程HEAD代替文件版本。
+
+## 各Part验收状态
+
+| Part | 团队本轮已验证 | 尚缺的课程证据 / 状态 |
+| --- | --- | --- |
+| 1 VGGnet | 模型/QAT/训练/恢复入口已接入；12个Torch模型与resume门禁测试通过；训练、恢复、导出CLI导入通过 | **未达到准确率指标**：历史validation为707/5000=14.14%，要求>90%。本轮未加载checkpoint、训练、重新提取prehook或导出。模型/数据集正式来源待确认；历史三样本严格`<1e-5`误差证据不是本轮重测。 |
+| 2 RTL | 唯一8个RTL源位于Part2；core/corelet层次保留；两种TB从真实filelist重新编译/elaborate成功；完整层及signed/unsigned结果匹配 | 本轮覆盖的源码与功能通过；与今年正式教师接口和最终硬件实现的验收仍需补齐。 |
+| 3 TB | 真实filelist、启动入口及控制阶段已接入；新编译通过；正/负向仿真通过 | **规则待确认**：可获取的2025 `core_tb.v` 与当前命令接口不同，不能直接兼容。缺今年模板，未通过改名宣称兼容。 |
+| 4 Verification | 3张真实图×2模式；每模式384 raw+384 ReLU，全量检查零mismatch；3种合成形状×2；14次RTL负向探针；数值边界3584 PE/768 core/24 SFU及4个失败检查；29个标准库测试通过 | 当前导入向量→RTL闭环通过。模型训练/新capture→导出未在团队重跑；独立队友实现尚未接入。 |
+| 5 FPGA | EP4CGX150DF31I7AD、corelet、SDC和Quartus重建配置接入；4个输入契约测试通过（已计入29项）；独立副本预检通过 | **环境阻塞**：本机未找到Quartus 19.1。本轮未SSH，未综合/布局布线/STA/功耗；无slow-corner频率、资源和20%活动率实测报告。配置存在不等于实现完成。 |
+| 6 Alpha | 复用同一Part2 RTL、向量和golden的padding-skip A/B在团队重测通过；每真图6606→4934拍，22212→16404B | 调度级优化的正确性与周期/访存收益已有证据；尚无频率、功耗、面积或实板代价证据，不能据此宣称吞吐/能效提升或新硬件架构完成。 |
+| 7 Presentation / Report | 已有职责/草稿说明、证据入口和页数边界 | **仅组织骨架，未完成最终材料**；一般≤4页，图多可至5页，展示时间待通知。没有虚构最终报告。 |
+
+## 本轮可复查的结果
+
+[本轮执行摘要](Part4_Verification/evidence/migration-20261014/execution-summary.json) 将实际工具命令、输入hash、完整结果和小型原始日志关联起来。`work/`中的数据库、波形和缓存不进版本；证据归档约2.91MB，包含真实trace、正向性能events、编译/elaborate/仿真控制台，不依赖旧compiled文件。
+
+- [团队完整层回归](Part4_Verification/evidence/migration-20261014/team-vgg-summary.json)：baseline及padding-skip各3张真实图、1×1/2×3/3×2合成形状和7类错误探针。预期错误为坏golden、缺失、截断、非法字符、额外记录、X、Z；即使XSim native exit为0，runner也按错误标记拒绝。
+- [数值边界回归](Part4_Verification/evidence/migration-20261014/numeric-summary.json)：signed/unsigned编码及SFU溢出/ReLU覆盖，外加注入mismatch、截断、X/Z四种失败检查。
+- [独立位置回归](Part4_Verification/evidence/migration-20261014/portable-vgg-summary.json)：37个必要输入文件复制到目录含空格的新位置；无`.git`、checkpoint、数据集或旧EDA数据库，从另一个cwd且清空PYTHONPATH运行，新编译后3张真图两模式通过。这里没有重复跑合成形状和负向探针。
+- 独立位置首跑暴露XSim的绝对DATA参数空格解析错误，已保留[失败原始记录](Part4_Verification/evidence/migration-20261014/portable-space-failure-summary.json)。最小修复只把4种刺激按原字节及hash暂存至run内相对路径，之后团队完整回归和独立位置回归重新通过；RTL、TB、golden、算法及计时边界未改。
+
+本轮统一周期从首条权重写入被接受，到最后输出读回完成（含首尾），包含raw验证读回和TB命令间隙；不含最初5拍reset/startup。因此TB总计6611/4939，统计窗口为6606/4934，降低约25.31%。访问量统计32bit L1和256bit psum SRAM全部读写，降低约26.15%。不能将这些周期换算为已实现Fmax、功耗或实板延迟。合成1×1为1116→812拍，2×3及3×2为2946→1958拍。
+
+## 团队运行命令
+
+以下命令已在本机执行；其他机器把Python和Vivado路径替换为实际安装。向量回归只需Python标准库和XSim，不需要Torch、数据集或模型权重。
+
+```powershell
+Set-Location 'F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute'
+
+& 'F:\Anaconda\python.exe' -B -m unittest discover -s Part4_Verification/tests -v
+
+& 'F:\Anaconda\python.exe' -B Part3_TB/run.py --manifest Part4_Verification/vectors/vgg-one-epoch/manifest.json --vivado-bin 'F:\Vivado\Vivado\2018.3\bin' --check-performance --compare-padding-skip --check-failure-paths
+
+& 'F:\Anaconda\python.exe' -B Part3_TB/run.py --numeric --vivado-bin 'F:\Vivado\Vivado\2018.3\bin' --check-failure-paths
+
+& 'F:\Anaconda\envs\pytorch\python.exe' -B -m unittest Part4_Verification.tests.course_vgg_qat_test Part4_Verification.tests.course_vgg_resume_test -v
+
+& 'F:\Anaconda\python.exe' -B -m Part5_FPGA.scripts.prepare_course_quartus
+```
+
+最后一条仅准备/核查Quartus输入，**不会启动综合**。正常输出为本地输入PASS、`LOCAL_TOOL_NOT_FOUND`、`NOT_RUN`；这与FPGA课程完成状态不同。训练/恢复、外部数据和模型准备见 [Part1说明](Part1_VGGnet/README.md)，本轮未执行其中训练命令。
+
+## 来源、依赖和下一次PR
+
+运行代码不读取个人工程或课程资料路径；Part2为唯一基础RTL，Part3/4/5/6通过仓库内明确引用复用。原manifest、历史日志和证据中的旧绝对路径保留为来源记录，当前runner不从这些路径取输入。工具需外部安装；数据/checkpoint需显式准备，不存在已建立的团队共享下载地址。约107MB的best/last权重只记录身份与hash，未复制或加载；不以小向量回归冒充模型/导出重跑。旧checkpoint的严格resume来源检查仍保留，代码迁移后不能绕过hash门禁冒充等价resume。
+
+旧7个Part根目录实际只有20个README/.gitkeep，无队友实现；已逐文件清点、在团队目录外hash核对备份后清理。LICENSE及原README协作章节保持不变。下一次PR应包含：旧占位清理、新7个Part的选择性代码/向量、相对路径和filelist适配、单独说明的空格路径修复、来源与本轮证据、状态文档；排除数据集/checkpoint、`work/`工具缓存和外部备份。当前尚未创建PR或执行任何提交。
+
+**下一步优先补齐Part1准确率>90%的证据**：以确认后的课程模型/数据与受控checkpoint为基础继续收敛并复测。当前14.14%是最明确的硬性指标缺口，不能由RTL零mismatch或Alpha周期收益替代。
