@@ -1,6 +1,6 @@
 # Alpha2 design note: pipelined (streaming) weight-stationary array
 
-Date: 2026-11-03/04 (ieng6). Branch `part6/alpha2-pipelined`. Baseline = frozen Part2–5 deliverable
+Date: 2026-11-03/04 (ieng6). Branch `part6-alpha2-pipelined` (created locally as `part6/alpha2-pipelined`; renamed before the push because GitHub already has a branch named `part6`). Baseline = frozen Part2–5 deliverable
 (`Part2_RTL/rtl`, `Part3_TB/core_tb.v`), which is not modified. Results and commands are in
 [README.md](README.md) and [ALPHA2_REPORT.md](../../docs/part6/alpha2/ALPHA2_REPORT.md).
 

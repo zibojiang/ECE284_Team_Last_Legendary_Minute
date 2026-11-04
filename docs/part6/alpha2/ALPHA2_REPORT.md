@@ -1,6 +1,6 @@
 # Part6 Alpha2 报告：流水化（streaming）脉动阵列 · 2026-11-03/04（ieng6）
 
-分支 `part6/alpha2-pipelined`（从 `main` @ `5a4ac12` 创建，未push）。设计说明：
+分支 `part6-alpha2-pipelined`（从 `main` @ `5a4ac12` 创建；本地原名 `part6/alpha2-pipelined`，因GitHub上已有 `part6` 分支，push前改名）。设计说明：
 [DESIGN.md](../../../Part6_Alpha/Alpha2_PipelinedArray/DESIGN.md) · 使用说明：
 [README.md](../../../Part6_Alpha/Alpha2_PipelinedArray/README.md)。
 原则：基线（Part2_RTL/rtl、Part3_TB/core_tb.v、Part4向量/脚本、Part5结果）冻结不改；所有数字为本次实测，
@@ -33,7 +33,7 @@
 
 | # | 命令（仓库根目录） | 结果 |
 | --- | --- | --- |
-| 1 | `git switch -c part6/alpha2-pipelined` | OK |
+| 1 | `git switch -c part6/alpha2-pipelined` | OK（push前改名为 `part6-alpha2-pipelined`） |
 | 2 | `git mv Part6_Alpha/README.md Part6_Alpha/configs Part6_Alpha/Alpha1_PaddingSkip/`，修正链接，新建 `Part6_Alpha/README.md` 索引 | commit `8f93cff`（第一个commit） |
 | 3 | 基线剖析：在 `work/probe/sim` 用 `Part2_RTL/filelists/core.f` + `Part3_TB/core_tb.v` + `tb/stage_profiler.v` 生成filelist，`/usr/bin/iverilog -o compiled -c filelist && vvp compiled` | **PASS** errors=0 checks=64；`CORE_TB_CYCLES total=8385 stages1to5=7951 stage6=225 stage7=80 readback=129`；profiler见第3节 |
 | 4 | 同上 + 临时 `trace.v`（只读层次引用）打印 kij0/nij0 每拍状态 | 每个向量 23 拍（第3节表） |
@@ -198,4 +198,4 @@ cases and 8 RTL/schedule mutations that all fail as expected.
 - TB必须保证PE中仍有向量时不发 `load`（S2证明会出错）；当前靠“上个kij全部pop后再load”保证，不依赖阵列深度。
 - stage 6/7未优化，现占整层33%；下一步可在流式过程中直接在SFU累加。
 - 权重双缓冲（stretch）只做了分析（DESIGN.md §8，估计stage 1–5再 −13%），未实现。
-- 未push；Alpha3（AX7020实板）在另一分支，本分支未触碰该目录。
+- 已push为 `part6-alpha2-pipelined`；Alpha3（AX7020实板）在另一分支，本分支未触碰该目录。
