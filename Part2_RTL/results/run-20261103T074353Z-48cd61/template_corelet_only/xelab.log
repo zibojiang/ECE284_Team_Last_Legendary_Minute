@@ -1,0 +1,16 @@
+Vivado Simulator 2018.3
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: F:/Vivado/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe work.corelet -s template_corelet_only_sim --debug typical --mt off 
+Turned off multi-threading.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.course_l0
+Compiling module work.course_ws_pe(ACT_UNSIGNED=1)
+Compiling module work.course_ws_array(ACT_UNSIGNED=1)
+Compiling module work.course_ofifo
+Compiling module work.course_sfu
+Compiling module work.corelet
+Built simulation snapshot template_corelet_only_sim

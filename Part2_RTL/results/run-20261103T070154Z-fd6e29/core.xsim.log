@@ -1,0 +1,21 @@
+#-----------------------------------------------------------
+# xsim v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Mon Nov  2 23:02:34 2026
+# Process ID: 26312
+# Current directory: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261103T070154Z-fd6e29
+# Command line: xsim.exe -log core.xsim.log -mode tcl -source {xsim.dir/part2_core_sim/xsim_script.tcl}
+# Log file: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261103T070154Z-fd6e29/core.xsim.log
+# Journal file: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261103T070154Z-fd6e29\xsim.jou
+#-----------------------------------------------------------
+source xsim.dir/part2_core_sim/xsim_script.tcl
+# xsim {part2_core_sim} -wdb {core.wdb} -autoloadwcfg -tclbatch {core.tcl}
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+source core.tcl
+## run all
+PART2_CORE_PASS vectors=31 checks=1353 commands=271 kernel_vectors=9 relu_order_lanes=8 cycles=1538
+$finish called at time : 15380 ns : File "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/tb/tb_part2_integration.sv" Line 279
+## quit
+INFO: [Common 17-206] Exiting xsim at Mon Nov  2 23:02:38 2026...

@@ -1,0 +1,6 @@
+Part2 run directory: F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\work\run-20261103T070154Z-fd6e29
+PASS full core compilation and four testbench elaborations
+PASS SRAM boundary/bank checks and public-port core integration
+PASS independent signed/unsigned PE/core/SFU arithmetic regression
+FAIL: source directory not found: F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part1_VGGnet\artifacts\notebook_runs\20261031T181043Z_a20b237b
+PART2_FAIL exit=2; summary=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\results\run-20261103T070154Z-fd6e29\summary.json

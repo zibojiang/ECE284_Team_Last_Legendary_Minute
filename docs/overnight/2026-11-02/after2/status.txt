@@ -1,0 +1,7 @@
+unittest rc=1 secs=1
+part2_checks rc=0 secs=97
+part3_vgg rc=0 secs=107
+part3_numeric rc=0 secs=18
+template_tb rc=0 secs=89
+submission rc=0 secs=20
+ALL_DONE

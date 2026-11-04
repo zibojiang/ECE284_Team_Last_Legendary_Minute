@@ -1,0 +1,965 @@
+{
+ "tag": "before",
+ "hw_source": "Part4_Verification\\work\\v34\\hardware",
+ "cases": {
+  "pos_0_v2026": {
+   "expect": "PASS",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 5.9
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_0_v2026_inter": {
+   "expect": "PASS",
+   "plusarg": "+check_intermediate",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.4
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.7
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_0_v2025": {
+   "expect": "PASS",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 1.7
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.7
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_1_v2026": {
+   "expect": "PASS",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.6
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_1_v2026_inter": {
+   "expect": "PASS",
+   "plusarg": "+check_intermediate",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.5
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.7
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_1_v2025": {
+   "expect": "PASS",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 1.7
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.6
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_2_v2026": {
+   "expect": "PASS",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.6
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_2_v2026_inter": {
+   "expect": "PASS",
+   "plusarg": "+check_intermediate",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.5
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.7
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_2_v2025": {
+   "expect": "PASS",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 1.7
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.7
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_0_v2025_inter": {
+   "expect": "PASS",
+   "plusarg": "+check_intermediate",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.5
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.8
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_1_readme_names": {
+   "expect": "PASS",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.7
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_0_crlf_all_files": {
+   "expect": "PASS",
+   "plusarg": "+check_intermediate",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.4
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.8
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_0_v2025_crlf": {
+   "expect": "PASS",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 1.7
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.8
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_0_no_headers": {
+   "expect": "PASS",
+   "plusarg": "+check_intermediate",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.3
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.9
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "pos_0_pre_relu_expected": {
+   "expect": "PASS",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "PASS",
+    "errors": 0,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.6
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_bad_psum_bit": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 4,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 4,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 4,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 4,
+    "s": 3.8
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_bad_psum_v2025": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 4,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 4,
+    "s": 1.7
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 4,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 4,
+    "s": 3.7
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_bad_weight_l40_b31": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 20,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 20,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 20,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 20,
+    "s": 3.6
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_bad_act_l14_b31": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 36,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 36,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 36,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 36,
+    "s": 3.6
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_truncated_psum": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 5,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 4,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 5,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 4,
+    "s": 3.6
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_extra_psum_line": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 0,
+    "s": 3.5
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_other_image_psum_s1": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 64,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 64,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 64,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 64,
+    "s": 3.6
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_other_image_psum_s2_v2025": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 64,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 64,
+    "s": 1.7
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 64,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 64,
+    "s": 3.6
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_non_binary_psum_line": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 4,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 4,
+    "s": 1.6
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 4,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 4,
+    "s": 3.6
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_missing_psum": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_expected_file",
+    "mismatch_lines": 0,
+    "s": 0.1
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_expected_file",
+    "mismatch_lines": 0,
+    "s": 3.5
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_missing_input": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_activation_file",
+    "mismatch_lines": 0,
+    "s": 0.1
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_activation_file",
+    "mismatch_lines": 0,
+    "s": 3.4
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_missing_weight": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_weight_file",
+    "mismatch_lines": 0,
+    "s": 0.1
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_weight_file",
+    "mismatch_lines": 0,
+    "s": 3.4
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_missing_acc_address": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_acc_address_file",
+    "mismatch_lines": 0,
+    "s": 0.1
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_acc_address_file",
+    "mismatch_lines": 0,
+    "s": 3.4
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_missing_kij5_v2025": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_weight_file",
+    "mismatch_lines": 0,
+    "s": 1.0
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_weight_file",
+    "mismatch_lines": 0,
+    "s": 3.5
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_missing_all_datafiles": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_activation_file",
+    "mismatch_lines": 0,
+    "s": 0.1
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "missing_activation_file",
+    "mismatch_lines": 0,
+    "s": 3.5
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_ambiguous_activation": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "ambiguous_activation_file",
+    "mismatch_lines": 0,
+    "s": 0.1
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "ambiguous_activation_file",
+    "mismatch_lines": 0,
+    "s": 3.5
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_ambiguous_expected": {
+   "expect": "FAIL",
+   "plusarg": "",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "ambiguous_expected_file",
+    "mismatch_lines": 0,
+    "s": 0.1
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 1,
+    "checks": null,
+    "cycles": null,
+    "reason": "ambiguous_expected_file",
+    "mismatch_lines": 0,
+    "s": 3.4
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  },
+  "neg_missing_psum_kij_inter": {
+   "expect": "FAIL",
+   "plusarg": "+check_intermediate",
+   "iverilog": {
+    "verdict": "FAIL",
+    "errors": 325,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 324,
+    "s": 1.9
+   },
+   "xsim": {
+    "verdict": "FAIL",
+    "errors": 325,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 324,
+    "s": 3.7
+   },
+   "same_tb_transcript": true,
+   "ok": true
+  }
+ },
+ "compile": {
+  "iverilog": {
+   "rc": 0,
+   "output_lines": 0,
+   "s": 0.2
+  },
+  "xsim": {
+   "xvlog_rc": 0,
+   "xelab_rc": 0,
+   "warnings": []
+  }
+ },
+ "flip_info": {
+  "bad_weight_flip": {
+   "line": 40,
+   "bit": 31,
+   "changed_outputs": 5
+  },
+  "bad_act_flip": {
+   "line": 14,
+   "bit": 31,
+   "changed_outputs": 43
+  }
+ },
+ "mutations": {
+  "M1_pe_r2c7_weight_bit0_flip": {
+   "compile_rc": 0,
+   "default": {
+    "verdict": "FAIL",
+    "errors": 8,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 8
+   },
+   "inter": {
+    "verdict": "FAIL",
+    "errors": 52,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 52
+   },
+   "ok": true
+  },
+  "M2_swap_output_columns_0_1": {
+   "compile_rc": 0,
+   "default": {
+    "verdict": "FAIL",
+    "errors": 60,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 60
+   },
+   "inter": {
+    "verdict": "FAIL",
+    "errors": 204,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 204
+   },
+   "ok": true
+  },
+  "M3_sfu_drops_kij4": {
+   "compile_rc": 0,
+   "default": {
+    "verdict": "FAIL",
+    "errors": 52,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 52
+   },
+   "inter": {
+    "verdict": "FAIL",
+    "errors": 78,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 78
+   },
+   "ok": true
+  },
+  "M4_relu_disabled": {
+   "compile_rc": 0,
+   "default": {
+    "verdict": "FAIL",
+    "errors": 32,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 32
+   },
+   "inter": {
+    "verdict": "FAIL",
+    "errors": 32,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 32
+   },
+   "ok": true
+  },
+  "M5_storeback_data_zero": {
+   "compile_rc": 0,
+   "default": {
+    "verdict": "FAIL",
+    "errors": 48,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 48
+   },
+   "inter": {
+    "verdict": "FAIL",
+    "errors": 64,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 64
+   },
+   "ok": true
+  },
+  "M6_activation_signed": {
+   "compile_rc": 0,
+   "default": {
+    "verdict": "FAIL",
+    "errors": 48,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 48
+   },
+   "inter": {
+    "verdict": "FAIL",
+    "errors": 108,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 108
+   },
+   "ok": true
+  },
+  "M7_ofifo_pop_stuck": {
+   "compile_rc": 0,
+   "default": {
+    "verdict": "FAIL",
+    "errors": 56,
+    "checks": 64,
+    "cycles": "total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 56
+   },
+   "inter": {
+    "verdict": "FAIL",
+    "errors": 165,
+    "checks": 420,
+    "cycles": "total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129",
+    "reason": null,
+    "mismatch_lines": 165
+   },
+   "ok": true
+  }
+ },
+ "all_ok": true
+}

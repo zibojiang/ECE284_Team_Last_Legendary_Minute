@@ -1,0 +1,5 @@
+$ vvp compiled
+VCD info: dumpfile core_tb.vcd opened for output.
+CORE_TB_INFO files: activation=activation_tile0.txt weight=weight_itile0_otile0_kij*.txt expected=out.txt data_dir=../datafiles/ check_intermediate=0
+CORE_TB_INFO expected_final=relu
+CORE_TB_FAIL errors=1 reason=missing_weight_file kij=5

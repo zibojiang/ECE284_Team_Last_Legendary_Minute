@@ -1,0 +1,392 @@
+{
+  "status": "PASS",
+  "created_utc": "20261103T072500Z-3681d0",
+  "work": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\template\\run-20261103T072500Z-3681d0",
+  "vectors": "Part4_Verification/vectors/course-template-best",
+  "vectors_manifest_sha256": "ffd5519e3b26c4c08400dd0b79a5a884bfecff62ad84a59efd4fac1ab882081e",
+  "sources_sha256": {
+    "Part2_RTL/rtl/course_ws_pe.v": "bb84efd0a7990334bda1b5cca77537bc2c71157c1d9aec70cc3fc9ff7c1b15b3",
+    "Part2_RTL/rtl/course_ws_array.v": "2017fe763590107acea947c9dbbb581ce923d38b73d5b335036224cfa7264bfe",
+    "Part2_RTL/rtl/course_l0.v": "76e9c9ee86734b19378bef86e1ba4123aed1247b27632ec8afa398b9820ea5b9",
+    "Part2_RTL/rtl/course_ofifo.v": "17d7b4268cd9539563559961eb3b284985bbd95bcedf5c9a5928a073e9f39a7d",
+    "Part2_RTL/rtl/course_sfu.v": "7f3c5c67e7c918f834159ce4f77d7a6a7b23ad4e43f3deaf8f67e2c15187fac4",
+    "Part2_RTL/rtl/corelet.v": "ccba2d3acfe0aca8bc5acf45831bb3abcee8943d549a10e14b395632ac9d3632",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669",
+    "Part2_RTL/rtl/course_sram.v": "ada89cba72c06cd6544eef1f696d621ec86c3c655f238d398f138d1c3018a881",
+    "Part2_RTL/rtl/core.v": "257df701304c0fd93fb4a494654aebd72e25c86d3a3e1e9218b1b1f012022948",
+    "Part3_TB/core_tb.v": "23c4d49fac72f0a73a19671be1ab153132d994cb32668a98678dd2acd156cf92"
+  },
+  "runner_sha256": "1b9252e0677cb42b376944af8ea07e71b8f2f9ec20629917a9ecbbb0a2dcc008",
+  "simulators": {
+    "xsim": "Vivado Simulator 2018.3",
+    "iverilog": "NOT_INSTALLED (not run)"
+  },
+  "cases": [
+    {
+      "case": "sample-00000-v2026-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2026",
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2025",
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00001-v2026-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2026",
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00001-v2025-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2025",
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00002-v2026-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2026",
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00002-v2025-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2025",
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-ta_default",
+      "expect": "PASS",
+      "plusargs": [],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2026",
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-bad_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2026",
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-bad_weight",
+      "expect": "FAIL",
+      "plusargs": [],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2026",
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-truncated_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 24,
+          "errors": 30,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2026",
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-ta_default",
+      "expect": "PASS",
+      "plusargs": [],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2025",
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-bad_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2025",
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-bad_weight",
+      "expect": "FAIL",
+      "plusargs": [],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2025",
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-truncated_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 24,
+          "errors": 30,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "scheme_detected": "2025",
+          "status": "FAIL"
+        }
+      }
+    }
+  ],
+  "compile": {
+    "xvlog": "PASS (Verilog-2001, no --sv)",
+    "xelab": "PASS"
+  }
+}

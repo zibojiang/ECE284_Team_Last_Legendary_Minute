@@ -1,0 +1,45 @@
+$ xsim core_tb_sim -R -testplusarg check_intermediate
+
+****** xsim v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/core_tb_sim/xsim_script.tcl
+# xsim {core_tb_sim} -testplusarg check_intermediate -autoloadwcfg -runall
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+run -all
+WARNING: file ../datafiles/activation.txt could not be opened
+WARNING: file ../datafiles/activation_tile0.txt could not be opened
+WARNING: file ../datafiles/weight_itile0_otile0_kij0.txt could not be opened
+WARNING: file ../datafiles/out.txt could not be opened
+CORE_TB_INFO files: activation=input.txt weight=weight.txt expected=psum.txt data_dir=../datafiles/ check_intermediate=1
+CORE_TB_INFO expected_final=relu
+############ Verification of raw psums in psum SRAM #############
+############ Verification Start during accumulation #############
+ 1-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 2-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 3-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 4-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 5-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 6-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 7-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 8-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 9-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+10-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+11-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+12-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+13-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+14-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+15-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+16-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+############ Stage 7: ReLU in SFU and store back #############
+############ Read-back of stored accumulation and ReLU outputs #############
+CORE_TB_CYCLES total=9681 stages1to5=7951 raw_check=1297 stage6=224 stage7=80 readback=129
+############ No error detected ##############
+########### Project Completed !! ############
+CORE_TB_PASS errors=0 checks=420 activation=input.txt weight=weight.txt expected=psum.txt expected_final=relu check_intermediate=1
+$finish called at time : 9879 ns : File "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_Verification/work/verify34/after/hardware/verilog/core_tb.v" Line 644
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Nov  3 11:15:51 2026...

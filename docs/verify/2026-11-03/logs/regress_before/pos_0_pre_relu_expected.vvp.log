@@ -1,0 +1,27 @@
+$ vvp compiled
+VCD info: dumpfile core_tb.vcd opened for output.
+CORE_TB_INFO files: activation=input.txt weight=weight.txt expected=psum.txt data_dir=../datafiles/ check_intermediate=0
+CORE_TB_INFO expected_final=pre_relu
+############ Verification Start during accumulation #############
+ 1-th output featuremap Data matched! :D (stage 6 accumulation)
+ 2-th output featuremap Data matched! :D (stage 6 accumulation)
+ 3-th output featuremap Data matched! :D (stage 6 accumulation)
+ 4-th output featuremap Data matched! :D (stage 6 accumulation)
+ 5-th output featuremap Data matched! :D (stage 6 accumulation)
+ 6-th output featuremap Data matched! :D (stage 6 accumulation)
+ 7-th output featuremap Data matched! :D (stage 6 accumulation)
+ 8-th output featuremap Data matched! :D (stage 6 accumulation)
+ 9-th output featuremap Data matched! :D (stage 6 accumulation)
+10-th output featuremap Data matched! :D (stage 6 accumulation)
+11-th output featuremap Data matched! :D (stage 6 accumulation)
+12-th output featuremap Data matched! :D (stage 6 accumulation)
+13-th output featuremap Data matched! :D (stage 6 accumulation)
+14-th output featuremap Data matched! :D (stage 6 accumulation)
+15-th output featuremap Data matched! :D (stage 6 accumulation)
+16-th output featuremap Data matched! :D (stage 6 accumulation)
+############ Stage 7: ReLU in SFU and store back #############
+############ Read-back of stored accumulation and ReLU outputs #############
+CORE_TB_CYCLES total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129
+############ No error detected ##############
+########### Project Completed !! ############
+CORE_TB_PASS errors=0 checks=64 activation=input.txt weight=weight.txt expected=psum.txt expected_final=pre_relu check_intermediate=0

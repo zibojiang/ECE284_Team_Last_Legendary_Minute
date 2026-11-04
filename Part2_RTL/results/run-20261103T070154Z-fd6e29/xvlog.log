@@ -1,0 +1,26 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_ws_pe.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ws_pe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_ws_array.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ws_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_l0.v" into library work
+INFO: [VRFC 10-311] analyzing module course_l0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_ofifo.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ofifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_sfu.v" into library work
+INFO: [VRFC 10-311] analyzing module course_sfu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/corelet.v" into library work
+INFO: [VRFC 10-311] analyzing module corelet
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/sram_32b_w2048.v" into library work
+INFO: [VRFC 10-311] analyzing module sram_32b_w2048
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_sram.v" into library work
+INFO: [VRFC 10-311] analyzing module course_sram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/core.v" into library work
+INFO: [VRFC 10-311] analyzing module core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/tb/tb_hw7_sram.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_hw7_sram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/tb/tb_part2_integration.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_part2_integration
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_numeric.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_course_numeric
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_vgg.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_course_vgg

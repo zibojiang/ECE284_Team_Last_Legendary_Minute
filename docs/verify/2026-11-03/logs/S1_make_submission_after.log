@@ -1,0 +1,9 @@
+xvlog: PASS
+xelab: PASS
+xsim_positive: PASS
+vcd_written: True
+xsim_bad_psum_must_fail: FAIL_AS_EXPECTED
+xsim_dropin_readme_names_sample2: PASS
+iverilog: PASS
+vvp_positive: PASS
+SUBMISSION_PASS folder=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_Verification\work\submission\run-20261103T191453Z-4be5c9\hardware

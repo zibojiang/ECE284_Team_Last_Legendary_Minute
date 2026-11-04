@@ -1,0 +1,16 @@
+OK  sample-00000-v2026-full: expect=PASS xsim=PASS (420)
+OK  sample-00000-v2025-full: expect=PASS xsim=PASS (420)
+OK  sample-00001-v2026-full: expect=PASS xsim=PASS (420)
+OK  sample-00001-v2025-full: expect=PASS xsim=PASS (420)
+OK  sample-00002-v2026-full: expect=PASS xsim=PASS (420)
+OK  sample-00002-v2025-full: expect=PASS xsim=PASS (420)
+OK  sample-00000-v2026-ta_default: expect=PASS xsim=PASS (64)
+OK  sample-00000-v2026-bad_expected: expect=FAIL xsim=FAIL (4)
+OK  sample-00000-v2026-bad_weight: expect=FAIL xsim=FAIL (4)
+OK  sample-00000-v2026-truncated_expected: expect=FAIL xsim=FAIL (30)
+OK  sample-00000-v2025-ta_default: expect=PASS xsim=PASS (64)
+OK  sample-00000-v2025-bad_expected: expect=FAIL xsim=FAIL (4)
+OK  sample-00000-v2025-bad_weight: expect=FAIL xsim=FAIL (4)
+OK  sample-00000-v2025-truncated_expected: expect=FAIL xsim=FAIL (30)
+EVIDENCE F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_Verification\evidence\template-tb-20261103T072500Z-3681d0
+TEMPLATE_TB_PASS cases=14 work=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_Verification\work\template\run-20261103T072500Z-3681d0
