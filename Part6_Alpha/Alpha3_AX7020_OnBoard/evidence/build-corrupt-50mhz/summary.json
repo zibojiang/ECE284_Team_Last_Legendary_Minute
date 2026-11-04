@@ -1,0 +1,96 @@
+{
+  "tag": "build-corrupt-50mhz",
+  "variant": "corrupt",
+  "clk_div": 20,
+  "core_clock_mhz": 50,
+  "build_id": "A3C00032",
+  "mode": "full",
+  "core_filelist": "Part2_RTL/filelists/core.f",
+  "sources": [
+    "Part2_RTL/rtl/course_ws_pe.v",
+    "Part2_RTL/rtl/course_ws_array.v",
+    "Part2_RTL/rtl/course_l0.v",
+    "Part2_RTL/rtl/course_ofifo.v",
+    "Part2_RTL/rtl/course_sfu.v",
+    "Part2_RTL/rtl/corelet.v",
+    "Part2_RTL/rtl/sram_32b_w2048.v",
+    "Part2_RTL/rtl/course_sram.v",
+    "Part2_RTL/rtl/core.v",
+    "Part6_Alpha/Alpha3_AX7020_OnBoard/rtl/a3_seq.v",
+    "Part6_Alpha/Alpha3_AX7020_OnBoard/rtl/a3_selftest.v",
+    "Part6_Alpha/Alpha3_AX7020_OnBoard/rtl/a3_reset_sync.v",
+    "Part6_Alpha/Alpha3_AX7020_OnBoard/fpga/a3_board_top.v"
+  ],
+  "source_sha256": {
+    "Part2_RTL/rtl/course_ws_pe.v": "bb84efd0a7990334bda1b5cca77537bc2c71157c1d9aec70cc3fc9ff7c1b15b3",
+    "Part2_RTL/rtl/course_ws_array.v": "2017fe763590107acea947c9dbbb581ce923d38b73d5b335036224cfa7264bfe",
+    "Part2_RTL/rtl/course_l0.v": "76e9c9ee86734b19378bef86e1ba4123aed1247b27632ec8afa398b9820ea5b9",
+    "Part2_RTL/rtl/course_ofifo.v": "17d7b4268cd9539563559961eb3b284985bbd95bcedf5c9a5928a073e9f39a7d",
+    "Part2_RTL/rtl/course_sfu.v": "7f3c5c67e7c918f834159ce4f77d7a6a7b23ad4e43f3deaf8f67e2c15187fac4",
+    "Part2_RTL/rtl/corelet.v": "e21f200d54ae7b07084a823454643b63198c6fbbbd2b1d6dd9206391474846e0",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+    "Part2_RTL/rtl/course_sram.v": "ada89cba72c06cd6544eef1f696d621ec86c3c655f238d398f138d1c3018a881",
+    "Part2_RTL/rtl/core.v": "35b2d8e378463886bcfb7d62dbcb8d2d0a0e72e63d57d846abfaf4a5447da0de",
+    "Part6_Alpha/Alpha3_AX7020_OnBoard/rtl/a3_seq.v": "3a9dc8e228f8574e73723d8d6d2610dc91b968a7469d61d5243b05c271ba1534",
+    "Part6_Alpha/Alpha3_AX7020_OnBoard/rtl/a3_selftest.v": "b7100c6727240528385708d3c72119c980b09cc1ccc00aea63ea1130906b23b9",
+    "Part6_Alpha/Alpha3_AX7020_OnBoard/rtl/a3_reset_sync.v": "52b8d32c4ac89ff5fd6a214cadee00dab6f7e3402b8034b944c5f871503da62a",
+    "Part6_Alpha/Alpha3_AX7020_OnBoard/fpga/a3_board_top.v": "5c1b413c6d1574aa813e3af87f9999c510dcb61ddae2d04ab895d783bba8865f"
+  },
+  "elapsed_s": 216,
+  "metrics": {
+    "setup_wns_ns": "10.513",
+    "setup_endpoint": "u_selftest/u_core/u_corelet/u_array/rows[5].cols[3].pe/psum_out_reg[12]/CE",
+    "hold_wns_ns": "0.043",
+    "hold_endpoint": "u_selftest/u_core/u_corelet/u_array/rows[5].cols[7].pe/psum_out_reg[3]/D",
+    "core_clock": "clk_mmcm",
+    "core_clock_period_ns": "20.000",
+    "unrouted_nets": "0",
+    "timing_met": "1"
+  },
+  "power": {
+    "total_on_chip_w": "0.247",
+    "dynamic_w": "0.138",
+    "device_static_w": "0.109",
+    "confidence": "Medium"
+  },
+  "synth_utilization": {
+    "slice_luts": "3572",
+    "lut_as_memory": "104",
+    "slice_registers": "3486",
+    "block_ram_tile": "16.5",
+    "ramb36": "14",
+    "ramb18": "5",
+    "dsps": "0"
+  },
+  "route_utilization": {
+    "slice_luts": "4057",
+    "lut_as_memory": "128",
+    "slice_registers": "4213",
+    "block_ram_tile": "16.5",
+    "ramb36": "14",
+    "ramb18": "5",
+    "dsps": "0"
+  },
+  "readmem_files": [
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-corrupt-50mhz/mem/aad.mem",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-corrupt-50mhz/mem/acc.mem",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-corrupt-50mhz/mem/fin.mem",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-corrupt-50mhz/mem/kij.mem",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-corrupt-50mhz/mem/xin.mem"
+  ],
+  "readmem_failures": [],
+  "artifacts": {
+    "a3_board_top.bit": {
+      "path": "Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-corrupt-50mhz/vivado/a3_board_top.bit",
+      "sha256": "caed78b5469eaac2bf89fcf482a50bfef452676ae0d3c86770b63a6cfbed5644",
+      "bytes": 4045672
+    },
+    "a3_board_top.ltx": {
+      "path": "Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-corrupt-50mhz/vivado/a3_board_top.ltx",
+      "sha256": "803674de45a92e02eaaa7df9bb25cd1062bbd48c37e84aa7272649d8273cb8a5",
+      "bytes": 55657
+    }
+  },
+  "errors": [],
+  "ok": true
+}

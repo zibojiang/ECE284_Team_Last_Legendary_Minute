@@ -1,0 +1,4 @@
+COMMAND: F:\Anaconda\python.exe -I F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part6_Alpha\Alpha3_AX7020_OnBoard\scripts\gen_mem.py --out F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part6_Alpha\Alpha3_AX7020_OnBoard\work\build-base-50mhz\mem
+GEN_MEM_OK out=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part6_Alpha\Alpha3_AX7020_OnBoard\work\build-base-50mhz\mem corrupt=0
+
+EXIT_CODE: 0
