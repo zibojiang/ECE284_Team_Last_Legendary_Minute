@@ -1,0 +1,113 @@
+{
+  "top": "corelet",
+  "part": "EP4CGX150DF31I7AD",
+  "quartus": "19.1",
+  "clock": {
+    "port": "clk",
+    "name": "corelet_clk",
+    "period_ns": 20.0
+  },
+  "parameters": {
+    "bw": 4,
+    "psum_bw": 16,
+    "col": 8,
+    "row": 8,
+    "ACT_UNSIGNED": 1
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "reset",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "inst",
+      "direction": "input",
+      "msb": 33,
+      "lsb": 0,
+      "width": 34
+    },
+    {
+      "name": "inst_relu",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "xmem_q",
+      "direction": "input",
+      "msb": 31,
+      "lsb": 0,
+      "width": 32
+    },
+    {
+      "name": "pmem_q",
+      "direction": "input",
+      "msb": 127,
+      "lsb": 0,
+      "width": 128
+    },
+    {
+      "name": "pmem_d",
+      "direction": "output",
+      "msb": 127,
+      "lsb": 0,
+      "width": 128
+    },
+    {
+      "name": "ofifo_valid",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "sfp_out",
+      "direction": "output",
+      "msb": 127,
+      "lsb": 0,
+      "width": 128
+    }
+  ],
+  "counts": {
+    "virtual_pin_bits": 453,
+    "toggle_20pct_input_bits": 195,
+    "inactive_input_bits": 1,
+    "output_bits": 257
+  },
+  "toggle_rate_semantics": "POWER_TOGGLE_RATE_PERCENTAGE 20 per input bit = 0.2 transitions per corelet_clk period; static probability 0.5; reset 0/0; clk from SDC",
+  "created_utc": "2026-11-04T04:11:33.980614+00:00",
+  "git": {
+    "head": "e8c3e619364e8a95eb423835469943eceb708b41",
+    "dirty": true
+  },
+  "sha256": {
+    "compile.tcl": "14a5fb599f3aa5ab581c1a528ac4dfc5af039b0a6771697a053bd3807a6dfa34",
+    "corelet.sdc": "3662ddd31f48e34efdaccedf524987024e57df102a7ba5fcc0f4ba242cfd9b88",
+    "ports.tcl": "31254c636d4f15777b07cec85eae9e347601f96b5e280349f7b06f16b08cce16",
+    "rtl/corelet.v": "ccba2d3acfe0aca8bc5acf45831bb3abcee8943d549a10e14b395632ac9d3632",
+    "rtl/course_l0.v": "e270c2009e1586f6f18b1647c07b776bba344c3606fdc12a39ca615e88db98cd",
+    "rtl/course_ofifo.v": "ba0478d25b24da1faa0831dcc37d27d5567fe857b38cd18597ceb9dc2d5e0d9c",
+    "rtl/course_sfu.v": "b37bf5f8f5924ea771ca7d80257ba1c65ccc065bb687c9bcf74a3391de69fe3d",
+    "rtl/course_ws_array.v": "6417f67513bb81ca95b1cb10b61f25ab030aba0c23defe18fcdd3959a9368f94",
+    "rtl/course_ws_pe.v": "364cf9c848ef94599cdb0da6c65f00289438f2c15026f68490fef5647c56372a"
+  },
+  "rtl_sources": {
+    "course_ws_pe.v": "Part2_RTL/rtl/course_ws_pe.v",
+    "course_ws_array.v": "Part2_RTL/rtl/course_ws_array.v",
+    "course_l0.v": "Part2_RTL/rtl/course_l0.v",
+    "course_ofifo.v": "Part2_RTL/rtl/course_ofifo.v",
+    "course_sfu.v": "Part2_RTL/rtl/course_sfu.v",
+    "corelet.v": "Part2_RTL/rtl/corelet.v"
+  }
+}

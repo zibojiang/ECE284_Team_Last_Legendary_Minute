@@ -4,19 +4,19 @@
 
 > 本页是仓库入口，只放"是什么、在哪、怎么跑"。详细的逐项证据与历史记录见 [PROJECT_STATUS.md](PROJECT_STATUS.md) 和 [docs/REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md)。
 
-## Status (2026-11-02)
+## Status (2026-11-03)
 
 | Part | 目录 | 当前状态 |
 | --- | --- | --- |
 | 1 VGGnet | [Part1_VGGnet](Part1_VGGnet/README.md) | ✅ W4A4 QAT通过：validation **91.96%**，test **91.79%**；8→8层、去BN、整数恢复误差 < 1e-5（2026-11-02复测：[rechecks](Part1_VGGnet/artifacts/rechecks/overnight-20261102/)）；缺notebook PDF导出 |
 | 2 RTL | [Part2_RTL](Part2_RTL/README.md) | ✅ 课程模板接口的 `core`/`corelet`（`inst[33:0]` 总线，L0 / 8×8 PE / OFIFO / SFU + HW7 SRAM，11-bit地址，Verilog-2001）；原命令总线设计保留为 `cmd_core`/`cmd_corelet` 且回归通过 |
-| 3 TB | [Part3_TB](Part3_TB/README.md) | ✅ 课程 `core_tb.v` 模板全部占位已填，七阶段（含SFU累加/ReLU写回）+ 读回检查；提交目录式 `sim/filelist` 相对路径运行通过（XSim；本机无iverilog） |
-| 4 Verification | [Part4_Verification](Part4_Verification/README.md) | ✅ 模板格式向量（两种命名）3张图 × 每图420项检查零mismatch；错误psum/错误weight/截断psum均FAIL；[证据](Part4_Verification/evidence/)。单元测试26/29（3项Part5预检因corelet端口变更而失败，见Part5） |
-| 5 FPGA | [Part5_FPGA](Part5_FPGA/README.md) | 🟡 corelet已换成模板接口版本：Part5 SDC/compile.tcl端口列表**待同步**（其预检单元测试目前失败），频率/功耗待测 |
+| 3 TB | [Part3_TB](Part3_TB/README.md) | ✅ 课程 `core_tb.v` 模板全部占位已填，七阶段（含SFU累加/ReLU写回）+ 读回检查；提交目录式 `sim/filelist` 相对路径运行通过（XSim；2026-11-03 在ieng6用 **Icarus Verilog 10.2** 按课程流程 `iverilog -o compiled -c filelist` + `vvp compiled` 复跑：6个正例PASS、3个负例FAIL，[日志](docs/part5/2026-11-03/step0_iverilog102/)） |
+| 4 Verification | [Part4_Verification](Part4_Verification/README.md) | ✅ 模板格式向量（两种命名）3张图 × 每图420项检查零mismatch；错误psum/错误weight/截断psum均FAIL；[证据](Part4_Verification/evidence/)。单元测试：29项套件（`Part4_Verification/tests/`）不在本仓库版本中，ieng6上未运行；Part5预检已在Part5内重建（15/15） |
+| 5 FPGA | [Part5_FPGA](Part5_FPGA/README.md) | ✅ Quartus 19.1 / EP4CGX150DF31I7AD / top=corelet 完整综合+P&R（0 errors）：slow corner（Slow 1200mV 100C）**Fmax 98.16 MHz**；20%输入toggle功耗 **163.87 mW**（core dynamic 34.96 / static 118.87 / I/O 10.04 mW，confidence Low/vectorless）；4,743 LE、2,259 reg、0 DSP/RAM。[结果](Part5_FPGA/results/run-20261104T041133Z-41eec2/summary.md) · [报告](docs/part5/2026-11-03/PART5_REPORT.md) |
 | 6 Alpha | [Part6_Alpha](Part6_Alpha/README.md) | 🟡 Padding-skip调度：每图 6606 → 4934 cycles（−25.3%），SRAM流量 −26.2%；无硬件代价数据 |
 | 7 Report | [Part7_Presentation_Report](Part7_Presentation_Report/README.md) | ⬜ 尚未开始最终报告/展示 |
 
-**下一步：** Part5同步新corelet端口并跑Quartus 19.1 → 安装iverilog复跑模板TB → Part6 Alpha → Part7报告。夜间记录：[docs/overnight/2026-11-02/](docs/overnight/2026-11-02/MORNING_REPORT.md)。
+**下一步：** Part6 Alpha → Part7报告（Part5结果已出，见 [PART5_REPORT](docs/part5/2026-11-03/PART5_REPORT.md)）。夜间记录：[docs/overnight/2026-11-02/](docs/overnight/2026-11-02/MORNING_REPORT.md)。
 
 ## Repository layout
 
@@ -83,13 +83,13 @@ Set-Location ..
 & $py -B Part3_TB/run.py --numeric --vivado-bin $vivado --check-failure-paths
 ```
 
-**Part5 — 生成Quartus输入包**（只做本地检查，不启动综合）：
+**Part5 — 生成Quartus输入包并运行**（端口列表由 `corelet.v` 自动推导；ieng6上需Python ≥3.7）：
 
 ```powershell
 & $py -B -m Part5_FPGA.scripts.prepare_course_quartus
 ```
 
-然后在生成的 `Part5_FPGA/work/run-*/` 中执行 `quartus_sh -t compile.tcl`。没有Quartus时输出 `LOCAL_TOOL_NOT_FOUND` 属正常，不代表FPGA完成。
+然后在生成的 `Part5_FPGA/work/run-*/` 中执行 `quartus_sh -t compile.tcl`，再用 `python -m Part5_FPGA.scripts.summarize_quartus <package>` 提取结果。完整命令见 [Part5_FPGA/README.md](Part5_FPGA/README.md)。
 
 运行输出写入各Part的 `work/`（已被Git忽略）；需要保留的报告放在 `Part2_RTL/results/` 或 `Part4_Verification/evidence/`。
 

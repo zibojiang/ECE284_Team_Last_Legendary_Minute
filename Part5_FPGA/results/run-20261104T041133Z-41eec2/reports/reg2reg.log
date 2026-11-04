@@ -1,0 +1,67 @@
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+    Info: Copyright (C) 2019  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details, at
+    Info: https://fpgasoftware.intel.com/eula.
+    Info: Processing started: Tue Nov  3 20:15:37 2026
+Info: Command: quartus_sta -t reg2reg_sta.tcl
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '100'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '-40'.
+Info (332104): Reading SDC File: '../corelet.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+REG2REG_CONDITION=Slow 1200mV 100C Model
+Info (332115): Report Timing: Found 3 setup paths (0 violated).  Worst case slack is 11.198
+    Info (332115): -setup
+    Info (332115): -npaths 3
+    Info (332115): -detail summary
+    Info (332115): -file {/home/linux/ieng6/students/325/zij019/ece284/ECE284_Team_Last_Legendary_Minute/Part5_FPGA/work/run-20261104T041133Z-41eec2/reg2reg/Slow_1200mV_100C_Model.setup.txt}
+Info (332115): Report Timing: Found 3 hold paths (0 violated).  Worst case slack is 0.396
+    Info (332115): -hold
+    Info (332115): -npaths 3
+    Info (332115): -detail summary
+    Info (332115): -file {/home/linux/ieng6/students/325/zij019/ece284/ECE284_Team_Last_Legendary_Minute/Part5_FPGA/work/run-20261104T041133Z-41eec2/reg2reg/Slow_1200mV_100C_Model.hold.txt}
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+REG2REG_CONDITION=Slow 1200mV -40C Model
+Info (332115): Report Timing: Found 3 setup paths (0 violated).  Worst case slack is 12.311
+    Info (332115): -setup
+    Info (332115): -npaths 3
+    Info (332115): -detail summary
+    Info (332115): -file {/home/linux/ieng6/students/325/zij019/ece284/ECE284_Team_Last_Legendary_Minute/Part5_FPGA/work/run-20261104T041133Z-41eec2/reg2reg/Slow_1200mV_-40C_Model.setup.txt}
+Info (332115): Report Timing: Found 3 hold paths (0 violated).  Worst case slack is 0.325
+    Info (332115): -hold
+    Info (332115): -npaths 3
+    Info (332115): -detail summary
+    Info (332115): -file {/home/linux/ieng6/students/325/zij019/ece284/ECE284_Team_Last_Legendary_Minute/Part5_FPGA/work/run-20261104T041133Z-41eec2/reg2reg/Slow_1200mV_-40C_Model.hold.txt}
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+REG2REG_CONDITION=Fast 1200mV -40C Model
+Info (332115): Report Timing: Found 3 setup paths (0 violated).  Worst case slack is 15.797
+    Info (332115): -setup
+    Info (332115): -npaths 3
+    Info (332115): -detail summary
+    Info (332115): -file {/home/linux/ieng6/students/325/zij019/ece284/ECE284_Team_Last_Legendary_Minute/Part5_FPGA/work/run-20261104T041133Z-41eec2/reg2reg/Fast_1200mV_-40C_Model.setup.txt}
+Info (332115): Report Timing: Found 3 hold paths (0 violated).  Worst case slack is 0.166
+    Info (332115): -hold
+    Info (332115): -npaths 3
+    Info (332115): -detail summary
+    Info (332115): -file {/home/linux/ieng6/students/325/zij019/ece284/ECE284_Team_Last_Legendary_Minute/Part5_FPGA/work/run-20261104T041133Z-41eec2/reg2reg/Fast_1200mV_-40C_Model.hold.txt}
+Info (23030): Evaluation of Tcl script reg2reg_sta.tcl was successful
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 1069 megabytes
+    Info: Processing ended: Tue Nov  3 20:15:40 2026
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:03
