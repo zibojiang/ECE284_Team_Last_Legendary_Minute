@@ -1,0 +1,150 @@
+{
+  "initial_branch": "docs/team-workflow",
+  "initial_head": "b0ad8623d31ba41dabe339c991ec94cd1717bce6",
+  "initial_git_status": "clean",
+  "migration_branch": "chore/align-2026-project",
+  "backup_directory": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z",
+  "files": [
+    {
+      "path": "Part1_Vanilla\\README.md",
+      "bytes": 707,
+      "sha256": "519837c6f4bd23e9dc4a65b8d4a5b0c5c12ac35cc21376e841985fcc76b81a2b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part1_Vanilla\\README.md"
+    },
+    {
+      "path": "Part1_Vanilla\\hardware\\datafiles\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part1_Vanilla\\hardware\\datafiles\\.gitkeep"
+    },
+    {
+      "path": "Part1_Vanilla\\hardware\\sim\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part1_Vanilla\\hardware\\sim\\.gitkeep"
+    },
+    {
+      "path": "Part1_Vanilla\\hardware\\verilog\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part1_Vanilla\\hardware\\verilog\\.gitkeep"
+    },
+    {
+      "path": "Part1_Vanilla\\software\\misc\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part1_Vanilla\\software\\misc\\.gitkeep"
+    },
+    {
+      "path": "Part1_Vanilla\\synth\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part1_Vanilla\\synth\\.gitkeep"
+    },
+    {
+      "path": "Part2_SIMD\\README.md",
+      "bytes": 559,
+      "sha256": "b9518a81c5a3e2a06ab4531281d6a43383c2072cb1fb61695786b70d06639b20",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part2_SIMD\\README.md"
+    },
+    {
+      "path": "Part2_SIMD\\hardware\\datafiles\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part2_SIMD\\hardware\\datafiles\\.gitkeep"
+    },
+    {
+      "path": "Part2_SIMD\\hardware\\sim\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part2_SIMD\\hardware\\sim\\.gitkeep"
+    },
+    {
+      "path": "Part2_SIMD\\hardware\\verilog\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part2_SIMD\\hardware\\verilog\\.gitkeep"
+    },
+    {
+      "path": "Part2_SIMD\\software\\misc\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part2_SIMD\\software\\misc\\.gitkeep"
+    },
+    {
+      "path": "Part3_Reconfigurable\\README.md",
+      "bytes": 558,
+      "sha256": "30ab5660b0f2539b82811af7c23eb930ae919ff152fe246503acf117a076fb05",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part3_Reconfigurable\\README.md"
+    },
+    {
+      "path": "Part3_Reconfigurable\\hardware\\datafiles\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part3_Reconfigurable\\hardware\\datafiles\\.gitkeep"
+    },
+    {
+      "path": "Part3_Reconfigurable\\hardware\\sim\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part3_Reconfigurable\\hardware\\sim\\.gitkeep"
+    },
+    {
+      "path": "Part3_Reconfigurable\\hardware\\verilog\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part3_Reconfigurable\\hardware\\verilog\\.gitkeep"
+    },
+    {
+      "path": "Part3_Reconfigurable\\software\\misc\\.gitkeep",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part3_Reconfigurable\\software\\misc\\.gitkeep"
+    },
+    {
+      "path": "Part4_Poster\\README.md",
+      "bytes": 306,
+      "sha256": "91319f7b7a7fac8c3c8251d78448d310de23412801521df91b746df02e5ded7e",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part4_Poster\\README.md"
+    },
+    {
+      "path": "Part5_Alpha\\README.md",
+      "bytes": 537,
+      "sha256": "2beecdd77e394be15a6eb91a209645943e1f93da0ae03c0314dbd305215a8bb7",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part5_Alpha\\README.md"
+    },
+    {
+      "path": "Part6_Report\\README.md",
+      "bytes": 487,
+      "sha256": "171d7398e030ed28644c3c260ddd2141ddab25466051c6184a12c22d4f898f01",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part6_Report\\README.md"
+    },
+    {
+      "path": "Part7_ProgressReport\\README.md",
+      "bytes": 349,
+      "sha256": "1b40d96475b5c23938756ead615a5c0ee97ab99ceba19b3ee442bacd5a8713c4",
+      "kind": "2025 reference placeholder",
+      "backup": "F:\\projects\\zynq_research\\ece284_migration_backups\\team-2026-20261014T235725Z\\Part7_ProgressReport\\README.md"
+    }
+  ],
+  "license_sha256": "7995aaf4097fd0aef8c9b8ba84152c211dd2788514725322c9302742df869269"
+}

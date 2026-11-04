@@ -1,0 +1,10 @@
+{
+  "run_dir": "C:\\Users\\Admin\\Downloads\\ece284-final-project-main\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045",
+  "completed_epochs": 200,
+  "planned_epochs": 200,
+  "best_val_accuracy": 91.96,
+  "best_epoch": 178,
+  "synthetic": false,
+  "test_accuracy_measured": false,
+  "next_step": "Evaluate best.pt on the complete held-out test set only after selecting the experiment."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "ece284-team-fpga-imports-v1",
+  "source_repository_head": "4c452d3454818e36991e5596e9eed75ca172eddf",
+  "source_state": "working-tree file hashes, including uncommitted personal results; HEAD alone is not source identity",
+  "imports": [
+    {
+      "source_path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\scripts\\prepare_course_quartus.py",
+      "source_sha256": "c55d25594454b0fe7e520f6695c7b48b714e5ff4abba81f2f7459bd4f4f98751",
+      "target_path": "Part5_FPGA/scripts/prepare_course_quartus.py",
+      "target_sha256": "8c8de591ffa9e5f70097547f00a87bf57c52e68dd94d782e4ef95ca1d7ad22cb",
+      "adaptation": "Team package import; repository root parents[2]; Part2-only RTL inputs; Part5 config/work paths; generated bundle Tcl source-dir adaptation and source hashes. No synthesis."
+    },
+    {
+      "source_path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\quartus\\course_baseline\\compile.tcl",
+      "source_sha256": "6318fdf3f5d039d40107dd3347521b629cd62b2acbda7eadd706ec810087676e",
+      "target_path": "Part5_FPGA/config/compile.tcl",
+      "target_sha256": "b0ddd80dbc5c1b23873812f043523ceef21d632450cc336fa1f278c8f3435cce",
+      "adaptation": "Master RTL source path references Part2_RTL/rtl. Target, arithmetic, constraints, seed, fitting and power assignments unchanged."
+    },
+    {
+      "source_path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\quartus\\course_baseline\\corelet.sdc",
+      "source_sha256": "760ffd441bcec0868a32337b3c57d3d9590cf50cfd1217eed9d79822cd89a3c5",
+      "target_path": "Part5_FPGA/config/corelet.sdc",
+      "target_sha256": "760ffd441bcec0868a32337b3c57d3d9590cf50cfd1217eed9d79822cd89a3c5",
+      "adaptation": "Unchanged SDC content; location only."
+    },
+    {
+      "source_path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\scripts\\m7_quartus.py",
+      "source_sha256": "e29caceecdc79a96ec9dd8587b4bae7d70ec6979db545281072e20dcc70d3b02",
+      "target_path": "Part5_FPGA/scripts/tool_discovery.py",
+      "target_sha256": "2f8a07cbb68b5a791f4003ddc7ef23fb9158ac063b4167d59a993272b819d1cd",
+      "adaptation": "Extract only existing local_tools function and its stdlib imports; no smoke-target or legacy pipeline dependency."
+    },
+    {
+      "source_path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\tests\\test_course_quartus_inputs.py",
+      "source_sha256": "4cd81b565c6e577b1646aa47eae3c3b7c4b42d30968d49904f6d3d9de5a8bbc5",
+      "target_path": "Part4_Verification/tests/test_course_quartus_inputs.py",
+      "target_sha256": "6f1104016d50e41170ee5bf7eb5499b0d3729661f57b862fa6cc21d56260e7a1",
+      "adaptation": "Package import and team relative fixture paths only; original four local checks retained."
+    }
+  ]
+}

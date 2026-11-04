@@ -1,0 +1,2 @@
+F:\iverilog\bin\vvp.EXE core_tb.vvp
+CORE_TB_FAIL errors=1 reason=ambiguous_expected_file (need exactly one of psum.txt, out.txt in ../datafiles/)

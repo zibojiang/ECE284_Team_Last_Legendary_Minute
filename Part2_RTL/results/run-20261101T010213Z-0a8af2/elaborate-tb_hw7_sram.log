@@ -1,0 +1,23 @@
+COMMAND ["F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat", "work.tb_hw7_sram", "-s", "part2_sram_sim", "--debug", "typical", "--mt", "off"]
+Vivado Simulator 2018.3
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: F:/Vivado/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe work.tb_hw7_sram -s part2_sram_sim --debug typical --mt off 
+Turned off multi-threading.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.sram_32b_w2048
+Compiling module work.course_sram_default
+Compiling module work.course_sram(WIDTH=256)
+Compiling module work.tb_hw7_sram
+Built simulation snapshot part2_sram_sim
+
+****** Webtalk v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261101T010213Z-0a8af2/xsim.dir/part2_sram_sim/webtalk/xsim_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Sat Oct 31 18:02:26 2026...

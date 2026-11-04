@@ -1,0 +1,87 @@
+{
+  "schema": "ece284-migration-imports-v1",
+  "source_head": "4c452d3454818e36991e5596e9eed75ca172eddf",
+  "source_state": "Working-tree hashes; uncommitted personal files are identified by SHA256, not certified by HEAD alone.",
+  "records": [
+    {
+      "source_repository": "personal-development",
+      "source_relative_path": "model/course_vgg_qat.py",
+      "source_sha256": "002711c2a45218e16f7fae5e03d288dfdc4aa34dbf023840b39bb42aa22a9cf8",
+      "target_relative_path": "Part1_VGGnet/model/course_vgg_qat.py",
+      "target_sha256": "9aaec29909db63c3fef57be5837c9107b8b6da4bfbb6e82bee514496d49b14f8",
+      "adaptation": "Freeze teacher-source provenance in a repository-local JSON; numerical implementation unchanged."
+    },
+    {
+      "source_repository": "personal-development",
+      "source_relative_path": "scripts/train_course_vgg.py",
+      "source_sha256": "4fa5a0d49afe65b14df4dad7fa16e71cc89adc550afbba6e38d23311f019c8c4",
+      "target_relative_path": "Part1_VGGnet/scripts/train_course_vgg.py",
+      "target_sha256": "8fb9667e2e18bc58a31881f9682fde796376497adb591c0ba7cff232b26d3962",
+      "adaptation": "Adapt package imports, module invocation and implementation hash paths."
+    },
+    {
+      "source_repository": "personal-development",
+      "source_relative_path": "scripts/train_course_vgg_epochs.py",
+      "source_sha256": "46c224c278bdbf54e735d1ec45060e77bd74ed54311ad677ec5247c5efc6af8d",
+      "target_relative_path": "Part1_VGGnet/scripts/train_course_vgg_epochs.py",
+      "target_sha256": "0ca5b82f39421f0fab7267cc023af1ce0149e290dc33b0d87a53fe2726050061",
+      "adaptation": "Adapt package imports, repo root and implementation hash paths; strict old-source resume rejection retained."
+    },
+    {
+      "source_repository": "personal-development",
+      "source_relative_path": "scripts/verify_course_vgg_resume.py",
+      "source_sha256": "1f6f26112934334df39cc0cb426668ca4f153c4b06bf533eb8e0fd3d06e88f02",
+      "target_relative_path": "Part4_Verification/scripts/verify_course_vgg_resume.py",
+      "target_sha256": "8c7ed03920e38051feade10142924bc348649eb891af17b06f688369c3c73e6a",
+      "adaptation": "Adapt repo root and child-process trainer module; resume comparison unchanged."
+    },
+    {
+      "source_repository": "personal-development",
+      "source_relative_path": "tests/course_vgg_qat_test.py",
+      "source_sha256": "2df83ac702522e581ff8916bba8f78bcac1aa3ef739a41c008afcfc00d1ee0f0",
+      "target_relative_path": "Part4_Verification/tests/course_vgg_qat_test.py",
+      "target_sha256": "1def34fd5763e2709f6afe18973143ada1100de7bda66d58722935bb03388169",
+      "adaptation": "Adapt package imports and documented test invocation; six original tests retained."
+    },
+    {
+      "source_repository": "personal-development",
+      "source_relative_path": "tests/course_vgg_resume_test.py",
+      "source_sha256": "91881afd8bee62cbdadf1664c42dbbc1e4bd862d6b70fac736e3555a1c09eb98",
+      "target_relative_path": "Part4_Verification/tests/course_vgg_resume_test.py",
+      "target_sha256": "ccce37de8cbf2d35cf8a407512cbb420f7c24ff2e44d9b24b3d582d472fb771d",
+      "adaptation": "Adapt package imports; six original resume gate tests retained."
+    },
+    {
+      "source_repository": "personal-development",
+      "source_relative_path": "build/course_vgg_qat/run-20261014-real32/metadata.json",
+      "source_sha256": "621540345131f5775b6e22a8a6f0738df668ef5e55af17b5acffd0f80abf4f7c",
+      "target_relative_path": "Part1_VGGnet/provenance/source_inventory.json",
+      "target_sha256": "c34ae780b0672e5fe2057b9ce3927936effa144d74d57c4aa5abc150087e7336",
+      "adaptation": "Extract and freeze existing teacher SHA256 records; omit workstation-specific absolute source paths and replace exists with historical-presence label."
+    },
+    {
+      "source_repository": "personal-development",
+      "source_relative_path": "build/course_vgg_training/full-epoch-20261014-a/summary.json",
+      "source_sha256": "9de236340bcef9a52b59e0aaa1ab464f5a2d22b5da9b1de39ce6b5b7b28c72ff",
+      "target_relative_path": "Part1_VGGnet/evidence/personal-history/full-epoch-summary.json",
+      "target_sha256": "9de236340bcef9a52b59e0aaa1ab464f5a2d22b5da9b1de39ce6b5b7b28c72ff",
+      "adaptation": "Byte-identical personal historical evidence; absolute paths remain historical and are not runtime dependencies."
+    },
+    {
+      "source_repository": "personal-development",
+      "source_relative_path": "build/course_vgg_training/full-epoch-20261014-a/postcheck.json",
+      "source_sha256": "6f93858a27e0e98548f3b6bde22e0c9fa75f88f533c5aeebc949c09fe4869857",
+      "target_relative_path": "Part1_VGGnet/evidence/personal-history/full-epoch-postcheck.json",
+      "target_sha256": "6f93858a27e0e98548f3b6bde22e0c9fa75f88f533c5aeebc949c09fe4869857",
+      "adaptation": "Byte-identical personal historical evidence; absolute paths remain historical and are not runtime dependencies."
+    },
+    {
+      "source_repository": "personal-development",
+      "source_relative_path": "build/course_vgg_resume/diagnostic-20261014-a/summary.json",
+      "source_sha256": "4c0ec13d3b6682835dbd89032f22308f4bee7ebb777eadecaf9a109b7f9eda10",
+      "target_relative_path": "Part1_VGGnet/evidence/personal-history/resume-diagnostic-summary.json",
+      "target_sha256": "4c0ec13d3b6682835dbd89032f22308f4bee7ebb777eadecaf9a109b7f9eda10",
+      "adaptation": "Byte-identical personal historical evidence; absolute paths remain historical and are not runtime dependencies."
+    }
+  ]
+}

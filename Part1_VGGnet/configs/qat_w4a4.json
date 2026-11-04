@@ -1,0 +1,12 @@
+{
+  "experiment": "vgg16_qat_w4a4",
+  "seed": 284,
+  "model": {"name": "vgg16", "num_classes": 10},
+  "data": {"root": "data", "validation_size": 5000, "split_seed": 284, "num_workers": 0, "augment": true},
+  "training": {
+    "epochs": 200, "batch_size": 128, "lr": 0.04, "momentum": 0.9,
+    "weight_decay": 0.0001, "warmup_epochs": 5,
+    "min_lr": 0.00001, "gradient_clip_norm": 5.0,
+    "observer_batches": 16, "freeze_bn_epoch": 180
+  }
+}

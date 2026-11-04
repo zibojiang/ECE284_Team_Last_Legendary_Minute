@@ -1,0 +1,1088 @@
+{
+  "schema": "ece284-team-migration-execution-v1",
+  "date_local": "2026-10-14",
+  "timezone": "America/Los_Angeles",
+  "assembled_at_utc": "2026-10-15T00:14:53.795908+00:00",
+  "status": "PASS_FOR_MIGRATION_SCOPE",
+  "not_a_claim_of_course_completion": true,
+  "team_vgg": {
+    "summary": "team-vgg-summary.json",
+    "samples": [
+      {
+        "index": 0,
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 6606,
+        "total_sram_bytes": 22212,
+        "commands": 810,
+        "command_occupancy_cycles": 5797,
+        "intercommand_gap_cycles": 809,
+        "compute_window_cycles": 6170
+      },
+      {
+        "index": 1,
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 6606,
+        "total_sram_bytes": 22212,
+        "commands": 810,
+        "command_occupancy_cycles": 5797,
+        "intercommand_gap_cycles": 809,
+        "compute_window_cycles": 6170
+      },
+      {
+        "index": 2,
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 6606,
+        "total_sram_bytes": 22212,
+        "commands": 810,
+        "command_occupancy_cycles": 5797,
+        "intercommand_gap_cycles": 809,
+        "compute_window_cycles": 6170
+      },
+      {
+        "index": 0,
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 4934,
+        "total_sram_bytes": 16404,
+        "commands": 634,
+        "command_occupancy_cycles": 4301,
+        "intercommand_gap_cycles": 633,
+        "compute_window_cycles": 4498
+      },
+      {
+        "index": 1,
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 4934,
+        "total_sram_bytes": 16404,
+        "commands": 634,
+        "command_occupancy_cycles": 4301,
+        "intercommand_gap_cycles": 633,
+        "compute_window_cycles": 4498
+      },
+      {
+        "index": 2,
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 4934,
+        "total_sram_bytes": 16404,
+        "commands": 634,
+        "command_occupancy_cycles": 4301,
+        "intercommand_gap_cycles": 633,
+        "compute_window_cycles": 4498
+      }
+    ],
+    "synthetic_samples": [
+      {
+        "index": "synthetic-1x1",
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 8,
+        "relu_values": 8,
+        "mismatch_count": 0,
+        "total_cycles": 1116,
+        "total_sram_bytes": 1932,
+        "commands": 195,
+        "command_occupancy_cycles": 922,
+        "intercommand_gap_cycles": 194,
+        "compute_window_cycles": 815
+      },
+      {
+        "index": "synthetic-1x1",
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 8,
+        "relu_values": 8,
+        "mismatch_count": 0,
+        "total_cycles": 812,
+        "total_sram_bytes": 876,
+        "commands": 163,
+        "command_occupancy_cycles": 650,
+        "intercommand_gap_cycles": 162,
+        "compute_window_cycles": 511
+      },
+      {
+        "index": "synthetic-2x3",
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 48,
+        "relu_values": 48,
+        "mismatch_count": 0,
+        "total_cycles": 2946,
+        "total_sram_bytes": 8692,
+        "commands": 400,
+        "command_occupancy_cycles": 2547,
+        "intercommand_gap_cycles": 399,
+        "compute_window_cycles": 2600
+      },
+      {
+        "index": "synthetic-2x3",
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 48,
+        "relu_values": 48,
+        "mismatch_count": 0,
+        "total_cycles": 1958,
+        "total_sram_bytes": 5260,
+        "commands": 296,
+        "command_occupancy_cycles": 1663,
+        "intercommand_gap_cycles": 295,
+        "compute_window_cycles": 1612
+      },
+      {
+        "index": "synthetic-3x2",
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 48,
+        "relu_values": 48,
+        "mismatch_count": 0,
+        "total_cycles": 2946,
+        "total_sram_bytes": 8692,
+        "commands": 400,
+        "command_occupancy_cycles": 2547,
+        "intercommand_gap_cycles": 399,
+        "compute_window_cycles": 2600
+      },
+      {
+        "index": "synthetic-3x2",
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 48,
+        "relu_values": 48,
+        "mismatch_count": 0,
+        "total_cycles": 1958,
+        "total_sram_bytes": 5260,
+        "commands": 296,
+        "command_occupancy_cycles": 1663,
+        "intercommand_gap_cycles": 295,
+        "compute_window_cycles": 1612
+      }
+    ],
+    "baseline_negative": [
+      {
+        "probe": "golden",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_RELU_MISMATCH",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "truncated",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_FILE_SHORT",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "missing",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_FILE_MISSING",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "malformed",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_FILE_FORMAT",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "extra",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_FILE_LONG",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "x",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_UNKNOWN_OUTPUT",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "z",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_UNKNOWN_OUTPUT",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      }
+    ],
+    "padding_skip_negative": [
+      {
+        "probe": "golden",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_RELU_MISMATCH",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "truncated",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_FILE_SHORT",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "missing",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_FILE_MISSING",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "malformed",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_FILE_FORMAT",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "extra",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_FILE_LONG",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "x",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_UNKNOWN_OUTPUT",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      },
+      {
+        "probe": "z",
+        "status": "PASS_EXPECTED_FAILURE",
+        "marker": "VGG_UNKNOWN_OUTPUT",
+        "runner_exit_code": 3,
+        "simulator_native_exit_code": 0
+      }
+    ],
+    "command": [
+      "F:\\Anaconda\\python.exe",
+      "-m",
+      "Part4_Verification.scripts.verify_course_vgg",
+      "--manifest",
+      "Part4_Verification/vectors/vgg-one-epoch/manifest.json",
+      "--vivado-bin",
+      "F:\\Vivado\\Vivado\\2018.3\\bin",
+      "--check-performance",
+      "--compare-padding-skip",
+      "--check-failure-paths"
+    ],
+    "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+    "fresh_compile": true,
+    "source_snapshot_stable": true,
+    "manifest_sha256": "ecf61137437e3f2a60705ae2d7160375be6139d0702a4a2f3f45880db7a130e0",
+    "software_strict_pass_is_imported_capture_evidence": true
+  },
+  "numeric": {
+    "summary": "numeric-summary.json",
+    "result": {
+      "encoding_pairs_per_mode": 256,
+      "modes": 2,
+      "psum_inputs_per_pair": 7,
+      "pe_scalar_results": 3584,
+      "all_7_8_15_activation_encodings_included": true,
+      "public_core_modes": 2,
+      "activation_encodings": 16,
+      "read_vectors_per_mode": 48,
+      "core_scalar_results": 768,
+      "stages": [
+        "L1",
+        "L0",
+        "array",
+        "OFIFO",
+        "psum SRAM",
+        "SFU accumulation",
+        "SFU ReLU"
+      ],
+      "sfu_scalar_results": 24,
+      "phases": [
+        "wrapping_add",
+        "source_relu",
+        "wrapped_add_relu"
+      ]
+    },
+    "negative": [
+      {
+        "probe": "injected_mismatch",
+        "status": "PASS_EXPECTED_FAILURE",
+        "runner_exit_code": 3,
+        "tool_exit_code": 0
+      },
+      {
+        "probe": "truncated",
+        "status": "PASS_EXPECTED_FAILURE",
+        "runner_exit_code": 1,
+        "kind": "completion"
+      },
+      {
+        "probe": "unknown_x",
+        "status": "PASS_EXPECTED_FAILURE",
+        "runner_exit_code": 1,
+        "kind": "unknown"
+      },
+      {
+        "probe": "unknown_z",
+        "status": "PASS_EXPECTED_FAILURE",
+        "runner_exit_code": 1,
+        "kind": "unknown"
+      }
+    ],
+    "command": [
+      "F:\\Anaconda\\python.exe",
+      "-m",
+      "Part4_Verification.scripts.verify_course_numeric",
+      "--vivado-bin",
+      "F:\\Vivado\\Vivado\\2018.3\\bin",
+      "--check-failure-paths"
+    ],
+    "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute"
+  },
+  "portable": {
+    "summary": "portable-vgg-summary.json",
+    "copied_input_files": 37,
+    "source_root": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014",
+    "invocation_cwd": "F:\\projects\\zynq_research",
+    "git": {
+      "available": false,
+      "reason": "standalone source package without its own Git metadata"
+    },
+    "PYTHONPATH_unset": true,
+    "no_dataset_or_checkpoint": true,
+    "inputs_hash_equal_to_team": true,
+    "samples": [
+      {
+        "index": 0,
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 6606,
+        "total_sram_bytes": 22212,
+        "commands": 810,
+        "command_occupancy_cycles": 5797,
+        "intercommand_gap_cycles": 809,
+        "compute_window_cycles": 6170
+      },
+      {
+        "index": 1,
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 6606,
+        "total_sram_bytes": 22212,
+        "commands": 810,
+        "command_occupancy_cycles": 5797,
+        "intercommand_gap_cycles": 809,
+        "compute_window_cycles": 6170
+      },
+      {
+        "index": 2,
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 6606,
+        "total_sram_bytes": 22212,
+        "commands": 810,
+        "command_occupancy_cycles": 5797,
+        "intercommand_gap_cycles": 809,
+        "compute_window_cycles": 6170
+      },
+      {
+        "index": 0,
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 4934,
+        "total_sram_bytes": 16404,
+        "commands": 634,
+        "command_occupancy_cycles": 4301,
+        "intercommand_gap_cycles": 633,
+        "compute_window_cycles": 4498
+      },
+      {
+        "index": 1,
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 4934,
+        "total_sram_bytes": 16404,
+        "commands": 634,
+        "command_occupancy_cycles": 4301,
+        "intercommand_gap_cycles": 633,
+        "compute_window_cycles": 4498
+      },
+      {
+        "index": 2,
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "total_cycles": 4934,
+        "total_sram_bytes": 16404,
+        "commands": 634,
+        "command_occupancy_cycles": 4301,
+        "intercommand_gap_cycles": 633,
+        "compute_window_cycles": 4498
+      }
+    ],
+    "initial_failure": "portable-space-failure-summary.json",
+    "fix": "Stage four byte-identical stimuli at relative whitespace-free run paths; no algorithm or measurement change"
+  },
+  "python": {
+    "stdlib_tests": 29,
+    "stdlib_status": "PASS",
+    "console": "python-tests-final.txt",
+    "stdlib_command": [
+      "F:\\Anaconda\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Part4_Verification/tests",
+      "-v"
+    ],
+    "pytorch_tests": 12,
+    "pytorch_status": "PASS",
+    "pytorch_evidence": "../../../Part1_VGGnet/evidence/team-migration-validation.json",
+    "exporter_cli_help_command": [
+      "F:\\Anaconda\\envs\\pytorch\\python.exe",
+      "-B",
+      "-m",
+      "Part4_Verification.scripts.export_course_vgg",
+      "--help"
+    ],
+    "exporter_cli_help_returncode": 0
+  },
+  "quartus": {
+    "local_preparation": "PASS",
+    "implementation": "NOT_RUN",
+    "environment": "LOCAL_TOOL_NOT_FOUND",
+    "evidence": "../../../Part5_FPGA/evidence/migration-20261014/local-input-summary.json"
+  },
+  "not_run": [
+    "dataset training",
+    "checkpoint weight loading",
+    "new real tensor capture/export",
+    "three-process dataset resume diagnostic",
+    "Quartus synthesis/place-route/STA/power",
+    "school SSH",
+    "board testing",
+    "new Alpha architecture"
+  ],
+  "archive": [
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\compile.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/compile.log",
+      "sha256": "6f40bf397a6cfd3c5c6acf0e1bda416ec5a478150d155757ad3efa2f2e05947f",
+      "bytes": 2798
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\elaborate.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/elaborate.log",
+      "sha256": "0a462d9f47ce0e1bddbd95a3784ec3437eb92ac084fe4f107315e6ab6690100f",
+      "bytes": 1497
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-optimized_candidate-extra.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-optimized_candidate-extra.console.log",
+      "sha256": "fd65e26f208cea85ca378563218db1039d0df2e48cab0396cd77555c3d12d8fa",
+      "bytes": 1399
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-optimized_candidate-golden.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-optimized_candidate-golden.console.log",
+      "sha256": "f9544c6850d39eba3eaa55a4ff860ba4f68227a6883a942a693c5f096ffb0d4c",
+      "bytes": 1566
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-optimized_candidate-golden.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-optimized_candidate-golden.trace.txt",
+      "sha256": "318d1aaf70d3e28b344a6154d0de48a2c34cb43ffe3dd96f5b7c1d13194b7b31",
+      "bytes": 14463
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-optimized_candidate-malformed.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-optimized_candidate-malformed.console.log",
+      "sha256": "ce8d62eaec116b1ba23b70157ca5fb28029b40a3eae94a3c2aa6d84862cac922",
+      "bytes": 1435
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-optimized_candidate-missing.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-optimized_candidate-missing.console.log",
+      "sha256": "5cba5232acebe05778b43d2e967bb9cf6b7ac015a72f479d53aac1c705ed6b7c",
+      "bytes": 1487
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-optimized_candidate-truncated.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-optimized_candidate-truncated.console.log",
+      "sha256": "16ba48ef602e8174a058b80c4379bd262d74f4780ea062295a609d6f48ff7d45",
+      "bytes": 1435
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-optimized_candidate-x.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-optimized_candidate-x.console.log",
+      "sha256": "e58469b3fc227d2d0ec13ab2887f700c98e18c9a850a582b80f8c1e2ad0ca4da",
+      "bytes": 1438
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-optimized_candidate-x.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-optimized_candidate-x.trace.txt",
+      "sha256": "318d1aaf70d3e28b344a6154d0de48a2c34cb43ffe3dd96f5b7c1d13194b7b31",
+      "bytes": 14463
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-optimized_candidate-z.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-optimized_candidate-z.console.log",
+      "sha256": "14a07990a1d580f1182b6e616d0363d06c8179a86d5243834d075408cf7a484d",
+      "bytes": 1438
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-optimized_candidate-z.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-optimized_candidate-z.trace.txt",
+      "sha256": "318d1aaf70d3e28b344a6154d0de48a2c34cb43ffe3dd96f5b7c1d13194b7b31",
+      "bytes": 14463
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-personal_reference-extra.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-personal_reference-extra.console.log",
+      "sha256": "681edcd7a18353b6b787c8d2c5e7ec6939dd092866d0a0f3d470f817cc48c585",
+      "bytes": 1330
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-personal_reference-golden.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-personal_reference-golden.console.log",
+      "sha256": "c33b91e69d4af9e9063561559adfa70b594df003f28398c3fc5fa8790880d4cf",
+      "bytes": 1497
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-personal_reference-golden.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-personal_reference-golden.trace.txt",
+      "sha256": "064555c9cfbb8f8fbd1bda5b23ee6898180b9a6f72489a1ed114e23fa4ce91ae",
+      "bytes": 18801
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-personal_reference-malformed.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-personal_reference-malformed.console.log",
+      "sha256": "5ef3a92614ca3b2690a1b14c1dbb539875981f0fdc7a85fa01841832363d1038",
+      "bytes": 1366
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-personal_reference-missing.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-personal_reference-missing.console.log",
+      "sha256": "abb38828c3bdba9526ecd0f8fc2dd5e3b8b3c2f4e0b29be6840780c6240f70d7",
+      "bytes": 1418
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-personal_reference-truncated.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-personal_reference-truncated.console.log",
+      "sha256": "964f2ef540564c2ab99b082e448e577d52ccc6104e125f4bdb75efd34ad22659",
+      "bytes": 1366
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-personal_reference-x.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-personal_reference-x.console.log",
+      "sha256": "5f7c6bcaef644cb7d56fd55a718113019db07046961ab7870e3c4a32c7c24353",
+      "bytes": 1369
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-personal_reference-x.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-personal_reference-x.trace.txt",
+      "sha256": "064555c9cfbb8f8fbd1bda5b23ee6898180b9a6f72489a1ed114e23fa4ce91ae",
+      "bytes": 18801
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-personal_reference-z.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-personal_reference-z.console.log",
+      "sha256": "3d197d9f264947bfdbd8a97d5356704cd584badf9b822cbaaf6d3642a94c5c6d",
+      "bytes": 1369
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\fault-personal_reference-z.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/fault-personal_reference-z.trace.txt",
+      "sha256": "064555c9cfbb8f8fbd1bda5b23ee6898180b9a6f72489a1ed114e23fa4ce91ae",
+      "bytes": 18801
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00000-optimized.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00000-optimized.console.log",
+      "sha256": "a76d17b59b36718bcec3fec025f15f814d8667d904d3ccf5056fb785c54ba774",
+      "bytes": 1707
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00000-optimized.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00000-optimized.events.csv",
+      "sha256": "be7b55325fe31b7c12d9e4079e0ba5e6ec4b70d9accd81509156ac8a75f46a6f",
+      "bytes": 219527
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00000-optimized.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00000-optimized.trace.txt",
+      "sha256": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+      "bytes": 14829
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00000.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00000.console.log",
+      "sha256": "69bd7472167a3bc12070d6608f3fb90daf3188798d4b2f06d6d4a628fe747aa2",
+      "bytes": 1585
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00000.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00000.events.csv",
+      "sha256": "fc170ab68f9b84913da054d45fc627f1bedf1749c1047d9367fa135a48dac25d",
+      "bytes": 294893
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00000.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00000.trace.txt",
+      "sha256": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+      "bytes": 19167
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00001-optimized.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00001-optimized.console.log",
+      "sha256": "919c2af03e3e800886fefb99adca840603835eaf70d0fd42500b6bc910ca6dbb",
+      "bytes": 1707
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00001-optimized.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00001-optimized.events.csv",
+      "sha256": "be7b55325fe31b7c12d9e4079e0ba5e6ec4b70d9accd81509156ac8a75f46a6f",
+      "bytes": 219527
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00001-optimized.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00001-optimized.trace.txt",
+      "sha256": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+      "bytes": 14829
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00001.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00001.console.log",
+      "sha256": "fab84e5dca2bdb6aa4d8c05d60bd7c6197f32115ff9d0b81ab040391fd3abb1a",
+      "bytes": 1585
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00001.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00001.events.csv",
+      "sha256": "fc170ab68f9b84913da054d45fc627f1bedf1749c1047d9367fa135a48dac25d",
+      "bytes": 294893
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00001.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00001.trace.txt",
+      "sha256": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+      "bytes": 19167
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00002-optimized.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00002-optimized.console.log",
+      "sha256": "9cd1a448bb2cbf2e9c7920c0587ab7f33efba4e0a55cf77d64e66b0d0f9ec4a3",
+      "bytes": 1707
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00002-optimized.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00002-optimized.events.csv",
+      "sha256": "be7b55325fe31b7c12d9e4079e0ba5e6ec4b70d9accd81509156ac8a75f46a6f",
+      "bytes": 219527
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00002-optimized.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00002-optimized.trace.txt",
+      "sha256": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+      "bytes": 14829
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00002.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00002.console.log",
+      "sha256": "ada683dec5886dbc8f50286905a2938d5b7eb6301fc4bde48ea3af5407c9b7b4",
+      "bytes": 1585
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00002.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00002.events.csv",
+      "sha256": "fc170ab68f9b84913da054d45fc627f1bedf1749c1047d9367fa135a48dac25d",
+      "bytes": 294893
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\sample-00002.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/sample-00002.trace.txt",
+      "sha256": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+      "bytes": 19167
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-1x1-optimized_candidate.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-1x1-optimized_candidate.console.log",
+      "sha256": "1d9939a739d9a0e29b23d8fd1785aa04d2f68436d869515d76a8b383536cc407",
+      "bytes": 1743
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-1x1-optimized_candidate.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-1x1-optimized_candidate.events.csv",
+      "sha256": "ca7eb1e6a78aee5f6c7326a7fdb2c4437e5b1d3bb38428c21f3978b7f4404576",
+      "bytes": 34891
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-1x1-optimized_candidate.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-1x1-optimized_candidate.trace.txt",
+      "sha256": "695cca2a9f10cc71bb8171a17135476440c809ca54f27461c0256ca0a818200a",
+      "bytes": 3401
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-1x1-personal_reference.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-1x1-personal_reference.console.log",
+      "sha256": "54be3cefd4981712d53d27cf72d0956ab8ee0feb0c6cd5244a2bfb13e58251cf",
+      "bytes": 1680
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-1x1-personal_reference.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-1x1-personal_reference.events.csv",
+      "sha256": "896ad791eb4b9a4cae3c5442ebe834ca94482d39f6b1055f42c4ca7c0039cfbb",
+      "bytes": 48609
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-1x1-personal_reference.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-1x1-personal_reference.trace.txt",
+      "sha256": "2dfa9e2acc0b1399dcb400cdbd08f05f2f2f8a2440f221cb5545897690b303b0",
+      "bytes": 4158
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-2x3-optimized_candidate.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-2x3-optimized_candidate.console.log",
+      "sha256": "7bec294f99d21d1cb85b42a09421de80c7c084e6e239b714eb5f956908c33ee6",
+      "bytes": 1762
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-2x3-optimized_candidate.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-2x3-optimized_candidate.events.csv",
+      "sha256": "dcc1b7db970730ad5dae24566c696e8bda66ce8f952d1ae2f695ce9dc2eed314",
+      "bytes": 86137
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-2x3-optimized_candidate.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-2x3-optimized_candidate.trace.txt",
+      "sha256": "60940ce323f0a85dfd7c4755772c6bab945fb3e17dfe5c757d78ab63746870a1",
+      "bytes": 6598
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-2x3-personal_reference.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-2x3-personal_reference.console.log",
+      "sha256": "8b0c7105b77b5b65bfb369de1536173a14c03f45f3222188d9e4d00bf887cbe8",
+      "bytes": 1695
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-2x3-personal_reference.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-2x3-personal_reference.events.csv",
+      "sha256": "7b7576281d69f9b9dfc05c7d6cef015563d4067e2ab9396ef274cf84c63bca69",
+      "bytes": 130649
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-2x3-personal_reference.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-2x3-personal_reference.trace.txt",
+      "sha256": "b2fac66047bec13a3ee8b495eccdf6894fcf24614974ef4fbf035c9c976485f2",
+      "bytes": 9158
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-3x2-optimized_candidate.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-3x2-optimized_candidate.console.log",
+      "sha256": "4cf70e785eec5afc82ad0850014339e9989d0a66c356ba709776f309e64f45f2",
+      "bytes": 1762
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-3x2-optimized_candidate.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-3x2-optimized_candidate.events.csv",
+      "sha256": "5e7c2449867fbb9a607a9f15eed3577db7dab0225493689f490e38585309a5ae",
+      "bytes": 86137
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-3x2-optimized_candidate.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-3x2-optimized_candidate.trace.txt",
+      "sha256": "8fa6e0baa461c695a7276e616d985b0404cc216a8b3798a7229d1592818f10f3",
+      "bytes": 6598
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-3x2-personal_reference.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-3x2-personal_reference.console.log",
+      "sha256": "8a17a1b69d7a6a981d841355c6fbd72b8f7210ffa3c623de9ef2c39c1f57ed8b",
+      "bytes": 1695
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-3x2-personal_reference.events.csv",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-3x2-personal_reference.events.csv",
+      "sha256": "ad32ce0a0b68ae0318452997461261e8df09368f99519eb9cd7b9bb585958166",
+      "bytes": 130649
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\synthetic-3x2-personal_reference.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/synthetic-3x2-personal_reference.trace.txt",
+      "sha256": "ddb75f0f041d0b0b5446f1e9d7f05d9387dde6d274349a2922fdfc5b17439904",
+      "bytes": 9158
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\version.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg/version.log",
+      "sha256": "91944ea7b419d91377445b8c4de3fd09ec3156377720e0c7e4d0cbeec1c469ec",
+      "bytes": 94
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000543Z-c3ec65\\summary.json",
+      "archive": "Part4_Verification/evidence/migration-20261014/team-vgg-summary.json",
+      "sha256": "f748611382f9a81a98e4dd43b7fb130e379c527a8c1dc5d56d09ab0684bd70b8",
+      "bytes": 127542
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\compile.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/compile.log",
+      "sha256": "378a0ec035b620f4191a6877471ae516cd9b8c3fc6dde2e65e511a17d8fc789d",
+      "bytes": 2810
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\core.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/core.trace.txt",
+      "sha256": "8569f529b58ae1256ca6fc2b0835dc9737d9bcd797d744c20dd751abc8116da0",
+      "bytes": 6498
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\elaborate.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/elaborate.log",
+      "sha256": "30041bce4c5603d7db5c9630c0adf259878cd014a3d92b9b0defc674996c7aef",
+      "bytes": 1740
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\fault-core.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/fault-core.trace.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\fault-pe.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/fault-pe.trace.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\fault-sfu.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/fault-sfu.trace.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\injected.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/injected.console.log",
+      "sha256": "8f2b498e746e338e13609de4851c08e8a396fd980449806b9f3c96afea01ea9f",
+      "bytes": 1200
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\numeric.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/numeric.console.log",
+      "sha256": "65076a1dba97d807d01e5e7a7365200789abb299a4d5b0424eb933692a6789bf",
+      "bytes": 863
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\pe.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/pe.trace.txt",
+      "sha256": "3e5d9a9a1491413e18fd6f03e3960edd66c1f2adb3809afee6de2a8a01a7993a",
+      "bytes": 56128
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\sfu.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/sfu.trace.txt",
+      "sha256": "14577e5163da2e72880f006c3282ce33e9825a1f113abacc599dc9137b9b5c3c",
+      "bytes": 336
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\truncated.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/truncated.trace.txt",
+      "sha256": "89241bb6b5689c80a639a036c2213cfc8c4efe1641104d6735d1ed8c6cacc8e9",
+      "bytes": 56091
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\unknown_x.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/unknown_x.trace.txt",
+      "sha256": "1efadfb89508b05b82925785f14f2ea50c7fa5af85964233dc28b5073a790c1d",
+      "bytes": 56128
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\unknown_z.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/unknown_z.trace.txt",
+      "sha256": "fdf00b7feaa68945a167c975a95af39f7275924b2e93f5256a57a2ea3861f8e5",
+      "bytes": 56128
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\version.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric/version.log",
+      "sha256": "91944ea7b419d91377445b8c4de3fd09ec3156377720e0c7e4d0cbeec1c469ec",
+      "bytes": 94
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\numeric\\run-20261015T000841Z-3e6f5c\\summary.json",
+      "archive": "Part4_Verification/evidence/migration-20261014/numeric-summary.json",
+      "sha256": "a9d7538c4526064717eab404e694830ad7dbf4198630314e738896e38846fd93",
+      "bytes": 9883
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\compile.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/compile.log",
+      "sha256": "00e35a38a46a080d27e7dd80ffe2416f2e7cae8d2ccfe83f1399dfac66d4a767",
+      "bytes": 3167
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\elaborate.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/elaborate.log",
+      "sha256": "bb1ffed2662c8d8f9c5121451f1b5409072c808b2560ff4d8130aaa7d12b7a2f",
+      "bytes": 1497
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00000-optimized.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00000-optimized.console.log",
+      "sha256": "8d6f189479474f616adf0c178f9b74426e98e12d49dc7bed5eb1197a9112ec0b",
+      "bytes": 1727
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00000-optimized.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00000-optimized.trace.txt",
+      "sha256": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+      "bytes": 14829
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00000.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00000.console.log",
+      "sha256": "3f16ea1b6edf9c6a9ebb16fe708ab5a80304c157892f2eaa1d3bcb1de1ea9778",
+      "bytes": 1605
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00000.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00000.trace.txt",
+      "sha256": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+      "bytes": 19167
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00001-optimized.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00001-optimized.console.log",
+      "sha256": "9831dd85fe879eecedc5347d6891253c20c8f32a49803fb7c453e9ba2a311497",
+      "bytes": 1727
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00001-optimized.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00001-optimized.trace.txt",
+      "sha256": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+      "bytes": 14829
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00001.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00001.console.log",
+      "sha256": "1296ad60e14319cec779a3e16bf7c510339c46b27e2bbdb1da6ed7b9de2d3bc6",
+      "bytes": 1605
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00001.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00001.trace.txt",
+      "sha256": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+      "bytes": 19167
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00002-optimized.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00002-optimized.console.log",
+      "sha256": "8989df2a2a33638e5b41bad43869188a58b09e3c465a69255dc2fb30437cf5d0",
+      "bytes": 1727
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00002-optimized.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00002-optimized.trace.txt",
+      "sha256": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+      "bytes": 14829
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00002.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00002.console.log",
+      "sha256": "ee074370fc38b0aa99d614a47331c6c9a9c52ce8d32e45610bdbfe977f9b0324",
+      "bytes": 1605
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\sample-00002.trace.txt",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/sample-00002.trace.txt",
+      "sha256": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+      "bytes": 19167
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\version.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg/version.log",
+      "sha256": "91944ea7b419d91377445b8c4de3fd09ec3156377720e0c7e4d0cbeec1c469ec",
+      "bytes": 94
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000604Z-9d445b\\summary.json",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-vgg-summary.json",
+      "sha256": "71edca049de59ce1ffb5d3f47bfdaf06d7922c1aa2048d2bbef76c4739077d06",
+      "bytes": 57003
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f\\compile.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-space-failure/compile.log",
+      "sha256": "00e35a38a46a080d27e7dd80ffe2416f2e7cae8d2ccfe83f1399dfac66d4a767",
+      "bytes": 3167
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f\\elaborate.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-space-failure/elaborate.log",
+      "sha256": "30e00cc808200ddb24bbb6cc41f71bdbffc29d4a2c530e83668198fd2fe12b69",
+      "bytes": 1497
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f\\sample-00000.console.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-space-failure/sample-00000.console.log",
+      "sha256": "c7d9cfc59a8c638cfa3c992e33e37f11c0feca90ee3b543b2afc417377e8db31",
+      "bytes": 1150
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f\\version.log",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-space-failure/version.log",
+      "sha256": "91944ea7b419d91377445b8c4de3fd09ec3156377720e0c7e4d0cbeec1c469ec",
+      "bytes": 94
+    },
+    {
+      "source": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f\\summary.json",
+      "archive": "Part4_Verification/evidence/migration-20261014/portable-space-failure-summary.json",
+      "sha256": "fcc0d2c3d6950eb4910f22a521d22173a16affe2a403700005bd46ed72fdd4e3",
+      "bytes": 9407
+    }
+  ],
+  "archive_bytes": 2910199
+}

@@ -1,0 +1,18 @@
+COMMAND ["F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat", "course_vgg_sim", "--tclbatch", "fault-personal_reference-extra.tcl", "--log", "fault-personal_reference-extra.xsim.log", "--testplusarg", "DATA=stimuli/a464e14d41ca3c2f", "--testplusarg", "PREFIX=fault-personal_reference-extra", "--testplusarg", "HEIGHT=4", "--testplusarg", "WIDTH=4"]
+
+****** xsim v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/course_vgg_sim/xsim_script.tcl
+# xsim {course_vgg_sim} -testplusarg DATA=stimuli/a464e14d41ca3c2f -testplusarg PREFIX=fault-personal_reference-extra -testplusarg HEIGHT=4 -testplusarg WIDTH=4 -autoloadwcfg -tclbatch {fault-personal_reference-extra.tcl}
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+source fault-personal_reference-extra.tcl
+## run all
+Fatal: VGG_FILE_LONG psum.txt
+Time: 0 ps  Iteration: 0  Process: /tb_course_vgg/read_words  File: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_vgg.sv
+$finish called at time : 0 fs : File "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_vgg.sv" Line 99
+## quit
+INFO: [Common 17-206] Exiting xsim at Wed Oct 14 17:07:07 2026...

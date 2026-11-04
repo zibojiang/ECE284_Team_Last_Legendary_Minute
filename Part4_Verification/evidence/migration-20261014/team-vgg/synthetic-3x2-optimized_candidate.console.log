@@ -1,0 +1,27 @@
+COMMAND ["F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat", "course_vgg_sim", "--tclbatch", "synthetic-3x2-optimized_candidate.tcl", "--log", "synthetic-3x2-optimized_candidate.xsim.log", "--testplusarg", "DATA=stimuli/caeeb0512a4c7550", "--testplusarg", "PREFIX=synthetic-3x2-optimized_candidate", "--testplusarg", "HEIGHT=3", "--testplusarg", "WIDTH=2", "--testplusarg", "SKIP_PADDING=1"]
+
+****** xsim v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/course_vgg_sim/xsim_script.tcl
+# xsim {course_vgg_sim} -testplusarg DATA=stimuli/caeeb0512a4c7550 -testplusarg PREFIX=synthetic-3x2-optimized_candidate -testplusarg HEIGHT=3 -testplusarg WIDTH=2 -testplusarg SKIP_PADDING=1 -autoloadwcfg -tclbatch {synthetic-3x2-optimized_candidate.tcl}
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+source synthetic-3x2-optimized_candidate.tcl
+## run all
+VGG_STAGE id=0 commands=6 command_cycles=18
+VGG_STAGE id=1 commands=79 command_cycles=237
+VGG_STAGE id=2 commands=72 command_cycles=288
+VGG_STAGE id=3 commands=9 command_cycles=90
+VGG_STAGE id=4 commands=28 command_cycles=112
+VGG_STAGE id=5 commands=28 command_cycles=560
+VGG_STAGE id=6 commands=28 command_cycles=84
+VGG_STAGE id=7 commands=28 command_cycles=196
+VGG_STAGE id=8 commands=6 command_cycles=30
+VGG_STAGE id=9 commands=12 command_cycles=48
+VGG_TB_PASS raw=48 relu=48 commands=296 cycles=1963 compute_window=1613
+$finish called at time : 19630 ns : File "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_vgg.sv" Line 210
+## quit
+INFO: [Common 17-206] Exiting xsim at Wed Oct 14 17:06:48 2026...
