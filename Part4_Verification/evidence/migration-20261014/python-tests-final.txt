@@ -1,0 +1,34 @@
+test_dilation_and_negative_relu (test_course_integer.CourseIntegerTests.test_dilation_and_negative_relu) ... ok
+test_packing_signed_and_unsigned_interpretation (test_course_integer.CourseIntegerTests.test_packing_signed_and_unsigned_interpretation) ... ok
+test_padding_edges (test_course_integer.CourseIntegerTests.test_padding_edges) ... ok
+test_strict_files (test_course_integer.CourseIntegerTests.test_strict_files) ... ok
+test_wide_integer_accumulation (test_course_integer.CourseIntegerTests.test_wide_integer_accumulation) ... ok
+test_zero_points_use_real_zero_padding (test_course_integer.CourseIntegerTests.test_zero_points_use_real_zero_padding) ... ok
+test_accumulator_address_must_match_command (test_course_performance.CoursePerformanceTests.test_accumulator_address_must_match_command) ... ok
+test_bus_event_cannot_use_wrong_command_operation (test_course_performance.CoursePerformanceTests.test_bus_event_cannot_use_wrong_command_operation) ... ok
+test_fifo_occupancy_corruption_rejected (test_course_performance.CoursePerformanceTests.test_fifo_occupancy_corruption_rejected) ... ok
+test_mac_counter_corruption_rejected (test_course_performance.CoursePerformanceTests.test_mac_counter_corruption_rejected) ... ok
+test_missing_and_duplicated_event_rejected (test_course_performance.CoursePerformanceTests.test_missing_and_duplicated_event_rejected) ... ok
+test_nonbinary_control_and_unknown_mac_rejected (test_course_performance.CoursePerformanceTests.test_nonbinary_control_and_unknown_mac_rejected) ... ok
+test_one_pixel_baseline_hand_calculation (test_course_performance.CoursePerformanceTests.test_one_pixel_baseline_hand_calculation) ... ok
+test_one_pixel_padding_skip_same_dense_work_different_execution (test_course_performance.CoursePerformanceTests.test_one_pixel_padding_skip_same_dense_work_different_execution) ... ok
+test_overlapping_command_trace_rejected (test_course_performance.CoursePerformanceTests.test_overlapping_command_trace_rejected) ... ok
+test_reserved_l1_address_cannot_masquerade_as_activation (test_course_performance.CoursePerformanceTests.test_reserved_l1_address_cannot_masquerade_as_activation) ... ok
+test_sram_read_must_belong_to_correct_state (test_course_performance.CoursePerformanceTests.test_sram_read_must_belong_to_correct_state) ... ok
+test_tiny_vectors_have_manual_numeric_answer (test_course_performance.CoursePerformanceTests.test_tiny_vectors_have_manual_numeric_answer) ... ok
+test_truncated_window_rejected (test_course_performance.CoursePerformanceTests.test_truncated_window_rejected) ... ok
+test_added_sram_rejected (test_course_quartus_inputs.CourseQuartusInputTests.test_added_sram_rejected) ... ok
+test_missing_min_delay_rejected (test_course_quartus_inputs.CourseQuartusInputTests.test_missing_min_delay_rejected) ... ok
+test_part_suffix_substitution_rejected (test_course_quartus_inputs.CourseQuartusInputTests.test_part_suffix_substitution_rejected) ... ok
+test_real_local_contract (test_course_quartus_inputs.CourseQuartusInputTests.test_real_local_contract) ... ok
+test_complete_numeric_success (test_course_vgg_gate.CourseVGGGateTests.test_complete_numeric_success) ... ok
+test_forged_top_level_pass_rejected (test_course_vgg_gate.CourseVGGGateTests.test_forged_top_level_pass_rejected) ... ok
+test_manifest_total_must_equal_all_samples (test_course_vgg_gate.CourseVGGGateTests.test_manifest_total_must_equal_all_samples) ... ok
+test_per_sample_claims_cannot_override_maximum (test_course_vgg_gate.CourseVGGGateTests.test_per_sample_claims_cannot_override_maximum) ... ok
+test_selection_change_or_duplicate_rejected (test_course_vgg_gate.CourseVGGGateTests.test_selection_change_or_duplicate_rejected) ... ok
+test_software_failure_preserves_rtl_diagnosis_but_fails_overall (test_course_vgg_gate.CourseVGGGateTests.test_software_failure_preserves_rtl_diagnosis_but_fails_overall) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.015s
+
+OK

@@ -1,0 +1,4 @@
+Exported features.27 to F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part1_VGGnet\artifacts\notebook_runs\20261031T181043Z_a20b237b\sample_00000
+CPU float32 recovery maximum absolute error: 3.14857232e-07 < 1e-05
+CPU float32 hook comparison: PASS, maximum absolute error 3.14857232e-07
+PASS: CPU float32 numerical gate. Classification accuracy has not been assessed by this export.

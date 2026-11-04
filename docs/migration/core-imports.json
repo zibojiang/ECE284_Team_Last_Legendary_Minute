@@ -1,0 +1,343 @@
+{
+  "source_root": "F:\\projects\\zynq_research\\2D_Systolic_Array",
+  "source_head": "4c452d3454818e36991e5596e9eed75ca172eddf",
+  "state": "imported",
+  "files": [
+    {
+      "source_relative": "rtl/course/core.v",
+      "target_relative": "Part2_RTL/rtl/core.v",
+      "source_sha256": "e01aa7c65143607bfc3aa261e604e07ae388cfcaf65d6698199c36846423f2ab",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "e01aa7c65143607bfc3aa261e604e07ae388cfcaf65d6698199c36846423f2ab",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "rtl/course/corelet.v",
+      "target_relative": "Part2_RTL/rtl/corelet.v",
+      "source_sha256": "82d72b8504c52129268ae1896a09e2f187ecd970b03424de004e7b7858f62817",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "82d72b8504c52129268ae1896a09e2f187ecd970b03424de004e7b7858f62817",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "rtl/course/course_l0.v",
+      "target_relative": "Part2_RTL/rtl/course_l0.v",
+      "source_sha256": "e270c2009e1586f6f18b1647c07b776bba344c3606fdc12a39ca615e88db98cd",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "e270c2009e1586f6f18b1647c07b776bba344c3606fdc12a39ca615e88db98cd",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "rtl/course/course_ofifo.v",
+      "target_relative": "Part2_RTL/rtl/course_ofifo.v",
+      "source_sha256": "ba0478d25b24da1faa0831dcc37d27d5567fe857b38cd18597ceb9dc2d5e0d9c",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "ba0478d25b24da1faa0831dcc37d27d5567fe857b38cd18597ceb9dc2d5e0d9c",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "rtl/course/course_sfu.v",
+      "target_relative": "Part2_RTL/rtl/course_sfu.v",
+      "source_sha256": "b37bf5f8f5924ea771ca7d80257ba1c65ccc065bb687c9bcf74a3391de69fe3d",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "b37bf5f8f5924ea771ca7d80257ba1c65ccc065bb687c9bcf74a3391de69fe3d",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "rtl/course/course_sram.v",
+      "target_relative": "Part2_RTL/rtl/course_sram.v",
+      "source_sha256": "2f84a0f073f3362c7e7b1fcfee2c1b4462f948f8fe9aa034f744cc289cb47c5f",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "2f84a0f073f3362c7e7b1fcfee2c1b4462f948f8fe9aa034f744cc289cb47c5f",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "rtl/course/course_ws_array.v",
+      "target_relative": "Part2_RTL/rtl/course_ws_array.v",
+      "source_sha256": "6417f67513bb81ca95b1cb10b61f25ab030aba0c23defe18fcdd3959a9368f94",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "6417f67513bb81ca95b1cb10b61f25ab030aba0c23defe18fcdd3959a9368f94",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "rtl/course/course_ws_pe.v",
+      "target_relative": "Part2_RTL/rtl/course_ws_pe.v",
+      "source_sha256": "364cf9c848ef94599cdb0da6c65f00289438f2c15026f68490fef5647c56372a",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "364cf9c848ef94599cdb0da6c65f00289438f2c15026f68490fef5647c56372a",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "tb/tb_course_vgg.sv",
+      "target_relative": "Part3_TB/tb/tb_course_vgg.sv",
+      "source_sha256": "16958ec7ab8a6e2deaf182f7febfec5e1ab5d9a9eda38d82810c9aec9eefcfa1",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "16958ec7ab8a6e2deaf182f7febfec5e1ab5d9a9eda38d82810c9aec9eefcfa1",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "tb/tb_course_numeric.sv",
+      "target_relative": "Part3_TB/tb/tb_course_numeric.sv",
+      "source_sha256": "f8a752976be4ec27cdb867d6ff362838fef3f001cf4bae484b559e1308b9e31c",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "f8a752976be4ec27cdb867d6ff362838fef3f001cf4bae484b559e1308b9e31c",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "model/course_integer.py",
+      "target_relative": "Part4_Verification/model/course_integer.py",
+      "source_sha256": "2384a3fa21879320e65f0aff7301be4a6ed350f21f352945652d6cd950236c6d",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "2384a3fa21879320e65f0aff7301be4a6ed350f21f352945652d6cd950236c6d",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "model/course_performance.py",
+      "target_relative": "Part4_Verification/model/course_performance.py",
+      "source_sha256": "d38f1291754be7ad62fb964bfcd289be8d55102d7aa7ba8e24ece60475e02f1d",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "9d6dcde44ff7dd5c6b2dbfa075f6248eede2c0d55d015f0e939122d859b80026",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "scripts/verify_course_vgg.py",
+      "target_relative": "Part4_Verification/scripts/verify_course_vgg.py",
+      "source_sha256": "bb926812c55f713e64c36036c16a5665ab13c9cfa7f8f1ba4b4fe1e59f11ea66",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "db319d71984e7eb380d3bc12429d6ab7a95fa9b5b3342b90267a9e005d4feb08",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency. Detached whitespace-path failure fixed by copying four stimuli to a run-local whitespace-free relative directory with SHA256 equality checks; arithmetic, golden and schedule unchanged. Git-less package metadata supported.",
+      "target_sha256_before_final_adaptation": "b191b5230afdc43adb4bf8215faa070ca20cd6d4bbc570c59e30e7439a67c877"
+    },
+    {
+      "source_relative": "scripts/verify_course_numeric.py",
+      "target_relative": "Part4_Verification/scripts/verify_course_numeric.py",
+      "source_sha256": "c3d401c7958c1832c14bf85ec09d652c7c683423630662100c85a81688eb1455",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "e426016892438215201f932d3bed1c06ce19541404ca82f0cbe320c8bab84cc3",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "scripts/export_course_vgg.py",
+      "target_relative": "Part4_Verification/scripts/export_course_vgg.py",
+      "source_sha256": "05aca85edf7ce1f1fa37815167bb7575dc042c6bf36d481620962984f789cf48",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "3b23b280028e1de6258ef4c3174a4c3c86d22db6f11ad59e287d73f7394c3cef",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "tests/test_course_integer.py",
+      "target_relative": "Part4_Verification/tests/test_course_integer.py",
+      "source_sha256": "67b1af476f6d2254b418529c00ddd9a5557301458e6a253232adba50d5bdea06",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "aa2f6a636fd5c455851e79eb52d6d00df79d69d5b54db4193c546912778ac0ff",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "tests/test_course_performance.py",
+      "target_relative": "Part4_Verification/tests/test_course_performance.py",
+      "source_sha256": "2ae8b2de90348c6cab4e91828b0e387e5a5e853d4f850a33c88464c739f40812",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "d00639cf1beb8ef9d463cf6fe397a7710b59e0dc072c25f673510b01388c23a6",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "tests/test_course_vgg_gate.py",
+      "target_relative": "Part4_Verification/tests/test_course_vgg_gate.py",
+      "source_sha256": "2046b2c6cd8c4d5e6f4a614c9e01c8782102d5b78e5711f7f3ca988ec6ea50e7",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "575fa3276c5fd650e76eed566847b8116efd07675aa76756153b2da71d81ec44",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/manifest.json",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/manifest.json",
+      "source_sha256": "ecf61137437e3f2a60705ae2d7160375be6139d0702a4a2f3f45880db7a130e0",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "ecf61137437e3f2a60705ae2d7160375be6139d0702a4a2f3f45880db7a130e0",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00000/input.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00000/input.txt",
+      "source_sha256": "5efd8050f6b45da0181f59b3e48cde307fe2dfaef67a7fcc2357121984309df8",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "5efd8050f6b45da0181f59b3e48cde307fe2dfaef67a7fcc2357121984309df8",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00000/oracle.json",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00000/oracle.json",
+      "source_sha256": "18df27504dd411582c460c61af6401a763adde179fd35b9703a739318b1b4128",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "18df27504dd411582c460c61af6401a763adde179fd35b9703a739318b1b4128",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00000/psum.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00000/psum.txt",
+      "source_sha256": "3fc60a925ecc3ba86e0ebe62b559c42832124ce206dbbe387706ef268fe462b7",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "3fc60a925ecc3ba86e0ebe62b559c42832124ce206dbbe387706ef268fe462b7",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00000/raw_psum.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00000/raw_psum.txt",
+      "source_sha256": "df249e0bd3ecd36c948b30bc1cdef060908bb4cc2f8110445530495c5108eb96",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "df249e0bd3ecd36c948b30bc1cdef060908bb4cc2f8110445530495c5108eb96",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00000/weight.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00000/weight.txt",
+      "source_sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00001/input.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00001/input.txt",
+      "source_sha256": "256fc1dfd70db26807c4d3930ae0b5a0576cc36ab2e277165ab67da0cbf54641",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "256fc1dfd70db26807c4d3930ae0b5a0576cc36ab2e277165ab67da0cbf54641",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00001/oracle.json",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00001/oracle.json",
+      "source_sha256": "1798e46b723dba806f9d4db96b92c50de4561a348f6fbe1f46ca602b7653fd84",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "1798e46b723dba806f9d4db96b92c50de4561a348f6fbe1f46ca602b7653fd84",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00001/psum.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00001/psum.txt",
+      "source_sha256": "c0985d1d8b739d0f60ed5a041f1d6098cf3d2b15c396b0bba61dacf0c83a1178",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "c0985d1d8b739d0f60ed5a041f1d6098cf3d2b15c396b0bba61dacf0c83a1178",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00001/raw_psum.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00001/raw_psum.txt",
+      "source_sha256": "048b79643215061134dfee10503a103f84af0e9f13b6cd0ea9b99f27b4b09b68",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "048b79643215061134dfee10503a103f84af0e9f13b6cd0ea9b99f27b4b09b68",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00001/weight.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00001/weight.txt",
+      "source_sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00002/input.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00002/input.txt",
+      "source_sha256": "b4d4becd3d4ea85ddeccf1b085f318da142da78a4353184bddf2d65e73a36d8c",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "b4d4becd3d4ea85ddeccf1b085f318da142da78a4353184bddf2d65e73a36d8c",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00002/oracle.json",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00002/oracle.json",
+      "source_sha256": "28e0b6bb9bbae32c5234beb2ee36eac5eba1de3c3b76fbbc6a25b1ad575df8e2",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "28e0b6bb9bbae32c5234beb2ee36eac5eba1de3c3b76fbbc6a25b1ad575df8e2",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00002/psum.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00002/psum.txt",
+      "source_sha256": "d5fa2df15414d718abaef71be616dad733000946e396a4e3674703afa2d489f6",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "d5fa2df15414d718abaef71be616dad733000946e396a4e3674703afa2d489f6",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00002/raw_psum.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00002/raw_psum.txt",
+      "source_sha256": "fc6d49fa86f3f1b982d3a416c0fb5f799d96058d4f3d317d5e09539e2504eb92",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "fc6d49fa86f3f1b982d3a416c0fb5f799d96058d4f3d317d5e09539e2504eb92",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "build/course_vgg_vectors/full-epoch-20261014-a/sample-00002/weight.txt",
+      "target_relative": "Part4_Verification/vectors/vgg-one-epoch/sample-00002/weight.txt",
+      "source_sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "docs/evidence/course-perf-20261014/one-epoch-model/rtl-summary.json",
+      "target_relative": "docs/history/personal/one-epoch-rtl-summary.json",
+      "source_sha256": "e5080379ef1ee615fbc9cafbaed8072c02f11ea8d1a0c99a3a008c52c10fd6cf",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "e5080379ef1ee615fbc9cafbaed8072c02f11ea8d1a0c99a3a008c52c10fd6cf",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "docs/logs/2026-10-14-002-performance-resume-and-padding-alpha.md",
+      "target_relative": "docs/history/personal/RL-20261014-002.md",
+      "source_sha256": "c2a691b209c940e5ea0341c29b67d507d2441e8a0e210962d7650a305649fd35",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "c2a691b209c940e5ea0341c29b67d507d2441e8a0e210962d7650a305649fd35",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency."
+    },
+    {
+      "source_relative": "scripts/verify_rtl.py",
+      "target_relative": "Part3_TB/sim_tools.py",
+      "source_sha256": "3a4860a805e4c3c7cc69fd0c9257d7f4de06768830accdb77951a40e74027dd0",
+      "purpose": "selective course pipeline import",
+      "dependencies": "repository-local Part1/Part2/Part3/Part4 packages; declared external tools only",
+      "target_sha256": "d4b9cdccf1c56f7c12d560127eeb4e44e3c3ea0fce08d48414c914140926f8ea",
+      "adaptation": "Package/ROOT/output/filelist adaptation only for Python; RTL/TB/vectors and historical evidence copied verbatim. Shared simulator helpers extracted without legacy ISA dependency. Final helper extraction/import and tool-location adaptation; no personal repository/tool fallback.",
+      "target_sha256_before_final_adaptation": "f3035bcf06f77cf1a3cacd175b477c1159eed0209a040d2389fe09a4d6627379"
+    }
+  ],
+  "migration_event": "Initial importer stopped safely on spaced numeric source-list expression before writing that target; resumed without overwriting created files."
+}

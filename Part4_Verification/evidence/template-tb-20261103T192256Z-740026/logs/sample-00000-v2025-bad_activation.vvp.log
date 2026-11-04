@@ -1,0 +1,35 @@
+F:\iverilog\bin\vvp.EXE core_tb.vvp
+CORE_TB_INFO files: activation=activation_tile0.txt weight=weight_itile0_otile0_kij*.txt expected=out.txt data_dir=../datafiles/ check_intermediate=0
+CORE_TB_INFO expected_final=relu
+############ Verification Start during accumulation #############
+ 1-th output featuremap Data ERROR!!
+sfpout: 00000000000000000000000000110100000000000000000000000000000000000000000000000000000000000011111000000000000110010000000000000000
+answer: 00000000000000000000000001001100000000000000000000000000000000000000000000001000000000000101111000000000000010010000000000000000
+ 2-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 3-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 4-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 5-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 6-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 7-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 8-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+ 9-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+10-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+11-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+12-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+13-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+14-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+15-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+16-th output featuremap Data matched! :D (stage 6 accumulation; ReLU applied by the TB for this comparison, hardware ReLU checked in stage 7)
+############ Stage 7: ReLU in SFU and store back #############
+MISMATCH relu index=0
+sfpout: 00000000000000000000000000110100000000000000000000000000000000000000000000000000000000000011111000000000000110010000000000000000
+answer: 00000000000000000000000001001100000000000000000000000000000000000000000000001000000000000101111000000000000010010000000000000000
+############ Read-back of stored accumulation and ReLU outputs #############
+MISMATCH stored_accumulated index=0
+sfpout: 00000000000000000000000000110100000000000000000000000000000000000000000000000000000000000011111000000000000110010000000000000000
+answer: 00000000000000000000000001001100000000000000000000000000000000000000000000001000000000000101111000000000000010010000000000000000
+MISMATCH stored_relu index=0
+sfpout: 00000000000000000000000000110100000000000000000000000000000000000000000000000000000000000011111000000000000110010000000000000000
+answer: 00000000000000000000000001001100000000000000000000000000000000000000000000001000000000000101111000000000000010010000000000000000
+CORE_TB_CYCLES total=8385 stages1to5=7951 raw_check=0 stage6=225 stage7=80 readback=129
+CORE_TB_FAIL errors=4 checks=64

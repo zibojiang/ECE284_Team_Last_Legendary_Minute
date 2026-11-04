@@ -1,0 +1,12 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_ws_pe.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ws_pe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_ws_array.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ws_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_l0.v" into library work
+INFO: [VRFC 10-311] analyzing module course_l0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_ofifo.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ofifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_sfu.v" into library work
+INFO: [VRFC 10-311] analyzing module course_sfu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/corelet.v" into library work
+INFO: [VRFC 10-311] analyzing module corelet

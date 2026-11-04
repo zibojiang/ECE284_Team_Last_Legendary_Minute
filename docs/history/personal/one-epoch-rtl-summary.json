@@ -1,0 +1,2218 @@
+{
+  "status": "PASS",
+  "rtl_status": "PASS",
+  "directory": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+  "commands": [
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "--version"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\version.log",
+      "timeout_seconds": 30,
+      "pid": 19640,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.219
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "--sv",
+        "F:\\projects\\zynq_research\\2D_Systolic_Array\\rtl\\course\\core.v",
+        "F:\\projects\\zynq_research\\2D_Systolic_Array\\rtl\\course\\corelet.v",
+        "F:\\projects\\zynq_research\\2D_Systolic_Array\\rtl\\course\\course_l0.v",
+        "F:\\projects\\zynq_research\\2D_Systolic_Array\\rtl\\course\\course_ofifo.v",
+        "F:\\projects\\zynq_research\\2D_Systolic_Array\\rtl\\course\\course_sfu.v",
+        "F:\\projects\\zynq_research\\2D_Systolic_Array\\rtl\\course\\course_sram.v",
+        "F:\\projects\\zynq_research\\2D_Systolic_Array\\rtl\\course\\course_ws_array.v",
+        "F:\\projects\\zynq_research\\2D_Systolic_Array\\rtl\\course\\course_ws_pe.v",
+        "F:\\projects\\zynq_research\\2D_Systolic_Array\\tb\\tb_course_vgg.sv"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\compile.log",
+      "timeout_seconds": 90,
+      "pid": 32808,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.438
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.tb_course_vgg",
+        "-s",
+        "course_vgg_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\elaborate.log",
+      "timeout_seconds": 180,
+      "pid": 44880,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 22,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 5.344
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample-00000.tcl",
+        "--log",
+        "sample-00000.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_vectors/full-epoch-20261014-a/sample-00000",
+        "--testplusarg",
+        "PREFIX=sample-00000",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\sample-00000.console.log",
+      "timeout_seconds": 120,
+      "pid": 5336,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 16,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 6.39
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample-00000-optimized.tcl",
+        "--log",
+        "sample-00000-optimized.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_vectors/full-epoch-20261014-a/sample-00000",
+        "--testplusarg",
+        "PREFIX=sample-00000-optimized",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\sample-00000-optimized.console.log",
+      "timeout_seconds": 120,
+      "pid": 42712,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.781
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample-00001.tcl",
+        "--log",
+        "sample-00001.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_vectors/full-epoch-20261014-a/sample-00001",
+        "--testplusarg",
+        "PREFIX=sample-00001",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\sample-00001.console.log",
+      "timeout_seconds": 120,
+      "pid": 37408,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.875
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample-00001-optimized.tcl",
+        "--log",
+        "sample-00001-optimized.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_vectors/full-epoch-20261014-a/sample-00001",
+        "--testplusarg",
+        "PREFIX=sample-00001-optimized",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\sample-00001-optimized.console.log",
+      "timeout_seconds": 120,
+      "pid": 38940,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.765
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample-00002.tcl",
+        "--log",
+        "sample-00002.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_vectors/full-epoch-20261014-a/sample-00002",
+        "--testplusarg",
+        "PREFIX=sample-00002",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\sample-00002.console.log",
+      "timeout_seconds": 120,
+      "pid": 44792,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.828
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample-00002-optimized.tcl",
+        "--log",
+        "sample-00002-optimized.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_vectors/full-epoch-20261014-a/sample-00002",
+        "--testplusarg",
+        "PREFIX=sample-00002-optimized",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\sample-00002-optimized.console.log",
+      "timeout_seconds": 120,
+      "pid": 30144,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.813
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-personal_reference-golden.tcl",
+        "--log",
+        "fault-personal_reference-golden.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/personal_reference/golden",
+        "--testplusarg",
+        "PREFIX=fault-personal_reference-golden",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-personal_reference-golden.console.log",
+      "timeout_seconds": 120,
+      "pid": 44516,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.828
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-personal_reference-truncated.tcl",
+        "--log",
+        "fault-personal_reference-truncated.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/personal_reference/truncated",
+        "--testplusarg",
+        "PREFIX=fault-personal_reference-truncated",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-personal_reference-truncated.console.log",
+      "timeout_seconds": 120,
+      "pid": 15916,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.641
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-personal_reference-missing.tcl",
+        "--log",
+        "fault-personal_reference-missing.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/personal_reference/missing",
+        "--testplusarg",
+        "PREFIX=fault-personal_reference-missing",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-personal_reference-missing.console.log",
+      "timeout_seconds": 120,
+      "pid": 45064,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.594
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-personal_reference-malformed.tcl",
+        "--log",
+        "fault-personal_reference-malformed.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/personal_reference/malformed",
+        "--testplusarg",
+        "PREFIX=fault-personal_reference-malformed",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-personal_reference-malformed.console.log",
+      "timeout_seconds": 120,
+      "pid": 26212,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.578
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-personal_reference-extra.tcl",
+        "--log",
+        "fault-personal_reference-extra.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/personal_reference/extra",
+        "--testplusarg",
+        "PREFIX=fault-personal_reference-extra",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-personal_reference-extra.console.log",
+      "timeout_seconds": 120,
+      "pid": 28240,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.64
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-personal_reference-x.tcl",
+        "--log",
+        "fault-personal_reference-x.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/personal_reference/x",
+        "--testplusarg",
+        "PREFIX=fault-personal_reference-x",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "INJECT_X=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-personal_reference-x.console.log",
+      "timeout_seconds": 120,
+      "pid": 42188,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.906
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-personal_reference-z.tcl",
+        "--log",
+        "fault-personal_reference-z.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/personal_reference/z",
+        "--testplusarg",
+        "PREFIX=fault-personal_reference-z",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "INJECT_Z=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-personal_reference-z.console.log",
+      "timeout_seconds": 120,
+      "pid": 42836,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.844
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-optimized_candidate-golden.tcl",
+        "--log",
+        "fault-optimized_candidate-golden.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/optimized_candidate/golden",
+        "--testplusarg",
+        "PREFIX=fault-optimized_candidate-golden",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-optimized_candidate-golden.console.log",
+      "timeout_seconds": 120,
+      "pid": 42124,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.813
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-optimized_candidate-truncated.tcl",
+        "--log",
+        "fault-optimized_candidate-truncated.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/optimized_candidate/truncated",
+        "--testplusarg",
+        "PREFIX=fault-optimized_candidate-truncated",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-optimized_candidate-truncated.console.log",
+      "timeout_seconds": 120,
+      "pid": 37444,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.594
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-optimized_candidate-missing.tcl",
+        "--log",
+        "fault-optimized_candidate-missing.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/optimized_candidate/missing",
+        "--testplusarg",
+        "PREFIX=fault-optimized_candidate-missing",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-optimized_candidate-missing.console.log",
+      "timeout_seconds": 120,
+      "pid": 32776,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.625
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-optimized_candidate-malformed.tcl",
+        "--log",
+        "fault-optimized_candidate-malformed.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/optimized_candidate/malformed",
+        "--testplusarg",
+        "PREFIX=fault-optimized_candidate-malformed",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-optimized_candidate-malformed.console.log",
+      "timeout_seconds": 120,
+      "pid": 43088,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.75
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-optimized_candidate-extra.tcl",
+        "--log",
+        "fault-optimized_candidate-extra.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/optimized_candidate/extra",
+        "--testplusarg",
+        "PREFIX=fault-optimized_candidate-extra",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-optimized_candidate-extra.console.log",
+      "timeout_seconds": 120,
+      "pid": 32188,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.703
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-optimized_candidate-x.tcl",
+        "--log",
+        "fault-optimized_candidate-x.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/optimized_candidate/x",
+        "--testplusarg",
+        "PREFIX=fault-optimized_candidate-x",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1",
+        "--testplusarg",
+        "INJECT_X=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-optimized_candidate-x.console.log",
+      "timeout_seconds": 120,
+      "pid": 42792,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.828
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "fault-optimized_candidate-z.tcl",
+        "--log",
+        "fault-optimized_candidate-z.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/2D_Systolic_Array/build/course_vgg_rtl/run-20261014T225847Z-1ab82d/negative/optimized_candidate/z",
+        "--testplusarg",
+        "PREFIX=fault-optimized_candidate-z",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1",
+        "--testplusarg",
+        "INJECT_Z=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d",
+      "log": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_rtl\\run-20261014T225847Z-1ab82d\\fault-optimized_candidate-z.console.log",
+      "timeout_seconds": 120,
+      "pid": 34284,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.828
+    }
+  ],
+  "samples": [
+    {
+      "index": 0,
+      "variant": "personal_reference",
+      "status": "PASS",
+      "raw_values": 128,
+      "relu_values": 128,
+      "mismatch_count": 0,
+      "commands": 810,
+      "tb_cycles": 6611,
+      "stages": [
+        {
+          "id": 0,
+          "commands": 16,
+          "command_cycles": 48
+        },
+        {
+          "id": 1,
+          "commands": 89,
+          "command_cycles": 267
+        },
+        {
+          "id": 2,
+          "commands": 72,
+          "command_cycles": 288
+        },
+        {
+          "id": 3,
+          "commands": 9,
+          "command_cycles": 90
+        },
+        {
+          "id": 4,
+          "commands": 144,
+          "command_cycles": 576
+        },
+        {
+          "id": 5,
+          "commands": 144,
+          "command_cycles": 2880
+        },
+        {
+          "id": 6,
+          "commands": 144,
+          "command_cycles": 432
+        },
+        {
+          "id": 7,
+          "commands": 144,
+          "command_cycles": 1008
+        },
+        {
+          "id": 8,
+          "commands": 16,
+          "command_cycles": 80
+        },
+        {
+          "id": 9,
+          "commands": 32,
+          "command_cycles": 128
+        }
+      ],
+      "performance": {
+        "schema": "course-performance-v1",
+        "variant": "personal_reference",
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "total_cycles": 6606,
+        "first_accepted_cycle": 6,
+        "last_completed_cycle": 6611,
+        "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+        "compute_window": {
+          "cycles": 6170,
+          "first": 362,
+          "last": 6531,
+          "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+          "memory": {
+            "psum_write_words": 320,
+            "psum_accumulator_write_words": 176,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 216,
+            "l1_weight_read_words": 72,
+            "l1_padding_read_words": 44,
+            "psum_temporary_write_words": 144,
+            "psum_opcode_7_write_words": 144,
+            "psum_read_words": 320,
+            "psum_temporary_read_words": 144,
+            "psum_opcode_8_read_words": 288,
+            "psum_accumulator_read_words": 176,
+            "psum_opcode_8_write_words": 144,
+            "l1_activation_read_words": 100,
+            "psum_opcode_10_read_words": 16,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 864,
+            "l1_write_words": 0,
+            "l1_write_bytes": 0,
+            "psum_read_bytes": 10240,
+            "psum_write_bytes": 10240
+          }
+        },
+        "commands": 810,
+        "command_occupancy_cycles": 5797,
+        "intercommand_gap_cycles": 809,
+        "state_cycles": {
+          "idle": 1619,
+          "dispatch": 810,
+          "l1_write": 89,
+          "psum_initialize": 16,
+          "weight_read": 72,
+          "weight_capture": 72,
+          "weight_shift": 72,
+          "activation_read": 144,
+          "activation_capture": 144,
+          "array_start": 144,
+          "array_wait": 2448,
+          "ofifo_store": 144,
+          "sfu_source_read": 160,
+          "sfu_source_capture": 160,
+          "sfu_destination_read": 144,
+          "sfu_destination_capture": 144,
+          "sfu_write": 160,
+          "psum_read": 32,
+          "psum_response": 32
+        },
+        "state_cycles_are_mutually_exclusive": true,
+        "opcode_counts": {
+          "1": 89,
+          "11": 16,
+          "3": 72,
+          "4": 9,
+          "5": 144,
+          "6": 144,
+          "7": 144,
+          "8": 144,
+          "10": 32,
+          "9": 16
+        },
+        "memory": {
+          "l1_write_words": 89,
+          "l1_weight_write_words": 72,
+          "l1_activation_write_words": 16,
+          "l1_padding_write_words": 1,
+          "psum_write_words": 320,
+          "psum_accumulator_write_words": 176,
+          "psum_opcode_11_write_words": 16,
+          "l1_read_words": 216,
+          "l1_weight_read_words": 72,
+          "l1_padding_read_words": 44,
+          "psum_temporary_write_words": 144,
+          "psum_opcode_7_write_words": 144,
+          "psum_read_words": 336,
+          "psum_temporary_read_words": 144,
+          "psum_opcode_8_read_words": 288,
+          "psum_accumulator_read_words": 192,
+          "psum_opcode_8_write_words": 144,
+          "l1_activation_read_words": 100,
+          "psum_opcode_10_read_words": 32,
+          "psum_opcode_9_read_words": 16,
+          "psum_opcode_9_write_words": 16,
+          "l1_read_bytes": 864,
+          "l1_write_bytes": 356,
+          "psum_read_bytes": 10752,
+          "psum_write_bytes": 10240,
+          "raw_verification_read_words": 16,
+          "final_output_read_words": 16
+        },
+        "weights": {
+          "initial_l1_words": 72,
+          "l1_to_l0_words": 72,
+          "pe_shift_word_cycles": 72,
+          "kernel_install_commands": 9,
+          "repeated_l1_to_l0_reads_of_same_weight_address": 0
+        },
+        "array": {
+          "launches": 144,
+          "busy_cycles": 2304,
+          "busy_step_histogram": {
+            "0": 144,
+            "1": 144,
+            "2": 144,
+            "3": 144,
+            "4": 144,
+            "5": 144,
+            "6": 144,
+            "7": 144,
+            "8": 144,
+            "9": 144,
+            "10": 144,
+            "11": 144,
+            "12": 144,
+            "13": 144,
+            "14": 144,
+            "15": 144
+          },
+          "injection_segment_cycles": 1152,
+          "drain_segment_cycles": 1152,
+          "cycles_with_valid_mac": 2160,
+          "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+        },
+        "fifo": {
+          "pushes": 144,
+          "pops": 144,
+          "maximum_observed_occupancy": 1,
+          "capacity_vectors": 2
+        },
+        "macs": {
+          "nominal_dense_including_padding": 9216,
+          "nonpadding_geometric": 6400,
+          "observed_pe_mac_enables": 9216,
+          "note": "nonpadding does not mean nonzero data"
+        },
+        "complete_output_values": 128,
+        "frequency_hz": null,
+        "latency_seconds_estimate": null,
+        "power_watts": null,
+        "board_measurement": null,
+        "source_sha256": {
+          "sample-00000.trace.txt": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+          "sample-00000.events.csv": "fc170ab68f9b84913da054d45fc627f1bedf1749c1047d9367fa135a48dac25d"
+        }
+      },
+      "simulation_wall_seconds": 6.39,
+      "compute_window_cycles_including_raw_verification": 6171,
+      "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+    },
+    {
+      "index": 1,
+      "variant": "personal_reference",
+      "status": "PASS",
+      "raw_values": 128,
+      "relu_values": 128,
+      "mismatch_count": 0,
+      "commands": 810,
+      "tb_cycles": 6611,
+      "stages": [
+        {
+          "id": 0,
+          "commands": 16,
+          "command_cycles": 48
+        },
+        {
+          "id": 1,
+          "commands": 89,
+          "command_cycles": 267
+        },
+        {
+          "id": 2,
+          "commands": 72,
+          "command_cycles": 288
+        },
+        {
+          "id": 3,
+          "commands": 9,
+          "command_cycles": 90
+        },
+        {
+          "id": 4,
+          "commands": 144,
+          "command_cycles": 576
+        },
+        {
+          "id": 5,
+          "commands": 144,
+          "command_cycles": 2880
+        },
+        {
+          "id": 6,
+          "commands": 144,
+          "command_cycles": 432
+        },
+        {
+          "id": 7,
+          "commands": 144,
+          "command_cycles": 1008
+        },
+        {
+          "id": 8,
+          "commands": 16,
+          "command_cycles": 80
+        },
+        {
+          "id": 9,
+          "commands": 32,
+          "command_cycles": 128
+        }
+      ],
+      "performance": {
+        "schema": "course-performance-v1",
+        "variant": "personal_reference",
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "total_cycles": 6606,
+        "first_accepted_cycle": 6,
+        "last_completed_cycle": 6611,
+        "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+        "compute_window": {
+          "cycles": 6170,
+          "first": 362,
+          "last": 6531,
+          "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+          "memory": {
+            "psum_write_words": 320,
+            "psum_accumulator_write_words": 176,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 216,
+            "l1_weight_read_words": 72,
+            "l1_padding_read_words": 44,
+            "psum_temporary_write_words": 144,
+            "psum_opcode_7_write_words": 144,
+            "psum_read_words": 320,
+            "psum_temporary_read_words": 144,
+            "psum_opcode_8_read_words": 288,
+            "psum_accumulator_read_words": 176,
+            "psum_opcode_8_write_words": 144,
+            "l1_activation_read_words": 100,
+            "psum_opcode_10_read_words": 16,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 864,
+            "l1_write_words": 0,
+            "l1_write_bytes": 0,
+            "psum_read_bytes": 10240,
+            "psum_write_bytes": 10240
+          }
+        },
+        "commands": 810,
+        "command_occupancy_cycles": 5797,
+        "intercommand_gap_cycles": 809,
+        "state_cycles": {
+          "idle": 1619,
+          "dispatch": 810,
+          "l1_write": 89,
+          "psum_initialize": 16,
+          "weight_read": 72,
+          "weight_capture": 72,
+          "weight_shift": 72,
+          "activation_read": 144,
+          "activation_capture": 144,
+          "array_start": 144,
+          "array_wait": 2448,
+          "ofifo_store": 144,
+          "sfu_source_read": 160,
+          "sfu_source_capture": 160,
+          "sfu_destination_read": 144,
+          "sfu_destination_capture": 144,
+          "sfu_write": 160,
+          "psum_read": 32,
+          "psum_response": 32
+        },
+        "state_cycles_are_mutually_exclusive": true,
+        "opcode_counts": {
+          "1": 89,
+          "11": 16,
+          "3": 72,
+          "4": 9,
+          "5": 144,
+          "6": 144,
+          "7": 144,
+          "8": 144,
+          "10": 32,
+          "9": 16
+        },
+        "memory": {
+          "l1_write_words": 89,
+          "l1_weight_write_words": 72,
+          "l1_activation_write_words": 16,
+          "l1_padding_write_words": 1,
+          "psum_write_words": 320,
+          "psum_accumulator_write_words": 176,
+          "psum_opcode_11_write_words": 16,
+          "l1_read_words": 216,
+          "l1_weight_read_words": 72,
+          "l1_padding_read_words": 44,
+          "psum_temporary_write_words": 144,
+          "psum_opcode_7_write_words": 144,
+          "psum_read_words": 336,
+          "psum_temporary_read_words": 144,
+          "psum_opcode_8_read_words": 288,
+          "psum_accumulator_read_words": 192,
+          "psum_opcode_8_write_words": 144,
+          "l1_activation_read_words": 100,
+          "psum_opcode_10_read_words": 32,
+          "psum_opcode_9_read_words": 16,
+          "psum_opcode_9_write_words": 16,
+          "l1_read_bytes": 864,
+          "l1_write_bytes": 356,
+          "psum_read_bytes": 10752,
+          "psum_write_bytes": 10240,
+          "raw_verification_read_words": 16,
+          "final_output_read_words": 16
+        },
+        "weights": {
+          "initial_l1_words": 72,
+          "l1_to_l0_words": 72,
+          "pe_shift_word_cycles": 72,
+          "kernel_install_commands": 9,
+          "repeated_l1_to_l0_reads_of_same_weight_address": 0
+        },
+        "array": {
+          "launches": 144,
+          "busy_cycles": 2304,
+          "busy_step_histogram": {
+            "0": 144,
+            "1": 144,
+            "2": 144,
+            "3": 144,
+            "4": 144,
+            "5": 144,
+            "6": 144,
+            "7": 144,
+            "8": 144,
+            "9": 144,
+            "10": 144,
+            "11": 144,
+            "12": 144,
+            "13": 144,
+            "14": 144,
+            "15": 144
+          },
+          "injection_segment_cycles": 1152,
+          "drain_segment_cycles": 1152,
+          "cycles_with_valid_mac": 2160,
+          "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+        },
+        "fifo": {
+          "pushes": 144,
+          "pops": 144,
+          "maximum_observed_occupancy": 1,
+          "capacity_vectors": 2
+        },
+        "macs": {
+          "nominal_dense_including_padding": 9216,
+          "nonpadding_geometric": 6400,
+          "observed_pe_mac_enables": 9216,
+          "note": "nonpadding does not mean nonzero data"
+        },
+        "complete_output_values": 128,
+        "frequency_hz": null,
+        "latency_seconds_estimate": null,
+        "power_watts": null,
+        "board_measurement": null,
+        "source_sha256": {
+          "sample-00001.trace.txt": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+          "sample-00001.events.csv": "fc170ab68f9b84913da054d45fc627f1bedf1749c1047d9367fa135a48dac25d"
+        }
+      },
+      "simulation_wall_seconds": 3.875,
+      "compute_window_cycles_including_raw_verification": 6171,
+      "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+    },
+    {
+      "index": 2,
+      "variant": "personal_reference",
+      "status": "PASS",
+      "raw_values": 128,
+      "relu_values": 128,
+      "mismatch_count": 0,
+      "commands": 810,
+      "tb_cycles": 6611,
+      "stages": [
+        {
+          "id": 0,
+          "commands": 16,
+          "command_cycles": 48
+        },
+        {
+          "id": 1,
+          "commands": 89,
+          "command_cycles": 267
+        },
+        {
+          "id": 2,
+          "commands": 72,
+          "command_cycles": 288
+        },
+        {
+          "id": 3,
+          "commands": 9,
+          "command_cycles": 90
+        },
+        {
+          "id": 4,
+          "commands": 144,
+          "command_cycles": 576
+        },
+        {
+          "id": 5,
+          "commands": 144,
+          "command_cycles": 2880
+        },
+        {
+          "id": 6,
+          "commands": 144,
+          "command_cycles": 432
+        },
+        {
+          "id": 7,
+          "commands": 144,
+          "command_cycles": 1008
+        },
+        {
+          "id": 8,
+          "commands": 16,
+          "command_cycles": 80
+        },
+        {
+          "id": 9,
+          "commands": 32,
+          "command_cycles": 128
+        }
+      ],
+      "performance": {
+        "schema": "course-performance-v1",
+        "variant": "personal_reference",
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "total_cycles": 6606,
+        "first_accepted_cycle": 6,
+        "last_completed_cycle": 6611,
+        "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+        "compute_window": {
+          "cycles": 6170,
+          "first": 362,
+          "last": 6531,
+          "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+          "memory": {
+            "psum_write_words": 320,
+            "psum_accumulator_write_words": 176,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 216,
+            "l1_weight_read_words": 72,
+            "l1_padding_read_words": 44,
+            "psum_temporary_write_words": 144,
+            "psum_opcode_7_write_words": 144,
+            "psum_read_words": 320,
+            "psum_temporary_read_words": 144,
+            "psum_opcode_8_read_words": 288,
+            "psum_accumulator_read_words": 176,
+            "psum_opcode_8_write_words": 144,
+            "l1_activation_read_words": 100,
+            "psum_opcode_10_read_words": 16,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 864,
+            "l1_write_words": 0,
+            "l1_write_bytes": 0,
+            "psum_read_bytes": 10240,
+            "psum_write_bytes": 10240
+          }
+        },
+        "commands": 810,
+        "command_occupancy_cycles": 5797,
+        "intercommand_gap_cycles": 809,
+        "state_cycles": {
+          "idle": 1619,
+          "dispatch": 810,
+          "l1_write": 89,
+          "psum_initialize": 16,
+          "weight_read": 72,
+          "weight_capture": 72,
+          "weight_shift": 72,
+          "activation_read": 144,
+          "activation_capture": 144,
+          "array_start": 144,
+          "array_wait": 2448,
+          "ofifo_store": 144,
+          "sfu_source_read": 160,
+          "sfu_source_capture": 160,
+          "sfu_destination_read": 144,
+          "sfu_destination_capture": 144,
+          "sfu_write": 160,
+          "psum_read": 32,
+          "psum_response": 32
+        },
+        "state_cycles_are_mutually_exclusive": true,
+        "opcode_counts": {
+          "1": 89,
+          "11": 16,
+          "3": 72,
+          "4": 9,
+          "5": 144,
+          "6": 144,
+          "7": 144,
+          "8": 144,
+          "10": 32,
+          "9": 16
+        },
+        "memory": {
+          "l1_write_words": 89,
+          "l1_weight_write_words": 72,
+          "l1_activation_write_words": 16,
+          "l1_padding_write_words": 1,
+          "psum_write_words": 320,
+          "psum_accumulator_write_words": 176,
+          "psum_opcode_11_write_words": 16,
+          "l1_read_words": 216,
+          "l1_weight_read_words": 72,
+          "l1_padding_read_words": 44,
+          "psum_temporary_write_words": 144,
+          "psum_opcode_7_write_words": 144,
+          "psum_read_words": 336,
+          "psum_temporary_read_words": 144,
+          "psum_opcode_8_read_words": 288,
+          "psum_accumulator_read_words": 192,
+          "psum_opcode_8_write_words": 144,
+          "l1_activation_read_words": 100,
+          "psum_opcode_10_read_words": 32,
+          "psum_opcode_9_read_words": 16,
+          "psum_opcode_9_write_words": 16,
+          "l1_read_bytes": 864,
+          "l1_write_bytes": 356,
+          "psum_read_bytes": 10752,
+          "psum_write_bytes": 10240,
+          "raw_verification_read_words": 16,
+          "final_output_read_words": 16
+        },
+        "weights": {
+          "initial_l1_words": 72,
+          "l1_to_l0_words": 72,
+          "pe_shift_word_cycles": 72,
+          "kernel_install_commands": 9,
+          "repeated_l1_to_l0_reads_of_same_weight_address": 0
+        },
+        "array": {
+          "launches": 144,
+          "busy_cycles": 2304,
+          "busy_step_histogram": {
+            "0": 144,
+            "1": 144,
+            "2": 144,
+            "3": 144,
+            "4": 144,
+            "5": 144,
+            "6": 144,
+            "7": 144,
+            "8": 144,
+            "9": 144,
+            "10": 144,
+            "11": 144,
+            "12": 144,
+            "13": 144,
+            "14": 144,
+            "15": 144
+          },
+          "injection_segment_cycles": 1152,
+          "drain_segment_cycles": 1152,
+          "cycles_with_valid_mac": 2160,
+          "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+        },
+        "fifo": {
+          "pushes": 144,
+          "pops": 144,
+          "maximum_observed_occupancy": 1,
+          "capacity_vectors": 2
+        },
+        "macs": {
+          "nominal_dense_including_padding": 9216,
+          "nonpadding_geometric": 6400,
+          "observed_pe_mac_enables": 9216,
+          "note": "nonpadding does not mean nonzero data"
+        },
+        "complete_output_values": 128,
+        "frequency_hz": null,
+        "latency_seconds_estimate": null,
+        "power_watts": null,
+        "board_measurement": null,
+        "source_sha256": {
+          "sample-00002.trace.txt": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+          "sample-00002.events.csv": "fc170ab68f9b84913da054d45fc627f1bedf1749c1047d9367fa135a48dac25d"
+        }
+      },
+      "simulation_wall_seconds": 3.828,
+      "compute_window_cycles_including_raw_verification": 6171,
+      "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+    }
+  ],
+  "negative_checks": [
+    {
+      "probe": "golden",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_RELU_MISMATCH",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "truncated",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_FILE_SHORT",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "missing",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_FILE_MISSING",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "malformed",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_FILE_FORMAT",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "extra",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_FILE_LONG",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "x",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_UNKNOWN_OUTPUT",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "z",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_UNKNOWN_OUTPUT",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    }
+  ],
+  "command": [
+    "F:\\Anaconda\\python.exe",
+    "-m",
+    "scripts.verify_course_vgg",
+    "--manifest",
+    "build/course_vgg_vectors/full-epoch-20261014-a/manifest.json",
+    "--compare-padding-skip",
+    "--check-failure-paths"
+  ],
+  "manifest_path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_vectors\\full-epoch-20261014-a\\manifest.json",
+  "manifest_sha256": "ecf61137437e3f2a60705ae2d7160375be6139d0702a4a2f3f45880db7a130e0",
+  "software_strict_pass": true,
+  "git": {
+    "head": "4c452d3454818e36991e5596e9eed75ca172eddf",
+    "branch": "codex/m7-evaluation-baseline",
+    "dirty_status": "M docs/COURSE_MINIMAL_CORE.md\n M docs/RESEARCH_LOG.md\n M rtl/course/core.v\n M rtl/course/corelet.v\n M rtl/course/course_ws_array.v\n M rtl/course/course_ws_pe.v\n?? docs/COURSE_PERFORMANCE.md\n?? docs/COURSE_VGG_PIPELINE.md\n?? docs/DIRECTORY_AUDIT.md\n?? docs/evidence/course-quartus-20261014/\n?? docs/evidence/course-vgg-20261014/\n?? docs/logs/2026-10-13-003-baseline-audit-and-recheck.md\n?? docs/logs/2026-10-14-001-real-vgg-numeric-loop.md\n?? model/course_integer.py\n?? model/course_performance.py\n?? model/course_vgg_qat.py\n?? quartus/course_baseline/\n?? scripts/export_course_vgg.py\n?? scripts/prepare_course_quartus.py\n?? scripts/train_course_vgg.py\n?? scripts/train_course_vgg_epochs.py\n?? scripts/verify_course_numeric.py\n?? scripts/verify_course_vgg.py\n?? scripts/verify_course_vgg_resume.py\n?? tb/tb_course_numeric.sv\n?? tb/tb_course_vgg.sv\n?? tests/course_vgg_qat_test.py\n?? tests/course_vgg_resume_test.py\n?? tests/test_course_integer.py\n?? tests/test_course_performance.py\n?? tests/test_course_quartus_inputs.py\n?? tests/test_course_vgg_gate.py"
+  },
+  "team_candidate": {
+    "status": "PENDING",
+    "reason": "no implementation in inspected local team checkout; remote not refreshed"
+  },
+  "optimized_samples": [
+    {
+      "index": 0,
+      "variant": "optimized_candidate",
+      "status": "PASS",
+      "raw_values": 128,
+      "relu_values": 128,
+      "mismatch_count": 0,
+      "commands": 634,
+      "tb_cycles": 4939,
+      "stages": [
+        {
+          "id": 0,
+          "commands": 16,
+          "command_cycles": 48
+        },
+        {
+          "id": 1,
+          "commands": 89,
+          "command_cycles": 267
+        },
+        {
+          "id": 2,
+          "commands": 72,
+          "command_cycles": 288
+        },
+        {
+          "id": 3,
+          "commands": 9,
+          "command_cycles": 90
+        },
+        {
+          "id": 4,
+          "commands": 100,
+          "command_cycles": 400
+        },
+        {
+          "id": 5,
+          "commands": 100,
+          "command_cycles": 2000
+        },
+        {
+          "id": 6,
+          "commands": 100,
+          "command_cycles": 300
+        },
+        {
+          "id": 7,
+          "commands": 100,
+          "command_cycles": 700
+        },
+        {
+          "id": 8,
+          "commands": 16,
+          "command_cycles": 80
+        },
+        {
+          "id": 9,
+          "commands": 32,
+          "command_cycles": 128
+        }
+      ],
+      "performance": {
+        "schema": "course-performance-v1",
+        "variant": "optimized_candidate",
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "total_cycles": 4934,
+        "first_accepted_cycle": 6,
+        "last_completed_cycle": 4939,
+        "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+        "compute_window": {
+          "cycles": 4498,
+          "first": 362,
+          "last": 4859,
+          "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+          "memory": {
+            "psum_write_words": 232,
+            "psum_accumulator_write_words": 132,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 172,
+            "l1_weight_read_words": 72,
+            "l1_activation_read_words": 100,
+            "psum_temporary_write_words": 100,
+            "psum_opcode_7_write_words": 100,
+            "psum_read_words": 232,
+            "psum_temporary_read_words": 100,
+            "psum_opcode_8_read_words": 200,
+            "psum_accumulator_read_words": 132,
+            "psum_opcode_8_write_words": 100,
+            "psum_opcode_10_read_words": 16,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 688,
+            "l1_write_words": 0,
+            "l1_write_bytes": 0,
+            "psum_read_bytes": 7424,
+            "psum_write_bytes": 7424
+          }
+        },
+        "commands": 634,
+        "command_occupancy_cycles": 4301,
+        "intercommand_gap_cycles": 633,
+        "state_cycles": {
+          "idle": 1267,
+          "dispatch": 634,
+          "l1_write": 89,
+          "psum_initialize": 16,
+          "weight_read": 72,
+          "weight_capture": 72,
+          "weight_shift": 72,
+          "activation_read": 100,
+          "activation_capture": 100,
+          "array_start": 100,
+          "array_wait": 1700,
+          "ofifo_store": 100,
+          "sfu_source_read": 116,
+          "sfu_source_capture": 116,
+          "sfu_destination_read": 100,
+          "sfu_destination_capture": 100,
+          "sfu_write": 116,
+          "psum_read": 32,
+          "psum_response": 32
+        },
+        "state_cycles_are_mutually_exclusive": true,
+        "opcode_counts": {
+          "1": 89,
+          "11": 16,
+          "3": 72,
+          "4": 9,
+          "5": 100,
+          "6": 100,
+          "7": 100,
+          "8": 100,
+          "10": 32,
+          "9": 16
+        },
+        "memory": {
+          "l1_write_words": 89,
+          "l1_weight_write_words": 72,
+          "l1_activation_write_words": 16,
+          "l1_padding_write_words": 1,
+          "psum_write_words": 232,
+          "psum_accumulator_write_words": 132,
+          "psum_opcode_11_write_words": 16,
+          "l1_read_words": 172,
+          "l1_weight_read_words": 72,
+          "l1_activation_read_words": 100,
+          "psum_temporary_write_words": 100,
+          "psum_opcode_7_write_words": 100,
+          "psum_read_words": 248,
+          "psum_temporary_read_words": 100,
+          "psum_opcode_8_read_words": 200,
+          "psum_accumulator_read_words": 148,
+          "psum_opcode_8_write_words": 100,
+          "psum_opcode_10_read_words": 32,
+          "psum_opcode_9_read_words": 16,
+          "psum_opcode_9_write_words": 16,
+          "l1_read_bytes": 688,
+          "l1_write_bytes": 356,
+          "psum_read_bytes": 7936,
+          "psum_write_bytes": 7424,
+          "raw_verification_read_words": 16,
+          "final_output_read_words": 16
+        },
+        "weights": {
+          "initial_l1_words": 72,
+          "l1_to_l0_words": 72,
+          "pe_shift_word_cycles": 72,
+          "kernel_install_commands": 9,
+          "repeated_l1_to_l0_reads_of_same_weight_address": 0
+        },
+        "array": {
+          "launches": 100,
+          "busy_cycles": 1600,
+          "busy_step_histogram": {
+            "0": 100,
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 100,
+            "6": 100,
+            "7": 100,
+            "8": 100,
+            "9": 100,
+            "10": 100,
+            "11": 100,
+            "12": 100,
+            "13": 100,
+            "14": 100,
+            "15": 100
+          },
+          "injection_segment_cycles": 800,
+          "drain_segment_cycles": 800,
+          "cycles_with_valid_mac": 1500,
+          "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+        },
+        "fifo": {
+          "pushes": 100,
+          "pops": 100,
+          "maximum_observed_occupancy": 1,
+          "capacity_vectors": 2
+        },
+        "macs": {
+          "nominal_dense_including_padding": 9216,
+          "nonpadding_geometric": 6400,
+          "observed_pe_mac_enables": 6400,
+          "note": "nonpadding does not mean nonzero data"
+        },
+        "complete_output_values": 128,
+        "frequency_hz": null,
+        "latency_seconds_estimate": null,
+        "power_watts": null,
+        "board_measurement": null,
+        "source_sha256": {
+          "sample-00000-optimized.trace.txt": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+          "sample-00000-optimized.events.csv": "be7b55325fe31b7c12d9e4079e0ba5e6ec4b70d9accd81509156ac8a75f46a6f"
+        }
+      },
+      "simulation_wall_seconds": 3.781,
+      "compute_window_cycles_including_raw_verification": 4499,
+      "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+    },
+    {
+      "index": 1,
+      "variant": "optimized_candidate",
+      "status": "PASS",
+      "raw_values": 128,
+      "relu_values": 128,
+      "mismatch_count": 0,
+      "commands": 634,
+      "tb_cycles": 4939,
+      "stages": [
+        {
+          "id": 0,
+          "commands": 16,
+          "command_cycles": 48
+        },
+        {
+          "id": 1,
+          "commands": 89,
+          "command_cycles": 267
+        },
+        {
+          "id": 2,
+          "commands": 72,
+          "command_cycles": 288
+        },
+        {
+          "id": 3,
+          "commands": 9,
+          "command_cycles": 90
+        },
+        {
+          "id": 4,
+          "commands": 100,
+          "command_cycles": 400
+        },
+        {
+          "id": 5,
+          "commands": 100,
+          "command_cycles": 2000
+        },
+        {
+          "id": 6,
+          "commands": 100,
+          "command_cycles": 300
+        },
+        {
+          "id": 7,
+          "commands": 100,
+          "command_cycles": 700
+        },
+        {
+          "id": 8,
+          "commands": 16,
+          "command_cycles": 80
+        },
+        {
+          "id": 9,
+          "commands": 32,
+          "command_cycles": 128
+        }
+      ],
+      "performance": {
+        "schema": "course-performance-v1",
+        "variant": "optimized_candidate",
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "total_cycles": 4934,
+        "first_accepted_cycle": 6,
+        "last_completed_cycle": 4939,
+        "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+        "compute_window": {
+          "cycles": 4498,
+          "first": 362,
+          "last": 4859,
+          "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+          "memory": {
+            "psum_write_words": 232,
+            "psum_accumulator_write_words": 132,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 172,
+            "l1_weight_read_words": 72,
+            "l1_activation_read_words": 100,
+            "psum_temporary_write_words": 100,
+            "psum_opcode_7_write_words": 100,
+            "psum_read_words": 232,
+            "psum_temporary_read_words": 100,
+            "psum_opcode_8_read_words": 200,
+            "psum_accumulator_read_words": 132,
+            "psum_opcode_8_write_words": 100,
+            "psum_opcode_10_read_words": 16,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 688,
+            "l1_write_words": 0,
+            "l1_write_bytes": 0,
+            "psum_read_bytes": 7424,
+            "psum_write_bytes": 7424
+          }
+        },
+        "commands": 634,
+        "command_occupancy_cycles": 4301,
+        "intercommand_gap_cycles": 633,
+        "state_cycles": {
+          "idle": 1267,
+          "dispatch": 634,
+          "l1_write": 89,
+          "psum_initialize": 16,
+          "weight_read": 72,
+          "weight_capture": 72,
+          "weight_shift": 72,
+          "activation_read": 100,
+          "activation_capture": 100,
+          "array_start": 100,
+          "array_wait": 1700,
+          "ofifo_store": 100,
+          "sfu_source_read": 116,
+          "sfu_source_capture": 116,
+          "sfu_destination_read": 100,
+          "sfu_destination_capture": 100,
+          "sfu_write": 116,
+          "psum_read": 32,
+          "psum_response": 32
+        },
+        "state_cycles_are_mutually_exclusive": true,
+        "opcode_counts": {
+          "1": 89,
+          "11": 16,
+          "3": 72,
+          "4": 9,
+          "5": 100,
+          "6": 100,
+          "7": 100,
+          "8": 100,
+          "10": 32,
+          "9": 16
+        },
+        "memory": {
+          "l1_write_words": 89,
+          "l1_weight_write_words": 72,
+          "l1_activation_write_words": 16,
+          "l1_padding_write_words": 1,
+          "psum_write_words": 232,
+          "psum_accumulator_write_words": 132,
+          "psum_opcode_11_write_words": 16,
+          "l1_read_words": 172,
+          "l1_weight_read_words": 72,
+          "l1_activation_read_words": 100,
+          "psum_temporary_write_words": 100,
+          "psum_opcode_7_write_words": 100,
+          "psum_read_words": 248,
+          "psum_temporary_read_words": 100,
+          "psum_opcode_8_read_words": 200,
+          "psum_accumulator_read_words": 148,
+          "psum_opcode_8_write_words": 100,
+          "psum_opcode_10_read_words": 32,
+          "psum_opcode_9_read_words": 16,
+          "psum_opcode_9_write_words": 16,
+          "l1_read_bytes": 688,
+          "l1_write_bytes": 356,
+          "psum_read_bytes": 7936,
+          "psum_write_bytes": 7424,
+          "raw_verification_read_words": 16,
+          "final_output_read_words": 16
+        },
+        "weights": {
+          "initial_l1_words": 72,
+          "l1_to_l0_words": 72,
+          "pe_shift_word_cycles": 72,
+          "kernel_install_commands": 9,
+          "repeated_l1_to_l0_reads_of_same_weight_address": 0
+        },
+        "array": {
+          "launches": 100,
+          "busy_cycles": 1600,
+          "busy_step_histogram": {
+            "0": 100,
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 100,
+            "6": 100,
+            "7": 100,
+            "8": 100,
+            "9": 100,
+            "10": 100,
+            "11": 100,
+            "12": 100,
+            "13": 100,
+            "14": 100,
+            "15": 100
+          },
+          "injection_segment_cycles": 800,
+          "drain_segment_cycles": 800,
+          "cycles_with_valid_mac": 1500,
+          "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+        },
+        "fifo": {
+          "pushes": 100,
+          "pops": 100,
+          "maximum_observed_occupancy": 1,
+          "capacity_vectors": 2
+        },
+        "macs": {
+          "nominal_dense_including_padding": 9216,
+          "nonpadding_geometric": 6400,
+          "observed_pe_mac_enables": 6400,
+          "note": "nonpadding does not mean nonzero data"
+        },
+        "complete_output_values": 128,
+        "frequency_hz": null,
+        "latency_seconds_estimate": null,
+        "power_watts": null,
+        "board_measurement": null,
+        "source_sha256": {
+          "sample-00001-optimized.trace.txt": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+          "sample-00001-optimized.events.csv": "be7b55325fe31b7c12d9e4079e0ba5e6ec4b70d9accd81509156ac8a75f46a6f"
+        }
+      },
+      "simulation_wall_seconds": 3.765,
+      "compute_window_cycles_including_raw_verification": 4499,
+      "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+    },
+    {
+      "index": 2,
+      "variant": "optimized_candidate",
+      "status": "PASS",
+      "raw_values": 128,
+      "relu_values": 128,
+      "mismatch_count": 0,
+      "commands": 634,
+      "tb_cycles": 4939,
+      "stages": [
+        {
+          "id": 0,
+          "commands": 16,
+          "command_cycles": 48
+        },
+        {
+          "id": 1,
+          "commands": 89,
+          "command_cycles": 267
+        },
+        {
+          "id": 2,
+          "commands": 72,
+          "command_cycles": 288
+        },
+        {
+          "id": 3,
+          "commands": 9,
+          "command_cycles": 90
+        },
+        {
+          "id": 4,
+          "commands": 100,
+          "command_cycles": 400
+        },
+        {
+          "id": 5,
+          "commands": 100,
+          "command_cycles": 2000
+        },
+        {
+          "id": 6,
+          "commands": 100,
+          "command_cycles": 300
+        },
+        {
+          "id": 7,
+          "commands": 100,
+          "command_cycles": 700
+        },
+        {
+          "id": 8,
+          "commands": 16,
+          "command_cycles": 80
+        },
+        {
+          "id": 9,
+          "commands": 32,
+          "command_cycles": 128
+        }
+      ],
+      "performance": {
+        "schema": "course-performance-v1",
+        "variant": "optimized_candidate",
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "total_cycles": 4934,
+        "first_accepted_cycle": 6,
+        "last_completed_cycle": 4939,
+        "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+        "compute_window": {
+          "cycles": 4498,
+          "first": 362,
+          "last": 4859,
+          "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+          "memory": {
+            "psum_write_words": 232,
+            "psum_accumulator_write_words": 132,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 172,
+            "l1_weight_read_words": 72,
+            "l1_activation_read_words": 100,
+            "psum_temporary_write_words": 100,
+            "psum_opcode_7_write_words": 100,
+            "psum_read_words": 232,
+            "psum_temporary_read_words": 100,
+            "psum_opcode_8_read_words": 200,
+            "psum_accumulator_read_words": 132,
+            "psum_opcode_8_write_words": 100,
+            "psum_opcode_10_read_words": 16,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 688,
+            "l1_write_words": 0,
+            "l1_write_bytes": 0,
+            "psum_read_bytes": 7424,
+            "psum_write_bytes": 7424
+          }
+        },
+        "commands": 634,
+        "command_occupancy_cycles": 4301,
+        "intercommand_gap_cycles": 633,
+        "state_cycles": {
+          "idle": 1267,
+          "dispatch": 634,
+          "l1_write": 89,
+          "psum_initialize": 16,
+          "weight_read": 72,
+          "weight_capture": 72,
+          "weight_shift": 72,
+          "activation_read": 100,
+          "activation_capture": 100,
+          "array_start": 100,
+          "array_wait": 1700,
+          "ofifo_store": 100,
+          "sfu_source_read": 116,
+          "sfu_source_capture": 116,
+          "sfu_destination_read": 100,
+          "sfu_destination_capture": 100,
+          "sfu_write": 116,
+          "psum_read": 32,
+          "psum_response": 32
+        },
+        "state_cycles_are_mutually_exclusive": true,
+        "opcode_counts": {
+          "1": 89,
+          "11": 16,
+          "3": 72,
+          "4": 9,
+          "5": 100,
+          "6": 100,
+          "7": 100,
+          "8": 100,
+          "10": 32,
+          "9": 16
+        },
+        "memory": {
+          "l1_write_words": 89,
+          "l1_weight_write_words": 72,
+          "l1_activation_write_words": 16,
+          "l1_padding_write_words": 1,
+          "psum_write_words": 232,
+          "psum_accumulator_write_words": 132,
+          "psum_opcode_11_write_words": 16,
+          "l1_read_words": 172,
+          "l1_weight_read_words": 72,
+          "l1_activation_read_words": 100,
+          "psum_temporary_write_words": 100,
+          "psum_opcode_7_write_words": 100,
+          "psum_read_words": 248,
+          "psum_temporary_read_words": 100,
+          "psum_opcode_8_read_words": 200,
+          "psum_accumulator_read_words": 148,
+          "psum_opcode_8_write_words": 100,
+          "psum_opcode_10_read_words": 32,
+          "psum_opcode_9_read_words": 16,
+          "psum_opcode_9_write_words": 16,
+          "l1_read_bytes": 688,
+          "l1_write_bytes": 356,
+          "psum_read_bytes": 7936,
+          "psum_write_bytes": 7424,
+          "raw_verification_read_words": 16,
+          "final_output_read_words": 16
+        },
+        "weights": {
+          "initial_l1_words": 72,
+          "l1_to_l0_words": 72,
+          "pe_shift_word_cycles": 72,
+          "kernel_install_commands": 9,
+          "repeated_l1_to_l0_reads_of_same_weight_address": 0
+        },
+        "array": {
+          "launches": 100,
+          "busy_cycles": 1600,
+          "busy_step_histogram": {
+            "0": 100,
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 100,
+            "6": 100,
+            "7": 100,
+            "8": 100,
+            "9": 100,
+            "10": 100,
+            "11": 100,
+            "12": 100,
+            "13": 100,
+            "14": 100,
+            "15": 100
+          },
+          "injection_segment_cycles": 800,
+          "drain_segment_cycles": 800,
+          "cycles_with_valid_mac": 1500,
+          "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+        },
+        "fifo": {
+          "pushes": 100,
+          "pops": 100,
+          "maximum_observed_occupancy": 1,
+          "capacity_vectors": 2
+        },
+        "macs": {
+          "nominal_dense_including_padding": 9216,
+          "nonpadding_geometric": 6400,
+          "observed_pe_mac_enables": 6400,
+          "note": "nonpadding does not mean nonzero data"
+        },
+        "complete_output_values": 128,
+        "frequency_hz": null,
+        "latency_seconds_estimate": null,
+        "power_watts": null,
+        "board_measurement": null,
+        "source_sha256": {
+          "sample-00002-optimized.trace.txt": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+          "sample-00002-optimized.events.csv": "be7b55325fe31b7c12d9e4079e0ba5e6ec4b70d9accd81509156ac8a75f46a6f"
+        }
+      },
+      "simulation_wall_seconds": 3.813,
+      "compute_window_cycles_including_raw_verification": 4499,
+      "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+    }
+  ],
+  "synthetic_samples": [],
+  "source_sha256": {
+    "rtl\\course\\core.v": "e01aa7c65143607bfc3aa261e604e07ae388cfcaf65d6698199c36846423f2ab",
+    "rtl\\course\\corelet.v": "82d72b8504c52129268ae1896a09e2f187ecd970b03424de004e7b7858f62817",
+    "rtl\\course\\course_l0.v": "e270c2009e1586f6f18b1647c07b776bba344c3606fdc12a39ca615e88db98cd",
+    "rtl\\course\\course_ofifo.v": "ba0478d25b24da1faa0831dcc37d27d5567fe857b38cd18597ceb9dc2d5e0d9c",
+    "rtl\\course\\course_sfu.v": "b37bf5f8f5924ea771ca7d80257ba1c65ccc065bb687c9bcf74a3391de69fe3d",
+    "rtl\\course\\course_sram.v": "2f84a0f073f3362c7e7b1fcfee2c1b4462f948f8fe9aa034f744cc289cb47c5f",
+    "rtl\\course\\course_ws_array.v": "6417f67513bb81ca95b1cb10b61f25ab030aba0c23defe18fcdd3959a9368f94",
+    "rtl\\course\\course_ws_pe.v": "364cf9c848ef94599cdb0da6c65f00289438f2c15026f68490fef5647c56372a",
+    "tb\\tb_course_vgg.sv": "16958ec7ab8a6e2deaf182f7febfec5e1ab5d9a9eda38d82810c9aec9eefcfa1",
+    "scripts\\verify_course_vgg.py": "bb926812c55f713e64c36036c16a5665ab13c9cfa7f8f1ba4b4fe1e59f11ea66",
+    "model\\course_integer.py": "2384a3fa21879320e65f0aff7301be4a6ed350f21f352945652d6cd950236c6d",
+    "model\\course_performance.py": "d38f1291754be7ad62fb964bfcd289be8d55102d7aa7ba8e24ece60475e02f1d",
+    "scripts\\verify_rtl.py": "3a4860a805e4c3c7cc69fd0c9257d7f4de06768830accdb77951a40e74027dd0"
+  },
+  "simulator_version": "COMMAND [\"F:\\\\Vivado\\\\Vivado\\\\2018.3\\\\bin\\\\xvlog.bat\", \"--version\"]\nVivado Simulator 2018.3",
+  "optimized_negative_checks": [
+    {
+      "probe": "golden",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_RELU_MISMATCH",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "truncated",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_FILE_SHORT",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "missing",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_FILE_MISSING",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "malformed",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_FILE_FORMAT",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "extra",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_FILE_LONG",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "x",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_UNKNOWN_OUTPUT",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    },
+    {
+      "probe": "z",
+      "status": "PASS_EXPECTED_FAILURE",
+      "marker": "VGG_UNKNOWN_OUTPUT",
+      "runner_exit_code": 3,
+      "simulator_native_exit_code": 0
+    }
+  ],
+  "source_snapshot_stable": true,
+  "returncode": 0
+}

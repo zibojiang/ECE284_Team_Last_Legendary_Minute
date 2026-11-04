@@ -1,0 +1,891 @@
+{
+  "schema": "course-vgg-vectors-v1",
+  "created_utc": "2026-10-14T22:58:23.631767+00:00",
+  "capture_path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_qat\\capture-full-epoch-20261014-a\\capture.pt",
+  "capture_sha256": "ce109e4dabdab6bf585d713916fcb05f3c093c26035f8003a00f42efa9a96c16",
+  "model_metadata": {
+    "schema": "course-vgg-w4a4-v1",
+    "topology": "teacher CIFAR VGG16_quant: 13 convolution + 1 classifier",
+    "source_status": "Fall 2025 teacher implementation; Fall 2026 model template unconfirmed",
+    "sources": {
+      "models/vgg_quant.py": {
+        "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\往年资料\\ece284fa25-main\\ece284fa25-main\\software\\models\\vgg_quant.py",
+        "exists": true,
+        "sha256": "a32e08dee2b97e1a81fd05df3f9942647ee78af31c5c68b5369aa1772f09508f"
+      },
+      "models/quant_layer.py": {
+        "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\往年资料\\ece284fa25-main\\ece284fa25-main\\software\\models\\quant_layer.py",
+        "exists": true,
+        "sha256": "04e7b2aa7a9c1bc1a2bc8ec6f6c9a54d66f6709171178ef69d0f478ff46faf0d"
+      },
+      "[Code14]_VGGNet_Hardware_Mapping.ipynb": {
+        "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\往年资料\\ece284fa25-main\\ece284fa25-main\\software\\[Code14]_VGGNet_Hardware_Mapping.ipynb",
+        "exists": true,
+        "sha256": "05988862bfd51a5c53228ba9dbc8de9a0b79958b3d3bb4b57915ef52b2a75229"
+      }
+    },
+    "features": [
+      {
+        "path": "features.0",
+        "module": "QuantConv2d(\n  3, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.1",
+        "module": "BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.2",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.3",
+        "module": "QuantConv2d(\n  64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.4",
+        "module": "BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.5",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.6",
+        "module": "MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)"
+      },
+      {
+        "path": "features.7",
+        "module": "QuantConv2d(\n  64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.8",
+        "module": "BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.9",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.10",
+        "module": "QuantConv2d(\n  128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.11",
+        "module": "BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.12",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.13",
+        "module": "MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)"
+      },
+      {
+        "path": "features.14",
+        "module": "QuantConv2d(\n  128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.15",
+        "module": "BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.16",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.17",
+        "module": "QuantConv2d(\n  256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.18",
+        "module": "BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.19",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.20",
+        "module": "QuantConv2d(\n  256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.21",
+        "module": "BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.22",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.23",
+        "module": "MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)"
+      },
+      {
+        "path": "features.24",
+        "module": "QuantConv2d(\n  256, 8, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.25",
+        "module": "BatchNorm2d(8, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.26",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.27",
+        "module": "QuantConv2d(\n  8, 8, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.28",
+        "module": "Identity()"
+      },
+      {
+        "path": "features.29",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.30",
+        "module": "QuantConv2d(\n  8, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.31",
+        "module": "BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.32",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.33",
+        "module": "MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)"
+      },
+      {
+        "path": "features.34",
+        "module": "QuantConv2d(\n  512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.35",
+        "module": "BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.36",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.37",
+        "module": "QuantConv2d(\n  512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.38",
+        "module": "BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.39",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.40",
+        "module": "QuantConv2d(\n  512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False\n  (activation_quantizer): ClipQuantizer()\n  (weight_quantizer): ClipQuantizer()\n)"
+      },
+      {
+        "path": "features.41",
+        "module": "BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)"
+      },
+      {
+        "path": "features.42",
+        "module": "ReLU()"
+      },
+      {
+        "path": "features.43",
+        "module": "MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)"
+      },
+      {
+        "path": "features.44",
+        "module": "AvgPool2d(kernel_size=1, stride=1, padding=0)"
+      }
+    ],
+    "modified_modules": {
+      "features.24": {
+        "before": "Conv2d(256,512,3,padding=1,bias=False)",
+        "after": "QuantConv2d(256,8,3,padding=1,bias=False)"
+      },
+      "features.25": {
+        "before": "BatchNorm2d(512)",
+        "after": "BatchNorm2d(8)"
+      },
+      "features.27": {
+        "before": "Conv2d(512,512,3,padding=1,bias=False)",
+        "after": "QuantConv2d(8,8,3,padding=1,bias=False)"
+      },
+      "features.28": {
+        "before": "BatchNorm2d(512)",
+        "after": "Identity (BN removed)"
+      },
+      "features.30": {
+        "before": "Conv2d(512,512,3,padding=1,bias=False)",
+        "after": "QuantConv2d(8,512,3,padding=1,bias=False)"
+      },
+      "classifier": {
+        "before": "FP32 Linear(512,10,bias=True)",
+        "after": "W4A4 QuantLinear(512,10,bias=True; bias floating)"
+      }
+    },
+    "implementation_differences": [
+      "Independent non-mutating STE implementation",
+      "No new Parameter created during forward",
+      "All ReLU are non-inplace",
+      "First convolution uses signed A4 for normalized RGB; later A4 unsigned",
+      "Classifier weights and input quantized, floating classifier bias retained",
+      "Positive alpha floor 1e-4 and std floor 1e-8"
+    ],
+    "target": {
+      "path": "features.27",
+      "next_path": "features.30",
+      "in_channels": 8,
+      "out_channels": 8,
+      "kernel_size": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": null,
+      "input_shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "original_input_shape": [
+        1,
+        512,
+        4,
+        4
+      ],
+      "original_output_shape": [
+        1,
+        512,
+        4,
+        4
+      ],
+      "operations_to_next_prehook": [
+        "features.28 Identity",
+        "features.29 ReLU"
+      ],
+      "activation_range": [
+        0,
+        15
+      ],
+      "weight_range": [
+        -7,
+        7
+      ],
+      "weight_encoding": "signed two's complement, -8 unused",
+      "granularity": "per-tensor A and per-tensor W",
+      "za": 0,
+      "zw": 0,
+      "rounding": "ties-to-even",
+      "padding_integer": 0,
+      "sa": "learned activation alpha / 15",
+      "sw": "learned weight alpha / 7",
+      "weight_preprocess": "(w - detached global mean) / detached sample std",
+      "psum_bound_actual_codes": [
+        -7560,
+        7560
+      ],
+      "safe_signed_bits": 14,
+      "hardware_psum": "signed32; target cannot overflow even at extremal codes"
+    },
+    "activation_first_layer": {
+      "range": [
+        -7,
+        7
+      ],
+      "zero_point": 0,
+      "reason": "normalized RGB includes negative values"
+    },
+    "normalization": {
+      "mean": [
+        0.491,
+        0.482,
+        0.447
+      ],
+      "std": [
+        0.247,
+        0.243,
+        0.262
+      ]
+    },
+    "initialization": "torch nn.Conv2d/Linear default reset_parameters; BN affine 1/0; learned alpha A8/W3",
+    "observer": "none; learned clipping parameters updated only by optimizer",
+    "dropout": "none in teacher CIFAR topology",
+    "seed": 28426,
+    "implementation_sha256": {
+      "model/course_vgg_qat.py": "002711c2a45218e16f7fae5e03d288dfdc4aa34dbf023840b39bb42aa22a9cf8",
+      "scripts/train_course_vgg.py": "4fa5a0d49afe65b14df4dad7fa16e71cc89adc550afbba6e38d23311f019c8c4"
+    },
+    "checkpoint_source": {
+      "kind": "exact_architecture_checkpoint",
+      "path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_training\\full-epoch-20261014-a\\best.pt",
+      "sha256": "3bec9d0afee5f4677b35e73c966002d8dcd5600c0594d96db1c5eac2f2370e8b",
+      "parameters_loaded_strictly": true,
+      "prior_training": {
+        "purpose": "bounded full-data QAT stage",
+        "stage_epochs": 1,
+        "schedule_epochs": 100
+      },
+      "optimizer": "new optimizer, not resumed"
+    },
+    "dataset": {
+      "name": "CIFAR-10",
+      "status": "provisional, from Fall 2025 teacher notebook",
+      "root": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\datasets_fast\\download-20261014T065147Z-fbeaf0",
+      "train_indices": [
+        0,
+        44999
+      ],
+      "reserved_validation_indices": [
+        45000,
+        49999
+      ],
+      "test_samples": 10000,
+      "capture_split": "test",
+      "capture_indices": [
+        0,
+        1,
+        2
+      ],
+      "capture_selection": "fixed before evaluation",
+      "augmentation": "training random crop32 pad4 and horizontal flip; test ToTensor+Normalize only",
+      "file_sha256": {
+        "batches.meta": "f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb",
+        "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+        "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+        "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+        "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+        "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+        "readme.html": "4d1c3fb199d6a183ae03f5162b469d7bc04edf2fad9547bd5f224271d52f98e5",
+        "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+      }
+    },
+    "environment": {
+      "python": "3.12.15 | packaged by conda-forge | (main, Oct  6 2026, 23:39:35) [MSC v.1944 64 bit (AMD64)]",
+      "torch": "2.14.0+cu130",
+      "torchvision": "0.29.0+cu130",
+      "cuda_runtime": "13.0",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4080 SUPER",
+      "deterministic_algorithms": true,
+      "cudnn_benchmark": false,
+      "tf32": false,
+      "cublas_workspace_config": ":4096:8"
+    },
+    "training": {
+      "optimizer": "SGD",
+      "learning_rate": 0.001,
+      "momentum": 0.9,
+      "weight_decay": 0.0001,
+      "batch_size": 32,
+      "optimizer_steps": 0,
+      "losses": [],
+      "duration_seconds": 2.1000014385208488e-06,
+      "dtype": "float32",
+      "purpose": "bounded numeric pipeline validation, not final accuracy acceptance",
+      "long_training_explicitly_enabled": false
+    },
+    "evaluation": {
+      "split": "test",
+      "selection": "first N indices, no selection on outcomes",
+      "samples": 0,
+      "correct": 0,
+      "accuracy_percent": null,
+      "full_test": false,
+      "above_90_on_full_provisional_test": false,
+      "course_accuracy_accepted": false,
+      "dataset_confirmation_pending": true
+    },
+    "checkpoint_output": {
+      "path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_qat\\capture-full-epoch-20261014-a\\checkpoint.pt",
+      "sha256": "9e68b2a14630d9e941ef2ed3ea3e2d99e38cf2705000afff9e3e8d4679737f66"
+    },
+    "capture": {
+      "dtype": "torch.float32",
+      "device": "cuda",
+      "samples": 3,
+      "forward_per_sample": 1,
+      "bn": "eval, frozen running stats",
+      "dropout": "absent",
+      "observer": "absent",
+      "fake_quant": "enabled, learned alpha frozen",
+      "hook_clones": true,
+      "next_prehook": "before features.30 internal activation quantizer",
+      "next_quantized_input": "after features.30 internal activation quantizer; separate tensor"
+    }
+  },
+  "scope": "full target layer, not full network RTL",
+  "contract": {
+    "activation": "uint4",
+    "weight": "signed4, -8 unused by this QAT",
+    "psum": "signed32 two's complement; exact target sums fit",
+    "lane0": "least significant bits",
+    "input_order": "y,x,packed ic",
+    "weight_order": "ky,kx,slot=7-oc,packed ic",
+    "output_order": "y,x,packed oc",
+    "file_header": null,
+    "encoding": "ASCII lowercase hex, one fixed-width word per line",
+    "psum_stage": "after full 72-term accumulation and RTL SFU ReLU",
+    "raw_psum_stage": "after full accumulation, before ReLU",
+    "bias": null,
+    "za": 0,
+    "zw": 0,
+    "padding_integer": 0,
+    "hardware_core_parameter": {
+      "ACT_UNSIGNED": 1
+    }
+  },
+  "exporter_sha256": "05aca85edf7ce1f1fa37815167bb7575dc042c6bf36d481620962984f789cf48",
+  "oracle_sha256": "2384a3fa21879320e65f0aff7301be4a6ed350f21f352945652d6cd950236c6d",
+  "samples": [
+    {
+      "directory": "sample-00000",
+      "index": 0,
+      "label": 3,
+      "split": "test",
+      "input_shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "weight_shape": [
+        8,
+        8,
+        3,
+        3
+      ],
+      "output_shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "output_values": 128,
+      "sa": 0.5325397849082947,
+      "sw": 0.430911660194397,
+      "za": 0,
+      "zw": 0,
+      "integer_range_observed": {
+        "activation": [
+          0,
+          4
+        ],
+        "weight": [
+          -7,
+          7
+        ],
+        "raw_psum": [
+          -113,
+          29
+        ]
+      },
+      "raw_sign_counts": {
+        "negative": 114,
+        "zero": 1,
+        "positive": 13
+      },
+      "software_error": {
+        "shape_match": true,
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "max_absolute_error": 8.135273574794155e-07,
+        "mean_absolute_error": 2.849569835650101e-08,
+        "max_error_coordinate_nchw": [
+          0,
+          7,
+          0,
+          3
+        ],
+        "recovered_value": 3.442164042516005,
+        "observed_value": 3.4421632289886475,
+        "below_1e_5": true,
+        "below_1e_3": true,
+        "comparison_dtype": "float64; original observed values preserved"
+      },
+      "raw_software_error": {
+        "shape_match": true,
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "max_absolute_error": 2.025342645595174e-06,
+        "mean_absolute_error": 2.6081554088674963e-07,
+        "max_error_coordinate_nchw": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "recovered_value": -25.930969120287237,
+        "observed_value": -25.930971145629883,
+        "below_1e_5": true,
+        "below_1e_3": true,
+        "comparison_dtype": "float64; original observed values preserved"
+      },
+      "next_internal_quantization_error": {
+        "shape_match": true,
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "max_absolute_error": 0.2622947692871094,
+        "mean_absolute_error": 0.015494192717596889,
+        "max_error_coordinate_nchw": [
+          0,
+          5,
+          0,
+          2
+        ],
+        "recovered_value": 2.5242538452148438,
+        "observed_value": 2.2619590759277344,
+        "below_1e_5": false,
+        "below_1e_3": false,
+        "comparison_dtype": "float64; original observed values preserved"
+      },
+      "files": {
+        "input.txt": {
+          "sha256": "5efd8050f6b45da0181f59b3e48cde307fe2dfaef67a7fcc2357121984309df8",
+          "records": 16,
+          "word_bits": 32
+        },
+        "weight.txt": {
+          "sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576",
+          "records": 72,
+          "word_bits": 32
+        },
+        "raw_psum.txt": {
+          "sha256": "df249e0bd3ecd36c948b30bc1cdef060908bb4cc2f8110445530495c5108eb96",
+          "records": 16,
+          "word_bits": 256
+        },
+        "psum.txt": {
+          "sha256": "3fc60a925ecc3ba86e0ebe62b559c42832124ce206dbbe387706ef268fe462b7",
+          "records": 16,
+          "word_bits": 256
+        },
+        "oracle.json": {
+          "sha256": "18df27504dd411582c460c61af6401a763adde179fd35b9703a739318b1b4128",
+          "kind": "independent oracle evidence"
+        }
+      }
+    },
+    {
+      "directory": "sample-00001",
+      "index": 1,
+      "label": 8,
+      "split": "test",
+      "input_shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "weight_shape": [
+        8,
+        8,
+        3,
+        3
+      ],
+      "output_shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "output_values": 128,
+      "sa": 0.5325397849082947,
+      "sw": 0.430911660194397,
+      "za": 0,
+      "zw": 0,
+      "integer_range_observed": {
+        "activation": [
+          0,
+          4
+        ],
+        "weight": [
+          -7,
+          7
+        ],
+        "raw_psum": [
+          -138,
+          5
+        ]
+      },
+      "raw_sign_counts": {
+        "negative": 124,
+        "zero": 0,
+        "positive": 4
+      },
+      "software_error": {
+        "shape_match": true,
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "max_absolute_error": 1.7462640045096123e-07,
+        "mean_absolute_error": 4.348721938107758e-09,
+        "max_error_coordinate_nchw": [
+          0,
+          5,
+          1,
+          3
+        ],
+        "recovered_value": 0.688432808503201,
+        "observed_value": 0.6884326338768005,
+        "below_1e_5": true,
+        "below_1e_3": true,
+        "comparison_dtype": "float64; original observed values preserved"
+      },
+      "raw_software_error": {
+        "shape_match": true,
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "max_absolute_error": 3.268630372588177e-06,
+        "mean_absolute_error": 4.388752632977777e-07,
+        "max_error_coordinate_nchw": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "recovered_value": -30.979476382644044,
+        "observed_value": -30.979473114013672,
+        "below_1e_5": true,
+        "below_1e_3": true,
+        "comparison_dtype": "float64; original observed values preserved"
+      },
+      "next_internal_quantization_error": {
+        "shape_match": true,
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "max_absolute_error": 0.21306926012039185,
+        "mean_absolute_error": 0.003585586789995432,
+        "max_error_coordinate_nchw": [
+          0,
+          5,
+          2,
+          3
+        ],
+        "recovered_value": 0.9179102778434753,
+        "observed_value": 1.1309795379638672,
+        "below_1e_5": false,
+        "below_1e_3": false,
+        "comparison_dtype": "float64; original observed values preserved"
+      },
+      "files": {
+        "input.txt": {
+          "sha256": "256fc1dfd70db26807c4d3930ae0b5a0576cc36ab2e277165ab67da0cbf54641",
+          "records": 16,
+          "word_bits": 32
+        },
+        "weight.txt": {
+          "sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576",
+          "records": 72,
+          "word_bits": 32
+        },
+        "raw_psum.txt": {
+          "sha256": "048b79643215061134dfee10503a103f84af0e9f13b6cd0ea9b99f27b4b09b68",
+          "records": 16,
+          "word_bits": 256
+        },
+        "psum.txt": {
+          "sha256": "c0985d1d8b739d0f60ed5a041f1d6098cf3d2b15c396b0bba61dacf0c83a1178",
+          "records": 16,
+          "word_bits": 256
+        },
+        "oracle.json": {
+          "sha256": "1798e46b723dba806f9d4db96b92c50de4561a348f6fbe1f46ca602b7653fd84",
+          "kind": "independent oracle evidence"
+        }
+      }
+    },
+    {
+      "directory": "sample-00002",
+      "index": 2,
+      "label": 8,
+      "split": "test",
+      "input_shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "weight_shape": [
+        8,
+        8,
+        3,
+        3
+      ],
+      "output_shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "output_values": 128,
+      "sa": 0.5325397849082947,
+      "sw": 0.430911660194397,
+      "za": 0,
+      "zw": 0,
+      "integer_range_observed": {
+        "activation": [
+          0,
+          4
+        ],
+        "weight": [
+          -7,
+          7
+        ],
+        "raw_psum": [
+          -151,
+          6
+        ]
+      },
+      "raw_sign_counts": {
+        "negative": 124,
+        "zero": 0,
+        "positive": 4
+      },
+      "software_error": {
+        "shape_match": true,
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "max_absolute_error": 1.519664962756906e-07,
+        "mean_absolute_error": 3.994660935369154e-09,
+        "max_error_coordinate_nchw": [
+          0,
+          5,
+          2,
+          3
+        ],
+        "recovered_value": 1.1473880141720016,
+        "observed_value": 1.1473878622055054,
+        "below_1e_5": true,
+        "below_1e_3": true,
+        "comparison_dtype": "float64; original observed values preserved"
+      },
+      "raw_software_error": {
+        "shape_match": true,
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "max_absolute_error": 2.108350258822611e-06,
+        "mean_absolute_error": 3.854279498893831e-07,
+        "max_error_coordinate_nchw": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "recovered_value": -33.04477480815365,
+        "observed_value": -33.044776916503906,
+        "below_1e_5": true,
+        "below_1e_3": true,
+        "comparison_dtype": "float64; original observed values preserved"
+      },
+      "next_internal_quantization_error": {
+        "shape_match": true,
+        "shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "max_absolute_error": 0.245885968208313,
+        "mean_absolute_error": 0.003009666223078966,
+        "max_error_coordinate_nchw": [
+          0,
+          5,
+          1,
+          3
+        ],
+        "recovered_value": 1.3768655061721802,
+        "observed_value": 1.1309795379638672,
+        "below_1e_5": false,
+        "below_1e_3": false,
+        "comparison_dtype": "float64; original observed values preserved"
+      },
+      "files": {
+        "input.txt": {
+          "sha256": "b4d4becd3d4ea85ddeccf1b085f318da142da78a4353184bddf2d65e73a36d8c",
+          "records": 16,
+          "word_bits": 32
+        },
+        "weight.txt": {
+          "sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576",
+          "records": 72,
+          "word_bits": 32
+        },
+        "raw_psum.txt": {
+          "sha256": "fc6d49fa86f3f1b982d3a416c0fb5f799d96058d4f3d317d5e09539e2504eb92",
+          "records": 16,
+          "word_bits": 256
+        },
+        "psum.txt": {
+          "sha256": "d5fa2df15414d718abaef71be616dad733000946e396a4e3674703afa2d489f6",
+          "records": 16,
+          "word_bits": 256
+        },
+        "oracle.json": {
+          "sha256": "28e0b6bb9bbae32c5234beb2ee36eac5eba1de3c3b76fbbc6a25b1ad575df8e2",
+          "kind": "independent oracle evidence"
+        }
+      }
+    }
+  ],
+  "software_strict_pass": true,
+  "total_output_values": 384
+}

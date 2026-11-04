@@ -1,0 +1,2499 @@
+{
+  "status": "PASS",
+  "scope": "Part2 HW7 integration; no Quartus or training",
+  "run_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+  "commands": [
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "--version"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\version.log",
+      "timeout_seconds": 30,
+      "pid": 25780,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.375
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "--sv",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_ws_pe.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_ws_array.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_l0.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_ofifo.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_sfu.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\corelet.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\sram_32b_w2048.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_sram.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\core.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\tb\\tb_hw7_sram.sv",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\tb\\tb_part2_integration.sv",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_TB\\tb\\tb_course_numeric.sv",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_TB\\tb\\tb_course_vgg.sv"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\compile.log",
+      "timeout_seconds": 120,
+      "pid": 25416,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.625
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.tb_hw7_sram",
+        "-s",
+        "part2_sram_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\elaborate-tb_hw7_sram.log",
+      "timeout_seconds": 180,
+      "pid": 11944,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 22,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 10.828
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.tb_part2_integration",
+        "-s",
+        "part2_core_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\elaborate-tb_part2_integration.log",
+      "timeout_seconds": 180,
+      "pid": 69180,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 22,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 8.0
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.tb_course_numeric",
+        "-s",
+        "numeric_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\elaborate-tb_course_numeric.log",
+      "timeout_seconds": 180,
+      "pid": 62340,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 22,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 5.61
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.tb_course_vgg",
+        "-s",
+        "course_vgg_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\elaborate-tb_course_vgg.log",
+      "timeout_seconds": 180,
+      "pid": 71536,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 22,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 5.531
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "--sv",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_ws_pe.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_ws_array.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_l0.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_ofifo.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\course_sfu.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\corelet.v"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\corelet_only",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\corelet_only\\compile.log",
+      "timeout_seconds": 120,
+      "pid": 32252,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.469
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.corelet",
+        "-s",
+        "corelet_only_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\corelet_only",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\corelet_only\\elaborate.log",
+      "timeout_seconds": 180,
+      "pid": 58448,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 22,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 4.984
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "part2_sram_sim",
+        "--tclbatch",
+        "sram.tcl",
+        "--log",
+        "sram.xsim.log",
+        "--wdb",
+        "sram.wdb"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\sram.console.log",
+      "timeout_seconds": 120,
+      "pid": 62416,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 16,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 7.094
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "part2_core_sim",
+        "--tclbatch",
+        "core.tcl",
+        "--log",
+        "core.xsim.log",
+        "--wdb",
+        "core.wdb"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\core.console.log",
+      "timeout_seconds": 120,
+      "pid": 29140,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 16,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 6.0
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "part2_sram_sim",
+        "--tclbatch",
+        "sram-negative.tcl",
+        "--log",
+        "sram-negative.xsim.log",
+        "--wdb",
+        "sram-negative.wdb",
+        "--testplusarg",
+        "INJECT_EXPECTED_ERROR=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\sram-negative.console.log",
+      "timeout_seconds": 120,
+      "pid": 13236,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.609
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "part2_core_sim",
+        "--tclbatch",
+        "core-negative.tcl",
+        "--log",
+        "core-negative.xsim.log",
+        "--wdb",
+        "core-negative.wdb",
+        "--testplusarg",
+        "INJECT_EXPECTED_ERROR=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\core-negative.console.log",
+      "timeout_seconds": 120,
+      "pid": 64736,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.578
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "numeric_sim",
+        "--tclbatch",
+        "numeric.tcl",
+        "--wdb",
+        "numeric.wdb",
+        "--log",
+        "numeric.xsim.log"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\numeric.console.log",
+      "timeout_seconds": 120,
+      "pid": 28968,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 16,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 6.047
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample0-personal_reference.tcl",
+        "--log",
+        "sample0-personal_reference.xsim.log",
+        "--testplusarg",
+        "DATA=stimuli/98606063994eb359",
+        "--testplusarg",
+        "PREFIX=sample0-personal_reference",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\sample0-personal_reference.console.log",
+      "timeout_seconds": 120,
+      "pid": 11908,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 16,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 6.282
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample0-optimized_candidate.tcl",
+        "--log",
+        "sample0-optimized_candidate.xsim.log",
+        "--testplusarg",
+        "DATA=stimuli/323d199203daec88",
+        "--testplusarg",
+        "PREFIX=sample0-optimized_candidate",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\sample0-optimized_candidate.console.log",
+      "timeout_seconds": 120,
+      "pid": 71632,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.766
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample1-personal_reference.tcl",
+        "--log",
+        "sample1-personal_reference.xsim.log",
+        "--testplusarg",
+        "DATA=stimuli/021b9dab8d7bd7e5",
+        "--testplusarg",
+        "PREFIX=sample1-personal_reference",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\sample1-personal_reference.console.log",
+      "timeout_seconds": 120,
+      "pid": 71636,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.891
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample1-optimized_candidate.tcl",
+        "--log",
+        "sample1-optimized_candidate.xsim.log",
+        "--testplusarg",
+        "DATA=stimuli/7ff220199da3ace1",
+        "--testplusarg",
+        "PREFIX=sample1-optimized_candidate",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\sample1-optimized_candidate.console.log",
+      "timeout_seconds": 120,
+      "pid": 14188,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.938
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample2-personal_reference.tcl",
+        "--log",
+        "sample2-personal_reference.xsim.log",
+        "--testplusarg",
+        "DATA=stimuli/17d057d2ef022bec",
+        "--testplusarg",
+        "PREFIX=sample2-personal_reference",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\sample2-personal_reference.console.log",
+      "timeout_seconds": 120,
+      "pid": 61652,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 4.094
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample2-optimized_candidate.tcl",
+        "--log",
+        "sample2-optimized_candidate.xsim.log",
+        "--testplusarg",
+        "DATA=stimuli/816b5b90803b7e5a",
+        "--testplusarg",
+        "PREFIX=sample2-optimized_candidate",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "SKIP_PADDING=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\sample2-optimized_candidate.console.log",
+      "timeout_seconds": 120,
+      "pid": 35684,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.921
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "layer-negative-x.tcl",
+        "--log",
+        "layer-negative-x.xsim.log",
+        "--testplusarg",
+        "DATA=stimuli/a8e060d77dcdb194",
+        "--testplusarg",
+        "PREFIX=layer-negative-x",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4",
+        "--testplusarg",
+        "INJECT_X=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\layer-negative-x.console.log",
+      "timeout_seconds": 120,
+      "pid": 20140,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.922
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "layer-negative-golden.tcl",
+        "--log",
+        "layer-negative-golden.xsim.log",
+        "--testplusarg",
+        "DATA=stimuli/1e75a81b2f6b9fbf",
+        "--testplusarg",
+        "PREFIX=layer-negative-golden",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\layer-negative-golden.console.log",
+      "timeout_seconds": 120,
+      "pid": 76276,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.906
+    }
+  ],
+  "tests": {
+    "corelet_without_sram": "COMPILE_AND_ELABORATE_PASS",
+    "sram": {
+      "checks": 263,
+      "addresses": 6,
+      "banks": 8,
+      "depth": 2048
+    },
+    "core": {
+      "vectors": 31,
+      "checks": 1353,
+      "commands": 271,
+      "kernel_vectors": 9,
+      "relu_order_lanes": 8,
+      "cycles": 1538
+    },
+    "signed_unsigned_numeric": {
+      "encoding_pairs_per_mode": 256,
+      "modes": 2,
+      "psum_inputs_per_pair": 7,
+      "pe_scalar_results": 3584,
+      "all_7_8_15_activation_encodings_included": true,
+      "public_core_modes": 2,
+      "activation_encodings": 16,
+      "read_vectors_per_mode": 48,
+      "core_scalar_results": 768,
+      "stages": [
+        "L1",
+        "L0",
+        "array",
+        "OFIFO",
+        "psum SRAM",
+        "SFU accumulation",
+        "SFU ReLU"
+      ],
+      "sfu_scalar_results": 24,
+      "phases": [
+        "wrapping_add",
+        "source_relu",
+        "wrapped_add_relu"
+      ]
+    },
+    "current_model_full_layers": [
+      {
+        "index": 0,
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "commands": 810,
+        "tb_cycles": 6611,
+        "stages": [
+          {
+            "id": 0,
+            "commands": 16,
+            "command_cycles": 48
+          },
+          {
+            "id": 1,
+            "commands": 89,
+            "command_cycles": 267
+          },
+          {
+            "id": 2,
+            "commands": 72,
+            "command_cycles": 288
+          },
+          {
+            "id": 3,
+            "commands": 9,
+            "command_cycles": 90
+          },
+          {
+            "id": 4,
+            "commands": 144,
+            "command_cycles": 576
+          },
+          {
+            "id": 5,
+            "commands": 144,
+            "command_cycles": 2880
+          },
+          {
+            "id": 6,
+            "commands": 144,
+            "command_cycles": 432
+          },
+          {
+            "id": 7,
+            "commands": 144,
+            "command_cycles": 1008
+          },
+          {
+            "id": 8,
+            "commands": 16,
+            "command_cycles": 80
+          },
+          {
+            "id": 9,
+            "commands": 32,
+            "command_cycles": 128
+          }
+        ],
+        "performance": {
+          "schema": "course-performance-v1",
+          "variant": "personal_reference",
+          "shape": [
+            1,
+            8,
+            4,
+            4
+          ],
+          "total_cycles": 6606,
+          "first_accepted_cycle": 6,
+          "last_completed_cycle": 6611,
+          "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+          "compute_window": {
+            "cycles": 6170,
+            "first": 362,
+            "last": 6531,
+            "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+            "memory": {
+              "psum_write_words": 320,
+              "psum_accumulator_write_words": 176,
+              "psum_opcode_11_write_words": 16,
+              "l1_read_words": 216,
+              "l1_weight_read_words": 72,
+              "l1_padding_read_words": 44,
+              "psum_temporary_write_words": 144,
+              "psum_opcode_7_write_words": 144,
+              "psum_read_words": 320,
+              "psum_temporary_read_words": 144,
+              "psum_opcode_8_read_words": 288,
+              "psum_accumulator_read_words": 176,
+              "psum_opcode_8_write_words": 144,
+              "l1_activation_read_words": 100,
+              "psum_opcode_10_read_words": 16,
+              "psum_opcode_9_read_words": 16,
+              "psum_opcode_9_write_words": 16,
+              "l1_read_bytes": 864,
+              "l1_write_words": 0,
+              "l1_write_bytes": 0,
+              "psum_read_bytes": 10240,
+              "psum_write_bytes": 10240
+            }
+          },
+          "commands": 810,
+          "command_occupancy_cycles": 5797,
+          "intercommand_gap_cycles": 809,
+          "state_cycles": {
+            "idle": 1619,
+            "dispatch": 810,
+            "l1_write": 89,
+            "psum_initialize": 16,
+            "weight_read": 72,
+            "weight_capture": 72,
+            "weight_shift": 72,
+            "activation_read": 144,
+            "activation_capture": 144,
+            "array_start": 144,
+            "array_wait": 2448,
+            "ofifo_store": 144,
+            "sfu_source_read": 160,
+            "sfu_source_capture": 160,
+            "sfu_destination_read": 144,
+            "sfu_destination_capture": 144,
+            "sfu_write": 160,
+            "psum_read": 32,
+            "psum_response": 32
+          },
+          "state_cycles_are_mutually_exclusive": true,
+          "opcode_counts": {
+            "1": 89,
+            "11": 16,
+            "3": 72,
+            "4": 9,
+            "5": 144,
+            "6": 144,
+            "7": 144,
+            "8": 144,
+            "10": 32,
+            "9": 16
+          },
+          "memory": {
+            "l1_write_words": 89,
+            "l1_weight_write_words": 72,
+            "l1_activation_write_words": 16,
+            "l1_padding_write_words": 1,
+            "psum_write_words": 320,
+            "psum_accumulator_write_words": 176,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 216,
+            "l1_weight_read_words": 72,
+            "l1_padding_read_words": 44,
+            "psum_temporary_write_words": 144,
+            "psum_opcode_7_write_words": 144,
+            "psum_read_words": 336,
+            "psum_temporary_read_words": 144,
+            "psum_opcode_8_read_words": 288,
+            "psum_accumulator_read_words": 192,
+            "psum_opcode_8_write_words": 144,
+            "l1_activation_read_words": 100,
+            "psum_opcode_10_read_words": 32,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 864,
+            "l1_write_bytes": 356,
+            "psum_read_bytes": 10752,
+            "psum_write_bytes": 10240,
+            "raw_verification_read_words": 16,
+            "final_output_read_words": 16
+          },
+          "weights": {
+            "initial_l1_words": 72,
+            "l1_to_l0_words": 72,
+            "pe_shift_word_cycles": 72,
+            "kernel_install_commands": 9,
+            "repeated_l1_to_l0_reads_of_same_weight_address": 0
+          },
+          "array": {
+            "launches": 144,
+            "busy_cycles": 2304,
+            "busy_step_histogram": {
+              "0": 144,
+              "1": 144,
+              "2": 144,
+              "3": 144,
+              "4": 144,
+              "5": 144,
+              "6": 144,
+              "7": 144,
+              "8": 144,
+              "9": 144,
+              "10": 144,
+              "11": 144,
+              "12": 144,
+              "13": 144,
+              "14": 144,
+              "15": 144
+            },
+            "injection_segment_cycles": 1152,
+            "drain_segment_cycles": 1152,
+            "cycles_with_valid_mac": 2160,
+            "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+          },
+          "fifo": {
+            "pushes": 144,
+            "pops": 144,
+            "maximum_observed_occupancy": 1,
+            "capacity_vectors": 2
+          },
+          "macs": {
+            "nominal_dense_including_padding": 9216,
+            "nonpadding_geometric": 6400,
+            "observed_pe_mac_enables": 9216,
+            "note": "nonpadding does not mean nonzero data"
+          },
+          "complete_output_values": 128,
+          "frequency_hz": null,
+          "latency_seconds_estimate": null,
+          "power_watts": null,
+          "board_measurement": null,
+          "source_sha256": {
+            "sample0-personal_reference.trace.txt": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+            "sample0-personal_reference.events.csv": "fc170ab68f9b84913da054d45fc627f1bedf1749c1047d9367fa135a48dac25d"
+          }
+        },
+        "simulation_wall_seconds": 6.282,
+        "compute_window_cycles_including_raw_verification": 6171,
+        "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+      },
+      {
+        "index": 0,
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "commands": 634,
+        "tb_cycles": 4939,
+        "stages": [
+          {
+            "id": 0,
+            "commands": 16,
+            "command_cycles": 48
+          },
+          {
+            "id": 1,
+            "commands": 89,
+            "command_cycles": 267
+          },
+          {
+            "id": 2,
+            "commands": 72,
+            "command_cycles": 288
+          },
+          {
+            "id": 3,
+            "commands": 9,
+            "command_cycles": 90
+          },
+          {
+            "id": 4,
+            "commands": 100,
+            "command_cycles": 400
+          },
+          {
+            "id": 5,
+            "commands": 100,
+            "command_cycles": 2000
+          },
+          {
+            "id": 6,
+            "commands": 100,
+            "command_cycles": 300
+          },
+          {
+            "id": 7,
+            "commands": 100,
+            "command_cycles": 700
+          },
+          {
+            "id": 8,
+            "commands": 16,
+            "command_cycles": 80
+          },
+          {
+            "id": 9,
+            "commands": 32,
+            "command_cycles": 128
+          }
+        ],
+        "performance": {
+          "schema": "course-performance-v1",
+          "variant": "optimized_candidate",
+          "shape": [
+            1,
+            8,
+            4,
+            4
+          ],
+          "total_cycles": 4934,
+          "first_accepted_cycle": 6,
+          "last_completed_cycle": 4939,
+          "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+          "compute_window": {
+            "cycles": 4498,
+            "first": 362,
+            "last": 4859,
+            "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+            "memory": {
+              "psum_write_words": 232,
+              "psum_accumulator_write_words": 132,
+              "psum_opcode_11_write_words": 16,
+              "l1_read_words": 172,
+              "l1_weight_read_words": 72,
+              "l1_activation_read_words": 100,
+              "psum_temporary_write_words": 100,
+              "psum_opcode_7_write_words": 100,
+              "psum_read_words": 232,
+              "psum_temporary_read_words": 100,
+              "psum_opcode_8_read_words": 200,
+              "psum_accumulator_read_words": 132,
+              "psum_opcode_8_write_words": 100,
+              "psum_opcode_10_read_words": 16,
+              "psum_opcode_9_read_words": 16,
+              "psum_opcode_9_write_words": 16,
+              "l1_read_bytes": 688,
+              "l1_write_words": 0,
+              "l1_write_bytes": 0,
+              "psum_read_bytes": 7424,
+              "psum_write_bytes": 7424
+            }
+          },
+          "commands": 634,
+          "command_occupancy_cycles": 4301,
+          "intercommand_gap_cycles": 633,
+          "state_cycles": {
+            "idle": 1267,
+            "dispatch": 634,
+            "l1_write": 89,
+            "psum_initialize": 16,
+            "weight_read": 72,
+            "weight_capture": 72,
+            "weight_shift": 72,
+            "activation_read": 100,
+            "activation_capture": 100,
+            "array_start": 100,
+            "array_wait": 1700,
+            "ofifo_store": 100,
+            "sfu_source_read": 116,
+            "sfu_source_capture": 116,
+            "sfu_destination_read": 100,
+            "sfu_destination_capture": 100,
+            "sfu_write": 116,
+            "psum_read": 32,
+            "psum_response": 32
+          },
+          "state_cycles_are_mutually_exclusive": true,
+          "opcode_counts": {
+            "1": 89,
+            "11": 16,
+            "3": 72,
+            "4": 9,
+            "5": 100,
+            "6": 100,
+            "7": 100,
+            "8": 100,
+            "10": 32,
+            "9": 16
+          },
+          "memory": {
+            "l1_write_words": 89,
+            "l1_weight_write_words": 72,
+            "l1_activation_write_words": 16,
+            "l1_padding_write_words": 1,
+            "psum_write_words": 232,
+            "psum_accumulator_write_words": 132,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 172,
+            "l1_weight_read_words": 72,
+            "l1_activation_read_words": 100,
+            "psum_temporary_write_words": 100,
+            "psum_opcode_7_write_words": 100,
+            "psum_read_words": 248,
+            "psum_temporary_read_words": 100,
+            "psum_opcode_8_read_words": 200,
+            "psum_accumulator_read_words": 148,
+            "psum_opcode_8_write_words": 100,
+            "psum_opcode_10_read_words": 32,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 688,
+            "l1_write_bytes": 356,
+            "psum_read_bytes": 7936,
+            "psum_write_bytes": 7424,
+            "raw_verification_read_words": 16,
+            "final_output_read_words": 16
+          },
+          "weights": {
+            "initial_l1_words": 72,
+            "l1_to_l0_words": 72,
+            "pe_shift_word_cycles": 72,
+            "kernel_install_commands": 9,
+            "repeated_l1_to_l0_reads_of_same_weight_address": 0
+          },
+          "array": {
+            "launches": 100,
+            "busy_cycles": 1600,
+            "busy_step_histogram": {
+              "0": 100,
+              "1": 100,
+              "2": 100,
+              "3": 100,
+              "4": 100,
+              "5": 100,
+              "6": 100,
+              "7": 100,
+              "8": 100,
+              "9": 100,
+              "10": 100,
+              "11": 100,
+              "12": 100,
+              "13": 100,
+              "14": 100,
+              "15": 100
+            },
+            "injection_segment_cycles": 800,
+            "drain_segment_cycles": 800,
+            "cycles_with_valid_mac": 1500,
+            "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+          },
+          "fifo": {
+            "pushes": 100,
+            "pops": 100,
+            "maximum_observed_occupancy": 1,
+            "capacity_vectors": 2
+          },
+          "macs": {
+            "nominal_dense_including_padding": 9216,
+            "nonpadding_geometric": 6400,
+            "observed_pe_mac_enables": 6400,
+            "note": "nonpadding does not mean nonzero data"
+          },
+          "complete_output_values": 128,
+          "frequency_hz": null,
+          "latency_seconds_estimate": null,
+          "power_watts": null,
+          "board_measurement": null,
+          "source_sha256": {
+            "sample0-optimized_candidate.trace.txt": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+            "sample0-optimized_candidate.events.csv": "be7b55325fe31b7c12d9e4079e0ba5e6ec4b70d9accd81509156ac8a75f46a6f"
+          }
+        },
+        "simulation_wall_seconds": 3.766,
+        "compute_window_cycles_including_raw_verification": 4499,
+        "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+      },
+      {
+        "index": 1,
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "commands": 810,
+        "tb_cycles": 6611,
+        "stages": [
+          {
+            "id": 0,
+            "commands": 16,
+            "command_cycles": 48
+          },
+          {
+            "id": 1,
+            "commands": 89,
+            "command_cycles": 267
+          },
+          {
+            "id": 2,
+            "commands": 72,
+            "command_cycles": 288
+          },
+          {
+            "id": 3,
+            "commands": 9,
+            "command_cycles": 90
+          },
+          {
+            "id": 4,
+            "commands": 144,
+            "command_cycles": 576
+          },
+          {
+            "id": 5,
+            "commands": 144,
+            "command_cycles": 2880
+          },
+          {
+            "id": 6,
+            "commands": 144,
+            "command_cycles": 432
+          },
+          {
+            "id": 7,
+            "commands": 144,
+            "command_cycles": 1008
+          },
+          {
+            "id": 8,
+            "commands": 16,
+            "command_cycles": 80
+          },
+          {
+            "id": 9,
+            "commands": 32,
+            "command_cycles": 128
+          }
+        ],
+        "performance": {
+          "schema": "course-performance-v1",
+          "variant": "personal_reference",
+          "shape": [
+            1,
+            8,
+            4,
+            4
+          ],
+          "total_cycles": 6606,
+          "first_accepted_cycle": 6,
+          "last_completed_cycle": 6611,
+          "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+          "compute_window": {
+            "cycles": 6170,
+            "first": 362,
+            "last": 6531,
+            "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+            "memory": {
+              "psum_write_words": 320,
+              "psum_accumulator_write_words": 176,
+              "psum_opcode_11_write_words": 16,
+              "l1_read_words": 216,
+              "l1_weight_read_words": 72,
+              "l1_padding_read_words": 44,
+              "psum_temporary_write_words": 144,
+              "psum_opcode_7_write_words": 144,
+              "psum_read_words": 320,
+              "psum_temporary_read_words": 144,
+              "psum_opcode_8_read_words": 288,
+              "psum_accumulator_read_words": 176,
+              "psum_opcode_8_write_words": 144,
+              "l1_activation_read_words": 100,
+              "psum_opcode_10_read_words": 16,
+              "psum_opcode_9_read_words": 16,
+              "psum_opcode_9_write_words": 16,
+              "l1_read_bytes": 864,
+              "l1_write_words": 0,
+              "l1_write_bytes": 0,
+              "psum_read_bytes": 10240,
+              "psum_write_bytes": 10240
+            }
+          },
+          "commands": 810,
+          "command_occupancy_cycles": 5797,
+          "intercommand_gap_cycles": 809,
+          "state_cycles": {
+            "idle": 1619,
+            "dispatch": 810,
+            "l1_write": 89,
+            "psum_initialize": 16,
+            "weight_read": 72,
+            "weight_capture": 72,
+            "weight_shift": 72,
+            "activation_read": 144,
+            "activation_capture": 144,
+            "array_start": 144,
+            "array_wait": 2448,
+            "ofifo_store": 144,
+            "sfu_source_read": 160,
+            "sfu_source_capture": 160,
+            "sfu_destination_read": 144,
+            "sfu_destination_capture": 144,
+            "sfu_write": 160,
+            "psum_read": 32,
+            "psum_response": 32
+          },
+          "state_cycles_are_mutually_exclusive": true,
+          "opcode_counts": {
+            "1": 89,
+            "11": 16,
+            "3": 72,
+            "4": 9,
+            "5": 144,
+            "6": 144,
+            "7": 144,
+            "8": 144,
+            "10": 32,
+            "9": 16
+          },
+          "memory": {
+            "l1_write_words": 89,
+            "l1_weight_write_words": 72,
+            "l1_activation_write_words": 16,
+            "l1_padding_write_words": 1,
+            "psum_write_words": 320,
+            "psum_accumulator_write_words": 176,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 216,
+            "l1_weight_read_words": 72,
+            "l1_padding_read_words": 44,
+            "psum_temporary_write_words": 144,
+            "psum_opcode_7_write_words": 144,
+            "psum_read_words": 336,
+            "psum_temporary_read_words": 144,
+            "psum_opcode_8_read_words": 288,
+            "psum_accumulator_read_words": 192,
+            "psum_opcode_8_write_words": 144,
+            "l1_activation_read_words": 100,
+            "psum_opcode_10_read_words": 32,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 864,
+            "l1_write_bytes": 356,
+            "psum_read_bytes": 10752,
+            "psum_write_bytes": 10240,
+            "raw_verification_read_words": 16,
+            "final_output_read_words": 16
+          },
+          "weights": {
+            "initial_l1_words": 72,
+            "l1_to_l0_words": 72,
+            "pe_shift_word_cycles": 72,
+            "kernel_install_commands": 9,
+            "repeated_l1_to_l0_reads_of_same_weight_address": 0
+          },
+          "array": {
+            "launches": 144,
+            "busy_cycles": 2304,
+            "busy_step_histogram": {
+              "0": 144,
+              "1": 144,
+              "2": 144,
+              "3": 144,
+              "4": 144,
+              "5": 144,
+              "6": 144,
+              "7": 144,
+              "8": 144,
+              "9": 144,
+              "10": 144,
+              "11": 144,
+              "12": 144,
+              "13": 144,
+              "14": 144,
+              "15": 144
+            },
+            "injection_segment_cycles": 1152,
+            "drain_segment_cycles": 1152,
+            "cycles_with_valid_mac": 2160,
+            "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+          },
+          "fifo": {
+            "pushes": 144,
+            "pops": 144,
+            "maximum_observed_occupancy": 1,
+            "capacity_vectors": 2
+          },
+          "macs": {
+            "nominal_dense_including_padding": 9216,
+            "nonpadding_geometric": 6400,
+            "observed_pe_mac_enables": 9216,
+            "note": "nonpadding does not mean nonzero data"
+          },
+          "complete_output_values": 128,
+          "frequency_hz": null,
+          "latency_seconds_estimate": null,
+          "power_watts": null,
+          "board_measurement": null,
+          "source_sha256": {
+            "sample1-personal_reference.trace.txt": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+            "sample1-personal_reference.events.csv": "fc170ab68f9b84913da054d45fc627f1bedf1749c1047d9367fa135a48dac25d"
+          }
+        },
+        "simulation_wall_seconds": 3.891,
+        "compute_window_cycles_including_raw_verification": 6171,
+        "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+      },
+      {
+        "index": 1,
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "commands": 634,
+        "tb_cycles": 4939,
+        "stages": [
+          {
+            "id": 0,
+            "commands": 16,
+            "command_cycles": 48
+          },
+          {
+            "id": 1,
+            "commands": 89,
+            "command_cycles": 267
+          },
+          {
+            "id": 2,
+            "commands": 72,
+            "command_cycles": 288
+          },
+          {
+            "id": 3,
+            "commands": 9,
+            "command_cycles": 90
+          },
+          {
+            "id": 4,
+            "commands": 100,
+            "command_cycles": 400
+          },
+          {
+            "id": 5,
+            "commands": 100,
+            "command_cycles": 2000
+          },
+          {
+            "id": 6,
+            "commands": 100,
+            "command_cycles": 300
+          },
+          {
+            "id": 7,
+            "commands": 100,
+            "command_cycles": 700
+          },
+          {
+            "id": 8,
+            "commands": 16,
+            "command_cycles": 80
+          },
+          {
+            "id": 9,
+            "commands": 32,
+            "command_cycles": 128
+          }
+        ],
+        "performance": {
+          "schema": "course-performance-v1",
+          "variant": "optimized_candidate",
+          "shape": [
+            1,
+            8,
+            4,
+            4
+          ],
+          "total_cycles": 4934,
+          "first_accepted_cycle": 6,
+          "last_completed_cycle": 4939,
+          "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+          "compute_window": {
+            "cycles": 4498,
+            "first": 362,
+            "last": 4859,
+            "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+            "memory": {
+              "psum_write_words": 232,
+              "psum_accumulator_write_words": 132,
+              "psum_opcode_11_write_words": 16,
+              "l1_read_words": 172,
+              "l1_weight_read_words": 72,
+              "l1_activation_read_words": 100,
+              "psum_temporary_write_words": 100,
+              "psum_opcode_7_write_words": 100,
+              "psum_read_words": 232,
+              "psum_temporary_read_words": 100,
+              "psum_opcode_8_read_words": 200,
+              "psum_accumulator_read_words": 132,
+              "psum_opcode_8_write_words": 100,
+              "psum_opcode_10_read_words": 16,
+              "psum_opcode_9_read_words": 16,
+              "psum_opcode_9_write_words": 16,
+              "l1_read_bytes": 688,
+              "l1_write_words": 0,
+              "l1_write_bytes": 0,
+              "psum_read_bytes": 7424,
+              "psum_write_bytes": 7424
+            }
+          },
+          "commands": 634,
+          "command_occupancy_cycles": 4301,
+          "intercommand_gap_cycles": 633,
+          "state_cycles": {
+            "idle": 1267,
+            "dispatch": 634,
+            "l1_write": 89,
+            "psum_initialize": 16,
+            "weight_read": 72,
+            "weight_capture": 72,
+            "weight_shift": 72,
+            "activation_read": 100,
+            "activation_capture": 100,
+            "array_start": 100,
+            "array_wait": 1700,
+            "ofifo_store": 100,
+            "sfu_source_read": 116,
+            "sfu_source_capture": 116,
+            "sfu_destination_read": 100,
+            "sfu_destination_capture": 100,
+            "sfu_write": 116,
+            "psum_read": 32,
+            "psum_response": 32
+          },
+          "state_cycles_are_mutually_exclusive": true,
+          "opcode_counts": {
+            "1": 89,
+            "11": 16,
+            "3": 72,
+            "4": 9,
+            "5": 100,
+            "6": 100,
+            "7": 100,
+            "8": 100,
+            "10": 32,
+            "9": 16
+          },
+          "memory": {
+            "l1_write_words": 89,
+            "l1_weight_write_words": 72,
+            "l1_activation_write_words": 16,
+            "l1_padding_write_words": 1,
+            "psum_write_words": 232,
+            "psum_accumulator_write_words": 132,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 172,
+            "l1_weight_read_words": 72,
+            "l1_activation_read_words": 100,
+            "psum_temporary_write_words": 100,
+            "psum_opcode_7_write_words": 100,
+            "psum_read_words": 248,
+            "psum_temporary_read_words": 100,
+            "psum_opcode_8_read_words": 200,
+            "psum_accumulator_read_words": 148,
+            "psum_opcode_8_write_words": 100,
+            "psum_opcode_10_read_words": 32,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 688,
+            "l1_write_bytes": 356,
+            "psum_read_bytes": 7936,
+            "psum_write_bytes": 7424,
+            "raw_verification_read_words": 16,
+            "final_output_read_words": 16
+          },
+          "weights": {
+            "initial_l1_words": 72,
+            "l1_to_l0_words": 72,
+            "pe_shift_word_cycles": 72,
+            "kernel_install_commands": 9,
+            "repeated_l1_to_l0_reads_of_same_weight_address": 0
+          },
+          "array": {
+            "launches": 100,
+            "busy_cycles": 1600,
+            "busy_step_histogram": {
+              "0": 100,
+              "1": 100,
+              "2": 100,
+              "3": 100,
+              "4": 100,
+              "5": 100,
+              "6": 100,
+              "7": 100,
+              "8": 100,
+              "9": 100,
+              "10": 100,
+              "11": 100,
+              "12": 100,
+              "13": 100,
+              "14": 100,
+              "15": 100
+            },
+            "injection_segment_cycles": 800,
+            "drain_segment_cycles": 800,
+            "cycles_with_valid_mac": 1500,
+            "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+          },
+          "fifo": {
+            "pushes": 100,
+            "pops": 100,
+            "maximum_observed_occupancy": 1,
+            "capacity_vectors": 2
+          },
+          "macs": {
+            "nominal_dense_including_padding": 9216,
+            "nonpadding_geometric": 6400,
+            "observed_pe_mac_enables": 6400,
+            "note": "nonpadding does not mean nonzero data"
+          },
+          "complete_output_values": 128,
+          "frequency_hz": null,
+          "latency_seconds_estimate": null,
+          "power_watts": null,
+          "board_measurement": null,
+          "source_sha256": {
+            "sample1-optimized_candidate.trace.txt": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+            "sample1-optimized_candidate.events.csv": "be7b55325fe31b7c12d9e4079e0ba5e6ec4b70d9accd81509156ac8a75f46a6f"
+          }
+        },
+        "simulation_wall_seconds": 3.938,
+        "compute_window_cycles_including_raw_verification": 4499,
+        "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+      },
+      {
+        "index": 2,
+        "variant": "personal_reference",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "commands": 810,
+        "tb_cycles": 6611,
+        "stages": [
+          {
+            "id": 0,
+            "commands": 16,
+            "command_cycles": 48
+          },
+          {
+            "id": 1,
+            "commands": 89,
+            "command_cycles": 267
+          },
+          {
+            "id": 2,
+            "commands": 72,
+            "command_cycles": 288
+          },
+          {
+            "id": 3,
+            "commands": 9,
+            "command_cycles": 90
+          },
+          {
+            "id": 4,
+            "commands": 144,
+            "command_cycles": 576
+          },
+          {
+            "id": 5,
+            "commands": 144,
+            "command_cycles": 2880
+          },
+          {
+            "id": 6,
+            "commands": 144,
+            "command_cycles": 432
+          },
+          {
+            "id": 7,
+            "commands": 144,
+            "command_cycles": 1008
+          },
+          {
+            "id": 8,
+            "commands": 16,
+            "command_cycles": 80
+          },
+          {
+            "id": 9,
+            "commands": 32,
+            "command_cycles": 128
+          }
+        ],
+        "performance": {
+          "schema": "course-performance-v1",
+          "variant": "personal_reference",
+          "shape": [
+            1,
+            8,
+            4,
+            4
+          ],
+          "total_cycles": 6606,
+          "first_accepted_cycle": 6,
+          "last_completed_cycle": 6611,
+          "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+          "compute_window": {
+            "cycles": 6170,
+            "first": 362,
+            "last": 6531,
+            "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+            "memory": {
+              "psum_write_words": 320,
+              "psum_accumulator_write_words": 176,
+              "psum_opcode_11_write_words": 16,
+              "l1_read_words": 216,
+              "l1_weight_read_words": 72,
+              "l1_padding_read_words": 44,
+              "psum_temporary_write_words": 144,
+              "psum_opcode_7_write_words": 144,
+              "psum_read_words": 320,
+              "psum_temporary_read_words": 144,
+              "psum_opcode_8_read_words": 288,
+              "psum_accumulator_read_words": 176,
+              "psum_opcode_8_write_words": 144,
+              "l1_activation_read_words": 100,
+              "psum_opcode_10_read_words": 16,
+              "psum_opcode_9_read_words": 16,
+              "psum_opcode_9_write_words": 16,
+              "l1_read_bytes": 864,
+              "l1_write_words": 0,
+              "l1_write_bytes": 0,
+              "psum_read_bytes": 10240,
+              "psum_write_bytes": 10240
+            }
+          },
+          "commands": 810,
+          "command_occupancy_cycles": 5797,
+          "intercommand_gap_cycles": 809,
+          "state_cycles": {
+            "idle": 1619,
+            "dispatch": 810,
+            "l1_write": 89,
+            "psum_initialize": 16,
+            "weight_read": 72,
+            "weight_capture": 72,
+            "weight_shift": 72,
+            "activation_read": 144,
+            "activation_capture": 144,
+            "array_start": 144,
+            "array_wait": 2448,
+            "ofifo_store": 144,
+            "sfu_source_read": 160,
+            "sfu_source_capture": 160,
+            "sfu_destination_read": 144,
+            "sfu_destination_capture": 144,
+            "sfu_write": 160,
+            "psum_read": 32,
+            "psum_response": 32
+          },
+          "state_cycles_are_mutually_exclusive": true,
+          "opcode_counts": {
+            "1": 89,
+            "11": 16,
+            "3": 72,
+            "4": 9,
+            "5": 144,
+            "6": 144,
+            "7": 144,
+            "8": 144,
+            "10": 32,
+            "9": 16
+          },
+          "memory": {
+            "l1_write_words": 89,
+            "l1_weight_write_words": 72,
+            "l1_activation_write_words": 16,
+            "l1_padding_write_words": 1,
+            "psum_write_words": 320,
+            "psum_accumulator_write_words": 176,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 216,
+            "l1_weight_read_words": 72,
+            "l1_padding_read_words": 44,
+            "psum_temporary_write_words": 144,
+            "psum_opcode_7_write_words": 144,
+            "psum_read_words": 336,
+            "psum_temporary_read_words": 144,
+            "psum_opcode_8_read_words": 288,
+            "psum_accumulator_read_words": 192,
+            "psum_opcode_8_write_words": 144,
+            "l1_activation_read_words": 100,
+            "psum_opcode_10_read_words": 32,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 864,
+            "l1_write_bytes": 356,
+            "psum_read_bytes": 10752,
+            "psum_write_bytes": 10240,
+            "raw_verification_read_words": 16,
+            "final_output_read_words": 16
+          },
+          "weights": {
+            "initial_l1_words": 72,
+            "l1_to_l0_words": 72,
+            "pe_shift_word_cycles": 72,
+            "kernel_install_commands": 9,
+            "repeated_l1_to_l0_reads_of_same_weight_address": 0
+          },
+          "array": {
+            "launches": 144,
+            "busy_cycles": 2304,
+            "busy_step_histogram": {
+              "0": 144,
+              "1": 144,
+              "2": 144,
+              "3": 144,
+              "4": 144,
+              "5": 144,
+              "6": 144,
+              "7": 144,
+              "8": 144,
+              "9": 144,
+              "10": 144,
+              "11": 144,
+              "12": 144,
+              "13": 144,
+              "14": 144,
+              "15": 144
+            },
+            "injection_segment_cycles": 1152,
+            "drain_segment_cycles": 1152,
+            "cycles_with_valid_mac": 2160,
+            "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+          },
+          "fifo": {
+            "pushes": 144,
+            "pops": 144,
+            "maximum_observed_occupancy": 1,
+            "capacity_vectors": 2
+          },
+          "macs": {
+            "nominal_dense_including_padding": 9216,
+            "nonpadding_geometric": 6400,
+            "observed_pe_mac_enables": 9216,
+            "note": "nonpadding does not mean nonzero data"
+          },
+          "complete_output_values": 128,
+          "frequency_hz": null,
+          "latency_seconds_estimate": null,
+          "power_watts": null,
+          "board_measurement": null,
+          "source_sha256": {
+            "sample2-personal_reference.trace.txt": "2fc5632ffc831595b66630a07518b1f94eabdfe9a8f9d44fdec3910d869e34b7",
+            "sample2-personal_reference.events.csv": "fc170ab68f9b84913da054d45fc627f1bedf1749c1047d9367fa135a48dac25d"
+          }
+        },
+        "simulation_wall_seconds": 4.094,
+        "compute_window_cycles_including_raw_verification": 6171,
+        "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+      },
+      {
+        "index": 2,
+        "variant": "optimized_candidate",
+        "status": "PASS",
+        "raw_values": 128,
+        "relu_values": 128,
+        "mismatch_count": 0,
+        "commands": 634,
+        "tb_cycles": 4939,
+        "stages": [
+          {
+            "id": 0,
+            "commands": 16,
+            "command_cycles": 48
+          },
+          {
+            "id": 1,
+            "commands": 89,
+            "command_cycles": 267
+          },
+          {
+            "id": 2,
+            "commands": 72,
+            "command_cycles": 288
+          },
+          {
+            "id": 3,
+            "commands": 9,
+            "command_cycles": 90
+          },
+          {
+            "id": 4,
+            "commands": 100,
+            "command_cycles": 400
+          },
+          {
+            "id": 5,
+            "commands": 100,
+            "command_cycles": 2000
+          },
+          {
+            "id": 6,
+            "commands": 100,
+            "command_cycles": 300
+          },
+          {
+            "id": 7,
+            "commands": 100,
+            "command_cycles": 700
+          },
+          {
+            "id": 8,
+            "commands": 16,
+            "command_cycles": 80
+          },
+          {
+            "id": 9,
+            "commands": 32,
+            "command_cycles": 128
+          }
+        ],
+        "performance": {
+          "schema": "course-performance-v1",
+          "variant": "optimized_candidate",
+          "shape": [
+            1,
+            8,
+            4,
+            4
+          ],
+          "total_cycles": 4934,
+          "first_accepted_cycle": 6,
+          "last_completed_cycle": 4939,
+          "boundary": "first weight write accepted through last final read completed, inclusive; includes raw verification reads and TB gaps",
+          "compute_window": {
+            "cycles": 4498,
+            "first": 362,
+            "last": 4859,
+            "boundary": "first psum initialize accepted through last ReLU completed; includes raw verification reads",
+            "memory": {
+              "psum_write_words": 232,
+              "psum_accumulator_write_words": 132,
+              "psum_opcode_11_write_words": 16,
+              "l1_read_words": 172,
+              "l1_weight_read_words": 72,
+              "l1_activation_read_words": 100,
+              "psum_temporary_write_words": 100,
+              "psum_opcode_7_write_words": 100,
+              "psum_read_words": 232,
+              "psum_temporary_read_words": 100,
+              "psum_opcode_8_read_words": 200,
+              "psum_accumulator_read_words": 132,
+              "psum_opcode_8_write_words": 100,
+              "psum_opcode_10_read_words": 16,
+              "psum_opcode_9_read_words": 16,
+              "psum_opcode_9_write_words": 16,
+              "l1_read_bytes": 688,
+              "l1_write_words": 0,
+              "l1_write_bytes": 0,
+              "psum_read_bytes": 7424,
+              "psum_write_bytes": 7424
+            }
+          },
+          "commands": 634,
+          "command_occupancy_cycles": 4301,
+          "intercommand_gap_cycles": 633,
+          "state_cycles": {
+            "idle": 1267,
+            "dispatch": 634,
+            "l1_write": 89,
+            "psum_initialize": 16,
+            "weight_read": 72,
+            "weight_capture": 72,
+            "weight_shift": 72,
+            "activation_read": 100,
+            "activation_capture": 100,
+            "array_start": 100,
+            "array_wait": 1700,
+            "ofifo_store": 100,
+            "sfu_source_read": 116,
+            "sfu_source_capture": 116,
+            "sfu_destination_read": 100,
+            "sfu_destination_capture": 100,
+            "sfu_write": 116,
+            "psum_read": 32,
+            "psum_response": 32
+          },
+          "state_cycles_are_mutually_exclusive": true,
+          "opcode_counts": {
+            "1": 89,
+            "11": 16,
+            "3": 72,
+            "4": 9,
+            "5": 100,
+            "6": 100,
+            "7": 100,
+            "8": 100,
+            "10": 32,
+            "9": 16
+          },
+          "memory": {
+            "l1_write_words": 89,
+            "l1_weight_write_words": 72,
+            "l1_activation_write_words": 16,
+            "l1_padding_write_words": 1,
+            "psum_write_words": 232,
+            "psum_accumulator_write_words": 132,
+            "psum_opcode_11_write_words": 16,
+            "l1_read_words": 172,
+            "l1_weight_read_words": 72,
+            "l1_activation_read_words": 100,
+            "psum_temporary_write_words": 100,
+            "psum_opcode_7_write_words": 100,
+            "psum_read_words": 248,
+            "psum_temporary_read_words": 100,
+            "psum_opcode_8_read_words": 200,
+            "psum_accumulator_read_words": 148,
+            "psum_opcode_8_write_words": 100,
+            "psum_opcode_10_read_words": 32,
+            "psum_opcode_9_read_words": 16,
+            "psum_opcode_9_write_words": 16,
+            "l1_read_bytes": 688,
+            "l1_write_bytes": 356,
+            "psum_read_bytes": 7936,
+            "psum_write_bytes": 7424,
+            "raw_verification_read_words": 16,
+            "final_output_read_words": 16
+          },
+          "weights": {
+            "initial_l1_words": 72,
+            "l1_to_l0_words": 72,
+            "pe_shift_word_cycles": 72,
+            "kernel_install_commands": 9,
+            "repeated_l1_to_l0_reads_of_same_weight_address": 0
+          },
+          "array": {
+            "launches": 100,
+            "busy_cycles": 1600,
+            "busy_step_histogram": {
+              "0": 100,
+              "1": 100,
+              "2": 100,
+              "3": 100,
+              "4": 100,
+              "5": 100,
+              "6": 100,
+              "7": 100,
+              "8": 100,
+              "9": 100,
+              "10": 100,
+              "11": 100,
+              "12": 100,
+              "13": 100,
+              "14": 100,
+              "15": 100
+            },
+            "injection_segment_cycles": 800,
+            "drain_segment_cycles": 800,
+            "cycles_with_valid_mac": 1500,
+            "note": "injection/drain partition busy; both overlap MAC, control and memory observations; do not sum across these views"
+          },
+          "fifo": {
+            "pushes": 100,
+            "pops": 100,
+            "maximum_observed_occupancy": 1,
+            "capacity_vectors": 2
+          },
+          "macs": {
+            "nominal_dense_including_padding": 9216,
+            "nonpadding_geometric": 6400,
+            "observed_pe_mac_enables": 6400,
+            "note": "nonpadding does not mean nonzero data"
+          },
+          "complete_output_values": 128,
+          "frequency_hz": null,
+          "latency_seconds_estimate": null,
+          "power_watts": null,
+          "board_measurement": null,
+          "source_sha256": {
+            "sample2-optimized_candidate.trace.txt": "e95ce0493f5c58d7ba9ed2e5244950aaaf465e31c423d8a3301412964ed44bd6",
+            "sample2-optimized_candidate.events.csv": "be7b55325fe31b7c12d9e4079e0ba5e6ec4b70d9accd81509156ac8a75f46a6f"
+          }
+        },
+        "simulation_wall_seconds": 3.921,
+        "compute_window_cycles_including_raw_verification": 4499,
+        "timing_scope": "10ns functional simulation; verification reads and TB gaps included, not implemented Fmax or production latency"
+      }
+    ]
+  },
+  "negative_checks": [
+    {
+      "probe": "sram-negative",
+      "status": "PASS_EXPECTED_FAILURE",
+      "native_exit": 0,
+      "checked_log": "sram-negative.console.log",
+      "detected_by": "tool"
+    },
+    {
+      "probe": "core-negative",
+      "status": "PASS_EXPECTED_FAILURE",
+      "native_exit": 0,
+      "checked_log": "core-negative.console.log",
+      "detected_by": "tool"
+    },
+    {
+      "probe": "layer-negative-x",
+      "status": "PASS_EXPECTED_FAILURE",
+      "native_exit": 0,
+      "checked_log": "layer-negative-x.console.log",
+      "detected_by": "tool"
+    },
+    {
+      "probe": "layer-negative-golden",
+      "status": "PASS_EXPECTED_FAILURE",
+      "native_exit": 0,
+      "checked_log": "layer-negative-golden.console.log",
+      "detected_by": "tool"
+    }
+  ],
+  "limitations": [
+    "HW7 file supplied from 2025 reference; not a newly confirmed 2026 release",
+    "Local command protocol; 2025 inst-bus core_tb adaptation remains Part3 work",
+    "Changed corelet address interface is not covered by prior frozen FPGA reports"
+  ],
+  "invocation": [
+    "F:\\Anaconda\\python.exe",
+    "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\run_checks.py",
+    "--vivado-bin",
+    "F:\\Vivado\\Vivado\\2018.3\\bin"
+  ],
+  "source_sha256": {
+    "Part2_RTL/filelists/core.f": "d8ef383534a0235e6782aae9c31a8a502406567c9a2dd4b019dc2ecc30d280ab",
+    "Part2_RTL/filelists/corelet.f": "bed3d726e623438d8a4b5a330390a524c59b367afc26c6195b8d36b82d9007cb",
+    "Part2_RTL/rtl/core.v": "4ec6b7981ac435dd4b6caa6956b53e26f693a4f8b2afd83d533f767a9eb4f65e",
+    "Part2_RTL/rtl/corelet.v": "447f3c7b727b92f45d0c17fc5636dd57fa6b841c3766ea13849203e6c35c37e6",
+    "Part2_RTL/rtl/course_l0.v": "76e9c9ee86734b19378bef86e1ba4123aed1247b27632ec8afa398b9820ea5b9",
+    "Part2_RTL/rtl/course_ofifo.v": "17d7b4268cd9539563559961eb3b284985bbd95bcedf5c9a5928a073e9f39a7d",
+    "Part2_RTL/rtl/course_sfu.v": "7f3c5c67e7c918f834159ce4f77d7a6a7b23ad4e43f3deaf8f67e2c15187fac4",
+    "Part2_RTL/rtl/course_sram.v": "29730ea82cbd7af215e6a8f55053e8202442e5db07e929fcd4036bd17ddd28c9",
+    "Part2_RTL/rtl/course_ws_array.v": "2017fe763590107acea947c9dbbb581ce923d38b73d5b335036224cfa7264bfe",
+    "Part2_RTL/rtl/course_ws_pe.v": "bb84efd0a7990334bda1b5cca77537bc2c71157c1d9aec70cc3fc9ff7c1b15b3",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669",
+    "Part2_RTL/run_checks.py": "547e60250b57cf733d19d974c647b8ae66ec2ca1824a1fca7ad5fe06b09bb95c",
+    "Part2_RTL/scripts/prepare_part1_vectors.py": "c12e003cddf06d03d14513439793d742e4ff128ae9c8d86109181e2836fd23d4",
+    "Part2_RTL/tb/tb_hw7_sram.sv": "e85d726de21e5c0cc0b9df18c1284ab526c110423b5e4ff279d1fc13abb66171",
+    "Part2_RTL/tb/tb_part2_integration.sv": "1b900dbc69a73937028eee8be1aa94a6cf420e1db340edd2092ca050439d789c",
+    "Part3_TB/sim_tools.py": "8ceab3edaa0a86c259051d55aa1c339c65dae17eefc2a44422b122484f07a4c5",
+    "Part3_TB/tb/tb_course_numeric.sv": "80e0237cd5224140e6881e2b32a99fe9d00341bc633b69106d08a332ddfbc77b",
+    "Part3_TB/tb/tb_course_vgg.sv": "df77a081d8e34dc384226f0cde41ba8caee7eee8e8f78bb3bb5c32a76f5d7f57",
+    "Part4_Verification/model/course_integer.py": "a6a762de734131b52dfcb50ce9e0b02320aafd1209654fd5972f9ffc62178228",
+    "Part4_Verification/model/course_performance.py": "f4fd5aa02b99a0e2c8e06cac7348dc9a6d6d0d54afad91457789fed67205bb4d",
+    "Part4_Verification/scripts/verify_course_numeric.py": "c512498fa02cab0ed4cfd4d247990eeb8b75a03c61f97586eacbb1e27d6c5f60",
+    "Part4_Verification/scripts/verify_course_vgg.py": "8fa647f434b4a79d157cbc42b2420db074bc3249e92cb6bbb0c79506c1685a86"
+  },
+  "hw7_source": {
+    "original": "ece284fa25-main/hardware/wk7/hw1/verilog/sram_32b_w2048.v",
+    "sha256": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669",
+    "copied_without_changes": true,
+    "instances": {
+      "l1": 1,
+      "psum": 8
+    }
+  },
+  "requirements": {
+    "path": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\ECE 284 Final Project要求.docx",
+    "sha256": "059e8b8c7c242b6ed2c2210ba67b7d3ad6e51e7ae7a01f0afc498f623b8d6e05",
+    "part2_text": [
+      "Part2. Complete RTL core design connecting following blocks: ",
+      "     - 2D array with mac units",
+      "     - Scratchpad memories for 1. activation & weight SRAM, and 2. psum SRAM (for psum you might need multiple banks)",
+      "     - L0 and output FIFO (Note you do not use IFIFO in this project because the weight will be given from west to east via L0)",
+      "     - Special function processor (for accumulation and ReLU)",
+      "     - [hint] Make a core.v, which includes corelet.v and SRAM memories (use your SRAM behavioral .v file from HW7.",
+      "     - On the other hand, a corelet.v includes all the other blocks other than SRAMs.",
+      "       As only corelet.v will be applied on the FPGA board, the above hierarchy helps Part5.",
+      "     - Measure of success: Completion of your entire core design, and no compilation error after all the connection"
+    ]
+  },
+  "tool_version": "COMMAND [\"F:\\\\Vivado\\\\Vivado\\\\2018.3\\\\bin\\\\xvlog.bat\", \"--version\"]\nVivado Simulator 2018.3",
+  "current_model_vectors": {
+    "schema": "part2-current-part1-packed-v1",
+    "status": "READY_FOR_RTL_NOT_SIMULATED",
+    "created_utc": "2026-11-01T01:03:19.278700+00:00",
+    "source_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\notebook_runs\\20261031T181043Z_a20b237b",
+    "output_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\vectors",
+    "checkpoint": {
+      "path": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+      "sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160"
+    },
+    "fixed_validation_positions": [
+      0,
+      1,
+      2
+    ],
+    "converter_sha256": "c12e003cddf06d03d14513439793d742e4ff128ae9c8d86109181e2836fd23d4",
+    "integer_oracle_sha256": "a6a762de734131b52dfcb50ce9e0b02320aafd1209654fd5972f9ffc62178228",
+    "source_files_unchanged": true,
+    "protected_source_files": 28,
+    "packed_format": {
+      "input": "Spatial y,x order; input channel 0 is the least-significant 4-bit lane",
+      "weight": "Kernel ky,kx then slot; slot0 carries output channel7, slot7 carries channel0",
+      "raw_and_relu": "Spatial y,x order; output channel0 is the least-significant signed32 lane",
+      "encoding": "Fixed-width hexadecimal, one word per line, no headers"
+    },
+    "independent_raw_values_checked": 384,
+    "independent_relu_values_checked": 384,
+    "samples": [
+      {
+        "index": 0,
+        "index_kind": "validation_subset_position",
+        "sample": {
+          "kind": "CIFAR-10",
+          "split": "validation",
+          "index": 0,
+          "label": 3,
+          "data_root": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+          "normalization": {
+            "mean": [
+              0.491,
+              0.482,
+              0.447
+            ],
+            "std": [
+              0.247,
+              0.243,
+              0.262
+            ]
+          },
+          "purpose": "Layer numerical verification, not classification-accuracy measurement."
+        },
+        "input_shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "output_shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "weight_shape": [
+          8,
+          8,
+          3,
+          3
+        ],
+        "checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+        "source_manifest": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\notebook_runs\\20261031T181043Z_a20b237b\\sample_00000\\manifest.json",
+        "source_manifest_sha256": "5188b89d5cff04162f9dd2b961e2b4df017206411370299ea901079ef1a96d93",
+        "native_files_sha256": {
+          "input.txt": "1626a0f7d001d154115445f33b8ee76376acd605766dad13daf985248ff62107",
+          "kernel_psum.txt": "9851b723dbf4b121bf92ed44fe45719b60a207e0625908f03966440a63a348da",
+          "next_input.npy": "1331964142d5a4557eb70192d6c9ea35494a5d79b665466ce052c455a2c84874",
+          "psum.txt": "99ea0698693ae969a2cc611fd46f74291d9c7d680b7ef6206fbbcc91243ca051",
+          "psum_raw.txt": "de571cf418659fa82ea7427912454806dc22b5869fa52759445ca5a3f76e2a06",
+          "psum_recovered.npy": "12d7f00af293107955fe3b6f2802da09454060ddf87e31d9a802aeb094e27d1f",
+          "target_input.npy": "b03c6f45b43019cf9995628514783785e8cf48370ae0e1198f52a4dc4e4c19e2",
+          "weight.txt": "2e6e18b10f9f7da25dc17266cd5d478207039639c5ffdf47fc173bc5686b5383"
+        },
+        "integer_comparison": {
+          "raw_values": 128,
+          "relu_values": 128,
+          "raw_mismatches": 0,
+          "relu_mismatches": 0
+        },
+        "software_numerical": {
+          "model_dtype": "float32",
+          "comparison_source": "Saved actual next-layer prehook; no new model execution",
+          "maximum_absolute_error": 3.1485723184232484e-07,
+          "mean_absolute_error": 1.999672627484017e-08,
+          "worst_coordinate_nchw": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "strict_1e_5_pass": true,
+          "measure_1e_3_pass": true
+        },
+        "quantization": {
+          "activation": {
+            "bits": 4,
+            "signed": false,
+            "range": [
+              0,
+              15
+            ],
+            "zero_point": 0,
+            "scale": 0.27916571497917175
+          },
+          "weight": {
+            "bits": 4,
+            "signed": true,
+            "range": [
+              -7,
+              7
+            ],
+            "zero_point": 0,
+            "scale": 0.038773536682128906
+          }
+        },
+        "directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\vectors\\sample_00000",
+        "relative_directory": "sample_00000",
+        "files": {
+          "input.txt": {
+            "sha256": "ae0557cc3d9e99cce666648440500d54a3f52972fcca9ee2304d39ae88cd0560",
+            "word_bits": 32,
+            "records": 16
+          },
+          "weight.txt": {
+            "sha256": "0804a846fc9b816995ec4076033c1af8dc4192321d614c6e70132db150955c04",
+            "word_bits": 32,
+            "records": 72
+          },
+          "raw_psum.txt": {
+            "sha256": "7343f91566a69fae1df554c3d832db203cc9c1e6846de4e2aa71c533e19d8ad0",
+            "word_bits": 256,
+            "records": 16
+          },
+          "psum.txt": {
+            "sha256": "86aba31b38bcbc4fa968af5d06803fd7fe053573f7bb5b1d3ba53e710cd79da0",
+            "word_bits": 256,
+            "records": 16
+          }
+        }
+      },
+      {
+        "index": 1,
+        "index_kind": "validation_subset_position",
+        "sample": {
+          "kind": "CIFAR-10",
+          "split": "validation",
+          "index": 1,
+          "label": 6,
+          "data_root": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+          "normalization": {
+            "mean": [
+              0.491,
+              0.482,
+              0.447
+            ],
+            "std": [
+              0.247,
+              0.243,
+              0.262
+            ]
+          },
+          "purpose": "Layer numerical verification, not classification-accuracy measurement."
+        },
+        "input_shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "output_shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "weight_shape": [
+          8,
+          8,
+          3,
+          3
+        ],
+        "checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+        "source_manifest": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\notebook_runs\\20261031T181043Z_a20b237b\\sample_00001\\manifest.json",
+        "source_manifest_sha256": "c51ab511b065fea4fd28bf69aa4ffb95c56cae41d618c3763ae22df8a87b6962",
+        "native_files_sha256": {
+          "input.txt": "0d0192f9d6e654bd233f56c3e1ed9f5754e6afcd2ce660cc330eb324234a70c3",
+          "kernel_psum.txt": "f34f8c5c7d3bf6682cfbf9683f56ad0da17e893c47f24b379f250adb31ff0eda",
+          "next_input.npy": "8dd602c51e37cc9ad12b041d77bbe3464fd97ec69fc5d4d84b3e572649b9547b",
+          "psum.txt": "b216eb8f191c6aadd149a5fd056300da7bb22e91ef45f6ee58fba295f1f2484e",
+          "psum_raw.txt": "7b6217de5d7d6801cfdfa8124a36c8a255e1eb6fa13ba4abd5be641e8e25fd60",
+          "psum_recovered.npy": "a02798c3c64e6c873fdc8b5e993f2ad9bdd7ea67ba66a955dceb5543057290ef",
+          "target_input.npy": "4a05d5528a3b7e1a3f6a4f59d16d9082f4895eea2c0b748c31d0efd0e7dc5719",
+          "weight.txt": "2e6e18b10f9f7da25dc17266cd5d478207039639c5ffdf47fc173bc5686b5383"
+        },
+        "integer_comparison": {
+          "raw_values": 128,
+          "relu_values": 128,
+          "raw_mismatches": 0,
+          "relu_mismatches": 0
+        },
+        "software_numerical": {
+          "model_dtype": "float32",
+          "comparison_source": "Saved actual next-layer prehook; no new model execution",
+          "maximum_absolute_error": 5.681421271219733e-07,
+          "mean_absolute_error": 5.2155169072420904e-08,
+          "worst_coordinate_nchw": [
+            0,
+            2,
+            1,
+            1
+          ],
+          "strict_1e_5_pass": true,
+          "measure_1e_3_pass": true
+        },
+        "quantization": {
+          "activation": {
+            "bits": 4,
+            "signed": false,
+            "range": [
+              0,
+              15
+            ],
+            "zero_point": 0,
+            "scale": 0.27916571497917175
+          },
+          "weight": {
+            "bits": 4,
+            "signed": true,
+            "range": [
+              -7,
+              7
+            ],
+            "zero_point": 0,
+            "scale": 0.038773536682128906
+          }
+        },
+        "directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\vectors\\sample_00001",
+        "relative_directory": "sample_00001",
+        "files": {
+          "input.txt": {
+            "sha256": "33590e5ffe3b9b1eead7ef2f6a3c2c67b7dabe67ec2aaa39fb9e2b986dff621c",
+            "word_bits": 32,
+            "records": 16
+          },
+          "weight.txt": {
+            "sha256": "0804a846fc9b816995ec4076033c1af8dc4192321d614c6e70132db150955c04",
+            "word_bits": 32,
+            "records": 72
+          },
+          "raw_psum.txt": {
+            "sha256": "7b5f9d9a7d1ea44e0c477dd593529249ba893baaf6837f678286757fa993f564",
+            "word_bits": 256,
+            "records": 16
+          },
+          "psum.txt": {
+            "sha256": "67ec57318e2f02d91f250b6b50e7859e1e8c5860bb0fa251d1b517bde472c5e6",
+            "word_bits": 256,
+            "records": 16
+          }
+        }
+      },
+      {
+        "index": 2,
+        "index_kind": "validation_subset_position",
+        "sample": {
+          "kind": "CIFAR-10",
+          "split": "validation",
+          "index": 2,
+          "label": 0,
+          "data_root": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+          "normalization": {
+            "mean": [
+              0.491,
+              0.482,
+              0.447
+            ],
+            "std": [
+              0.247,
+              0.243,
+              0.262
+            ]
+          },
+          "purpose": "Layer numerical verification, not classification-accuracy measurement."
+        },
+        "input_shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "output_shape": [
+          1,
+          8,
+          4,
+          4
+        ],
+        "weight_shape": [
+          8,
+          8,
+          3,
+          3
+        ],
+        "checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+        "source_manifest": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\notebook_runs\\20261031T181043Z_a20b237b\\sample_00002\\manifest.json",
+        "source_manifest_sha256": "acd217625239117272734f1f08c73715c9ead9eda17c7ed20a8e029b0b6c6992",
+        "native_files_sha256": {
+          "input.txt": "bd1560e607b6ad5bdc7c1e200ea1b7f9060ccda474ca9a8dc77fa79ef080bb1f",
+          "kernel_psum.txt": "b52aa7cc8ab5fe178fbad2ee1ecc727370f70d43ff19b40858e5c2eec8efdea4",
+          "next_input.npy": "2f4ed471ac00fd60f269c99fbd8eaffffe5163b5e0957468f0c90d6880ae3683",
+          "psum.txt": "8a284d2c35603860682870d966412123bc5f6f483bc0f8343074d8a90879e8be",
+          "psum_raw.txt": "a170120f1aa0ef0614e6841f94e07a6c75442d5e1eb400dec8c3239158f42d06",
+          "psum_recovered.npy": "ff93c3602eea96bda86499fc96f83aa5f0241c9666dabe733c4e67706190f176",
+          "target_input.npy": "da43ac486e809edbd4a1f5c6b0535eeda33c437881384c2b3807af345286e27a",
+          "weight.txt": "2e6e18b10f9f7da25dc17266cd5d478207039639c5ffdf47fc173bc5686b5383"
+        },
+        "integer_comparison": {
+          "raw_values": 128,
+          "relu_values": 128,
+          "raw_mismatches": 0,
+          "relu_mismatches": 0
+        },
+        "software_numerical": {
+          "model_dtype": "float32",
+          "comparison_source": "Saved actual next-layer prehook; no new model execution",
+          "maximum_absolute_error": 2.143024744327704e-07,
+          "mean_absolute_error": 3.493374323149112e-08,
+          "worst_coordinate_nchw": [
+            0,
+            3,
+            3,
+            2
+          ],
+          "strict_1e_5_pass": true,
+          "measure_1e_3_pass": true
+        },
+        "quantization": {
+          "activation": {
+            "bits": 4,
+            "signed": false,
+            "range": [
+              0,
+              15
+            ],
+            "zero_point": 0,
+            "scale": 0.27916571497917175
+          },
+          "weight": {
+            "bits": 4,
+            "signed": true,
+            "range": [
+              -7,
+              7
+            ],
+            "zero_point": 0,
+            "scale": 0.038773536682128906
+          }
+        },
+        "directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261101T010213Z-0a8af2\\vectors\\sample_00002",
+        "relative_directory": "sample_00002",
+        "files": {
+          "input.txt": {
+            "sha256": "a45017d1168258804659b690e749965b93447eb6c6bedcded825923167bfe698",
+            "word_bits": 32,
+            "records": 16
+          },
+          "weight.txt": {
+            "sha256": "0804a846fc9b816995ec4076033c1af8dc4192321d614c6e70132db150955c04",
+            "word_bits": 32,
+            "records": 72
+          },
+          "raw_psum.txt": {
+            "sha256": "93725af1d89e6d4eb2f691f0031df7b447c4b408ecb32f1632305f970686649e",
+            "word_bits": 256,
+            "records": 16
+          },
+          "psum.txt": {
+            "sha256": "c7164bdeaae3432b7ce07accfba942f90eaed5d0d7e9b5e31b340382a7689865",
+            "word_bits": 256,
+            "records": 16
+          }
+        }
+      }
+    ],
+    "rtl_verified": false
+  },
+  "source_snapshot_stable": true,
+  "source_sha256_after": {
+    "Part2_RTL/filelists/core.f": "d8ef383534a0235e6782aae9c31a8a502406567c9a2dd4b019dc2ecc30d280ab",
+    "Part2_RTL/filelists/corelet.f": "bed3d726e623438d8a4b5a330390a524c59b367afc26c6195b8d36b82d9007cb",
+    "Part2_RTL/rtl/core.v": "4ec6b7981ac435dd4b6caa6956b53e26f693a4f8b2afd83d533f767a9eb4f65e",
+    "Part2_RTL/rtl/corelet.v": "447f3c7b727b92f45d0c17fc5636dd57fa6b841c3766ea13849203e6c35c37e6",
+    "Part2_RTL/rtl/course_l0.v": "76e9c9ee86734b19378bef86e1ba4123aed1247b27632ec8afa398b9820ea5b9",
+    "Part2_RTL/rtl/course_ofifo.v": "17d7b4268cd9539563559961eb3b284985bbd95bcedf5c9a5928a073e9f39a7d",
+    "Part2_RTL/rtl/course_sfu.v": "7f3c5c67e7c918f834159ce4f77d7a6a7b23ad4e43f3deaf8f67e2c15187fac4",
+    "Part2_RTL/rtl/course_sram.v": "29730ea82cbd7af215e6a8f55053e8202442e5db07e929fcd4036bd17ddd28c9",
+    "Part2_RTL/rtl/course_ws_array.v": "2017fe763590107acea947c9dbbb581ce923d38b73d5b335036224cfa7264bfe",
+    "Part2_RTL/rtl/course_ws_pe.v": "bb84efd0a7990334bda1b5cca77537bc2c71157c1d9aec70cc3fc9ff7c1b15b3",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669",
+    "Part2_RTL/run_checks.py": "547e60250b57cf733d19d974c647b8ae66ec2ca1824a1fca7ad5fe06b09bb95c",
+    "Part2_RTL/scripts/prepare_part1_vectors.py": "c12e003cddf06d03d14513439793d742e4ff128ae9c8d86109181e2836fd23d4",
+    "Part2_RTL/tb/tb_hw7_sram.sv": "e85d726de21e5c0cc0b9df18c1284ab526c110423b5e4ff279d1fc13abb66171",
+    "Part2_RTL/tb/tb_part2_integration.sv": "1b900dbc69a73937028eee8be1aa94a6cf420e1db340edd2092ca050439d789c",
+    "Part3_TB/sim_tools.py": "8ceab3edaa0a86c259051d55aa1c339c65dae17eefc2a44422b122484f07a4c5",
+    "Part3_TB/tb/tb_course_numeric.sv": "80e0237cd5224140e6881e2b32a99fe9d00341bc633b69106d08a332ddfbc77b",
+    "Part3_TB/tb/tb_course_vgg.sv": "df77a081d8e34dc384226f0cde41ba8caee7eee8e8f78bb3bb5c32a76f5d7f57",
+    "Part4_Verification/model/course_integer.py": "a6a762de734131b52dfcb50ce9e0b02320aafd1209654fd5972f9ffc62178228",
+    "Part4_Verification/model/course_performance.py": "f4fd5aa02b99a0e2c8e06cac7348dc9a6d6d0d54afad91457789fed67205bb4d",
+    "Part4_Verification/scripts/verify_course_numeric.py": "c512498fa02cab0ed4cfd4d247990eeb8b75a03c61f97586eacbb1e27d6c5f60",
+    "Part4_Verification/scripts/verify_course_vgg.py": "8fa647f434b4a79d157cbc42b2420db074bc3249e92cb6bbb0c79506c1685a86"
+  },
+  "protected_data_file_count": 40,
+  "data_snapshot_stable": true,
+  "returncode": 0,
+  "finished_utc": "2026-11-01T01:03:54.099934+00:00",
+  "warnings": []
+}

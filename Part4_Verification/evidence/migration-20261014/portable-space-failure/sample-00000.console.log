@@ -1,0 +1,11 @@
+COMMAND ["F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat", "course_vgg_sim", "--tclbatch", "sample-00000.tcl", "--log", "sample-00000.xsim.log", "--testplusarg", "DATA=F:/projects/zynq_research/ece284_migration_backups/portable validation 20261014/Part4_Verification/vectors/vgg-one-epoch/sample-00000", "--testplusarg", "PREFIX=sample-00000", "--testplusarg", "HEIGHT=4", "--testplusarg", "WIDTH=4"]
+
+****** xsim v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/course_vgg_sim/xsim_script.tcl
+# xsim {course_vgg_sim} -testplusarg DATA=F:/projects/zynq_research/ece284_migration_backups/portable validation 20261014/Part4_Verification/vectors/vgg-one-epoch/sample-00000 -testplusarg PREFIX=sample-00000 -testplusarg HEIGHT=4 -testplusarg WIDTH=4 -autoloadwcfg -tclbatch {sample-00000.tcl}
+ERROR: [Common 17-165] Too many positional options when parsing 'sample-00000.tcl', please type 'xsim -help' for usage info.
+xsim% INFO: [Common 17-206] Exiting xsim at Wed Oct 14 17:04:17 2026...

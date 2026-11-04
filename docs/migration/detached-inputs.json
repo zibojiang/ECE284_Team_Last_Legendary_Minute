@@ -1,0 +1,159 @@
+{
+  "directory": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014",
+  "git_copied": false,
+  "checkpoints_copied": false,
+  "files": [
+    {
+      "path": "Part3_TB/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Part3_TB/sim_tools.py",
+      "sha256": "d4b9cdccf1c56f7c12d560127eeb4e44e3c3ea0fce08d48414c914140926f8ea"
+    },
+    {
+      "path": "Part3_TB/run.py",
+      "sha256": "e898c7a4ff3f81577a7d41d945ffcb28d76efb759c9116cbc38072d73f9b4966"
+    },
+    {
+      "path": "Part3_TB/filelists/course_vgg.f",
+      "sha256": "13cfa435c0342a4f639321c78e534d1dc6af494b886ad312af4d2d7a430efcf4"
+    },
+    {
+      "path": "Part3_TB/filelists/course_numeric.f",
+      "sha256": "242625ca4ec92b56d92d42ea7ea8657bccfca026bcfb7e95f826267dbe4277a3"
+    },
+    {
+      "path": "Part3_TB/tb/tb_course_vgg.sv",
+      "sha256": "16958ec7ab8a6e2deaf182f7febfec5e1ab5d9a9eda38d82810c9aec9eefcfa1"
+    },
+    {
+      "path": "Part3_TB/tb/tb_course_numeric.sv",
+      "sha256": "f8a752976be4ec27cdb867d6ff362838fef3f001cf4bae484b559e1308b9e31c"
+    },
+    {
+      "path": "Part4_Verification/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Part4_Verification/model/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Part4_Verification/model/course_integer.py",
+      "sha256": "2384a3fa21879320e65f0aff7301be4a6ed350f21f352945652d6cd950236c6d"
+    },
+    {
+      "path": "Part4_Verification/model/course_performance.py",
+      "sha256": "9d6dcde44ff7dd5c6b2dbfa075f6248eede2c0d55d015f0e939122d859b80026"
+    },
+    {
+      "path": "Part4_Verification/scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Part4_Verification/scripts/verify_course_vgg.py",
+      "sha256": "db319d71984e7eb380d3bc12429d6ab7a95fa9b5b3342b90267a9e005d4feb08",
+      "initial_before_space_fix_sha256": "b191b5230afdc43adb4bf8215faa070ca20cd6d4bbc570c59e30e7439a67c877"
+    },
+    {
+      "path": "Part2_RTL/rtl/core.v",
+      "sha256": "e01aa7c65143607bfc3aa261e604e07ae388cfcaf65d6698199c36846423f2ab"
+    },
+    {
+      "path": "Part2_RTL/rtl/corelet.v",
+      "sha256": "82d72b8504c52129268ae1896a09e2f187ecd970b03424de004e7b7858f62817"
+    },
+    {
+      "path": "Part2_RTL/rtl/course_l0.v",
+      "sha256": "e270c2009e1586f6f18b1647c07b776bba344c3606fdc12a39ca615e88db98cd"
+    },
+    {
+      "path": "Part2_RTL/rtl/course_ofifo.v",
+      "sha256": "ba0478d25b24da1faa0831dcc37d27d5567fe857b38cd18597ceb9dc2d5e0d9c"
+    },
+    {
+      "path": "Part2_RTL/rtl/course_sfu.v",
+      "sha256": "b37bf5f8f5924ea771ca7d80257ba1c65ccc065bb687c9bcf74a3391de69fe3d"
+    },
+    {
+      "path": "Part2_RTL/rtl/course_sram.v",
+      "sha256": "2f84a0f073f3362c7e7b1fcfee2c1b4462f948f8fe9aa034f744cc289cb47c5f"
+    },
+    {
+      "path": "Part2_RTL/rtl/course_ws_array.v",
+      "sha256": "6417f67513bb81ca95b1cb10b61f25ab030aba0c23defe18fcdd3959a9368f94"
+    },
+    {
+      "path": "Part2_RTL/rtl/course_ws_pe.v",
+      "sha256": "364cf9c848ef94599cdb0da6c65f00289438f2c15026f68490fef5647c56372a"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/manifest.json",
+      "sha256": "ecf61137437e3f2a60705ae2d7160375be6139d0702a4a2f3f45880db7a130e0"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00000/input.txt",
+      "sha256": "5efd8050f6b45da0181f59b3e48cde307fe2dfaef67a7fcc2357121984309df8"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00000/oracle.json",
+      "sha256": "18df27504dd411582c460c61af6401a763adde179fd35b9703a739318b1b4128"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00000/psum.txt",
+      "sha256": "3fc60a925ecc3ba86e0ebe62b559c42832124ce206dbbe387706ef268fe462b7"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00000/raw_psum.txt",
+      "sha256": "df249e0bd3ecd36c948b30bc1cdef060908bb4cc2f8110445530495c5108eb96"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00000/weight.txt",
+      "sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00001/input.txt",
+      "sha256": "256fc1dfd70db26807c4d3930ae0b5a0576cc36ab2e277165ab67da0cbf54641"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00001/oracle.json",
+      "sha256": "1798e46b723dba806f9d4db96b92c50de4561a348f6fbe1f46ca602b7653fd84"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00001/psum.txt",
+      "sha256": "c0985d1d8b739d0f60ed5a041f1d6098cf3d2b15c396b0bba61dacf0c83a1178"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00001/raw_psum.txt",
+      "sha256": "048b79643215061134dfee10503a103f84af0e9f13b6cd0ea9b99f27b4b09b68"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00001/weight.txt",
+      "sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00002/input.txt",
+      "sha256": "b4d4becd3d4ea85ddeccf1b085f318da142da78a4353184bddf2d65e73a36d8c"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00002/oracle.json",
+      "sha256": "28e0b6bb9bbae32c5234beb2ee36eac5eba1de3c3b76fbbc6a25b1ad575df8e2"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00002/psum.txt",
+      "sha256": "d5fa2df15414d718abaef71be616dad733000946e396a4e3674703afa2d489f6"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00002/raw_psum.txt",
+      "sha256": "fc6d49fa86f3f1b982d3a416c0fb5f799d96058d4f3d317d5e09539e2504eb92"
+    },
+    {
+      "path": "Part4_Verification/vectors/vgg-one-epoch/sample-00002/weight.txt",
+      "sha256": "edd5ebc1789168d4a0cc6e529b981e082a94a38124652593f895548f63599576"
+    }
+  ],
+  "final_file_count": 37,
+  "final_team_copy_hashes_equal": true,
+  "runtime_context": "Started from parent workspace with PYTHONPATH unset; no .git, dataset, weights, symlink or copied EDA cache; fresh compile in directory containing spaces"
+}

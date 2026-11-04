@@ -1,0 +1,18 @@
+COMMAND ["F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat", "course_vgg_sim", "--tclbatch", "layer-negative-golden.tcl", "--log", "layer-negative-golden.xsim.log", "--testplusarg", "DATA=stimuli/1e75a81b2f6b9fbf", "--testplusarg", "PREFIX=layer-negative-golden", "--testplusarg", "HEIGHT=4", "--testplusarg", "WIDTH=4"]
+
+****** xsim v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/course_vgg_sim/xsim_script.tcl
+# xsim {course_vgg_sim} -testplusarg DATA=stimuli/1e75a81b2f6b9fbf -testplusarg PREFIX=layer-negative-golden -testplusarg HEIGHT=4 -testplusarg WIDTH=4 -autoloadwcfg -tclbatch {layer-negative-golden.tcl}
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+source layer-negative-golden.tcl
+## run all
+Fatal: VGG_RELU_MISMATCH pixel=0 expected=000000000000004c0000000000000000000000080000005e0000000900000001 actual=000000000000004c0000000000000000000000080000005e0000000900000000
+Time: 65360 ns  Iteration: 0  Process: /tb_course_vgg/Initial137_81  File: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_vgg.sv
+$finish called at time : 65360 ns : File "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_vgg.sv" Line 203
+## quit
+INFO: [Common 17-206] Exiting xsim at Tue Nov  3 11:20:48 2026...

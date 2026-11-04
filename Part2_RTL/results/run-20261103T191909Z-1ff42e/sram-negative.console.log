@@ -1,0 +1,19 @@
+COMMAND ["F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat", "part2_sram_sim", "--tclbatch", "sram-negative.tcl", "--log", "sram-negative.xsim.log", "--wdb", "sram-negative.wdb", "--testplusarg", "INJECT_EXPECTED_ERROR=1"]
+
+****** xsim v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/part2_sram_sim/xsim_script.tcl
+# xsim {part2_sram_sim} -testplusarg INJECT_EXPECTED_ERROR=1 -wdb {sram-negative.wdb} -autoloadwcfg -tclbatch {sram-negative.tcl}
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+source sram-negative.tcl
+## run all
+PART2_SRAM_INJECTED_EXPECTED_ERROR
+Fatal: PART2_SRAM_NARROW_MISMATCH address=0 got=1235547b want=1235547a
+Time: 76 ns  Iteration: 0  Process: /tb_hw7_sram/expect_word  File: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/tb/tb_hw7_sram.sv
+$finish called at time : 76 ns : File "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/tb/tb_hw7_sram.sv" Line 38
+## quit
+INFO: [Common 17-206] Exiting xsim at Tue Nov  3 11:20:04 2026...

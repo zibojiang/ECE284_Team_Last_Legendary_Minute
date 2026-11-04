@@ -1,0 +1,166 @@
+{
+  "schema": "ece284-requirements-source-audit-v1",
+  "date_local": "2026-10-14",
+  "timezone": "America/Los_Angeles",
+  "scope": "read-only local source inspection; no Canvas or remote template confirmation",
+  "requirements": [
+    {
+      "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\ECE 284 Final Project_Zibo Jiang.docx",
+      "bytes": 63314,
+      "sha256": "0fdf0840f9bf4e6d351e54e54c2601acfbfbbc500b651402c27f0754106b1848",
+      "role": "user-identified 2026 draft followed by user-added 2025 reference and personal research notes",
+      "former_name": "ECE 284 Fianl Project_Zibo Jiang.docx",
+      "renamed_document_content_unchanged": true
+    },
+    {
+      "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\ECE 284 Final Project要求.docx",
+      "bytes": 61965,
+      "sha256": "2527b0cdd89cc2bf135b2df7ab5c72d449b5f2fcbc0414236bb4c607ab1bbaf9",
+      "role": "local derivative labels appended deliverables as 25Fall; not a new teacher confirmation"
+    }
+  ],
+  "paragraph_numbering": "1-based direct w:body/w:p including empty paragraphs",
+  "course_clauses_equal_through_paragraph": 213,
+  "course_clauses_equal": true,
+  "clauses": {
+    "Part1": [
+      4,
+      14
+    ],
+    "Part2": [
+      34,
+      42
+    ],
+    "Part3": [
+      77,
+      88
+    ],
+    "Part4": [
+      121,
+      125
+    ],
+    "Part5": [
+      133,
+      139
+    ],
+    "Part6": [
+      149,
+      157
+    ],
+    "Part7": [
+      170,
+      186
+    ]
+  },
+  "reference_classification": {
+    "draft_deliverables_start": 216,
+    "derivative_25fall_label": "25Fall ECE 284 — Final Project Deliverables",
+    "derivative_reference_note": "去年的final project",
+    "user_confirmed_appended_deliverables_are_2025_reference": true,
+    "official_2026_zip_or_folder_confirmation": false,
+    "draft_research_notes_start": 307,
+    "research_notes_are_execution_instructions": false
+  },
+  "conflicts_and_pending": {
+    "numeric_body_threshold": 1e-05,
+    "numeric_success_threshold": 0.001,
+    "team_internal_strict_max_abs_error_threshold": 1e-05,
+    "current_report_max_pages": 4,
+    "current_graphics_heavy_max_pages": 5,
+    "2025_reference_report_pages": "2-5; not current rule",
+    "presentation_minutes": "XX/YY/ZZ; pending announcement",
+    "dataset_and_model_2026": "unconfirmed",
+    "current_template_and_HW7": "not found in bounded local filename search"
+  },
+  "template_search": {
+    "root": "F:\\projects\\zynq_research\\ECE 284",
+    "method": "rg --files with core_tb, HW7/hw7, and sram Verilog patterns",
+    "finding": "only prior-year matches; absence outside inspected tree is not claimed",
+    "teacher_reference": {
+      "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\往年资料\\ece284fa25-main\\ece284fa25-main\\project\\core_tb.v",
+      "bytes": 7852,
+      "sha256": "7bcfcba27477c9af0951851f964bc7d7cc68d40d8b440ce418601cb567229bf0"
+    },
+    "teacher_reference_ports": [
+      "clk",
+      "inst[33:0]",
+      "ofifo_valid",
+      "D_xmem",
+      "sfp_out",
+      "reset"
+    ],
+    "local_core_ports": [
+      "clk",
+      "rst",
+      "cmd_valid",
+      "cmd_ready",
+      "cmd",
+      "cmd_addr",
+      "cmd_aux_addr",
+      "cmd_slot",
+      "cmd_data",
+      "busy",
+      "done",
+      "error",
+      "error_code",
+      "rd_valid",
+      "rd_data"
+    ],
+    "direct_compatibility": false,
+    "header_restriction_observed": true,
+    "template_copied_into_team": false
+  },
+  "teacher_references": [
+    {
+      "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\往年资料\\ece284fa25-main\\ece284fa25-main\\software\\models\\vgg_quant.py",
+      "bytes": 1993,
+      "sha256": "a32e08dee2b97e1a81fd05df3f9942647ee78af31c5c68b5369aa1772f09508f"
+    },
+    {
+      "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\往年资料\\ece284fa25-main\\ece284fa25-main\\software\\models\\quant_layer.py",
+      "bytes": 4632,
+      "sha256": "04e7b2aa7a9c1bc1a2bc8ec6f6c9a54d66f6709171178ef69d0f478ff46faf0d"
+    },
+    {
+      "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\往年资料\\ece284fa25-main\\ece284fa25-main\\software\\[Code14]_VGGNet_Hardware_Mapping.ipynb",
+      "bytes": 116865,
+      "sha256": "05988862bfd51a5c53228ba9dbc8de9a0b79958b3d3bb4b57915ef52b2a75229"
+    },
+    {
+      "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\往年资料\\ece284fa25-main\\ece284fa25-main\\project\\core_tb.v",
+      "bytes": 7852,
+      "sha256": "7bcfcba27477c9af0951851f964bc7d7cc68d40d8b440ce418601cb567229bf0"
+    },
+    {
+      "path": "F:\\projects\\zynq_research\\ECE 284\\Final Project\\往年资料\\ece284fa25-main\\ece284fa25-main\\hardware\\wk7\\hw1\\verilog\\sram_32b_w2048.v",
+      "bytes": 521,
+      "sha256": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669"
+    }
+  ],
+  "historical_evidence": {
+    "personal_head": "4c452d3454818e36991e5596e9eed75ca172eddf",
+    "personal_branch": "codex/m7-evaluation-baseline",
+    "personal_worktree_has_uncommitted_implementation": true,
+    "log": {
+      "path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\docs\\logs\\2026-10-14-002-performance-resume-and-padding-alpha.md",
+      "bytes": 13885,
+      "sha256": "c2a691b209c940e5ea0341c29b67d507d2441e8a0e210962d7650a305649fd35"
+    },
+    "manifest": {
+      "path": "F:\\projects\\zynq_research\\2D_Systolic_Array\\build\\course_vgg_vectors\\full-epoch-20261014-a\\manifest.json",
+      "bytes": 28030,
+      "sha256": "ecf61137437e3f2a60705ae2d7160375be6139d0702a4a2f3f45880db7a130e0"
+    },
+    "best_checkpoint": {
+      "sha256": "3bec9d0afee5f4677b35e73c966002d8dcd5600c0594d96db1c5eac2f2370e8b",
+      "copied_into_team": false
+    },
+    "personal_validation_accuracy_percent": 14.14,
+    "team_revalidation_is_independent": true
+  },
+  "license_at_inspection": {
+    "path": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\LICENSE",
+    "bytes": 1088,
+    "sha256": "7995aaf4097fd0aef8c9b8ba84152c211dd2788514725322c9302742df869269"
+  }
+}

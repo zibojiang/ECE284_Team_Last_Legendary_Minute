@@ -1,0 +1,8 @@
+usage: export_course_vgg.py [-h] --capture CAPTURE --output OUTPUT
+
+Export same-forward QAT capture to independently verified full-layer vectors.
+
+options:
+  -h, --help         show this help message and exit
+  --capture CAPTURE
+  --output OUTPUT

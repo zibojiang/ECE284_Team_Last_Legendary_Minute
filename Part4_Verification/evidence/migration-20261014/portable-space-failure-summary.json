@@ -1,0 +1,155 @@
+{
+  "status": "FAIL",
+  "rtl_status": "FAIL",
+  "directory": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f",
+  "commands": [
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "--version"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f",
+      "log": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f\\version.log",
+      "timeout_seconds": 30,
+      "pid": 35628,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.219
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "--sv",
+        "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part2_RTL\\rtl\\core.v",
+        "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part2_RTL\\rtl\\corelet.v",
+        "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part2_RTL\\rtl\\course_l0.v",
+        "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part2_RTL\\rtl\\course_ofifo.v",
+        "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part2_RTL\\rtl\\course_sfu.v",
+        "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part2_RTL\\rtl\\course_sram.v",
+        "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part2_RTL\\rtl\\course_ws_array.v",
+        "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part2_RTL\\rtl\\course_ws_pe.v",
+        "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part3_TB\\tb\\tb_course_vgg.sv"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f",
+      "log": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f\\compile.log",
+      "timeout_seconds": 90,
+      "pid": 37144,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.484
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.tb_course_vgg",
+        "-s",
+        "course_vgg_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f",
+      "log": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f\\elaborate.log",
+      "timeout_seconds": 180,
+      "pid": 39676,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 18,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 4.797
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "course_vgg_sim",
+        "--tclbatch",
+        "sample-00000.tcl",
+        "--log",
+        "sample-00000.xsim.log",
+        "--testplusarg",
+        "DATA=F:/projects/zynq_research/ece284_migration_backups/portable validation 20261014/Part4_Verification/vectors/vgg-one-epoch/sample-00000",
+        "--testplusarg",
+        "PREFIX=sample-00000",
+        "--testplusarg",
+        "HEIGHT=4",
+        "--testplusarg",
+        "WIDTH=4"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f",
+      "log": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f\\sample-00000.console.log",
+      "timeout_seconds": 120,
+      "pid": 33152,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.703
+    }
+  ],
+  "samples": [],
+  "negative_checks": [],
+  "command": [
+    "F:\\Anaconda\\python.exe",
+    "-m",
+    "Part4_Verification.scripts.verify_course_vgg",
+    "--manifest",
+    "Part4_Verification/vectors/vgg-one-epoch/manifest.json",
+    "--vivado-bin",
+    "F:\\Vivado\\Vivado\\2018.3\\bin",
+    "--compare-padding-skip"
+  ],
+  "manifest_path": "F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\vectors\\vgg-one-epoch\\manifest.json",
+  "manifest_sha256": "ecf61137437e3f2a60705ae2d7160375be6139d0702a4a2f3f45880db7a130e0",
+  "software_strict_pass": true,
+  "git": {
+    "available": false,
+    "reason": "standalone source package without its own Git metadata"
+  },
+  "execution_context": "team checkout; imported personal reference, freshly compiled here",
+  "team_candidate": {
+    "status": "PENDING",
+    "reason": "separate teammate implementation not yet provided; imported reference is measured here"
+  },
+  "optimized_samples": [],
+  "synthetic_samples": [],
+  "source_sha256": {
+    "Part2_RTL\\rtl\\core.v": "e01aa7c65143607bfc3aa261e604e07ae388cfcaf65d6698199c36846423f2ab",
+    "Part2_RTL\\rtl\\corelet.v": "82d72b8504c52129268ae1896a09e2f187ecd970b03424de004e7b7858f62817",
+    "Part2_RTL\\rtl\\course_l0.v": "e270c2009e1586f6f18b1647c07b776bba344c3606fdc12a39ca615e88db98cd",
+    "Part2_RTL\\rtl\\course_ofifo.v": "ba0478d25b24da1faa0831dcc37d27d5567fe857b38cd18597ceb9dc2d5e0d9c",
+    "Part2_RTL\\rtl\\course_sfu.v": "b37bf5f8f5924ea771ca7d80257ba1c65ccc065bb687c9bcf74a3391de69fe3d",
+    "Part2_RTL\\rtl\\course_sram.v": "2f84a0f073f3362c7e7b1fcfee2c1b4462f948f8fe9aa034f744cc289cb47c5f",
+    "Part2_RTL\\rtl\\course_ws_array.v": "6417f67513bb81ca95b1cb10b61f25ab030aba0c23defe18fcdd3959a9368f94",
+    "Part2_RTL\\rtl\\course_ws_pe.v": "364cf9c848ef94599cdb0da6c65f00289438f2c15026f68490fef5647c56372a",
+    "Part3_TB\\tb\\tb_course_vgg.sv": "16958ec7ab8a6e2deaf182f7febfec5e1ab5d9a9eda38d82810c9aec9eefcfa1",
+    "Part3_TB\\filelists\\course_vgg.f": "13cfa435c0342a4f639321c78e534d1dc6af494b886ad312af4d2d7a430efcf4",
+    "Part4_Verification\\scripts\\verify_course_vgg.py": "b191b5230afdc43adb4bf8215faa070ca20cd6d4bbc570c59e30e7439a67c877",
+    "Part4_Verification\\model\\course_integer.py": "2384a3fa21879320e65f0aff7301be4a6ed350f21f352945652d6cd950236c6d",
+    "Part4_Verification\\model\\course_performance.py": "9d6dcde44ff7dd5c6b2dbfa075f6248eede2c0d55d015f0e939122d859b80026",
+    "Part3_TB\\sim_tools.py": "d4b9cdccf1c56f7c12d560127eeb4e44e3c3ea0fce08d48414c914140926f8ea"
+  },
+  "simulator_version": "COMMAND [\"F:\\\\Vivado\\\\Vivado\\\\2018.3\\\\bin\\\\xvlog.bat\", \"--version\"]\nVivado Simulator 2018.3",
+  "failure": {
+    "kind": "tool",
+    "message": "tool failed (exit=0): F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat; log=F:\\projects\\zynq_research\\ece284_migration_backups\\portable validation 20261014\\Part4_Verification\\work\\vgg_rtl\\run-20261015T000408Z-f9dd7f\\sample-00000.console.log\nCOMMAND [\"F:\\\\Vivado\\\\Vivado\\\\2018.3\\\\bin\\\\xsim.bat\", \"course_vgg_sim\", \"--tclbatch\", \"sample-00000.tcl\", \"--log\", \"sample-00000.xsim.log\", \"--testplusarg\", \"DATA=F:/projects/zynq_research/ece284_migration_backups/portable validation 20261014/Part4_Verification/vectors/vgg-one-epoch/sample-00000\", \"--testplusarg\", \"PREFIX=sample-00000\", \"--testplusarg\", \"HEIGHT=4\", \"--testplusarg\", \"WIDTH=4\"]\n\n****** xsim v2018.3 (64-bit)\n  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018\n  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018\n    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.\n\nsource xsim.dir/course_vgg_sim/xsim_script.tcl\n# xsim {course_vgg_sim} -testplusarg DATA=F:/projects/zynq_research/ece284_migration_backups/portable validation 20261014/Part4_Verification/vectors/vgg-one-epoch/sample-00000 -testplusarg PREFIX=sample-00000 -testplusarg HEIGHT=4 -testplusarg WIDTH=4 -autoloadwcfg -tclbatch {sample-00000.tcl}\nERROR: [Common 17-165] Too many positional options when parsing 'sample-00000.tcl', please type 'xsim -help' for usage info.\nxsim% INFO: [Common 17-206] Exiting xsim at Wed Oct 14 17:04:17 2026...\n"
+  },
+  "source_snapshot_stable": true,
+  "returncode": 3
+}
