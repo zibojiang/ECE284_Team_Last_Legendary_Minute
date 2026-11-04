@@ -1,4 +1,8 @@
-# ECE284 团队工程状态 · 最新更新2026-11-03（Part5）
+# ECE284 团队工程状态 · 最新更新2026-11-04（Part6 Alpha2）
+
+**2026-11-04（分支 `part6/alpha2-pipelined`，未push）：Part6 Alpha2 流式脉动阵列完成。** Part6目录重组为 `Alpha1_PaddingSkip/`、`Alpha2_PipelinedArray/`（Alpha3实板在另一分支）。Alpha2只改 `corelet`（端口与inst编码不变）并新增 `course_ws_array_stream`、`course_ofifo_stream`，其余模块按相对路径复用；TB `core_tb_pipelined.v` 只替换kij循环。iverilog 10.2：每层 stage1–7 **8256 → 921 cycles（8.96×）**，stage1–5 7951 → 616，MAC利用率 4.1% → 52.6%；`+skip=2`（叠加padding-skip）653。70例回归全部符合预期（基线12例不变PASS、Alpha2 24例PASS、兼容3例PASS、7负例FAIL、7个RTL变异+1个调度变异FAIL）。Quartus 19.1（同Part5流程）：**Fmax 99.03 MHz**（Slow 1200mV 100C；基线98.16），5,269 LE（+11%）、2,806 reg（+24%）、0 memory bit、**168.44 mW**（+2.8%）；推导：每层latency 84.11 → 9.30 µs，50 MHz下每层能量 27.06 → 3.10 µJ。[Alpha2](Part6_Alpha/Alpha2_PipelinedArray/README.md) · [报告](docs/part6/alpha2/ALPHA2_REPORT.md)。
+
+## 2026-11-03（Part5）
 
 **2026-11-03（分支 `part5/ieng6-2026-11-03`，未push）：Part5完成。** ieng6 Quartus Prime 19.1.0 Build 670 Lite，EP4CGX150DF31I7AD，top=`corelet`，map/fit/asm/sta/pow 全部 successful、0 errors。最慢timing model **Slow 1200mV 100C：Fmax 98.16 MHz**（Slow 1200mV -40C 108.61 MHz；Fast model 无Fmax面板），20 ns约束下 setup/hold worst slack 9.813/0.166 ns。20%输入toggle（195位逐位赋值，reset 0）：**total thermal 163.87 mW**（core dynamic 34.96 / core static 118.87 / I/O 10.04 mW），confidence Low（vectorless）。资源 4,743 LE、2,259 reg、0 memory bits、0 multiplier。补充：切断virtual-pin路径后reg-to-reg Fmax 113.61 MHz（Slow 100C）。RTL未修改。同日在ieng6用Icarus Verilog 10.2按课程流程复跑Part3/4：6正例PASS、3负例FAIL。[结果](Part5_FPGA/results/run-20261104T041133Z-41eec2/summary.md) · [Part5报告](docs/part5/2026-11-03/PART5_REPORT.md)。
 
@@ -37,7 +41,7 @@ Part1当前：固定best178（SHA `cff2ffd760d19baa81150bf85ad7c92f4207938f6af36
 | 3 TB | 真实filelist、启动入口及控制阶段已接入；新编译通过；正/负向仿真通过 | **规则待确认**：可获取的2025 `core_tb.v` 与当前命令接口不同，不能直接兼容。缺今年模板，未通过改名宣称兼容。 |
 | 4 Verification | 3张真实图×2模式；每模式384 raw+384 ReLU，全量检查零mismatch；3种合成形状×2；14次RTL负向探针；数值边界3584 PE/768 core/24 SFU及4个失败检查；29个标准库测试通过 | 当前导入向量→RTL闭环通过。模型训练/新capture→导出未在团队重跑；独立队友实现尚未接入。 |
 | 5 FPGA | EP4CGX150DF31I7AD、corelet、SDC和Quartus重建配置接入；4个输入契约测试通过（已计入29项）；独立副本预检通过 | **环境阻塞**：本机未找到Quartus 19.1。本轮未SSH，未综合/布局布线/STA/功耗；无slow-corner频率、资源和20%活动率实测报告。配置存在不等于实现完成。 |
-| 6 Alpha | 复用同一Part2 RTL、向量和golden的padding-skip A/B在团队重测通过；每真图6606→4934拍，22212→16404B | 调度级优化的正确性与周期/访存收益已有证据；尚无频率、功耗、面积或实板代价证据，不能据此宣称吞吐/能效提升或新硬件架构完成。 |
+| 6 Alpha | Alpha1：复用同一Part2 RTL、向量和golden的padding-skip A/B在团队重测通过；每真图6606→4934拍，22212→16404B。**Alpha2（2026-11-04）**：流式阵列，每层8256→921拍（8.96×），bit-exact；Quartus 99.03 MHz / 168.44 mW / 5,269 LE；70例回归全部符合预期（[报告](docs/part6/alpha2/ALPHA2_REPORT.md)） | Alpha1仍无硬件代价数据。Alpha2有频率/功耗/面积实测；功耗为vectorless（Low），未上板；stage 6/7未优化；权重双缓冲仅分析未实现。 |
 | 7 Presentation / Report | 已有职责/草稿说明、证据入口和页数边界 | **仅组织骨架，未完成最终材料**；一般≤4页，图多可至5页，展示时间待通知。没有虚构最终报告。 |
 
 ## 本轮可复查的结果

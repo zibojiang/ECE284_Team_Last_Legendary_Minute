@@ -11,5 +11,5 @@ thorough verification, mapping other networks, WS/OS reconfiguration, scalable m
 | Alpha | 目录 | 内容 | 状态 |
 | --- | --- | --- | --- |
 | Alpha1 | [Alpha1_PaddingSkip](Alpha1_PaddingSkip/README.md) | Padding-skip调度：越界kernel位置的贡献恒为0，host/TB省去对应命令（原命令总线 `cmd_core` 流程，未改DUT） | 仿真范围已复验：每图 6606 → 4934 cycles（−25.3%）；无硬件代价数据 |
-| Alpha2 | [Alpha2_PipelinedArray](Alpha2_PipelinedArray/README.md) | 流式（pipelined）WS阵列：每拍发射一个激活向量，行skew输入、OFIFO内逐列deskew，OFIFO在执行期间同时排空到psum SRAM；core端口与inst编码不变 | 见该目录README与 [ALPHA2_REPORT](../docs/part6/alpha2/ALPHA2_REPORT.md) |
+| Alpha2 | [Alpha2_PipelinedArray](Alpha2_PipelinedArray/README.md) | 流式（pipelined）WS阵列：每拍发射一个激活向量，行skew输入、OFIFO内逐列deskew，OFIFO在执行期间同时排空到psum SRAM；core端口与inst编码不变 | ✅ 每层 8256 → 921 cycles（8.96×），+padding-skip 653；Fmax 99.03 MHz（基线98.16）；168.44 mW；5,269 LE / 2,806 reg；70例回归全部符合预期。[报告](../docs/part6/alpha2/ALPHA2_REPORT.md) |
 | Alpha3 | `Alpha3_AX7020_OnBoard/` | ALINX AX7020（Zynq XC7Z020）实板运行 | 在单独分支中进行（in progress in a separate branch），本分支不包含该目录 |
