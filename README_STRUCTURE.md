@@ -60,8 +60,11 @@ ECE284_Team_Last_Legendary_Minute/
 │  ├─ work/                          可重建输入包/EDA产物，不入版本库
 │  └─ README.md
 ├─ Part6_Alpha/
-│  ├─ configs/{baseline.json,padding_skip.json}
-│  └─ README.md                      共用 Part2/3/4，无重复基础 RTL
+│  ├─ README.md                      Alpha索引
+│  ├─ Alpha1_PaddingSkip/
+│  │  ├─ configs/{baseline.json,padding_skip.json}
+│  │  └─ README.md                   共用 Part2/3/4，无重复基础 RTL
+│  └─ Alpha2_PipelinedArray/         流式阵列：只放改动模块，其余按相对路径复用 Part2
 ├─ Part7_Presentation_Report/
 │  └─ README.md                      草稿入口；最终报告/展示尚待完成
 └─ docs/

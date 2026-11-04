@@ -26,7 +26,7 @@ Part2_RTL/                  唯一一份RTL源码（rtl/）、filelists、自检
 Part3_TB/                   整层/数值TB、filelists、仿真启动器 run.py
 Part4_Verification/         整数golden、性能模型、验证脚本、测试、导出向量
 Part5_FPGA/                 Quartus配置（compile.tcl / corelet.sdc）与输入包生成
-Part6_Alpha/                padding-skip实验配置（复用Part2–4，不另存RTL）
+Part6_Alpha/                Alpha索引：Alpha1_PaddingSkip（调度配置）、Alpha2_PipelinedArray（流式阵列RTL/TB）、Alpha3（另一分支）
 Part7_Presentation_Report/  报告与展示材料
 docs/                       要求矩阵、迁移记录、来源说明
 ece284fa25-main/            课程参考资料（2025 HW，未纳入版本库）

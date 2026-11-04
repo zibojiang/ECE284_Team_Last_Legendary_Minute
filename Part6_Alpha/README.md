@@ -1,13 +1,15 @@
-# Part6 · Padding-skip 调度原型
+# Part6 · Alpha（+α）
 
-实际实现位于共享 [TB](../Part3_TB/tb/tb_course_vgg.sv) 的`SKIP_PADDING`分支，性能分析位于 [Part4](../Part4_Verification/model/course_performance.py)。本目录的两个JSON记录实验配置；可执行选择由TB参数及runner的`--compare-padding-skip`提供，JSON不是另一套运行器或RTL。
+课程Part6要求："+alpha: add anything else, e.g. techniques you learned from the course, your own idea,
+thorough verification, mapping other networks, WS/OS reconfiguration, scalable multi-core design, others."
+展示需聚焦本组独有的+α，简洁说明思路并证明效果（频率、功耗、精度、验证结果、收益汇总表）。
 
-za=zw=padding=0、无bias时，越界kernel位置必定贡献零；优化仅省去对应ACT_LOAD/EXEC/OFIFO_STORE/SFU_ACC四条命令。全部权重装载、psum初始化、最终ReLU和raw/final比较保留。基线可单独运行，未改DUT、等待、SRAM端口、FIFO或数值golden。
+基线（Part2–5，冻结）：模板兼容 `core`/`corelet`，8×8 weight-stationary 4-bit阵列 + L0 + OFIFO + SFU + HW7 SRAM，
+层 features.27（8→8，3×3，pad 1，4×4输出）。各Alpha只在自己的子目录里工作，复用的基线模块按相对路径引用，不修改
+`Part2_RTL/rtl`、`Part3_TB/core_tb.v`、Part4向量/脚本或Part5结果。
 
-仓库根运行 [Part3命令](../Part3_TB/README.md) 即可得到同输入/golden的完整A/B与负向回归。配置标签`personal_reference`表示导入的参考方案，在团队目录中重新测量；不是把旧个人日志当新结果。尚没有另一位队友提供的独立候选实现。
-
-测量首尾含：首条权重写命令接受拍→最后结果读命令完成拍。包含装载、psum初始化/搬运、SFU、raw验证读、最终读、命令空拍；排除复位/首命令前5拍。计算窗口是首psum初始化接受→末ReLU完成，也包含raw验证读。命令占用+间隔互斥；state分解是另一视角，SRAM/array/MAC重叠计数不能再相加。
-
-比较保持相同三图、checkpoint标识、shape、编码、RTL、单端口L1/psum及双向量OFIFO。1×1/2×3/3×2是合成校准，不冒充真实VGG层。本轮结果见 [证据](../Part4_Verification/evidence/migration-20261014/)；个人历史6606→4934拍、22212→16404字节与团队新结果分别记录。
-
-这不是连续流式阵列或新算术架构。真实host开销、课程是否接受零贡献阶段省略尚待确认；保留七阶段基线用于验收。资源/Fmax/功耗/实板结果未取得，不以周期替代能效；仅映射corelet时更不能称外部SRAM/DRAM系统功耗。
+| Alpha | 目录 | 内容 | 状态 |
+| --- | --- | --- | --- |
+| Alpha1 | [Alpha1_PaddingSkip](Alpha1_PaddingSkip/README.md) | Padding-skip调度：越界kernel位置的贡献恒为0，host/TB省去对应命令（原命令总线 `cmd_core` 流程，未改DUT） | 仿真范围已复验：每图 6606 → 4934 cycles（−25.3%）；无硬件代价数据 |
+| Alpha2 | [Alpha2_PipelinedArray](Alpha2_PipelinedArray/README.md) | 流式（pipelined）WS阵列：每拍发射一个激活向量，行skew输入、OFIFO内逐列deskew，OFIFO在执行期间同时排空到psum SRAM；core端口与inst编码不变 | 见该目录README与 [ALPHA2_REPORT](../docs/part6/alpha2/ALPHA2_REPORT.md) |
+| Alpha3 | `Alpha3_AX7020_OnBoard/` | ALINX AX7020（Zynq XC7Z020）实板运行 | 在单独分支中进行（in progress in a separate branch），本分支不包含该目录 |
