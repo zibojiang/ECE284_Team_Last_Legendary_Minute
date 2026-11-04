@@ -1,4 +1,10 @@
-# ECE284 团队工程状态 · 最新更新2026-11-02（夜间）
+# ECE284 团队工程状态 · 最新更新2026-11-03（Part5）
+
+**2026-11-03（分支 `part5/ieng6-2026-11-03`，未push）：Part5完成。** ieng6 Quartus Prime 19.1.0 Build 670 Lite，EP4CGX150DF31I7AD，top=`corelet`，map/fit/asm/sta/pow 全部 successful、0 errors。最慢timing model **Slow 1200mV 100C：Fmax 98.16 MHz**（Slow 1200mV -40C 108.61 MHz；Fast model 无Fmax面板），20 ns约束下 setup/hold worst slack 9.813/0.166 ns。20%输入toggle（195位逐位赋值，reset 0）：**total thermal 163.87 mW**（core dynamic 34.96 / core static 118.87 / I/O 10.04 mW），confidence Low（vectorless）。资源 4,743 LE、2,259 reg、0 memory bits、0 multiplier。补充：切断virtual-pin路径后reg-to-reg Fmax 113.61 MHz（Slow 100C）。RTL未修改。同日在ieng6用Icarus Verilog 10.2按课程流程复跑Part3/4：6正例PASS、3负例FAIL。[结果](Part5_FPGA/results/run-20261104T041133Z-41eec2/summary.md) · [Part5报告](docs/part5/2026-11-03/PART5_REPORT.md)。
+
+注意：原 `Part5_FPGA/config`、`scripts/prepare_course_quartus.py` 与29项单元测试套件不在git中（仅存在于Windows工作副本），本次在ieng6依据RTL重新编写；合并前请对照Windows上的未跟踪文件。
+
+## 2026-11-02（夜间）
 
 **2026-11-02夜间（分支 `overnight/2026-11-02`，未push）：Part3/Part4课程模板适配完成。** 新 `core`/`corelet` 采用课程 `core_tb.v` 的 `inst[33:0]` 接口（另加1位 `inst_relu`），[Part3_TB/core_tb.v](Part3_TB/core_tb.v) 为填完全部占位的模板TB，七阶段（含SFU累加写回、ReLU写回）。[模板格式向量](Part4_Verification/vectors/course-template-best/) 3张图×两种命名零mismatch，错误psum/weight与截断psum均FAIL；提交目录式相对 `filelist` 从 `sim/` 运行通过。原命令总线设计更名为 `cmd_core`/`cmd_corelet`，其回归（run_checks、Part3 run.py）仍通过。Part1复测 test 91.79%、validation 91.96%、恢复误差3.15e-7。详情：[夜间报告](docs/overnight/2026-11-02/MORNING_REPORT.md) · [审计](docs/overnight/2026-11-02/AUDIT.md) · [设计说明](docs/overnight/2026-11-02/PART3_DESIGN.md)。
 
