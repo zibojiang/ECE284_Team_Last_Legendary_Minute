@@ -13,10 +13,10 @@
 | 3 TB | [Part3_TB](Part3_TB/README.md) | ✅ 课程 `core_tb.v` 模板全部占位已填，七阶段（含SFU累加/ReLU写回）+ 读回检查；提交目录式 `sim/filelist` 相对路径运行通过（XSim；2026-11-03 在ieng6用 **Icarus Verilog 10.2** 按课程流程 `iverilog -o compiled -c filelist` + `vvp compiled` 复跑：6个正例PASS、3个负例FAIL，[日志](docs/part5/2026-11-03/step0_iverilog102/)） |
 | 4 Verification | [Part4_Verification](Part4_Verification/README.md) | ✅ 模板格式向量（两种命名）3张图 × 每图420项检查零mismatch；错误psum/错误weight/截断psum均FAIL；[证据](Part4_Verification/evidence/)。单元测试：29项套件（`Part4_Verification/tests/`）不在本仓库版本中，ieng6上未运行；Part5预检已在Part5内重建（15/15） |
 | 5 FPGA | [Part5_FPGA](Part5_FPGA/README.md) | ✅ Quartus 19.1 / EP4CGX150DF31I7AD / top=corelet 完整综合+P&R（0 errors）：slow corner（Slow 1200mV 100C）**Fmax 98.16 MHz**；20%输入toggle功耗 **163.87 mW**（core dynamic 34.96 / static 118.87 / I/O 10.04 mW，confidence Low/vectorless）；4,743 LE、2,259 reg、0 DSP/RAM。[结果](Part5_FPGA/results/run-20261104T041133Z-41eec2/summary.md) · [报告](docs/part5/2026-11-03/PART5_REPORT.md) |
-| 6 Alpha | [Part6_Alpha](Part6_Alpha/README.md) | 🟡 Padding-skip调度：每图 6606 → 4934 cycles（−25.3%），SRAM流量 −26.2%；无硬件代价数据 |
+| 6 Alpha | [Part6_Alpha](Part6_Alpha/README.md) | ✅ **Alpha2 流式阵列**（分支 `part6-alpha2-pipelined`）：每层 8256 → **921** cycles（8.96×；+padding-skip 653），bit-exact；Quartus Fmax **99.03 MHz**（基线98.16）、168.44 mW、5,269 LE；iverilog 10.2 70例全部符合预期。[Alpha2](Part6_Alpha/Alpha2_PipelinedArray/README.md) · [报告](docs/part6/alpha2/ALPHA2_REPORT.md)。🟡 Alpha1 padding-skip（6606 → 4934 cycles，无硬件代价数据）；Alpha3 实板在另一分支 |
 | 7 Report | [Part7_Presentation_Report](Part7_Presentation_Report/README.md) | ⬜ 尚未开始最终报告/展示 |
 
-**下一步：** Part6 Alpha → Part7报告（Part5结果已出，见 [PART5_REPORT](docs/part5/2026-11-03/PART5_REPORT.md)）。夜间记录：[docs/overnight/2026-11-02/](docs/overnight/2026-11-02/MORNING_REPORT.md)。
+**下一步：** Part7报告（Part6 Alpha2结果见 [ALPHA2_REPORT](docs/part6/alpha2/ALPHA2_REPORT.md)，第9节有可直接粘贴的英文段落与表格）（Part5结果已出，见 [PART5_REPORT](docs/part5/2026-11-03/PART5_REPORT.md)）。夜间记录：[docs/overnight/2026-11-02/](docs/overnight/2026-11-02/MORNING_REPORT.md)。
 
 ## Repository layout
 
@@ -26,7 +26,7 @@ Part2_RTL/                  唯一一份RTL源码（rtl/）、filelists、自检
 Part3_TB/                   整层/数值TB、filelists、仿真启动器 run.py
 Part4_Verification/         整数golden、性能模型、验证脚本、测试、导出向量
 Part5_FPGA/                 Quartus配置（compile.tcl / corelet.sdc）与输入包生成
-Part6_Alpha/                padding-skip实验配置（复用Part2–4，不另存RTL）
+Part6_Alpha/                Alpha索引：Alpha1_PaddingSkip（调度配置）、Alpha2_PipelinedArray（流式阵列RTL/TB）、Alpha3（另一分支）
 Part7_Presentation_Report/  报告与展示材料
 docs/                       要求矩阵、迁移记录、来源说明
 ece284fa25-main/            课程参考资料（2025 HW，未纳入版本库）
