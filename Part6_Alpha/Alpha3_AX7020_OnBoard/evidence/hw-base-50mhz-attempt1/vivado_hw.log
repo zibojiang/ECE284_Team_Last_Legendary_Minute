@@ -1,0 +1,91 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Wed Nov  4 12:28:55 2026
+# Process ID: 56284
+# Current directory: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/hw-base-50mhz
+# Command line: vivado.exe -mode batch -notrace -nojournal -log F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part6_Alpha\Alpha3_AX7020_OnBoard\work\hw-base-50mhz\vivado_hw.log -source F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/hw_run.tcl -tclargs F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-base-50mhz/vivado/a3_board_top.bit F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-base-50mhz/vivado/a3_board_top.ltx F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/hw-base-50mhz/hw_result.txt *210512180081* 0:1 1:1 2:1 0:0 1:0 2:0
+# Log file: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/hw-base-50mhz/vivado_hw.log
+# Journal file: 
+#-----------------------------------------------------------
+source F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/hw_run.tcl -notrace
+A3_HW_TOOL 2018.3
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2018.3
+  **** Build date : Dec  7 2018-00:40:27
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+
+A3_HW_TARGETS localhost:3121/xilinx_tcf/Digilent/210512180081
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+A3_HW_DEVICES arm_dap_0 xc7z020_1
+A3_HW_PROGRAM bit=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-base-50mhz/vivado/a3_board_top.bit
+INFO: [Labtools 27-3164] End of startup status: HIGH
+INFO: [Labtools 27-2302] Device xc7z020 (JTAG device index = 1) is programmed with a design that has 1 VIO core(s).
+INFO: [Labtools 27-1889] Uploading output probe values for VIO core [hw_vio_1]
+A3_HW_DONE_PIN 1
+A3_HW_PROBE name=<const0> port=7 type=vio_input
+A3_HW_PROBE name=<const0>_1 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_10 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_11 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_12 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_13 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_14 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_15 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_16 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_17 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_18 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_19 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_2 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_20 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_21 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_22 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_23 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_24 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_3 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_4 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_5 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_6 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_7 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_8 port=7 type=vio_input
+A3_HW_PROBE name=<const0>_9 port=7 type=vio_input
+A3_HW_PROBE name=<const1> port=7 type=vio_input
+A3_HW_PROBE name=<const1>_1 port=7 type=vio_input
+A3_HW_PROBE name=<const1>_2 port=7 type=vio_input
+A3_HW_PROBE name=<const1>_3 port=7 type=vio_input
+A3_HW_PROBE name=<const1>_4 port=7 type=vio_input
+A3_HW_PROBE name=<const1>_5 port=7 type=vio_input
+A3_HW_PROBE name=<const1>_6 port=7 type=vio_input
+A3_HW_PROBE name=checks port=2 type=vio_input
+A3_HW_PROBE name=cycles port=3 type=vio_input
+A3_HW_PROBE name=first_fail port=6 type=vio_input
+A3_HW_PROBE name=mismatches port=1 type=vio_input
+A3_HW_PROBE name=runs port=5 type=vio_input
+A3_HW_PROBE name=status port=0 type=vio_input
+A3_HW_PROBE name=wd_count port=4 type=vio_input
+A3_HW_PROBE name=vio_inter port=2 type=vio_output
+A3_HW_PROBE name=vio_sample port=1 type=vio_output
+A3_HW_PROBE name=vio_start port=0 type=vio_output
+A3_HW_ERROR no VIO probe on port probe_in0
+no VIO probe on port probe_in0
+    while executing
+"error "no VIO probe on port $port""
+    (procedure "a3_probe" line 5)
+    invoked from within
+"a3_probe $vio $port"
+    ("foreach" body line 2)
+    invoked from within
+"foreach {key port} {status probe_in0 mismatches probe_in1 checks probe_in2 cycles probe_in3
+                        watchdog probe_in4 runs probe_in5 ..."
+    (procedure "a3_read" line 4)
+    invoked from within
+"a3_read $vio"
+    (procedure "a3_main" line 33)
+    invoked from within
+"a3_main"
+INFO: [Labtoolstcl 44-464] Closing hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+INFO: [Common 17-206] Exiting Vivado at Wed Nov  4 12:29:14 2026...

@@ -1,0 +1,83 @@
+COMMAND: F:\Vivado\Vivado\2018.3\bin\vivado.bat -mode batch -notrace -nojournal -log F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part6_Alpha\Alpha3_AX7020_OnBoard\work\hw-base-100mhz-final\vivado_hw.log -source F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/hw_run.tcl -tclargs F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-base-100mhz/vivado/a3_board_top.bit F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-base-100mhz/vivado/a3_board_top.ltx F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/hw-base-100mhz-final/hw_result.txt *210512180081* 0:1
+
+****** Vivado v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/hw_run.tcl -notrace
+A3_HW_TOOL 2018.3
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2018.3
+  **** Build date : Dec  7 2018-00:40:27
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+
+A3_HW_TARGETS localhost:3121/xilinx_tcf/Digilent/210512180081
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+A3_HW_DEVICES arm_dap_0 xc7z020_1
+A3_HW_PROGRAM bit=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/build-base-100mhz/vivado/a3_board_top.bit
+INFO: [Labtools 27-3164] End of startup status: HIGH
+INFO: [Labtools 27-2302] Device xc7z020 (JTAG device index = 1) is programmed with a design that has 1 VIO core(s).
+INFO: [Labtools 27-1889] Uploading output probe values for VIO core [hw_vio_1]
+A3_HW_DONE_PIN 1
+A3_HW_PROBE name=<const0> type=vio_input port=7 bits=30
+A3_HW_PROBE name=<const0>_1 type=vio_input port=7 bits=0
+A3_HW_PROBE name=<const0>_10 type=vio_input port=7 bits=12
+A3_HW_PROBE name=<const0>_11 type=vio_input port=7 bits=13
+A3_HW_PROBE name=<const0>_12 type=vio_input port=7 bits=14
+A3_HW_PROBE name=<const0>_13 type=vio_input port=7 bits=15
+A3_HW_PROBE name=<const0>_14 type=vio_input port=7 bits=16
+A3_HW_PROBE name=<const0>_15 type=vio_input port=7 bits=17
+A3_HW_PROBE name=<const0>_16 type=vio_input port=7 bits=18
+A3_HW_PROBE name=<const0>_17 type=vio_input port=7 bits=19
+A3_HW_PROBE name=<const0>_18 type=vio_input port=7 bits=20
+A3_HW_PROBE name=<const0>_19 type=vio_input port=7 bits=21
+A3_HW_PROBE name=<const0>_2 type=vio_input port=7 bits=1
+A3_HW_PROBE name=<const0>_20 type=vio_input port=7 bits=22
+A3_HW_PROBE name=<const0>_21 type=vio_input port=7 bits=23
+A3_HW_PROBE name=<const0>_22 type=vio_input port=7 bits=26
+A3_HW_PROBE name=<const0>_23 type=vio_input port=7 bits=27
+A3_HW_PROBE name=<const0>_24 type=vio_input port=7 bits=28
+A3_HW_PROBE name=<const0>_3 type=vio_input port=7 bits=3
+A3_HW_PROBE name=<const0>_4 type=vio_input port=7 bits=4
+A3_HW_PROBE name=<const0>_5 type=vio_input port=7 bits=7
+A3_HW_PROBE name=<const0>_6 type=vio_input port=7 bits=8
+A3_HW_PROBE name=<const0>_7 type=vio_input port=7 bits=9
+A3_HW_PROBE name=<const0>_8 type=vio_input port=7 bits=10
+A3_HW_PROBE name=<const0>_9 type=vio_input port=7 bits=11
+A3_HW_PROBE name=<const1> type=vio_input port=7 bits=31
+A3_HW_PROBE name=<const1>_1 type=vio_input port=7 bits=2
+A3_HW_PROBE name=<const1>_2 type=vio_input port=7 bits=5
+A3_HW_PROBE name=<const1>_3 type=vio_input port=7 bits=6
+A3_HW_PROBE name=<const1>_4 type=vio_input port=7 bits=24
+A3_HW_PROBE name=<const1>_5 type=vio_input port=7 bits=25
+A3_HW_PROBE name=<const1>_6 type=vio_input port=7 bits=29
+A3_HW_PROBE name=checks type=vio_input port=2 bits=0
+A3_HW_PROBE name=cycles type=vio_input port=3 bits=0
+A3_HW_PROBE name=first_fail type=vio_input port=6 bits=0
+A3_HW_PROBE name=mismatches type=vio_input port=1 bits=0
+A3_HW_PROBE name=runs type=vio_input port=5 bits=0
+A3_HW_PROBE name=status type=vio_input port=0 bits=0
+A3_HW_PROBE name=wd_count type=vio_input port=4 bits=0
+A3_HW_PROBE name=vio_inter type=vio_output port=2 bits=0
+A3_HW_PROBE name=vio_sample type=vio_output port=1 bits=0
+A3_HW_PROBE name=vio_start type=vio_output port=0 bits=0
+A3_HW_RESULT run=1 sample=0 inter=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=420 cycles=9681 watchdog=0 first_fail=00000000 build_id=A3000064
+A3_HW_RESULT run=2 sample=0 inter=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=420 cycles=9681 watchdog=0 first_fail=00000000 build_id=A3000064
+A3_HW_FINAL run=3 sample=0 inter=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=420 cycles=9681 watchdog=0 first_fail=00000000 build_id=A3000064
+INFO: [Labtoolstcl 44-464] Closing hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+****** Webtalk v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part6_Alpha/Alpha3_AX7020_OnBoard/work/hw-base-100mhz-final/.Xil/Vivado-34560-ZiboJiang/webtalk/labtool_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Wed Nov  4 12:38:41 2026...
+A3_HW_SCRIPT_DONE
+INFO: [Common 17-206] Exiting Vivado at Wed Nov  4 12:38:42 2026...
+
+EXIT_CODE: 0

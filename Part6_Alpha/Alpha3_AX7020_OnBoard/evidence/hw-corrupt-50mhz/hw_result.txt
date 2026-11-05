@@ -1,0 +1,8 @@
+A3_HW_RESULT run=1 sample=0 inter=1 done=1 busy=0 pass=0 fail=1 mismatches=5 checks=420 cycles=9681 watchdog=0 first_fail=c0000064 build_id=A3C00032
+A3_HW_RESULT run=2 sample=0 inter=1 done=1 busy=0 pass=0 fail=1 mismatches=5 checks=420 cycles=9681 watchdog=0 first_fail=c0000064 build_id=A3C00032
+A3_HW_RESULT run=3 sample=1 inter=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=420 cycles=9681 watchdog=0 first_fail=00000000 build_id=A3C00032
+A3_HW_RESULT run=4 sample=2 inter=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=420 cycles=9681 watchdog=0 first_fail=00000000 build_id=A3C00032
+A3_HW_RESULT run=5 sample=0 inter=0 done=1 busy=0 pass=0 fail=1 mismatches=4 checks=64 cycles=8385 watchdog=0 first_fail=a0000005 build_id=A3C00032
+A3_HW_RESULT run=6 sample=1 inter=0 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=64 cycles=8385 watchdog=0 first_fail=00000000 build_id=A3C00032
+A3_HW_RESULT run=7 sample=2 inter=0 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=64 cycles=8385 watchdog=0 first_fail=00000000 build_id=A3C00032
+A3_HW_FINAL run=8 sample=0 inter=1 done=1 busy=0 pass=0 fail=1 mismatches=5 checks=420 cycles=9681 watchdog=0 first_fail=c0000064 build_id=A3C00032
