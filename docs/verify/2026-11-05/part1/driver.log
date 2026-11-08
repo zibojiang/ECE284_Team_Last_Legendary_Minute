@@ -1,0 +1,9 @@
+AUDIT metadata and real forward hooks complete
+START unittest
+END unittest rc=1 seconds=8.22
+Traceback (most recent call last):
+  File "F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\docs\verify\2026-11-05\part1\audit_part1.py", line 118, in <module>
+    command("unittest", [sys.executable, "-B", "-c", unit_code])
+  File "F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\docs\verify\2026-11-05\part1\audit_part1.py", line 46, in command
+    raise RuntimeError(f"{name} failed; inspect {name}.log")
+RuntimeError: unittest failed; inspect unittest.log

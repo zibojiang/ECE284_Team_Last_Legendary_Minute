@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-10-31T11:10:57-07:00",
+  "checkpoint": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+  "checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+  "device": "cuda",
+  "model_dtype": "float32",
+  "split": "test",
+  "synthetic": false,
+  "architecture": {
+    "name": "vgg16",
+    "num_classes": 10
+  },
+  "metrics": {
+    "loss": 0.5228197115898132,
+    "accuracy": 91.79,
+    "correct": 9179,
+    "samples": 10000,
+    "full_dataset": true
+  },
+  "acceptance": {
+    "eligible_full_real_test_w4a4_squeezed_model": true,
+    "required_accuracy_percent_strictly_greater_than": 90.0,
+    "accuracy_pass": true,
+    "layer_recovery_verified": false,
+    "note": "Part 1 also requires a separate integer-recovery pre-hook comparison below 1e-5."
+  }
+}

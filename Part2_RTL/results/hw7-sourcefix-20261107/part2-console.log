@@ -1,0 +1,13 @@
+COMMAND ["F:\\Anaconda\\python.exe", "-B", "Part2_RTL/run_checks.py", "--vivado-bin", "F:/Vivado/Vivado/2018.3/bin"]
+Part2 run directory: F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\work\run-20261107T223208Z-ffc494
+PASS full core compilation and four testbench elaborations
+PASS template core/corelet Verilog-2001 compile and elaboration
+PASS SRAM boundary/bank checks and public-port core integration
+PASS independent signed/unsigned PE/core/SFU arithmetic regression
+PASS current checkpoint sample=0 mode=personal_reference raw=128 relu=128
+PASS current checkpoint sample=0 mode=optimized_candidate raw=128 relu=128
+PASS current checkpoint sample=1 mode=personal_reference raw=128 relu=128
+PASS current checkpoint sample=1 mode=optimized_candidate raw=128 relu=128
+PASS current checkpoint sample=2 mode=personal_reference raw=128 relu=128
+PASS current checkpoint sample=2 mode=optimized_candidate raw=128 relu=128
+PART2_PASS exit=0; summary=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\results\run-20261107T223208Z-ffc494\summary.json

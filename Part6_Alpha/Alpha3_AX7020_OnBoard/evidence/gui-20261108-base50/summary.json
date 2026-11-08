@@ -1,0 +1,184 @@
+{
+  "schema": "alpha3-user-gui-evidence-v1",
+  "record_id": "gui-20261108-base50",
+  "observation_local_date": "2026-11-08",
+  "timezone": "America/Los_Angeles",
+  "archived_at_utc": "2026-11-08T22:17:28.704096+00:00",
+  "status": "PASS_OBSERVED_CASES_ONLY",
+  "evidence_method": "User-provided Vivado Hardware Manager VIO screenshots; values manually transcribed and status bits decoded.",
+  "automated_run_hw_collected": false,
+  "design": {
+    "top": "a3_board_top",
+    "core_filelist": "Part2_RTL/filelists/core.f",
+    "variant": "base",
+    "core_clock_mhz": 50,
+    "device": "xc7z020clg400-2",
+    "board": "ALINX AX7020",
+    "tool_version": "Vivado 2018.3 Build 2405991",
+    "project_path": "F:/Vivado/284final_project_a3/284final_project_a3.xpr"
+  },
+  "status_decode": {
+    "bit_0": "pass",
+    "bit_1": "fail",
+    "bit_2": "done",
+    "bit_3": "busy",
+    "bit_4": "check_intermediate",
+    "bits_6_5": "sample",
+    "bit_7": "reserved"
+  },
+  "observations": [
+    {
+      "screenshot": "screenshots/sample0-inter1.png",
+      "status_unsigned": 21,
+      "runs": 1,
+      "sample": 0,
+      "check_intermediate": 1,
+      "busy": 0,
+      "done": 1,
+      "fail": 0,
+      "pass": 1,
+      "mismatches": 0,
+      "checks": 420,
+      "cycles": 9681,
+      "watchdog": 0,
+      "first_fail": 0,
+      "build_id_observed": null
+    },
+    {
+      "screenshot": "screenshots/sample1-inter1.png",
+      "status_unsigned": 53,
+      "runs": 2,
+      "sample": 1,
+      "check_intermediate": 1,
+      "busy": 0,
+      "done": 1,
+      "fail": 0,
+      "pass": 1,
+      "mismatches": 0,
+      "checks": 420,
+      "cycles": 9681,
+      "watchdog": 0,
+      "first_fail": 0,
+      "build_id_observed": null
+    }
+  ],
+  "not_confirmed_in_this_session": [
+    "sample 2 at 50 MHz with check_intermediate=1",
+    "any sample with check_intermediate=0",
+    "100 MHz operation",
+    "corrupt-golden negative tests",
+    "asynchronous reset robustness",
+    "board power measurement"
+  ],
+  "implementation": {
+    "report_source_directory": "F:/Vivado/284final_project_a3/284final_project_a3.runs/impl_1",
+    "timing": {
+      "setup_wns_ns": 10.513,
+      "hold_whs_ns": 0.043,
+      "tns_ns": 0.0,
+      "ths_ns": 0.0,
+      "core_clock_period_ns": 20.0,
+      "user_specified_constraints_met": true
+    },
+    "routing": {
+      "routable_nets": 7338,
+      "fully_routed_nets": 7338,
+      "nets_with_routing_errors": 0
+    },
+    "utilization": {
+      "report_stage": "Fully Placed",
+      "slice_luts": 4057,
+      "slice_registers": 4213
+    },
+    "power": {
+      "report_total_on_chip_w": 0.247,
+      "kind": "Vivado estimate, not board measurement"
+    },
+    "write_bitstream": {
+      "completed_successfully": true,
+      "errors": 0,
+      "critical_warnings": 0,
+      "warnings": 6
+    },
+    "drc_warnings": {
+      "REQP-1839": {
+        "count": 4,
+        "description": "Async-reset synchronizer output drives the kij ROM BRAM ENARDEN control through inferred gating. Reset assertion can disturb memory/read values; default static timing does not cover this hazard. This archive does not waive or resolve it."
+      },
+      "RTSTAT-10": {
+        "count": 1,
+        "description": "Debug-hub nets without routable loads."
+      },
+      "ZPS7-1": {
+        "count": 1,
+        "description": "PS7 block absent in this PL-only design; no PS/DDR/boot-image validation is claimed."
+      }
+    }
+  },
+  "artifacts_hashed_at_archive_time": {
+    "a3_board_top.bit": {
+      "source_path": "F:/Vivado/284final_project_a3/284final_project_a3.runs/impl_1/a3_board_top.bit",
+      "included_in_archive": false,
+      "bytes": 4045672,
+      "sha256": "c6ec9c1243a64c5b08ffedbaccdedf6f242b28f0e52a4a77e1187c571ded7007"
+    },
+    "a3_board_top.ltx": {
+      "source_path": "F:/Vivado/284final_project_a3/284final_project_a3.runs/impl_1/a3_board_top.ltx",
+      "included_in_archive": false,
+      "bytes": 55659,
+      "sha256": "9dfa19f36183cb6b8d880cdd07d9b48f2b75c0096c49edb573dfdb54e0cb8b78"
+    }
+  },
+  "provenance_limits": [
+    "Screenshots show a programmed device and VIO values, but do not show BUILD_ID or a bitstream digest. The recorded hashes identify the local files read during archiving; they are not an independent verification of the image loaded on the board.",
+    "No pre-synthesis RTL hash snapshot was captured by this GUI workflow. No source-hash-to-build equivalence is asserted here.",
+    "Historical 2026-11-04 automated results remain a separate evidence set and are not counted as current-session coverage."
+  ],
+  "archived_files": {
+    "reports/a3_board_top_timing_summary_routed.rpt": {
+      "source_name": "a3_board_top_timing_summary_routed.rpt",
+      "bytes": 557904,
+      "sha256": "dc1c63b9f65aec241bb7c2b99e39cda61364a7a1b0892c32a9d196f1f212dac2"
+    },
+    "reports/a3_board_top_route_status.rpt": {
+      "source_name": "a3_board_top_route_status.rpt",
+      "bytes": 651,
+      "sha256": "768db019aac59221eeb7a902928e971b9058bece1dfe667fedd8987724f2ffe6"
+    },
+    "reports/a3_board_top_utilization_placed.rpt": {
+      "source_name": "a3_board_top_utilization_placed.rpt",
+      "bytes": 9871,
+      "sha256": "aa09edf78c234826cc836875f7a04897f2ede264912f336e682755d7b907be2c"
+    },
+    "reports/a3_board_top_drc_routed.rpt": {
+      "source_name": "a3_board_top_drc_routed.rpt",
+      "bytes": 6792,
+      "sha256": "87ed8d16025f34549c1eb2fcfeed0075e3824b88160c0f3e5c680f37ff2c295c"
+    },
+    "reports/a3_board_top_clock_utilization_routed.rpt": {
+      "source_name": "a3_board_top_clock_utilization_routed.rpt",
+      "bytes": 20236,
+      "sha256": "00b4b6c69fa9eb281dbf41a9513ab4cd5d03a7aae1c7608c7a5c4695c0f9fcd4"
+    },
+    "reports/a3_board_top_power_routed.rpt": {
+      "source_name": "a3_board_top_power_routed.rpt",
+      "bytes": 10405,
+      "sha256": "1e451c637c338ae85493eb6dc2963ad632042f2fae27b5dcf0f37ff0e7420432"
+    },
+    "reports/runme.log": {
+      "source_name": "runme.log",
+      "bytes": 43053,
+      "sha256": "0cc48526ace69c6a6e155de1d495e84756c1440c57a44ae8b873112d79cc1ea1"
+    },
+    "screenshots/sample0-inter1.png": {
+      "source_name": "codex-clipboard-357b6630-e451-40d2-9a95-62d2ce9a386b.png",
+      "bytes": 214767,
+      "sha256": "6035c42f0251b996ec764f61d3b75f0eb5cb81fd1e875be406d234c427fd57d7"
+    },
+    "screenshots/sample1-inter1.png": {
+      "source_name": "codex-clipboard-5508e395-e531-4ef5-9653-eed4e1d8427a.png",
+      "bytes": 226374,
+      "sha256": "d6208893abb54849fcccd5ba4bdb96d3720c780c09787dd5d890f058ebce7e72"
+    }
+  }
+}

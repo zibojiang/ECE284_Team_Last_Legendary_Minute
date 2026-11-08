@@ -1,0 +1,130 @@
+{
+  "mode": "verify",
+  "checkpoint": "artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+  "checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+  "evaluation_split": "test",
+  "accuracy_percent": 91.79,
+  "accuracy_pass": true,
+  "model_checks": {
+    "w4a4_executed": true,
+    "quantizers_executed": 28,
+    "target_8_to_8": true,
+    "target_bn_removed": true,
+    "state_unchanged": true,
+    "training_source_files_matched": 12
+  },
+  "numerical_samples": [
+    {
+      "validation_position": 0,
+      "sample": {
+        "kind": "CIFAR-10",
+        "split": "validation",
+        "index": 0,
+        "label": 3,
+        "data_root": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+        "normalization": {
+          "mean": [
+            0.491,
+            0.482,
+            0.447
+          ],
+          "std": [
+            0.247,
+            0.243,
+            0.262
+          ]
+        },
+        "purpose": "Layer numerical verification, not classification-accuracy measurement."
+      },
+      "max_abs_error": 3.1485723184232484e-07,
+      "mean_abs_error": 1.999672627484017e-08,
+      "worst_coordinate_nchw": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "strict_1e_5_pass": true,
+      "measure_1e_3_pass": true,
+      "native_fp32_gate_pass": true,
+      "manifest": "artifacts\\notebook_runs\\20261031T181043Z_a20b237b\\sample_00000\\manifest.json"
+    },
+    {
+      "validation_position": 1,
+      "sample": {
+        "kind": "CIFAR-10",
+        "split": "validation",
+        "index": 1,
+        "label": 6,
+        "data_root": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+        "normalization": {
+          "mean": [
+            0.491,
+            0.482,
+            0.447
+          ],
+          "std": [
+            0.247,
+            0.243,
+            0.262
+          ]
+        },
+        "purpose": "Layer numerical verification, not classification-accuracy measurement."
+      },
+      "max_abs_error": 5.681421271219733e-07,
+      "mean_abs_error": 5.2155169072420904e-08,
+      "worst_coordinate_nchw": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "strict_1e_5_pass": true,
+      "measure_1e_3_pass": true,
+      "native_fp32_gate_pass": true,
+      "manifest": "artifacts\\notebook_runs\\20261031T181043Z_a20b237b\\sample_00001\\manifest.json"
+    },
+    {
+      "validation_position": 2,
+      "sample": {
+        "kind": "CIFAR-10",
+        "split": "validation",
+        "index": 2,
+        "label": 0,
+        "data_root": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+        "normalization": {
+          "mean": [
+            0.491,
+            0.482,
+            0.447
+          ],
+          "std": [
+            0.247,
+            0.243,
+            0.262
+          ]
+        },
+        "purpose": "Layer numerical verification, not classification-accuracy measurement."
+      },
+      "max_abs_error": 2.143024744327704e-07,
+      "mean_abs_error": 3.493374323149112e-08,
+      "worst_coordinate_nchw": [
+        0,
+        3,
+        3,
+        2
+      ],
+      "strict_1e_5_pass": true,
+      "measure_1e_3_pass": true,
+      "native_fp32_gate_pass": true,
+      "manifest": "artifacts\\notebook_runs\\20261031T181043Z_a20b237b\\sample_00002\\manifest.json"
+    }
+  ],
+  "strict_numerical_pass": true,
+  "part1_software_pass": true,
+  "rtl_verified": false,
+  "python": "3.12.15 | packaged by conda-forge | (main, Oct  6 2026, 23:39:35) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.14.0+cu130",
+  "torchvision": "0.29.0+cu130",
+  "output": "artifacts\\notebook_runs\\20261031T181043Z_a20b237b"
+}

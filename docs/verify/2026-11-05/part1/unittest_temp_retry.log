@@ -1,0 +1,7 @@
+test_native_checkpoint_export_and_vector_replay (verification.tests.test_qat.QuantizationTests.test_native_checkpoint_export_and_vector_replay) ... ok
+test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes (verification.tests.test_qat.QuantizationTests.test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.600s
+
+OK

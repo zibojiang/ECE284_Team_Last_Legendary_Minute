@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 // Template-compatible corelet (course core_tb.v instruction bus). No SRAMs here:
 // core.v owns the xmem (L1) and pmem (psum) HW7 SRAMs; Part5 maps this module.
-// Reuses the verified course_l0 / course_ws_array (64 PEs) / course_ofifo / course_sfu.
+// Reuses the verified l0 / ws_array (64 PEs) / ofifo / sfu.
 // Plain Verilog-2001. Design note: docs/overnight/2026-11-02/PART3_DESIGN.md
 //
 // inst[33:0] is identical to the template: [33] acc, [32] CEN_pmem, [31] WEN_pmem,
@@ -60,7 +60,7 @@ module corelet #(
 
     // k-th weight word (file line k = output channel k) -> slot 7-k; slot 0 is
     // shifted first and ends in column 7 after eight shifts, so channel k = lane k.
-    course_l0 u_l0 (
+    l0 u_l0 (
         .clk(clk), .rst(reset),
         .weight_we(l0_weight_we), .weight_slot(~weight_write_count),
         .write_data(xmem_q), .weight_read_slot(weight_shift_count),
@@ -68,13 +68,13 @@ module corelet #(
         .act_we(l0_act_we), .act_consume(exec_start),
         .act_data(l0_act_data), .act_valid(act_valid)
     );
-    course_ws_array #(.ACT_UNSIGNED(ACT_UNSIGNED)) u_array (
+    ws_array #(.ACT_UNSIGNED(ACT_UNSIGNED)) u_array (
         .clk(clk), .rst(reset),
         .weight_shift(load_d), .weight_data(l0_weight_data),
         .start(exec_start), .act_data(l0_act_data),
         .busy(array_busy), .out_valid(array_out_valid), .out_data(array_out_data)
     );
-    course_ofifo u_ofifo (
+    ofifo u_ofifo (
         .clk(clk), .rst(reset), .push(array_out_valid), .pop(ofifo_rd),
         .push_data(array_out_data), .front_data(fifo_front),
         .full(fifo_full), .empty(fifo_empty), .count(fifo_count)
@@ -105,10 +105,10 @@ module corelet #(
                 ofifo_rd ? fifo_front[32*lane +: psum_bw] : sfp_lane;
         end
     endgenerate
-    course_sfu u_sfu_add (
+    sfu u_sfu_add (
         .relu(1'b0), .source(add_source), .destination(add_destination), .result(add_result)
     );
-    course_sfu u_sfu_relu (
+    sfu u_sfu_relu (
         .relu(1'b1), .source(relu_source), .destination(256'b0), .result(relu_result)
     );
     assign sfp_out = sfp;

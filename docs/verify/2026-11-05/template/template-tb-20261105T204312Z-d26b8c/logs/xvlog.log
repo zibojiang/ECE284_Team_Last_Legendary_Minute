@@ -1,0 +1,21 @@
+F:\Vivado\Vivado\2018.3\bin\xvlog.bat -d CORE_TB_NO_VCD F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\rtl\course_ws_pe.v F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\rtl\course_ws_array.v F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\rtl\course_l0.v F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\rtl\course_ofifo.v F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\rtl\course_sfu.v F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\rtl\corelet.v F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\rtl\sram_32b_w2048.v F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\rtl\course_sram.v F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\rtl\core.v F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_ws_pe.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ws_pe
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_ws_array.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ws_array
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_l0.v" into library work
+INFO: [VRFC 10-311] analyzing module course_l0
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_ofifo.v" into library work
+INFO: [VRFC 10-311] analyzing module course_ofifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_sfu.v" into library work
+INFO: [VRFC 10-311] analyzing module course_sfu
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/corelet.v" into library work
+INFO: [VRFC 10-311] analyzing module corelet
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/sram_32b_w2048.v" into library work
+INFO: [VRFC 10-311] analyzing module sram_32b_w2048
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/course_sram.v" into library work
+INFO: [VRFC 10-311] analyzing module course_sram
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/rtl/core.v" into library work
+INFO: [VRFC 10-311] analyzing module core
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/core_tb.v" into library work
+INFO: [VRFC 10-311] analyzing module core_tb

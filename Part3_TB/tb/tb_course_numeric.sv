@@ -11,13 +11,13 @@ module tb_course_numeric;
     wire signed [3:0] weight_s, weight_u, act_s, act_u;
     wire act_valid_s, act_valid_u, valid_s, valid_u;
     wire signed [31:0] result_s, result_u;
-    course_ws_pe #(.ACT_UNSIGNED(0)) pe_signed (
+    ws_pe #(.ACT_UNSIGNED(0)) pe_signed (
         .clk(clk), .rst(rst), .clear(clear), .step(step), .weight_shift(weight_shift),
         .weight_in(weight_in), .weight_out(weight_s), .act_in(act_in), .act_valid_in(act_valid),
         .act_out(act_s), .act_valid_out(act_valid_s), .psum_in(psum_in), .psum_valid_in(psum_valid),
         .psum_out(result_s), .psum_valid_out(valid_s)
     );
-    course_ws_pe #(.ACT_UNSIGNED(1)) pe_unsigned (
+    ws_pe #(.ACT_UNSIGNED(1)) pe_unsigned (
         .clk(clk), .rst(rst), .clear(clear), .step(step), .weight_shift(weight_shift),
         .weight_in(weight_in), .weight_out(weight_u), .act_in(act_in), .act_valid_in(act_valid),
         .act_out(act_u), .act_valid_out(act_valid_u), .psum_in(psum_in), .psum_valid_in(psum_valid),
@@ -27,28 +27,36 @@ module tb_course_numeric;
     reg sfu_relu = 0;
     reg [255:0] sfu_source = 0, sfu_destination = 0;
     wire [255:0] sfu_result;
-    course_sfu sfu (.relu(sfu_relu), .source(sfu_source), .destination(sfu_destination), .result(sfu_result));
+    sfu sfu (.relu(sfu_relu), .source(sfu_source), .destination(sfu_destination), .result(sfu_result));
 
-    reg cmd_valid = 0;
-    reg [3:0] cmd = 0;
-    reg [10:0] cmd_addr = 0, cmd_aux_addr = 0;
-    reg [2:0] cmd_slot = 0;
-    reg [255:0] cmd_data = 0;
-    wire ready_s, ready_u, busy_s, busy_u, done_s, done_u, error_s, error_u;
-    wire [3:0] error_code_s, error_code_u;
-    wire rd_valid_s, rd_valid_u;
-    wire [255:0] rd_s, rd_u;
-    cmd_core #(.ACT_UNSIGNED(0)) core_signed (
-        .clk(clk), .rst(rst), .cmd_valid(cmd_valid), .cmd_ready(ready_s), .cmd(cmd),
-        .cmd_addr(cmd_addr), .cmd_aux_addr(cmd_aux_addr), .cmd_slot(cmd_slot), .cmd_data(cmd_data),
-        .busy(busy_s), .done(done_s), .error(error_s), .error_code(error_code_s),
-        .rd_valid(rd_valid_s), .rd_data(rd_s)
+    // Current course interface: drive only inst/D_xmem and observe public outputs.
+    // All SRAM controls are inactive in IDLE (CEN/WEN are active low).
+    localparam [33:0] IDLE = (34'b1 << 32) | (34'b1 << 31) |
+                             (34'b1 << 19) | (34'b1 << 18);
+    reg core_reset = 1;
+    reg [33:0] inst = IDLE;
+    reg inst_relu = 0;
+    reg [31:0] xmem_data = 0;
+    wire ofifo_s, ofifo_u;
+    wire [127:0] sfp_s, sfp_u;
+    core #(.ACT_UNSIGNED(0)) core_signed (
+        .clk(clk), .reset(core_reset), .inst(inst), .inst_relu(inst_relu),
+        .D_xmem(xmem_data), .ofifo_valid(ofifo_s), .sfp_out(sfp_s)
     );
-    cmd_core #(.ACT_UNSIGNED(1)) core_unsigned (
-        .clk(clk), .rst(rst), .cmd_valid(cmd_valid), .cmd_ready(ready_u), .cmd(cmd),
-        .cmd_addr(cmd_addr), .cmd_aux_addr(cmd_aux_addr), .cmd_slot(cmd_slot), .cmd_data(cmd_data),
-        .busy(busy_u), .done(done_u), .error(error_u), .error_code(error_code_u),
-        .rd_valid(rd_valid_u), .rd_data(rd_u)
+    core #(.ACT_UNSIGNED(1)) core_unsigned (
+        .clk(clk), .reset(core_reset), .inst(inst), .inst_relu(inst_relu),
+        .D_xmem(xmem_data), .ofifo_valid(ofifo_u), .sfp_out(sfp_u)
+    );
+
+    // Isolated current corelet exercises the 16-bit boundary with arbitrary
+    // external SRAM read words, including values not produced by this small layer.
+    reg boundary_reset = 1, boundary_relu = 0;
+    reg [33:0] boundary_inst = IDLE;
+    reg [127:0] boundary_q = 0;
+    wire [127:0] boundary_sfp;
+    corelet boundary (
+        .clk(clk), .reset(boundary_reset), .inst(boundary_inst), .inst_relu(boundary_relu),
+        .xmem_q(32'b0), .pmem_q(boundary_q), .pmem_d(), .ofifo_valid(), .sfp_out(boundary_sfp)
     );
 
     integer bases [0:6];
@@ -57,36 +65,63 @@ module tb_course_numeric;
     integer a_code, w_code, base_index, a_signed, w_signed;
     integer lane, slot, phase, pe_cases = 0, core_vectors = 0, sfu_values = 0;
     integer expected_s, expected_u, expected_lane, inject = 0;
-    integer pe_file, core_file, sfu_file;
+    integer pe_file, core_file, sfu_file, wrap_file;
+    integer wrap_src [0:7], wrap_dst [0:7], wrap_values = 0;
     string trace_prefix;
     longint signed wide_s, wide_u;
     reg [31:0] weight_word;
-    reg [255:0] expected_vector_s, expected_vector_u;
+    reg [255:0] expected_vector_s, expected_vector_u, observed_s, observed_u;
+    reg [33:0] instruction;
+    reg signed [15:0] wrapped;
 
-    task automatic issue(input integer operation, input integer address,
-                         input integer aux_address, input integer weight_slot,
-                         input reg [255:0] data);
-        integer accepted;
+    task automatic tick(input reg [33:0] word, input reg [31:0] data, input reg relu);
         begin
             @(negedge clk);
-            cmd = operation; cmd_addr = address; cmd_aux_addr = aux_address;
-            cmd_slot = weight_slot; cmd_data = data; cmd_valid = 1;
-            accepted = 0;
-            while (!accepted) begin
-                @(posedge clk);
-                if (ready_s !== ready_u) $fatal(1, "NUMERIC_MODE_HANDSHAKE_DIFFERENCE");
-                if (ready_s === 1) accepted = 1;
+            inst = word; xmem_data = data; inst_relu = relu;
+            @(posedge clk); #1;
+            if (ofifo_s !== ofifo_u) $fatal(1, "NUMERIC_MODE_VALID_DIFFERENCE");
+        end
+    endtask
+
+    task automatic xwrite(input integer address, input reg [31:0] data);
+        reg [33:0] word;
+        begin
+            word=IDLE; word[19]=0; word[18]=0; word[17:7]=address;
+            tick(word, data, 0);
+        end
+    endtask
+
+    task automatic l0_read(input integer address);
+        reg [33:0] word;
+        begin
+            word=IDLE; word[19]=0; word[17:7]=address; word[2]=1;
+            tick(word, 0, 0);
+            tick(IDLE, 0, 0); // decoded L0 write captures the registered SRAM read
+        end
+    endtask
+
+    task automatic pmem_read(input integer address);
+        reg [33:0] word;
+        begin
+            word=IDLE; word[32]=0; word[30:20]=address;
+            tick(word, 0, 0);
+        end
+    endtask
+
+    task automatic execute_to_pmem;
+        reg [33:0] word;
+        integer guard;
+        begin
+            word=IDLE; word[1]=1; tick(word, 0, 0);
+            guard=0;
+            while (ofifo_s !== 1 || ofifo_u !== 1) begin
+                tick(IDLE, 0, 0);
+                guard=guard+1;
+                if (guard>40) $fatal(1, "NUMERIC_CORE_OFIFO_TIMEOUT");
             end
-            @(negedge clk);
-            cmd_valid = 0;
-            wait (done_s === 1 && done_u === 1);
-            #1;
-            if (error_s !== 0 || error_u !== 0 || error_code_s !== 0 || error_code_u !== 0)
-                $fatal(1, "NUMERIC_CORE_COMMAND_ERROR op=%0d", operation);
-            if ((operation == 10) && (rd_valid_s !== 1 || rd_valid_u !== 1))
-                $fatal(1, "NUMERIC_CORE_MISSING_READ");
-            if ((operation != 10) && (rd_valid_s !== 0 || rd_valid_u !== 0))
-                $fatal(1, "NUMERIC_CORE_UNEXPECTED_READ");
+            word=IDLE; word[6]=1; word[32]=0; word[31]=0;
+            tick(word, 0, 0); // pop OFIFO and write pmem[0] at the same edge
+            tick(IDLE, 0, 0);
         end
     endtask
 
@@ -104,10 +139,12 @@ module tb_course_numeric;
                 end
                 expected_vector_s[32*c +: 32] = val_s;
                 expected_vector_u[32*c +: 32] = val_u;
+                observed_s[32*c +: 32] = {{16{sfp_s[16*c+15]}}, sfp_s[16*c +: 16]};
+                observed_u[32*c +: 32] = {{16{sfp_u[16*c+15]}}, sfp_u[16*c +: 16]};
             end
-            if (rd_s !== expected_vector_s || rd_u !== expected_vector_u)
+            if (observed_s !== expected_vector_s || observed_u !== expected_vector_u)
                 $fatal(1, "NUMERIC_CORE_MISMATCH activation=%0d phase=%0d", activation_code, result_phase);
-            $fdisplay(core_file, "%0d %0d %064h %064h", activation_code, result_phase, rd_s, rd_u);
+            $fdisplay(core_file, "%0d %0d %064h %064h", activation_code, result_phase, observed_s, observed_u);
             core_vectors = core_vectors + 1;
         end
     endtask
@@ -123,7 +160,8 @@ module tb_course_numeric;
         pe_file = $fopen({trace_prefix, "pe.trace.txt"}, "w");
         core_file = $fopen({trace_prefix, "core.trace.txt"}, "w");
         sfu_file = $fopen({trace_prefix, "sfu.trace.txt"}, "w");
-        if (!pe_file || !core_file || !sfu_file) $fatal(1, "NUMERIC_TRACE_OPEN_FAILED");
+        wrap_file = $fopen({trace_prefix, "wrap.trace.txt"}, "w");
+        if (!pe_file || !core_file || !sfu_file || !wrap_file) $fatal(1, "NUMERIC_TRACE_OPEN_FAILED");
         bases[0]=0; bases[1]=1; bases[2]=-1; bases[3]=32'sh7fffffff;
         bases[4]=32'sh80000000; bases[5]=2147483600; bases[6]=-2147483600;
         weights[0]=-8; weights[1]=-1; weights[2]=0; weights[3]=1;
@@ -132,6 +170,10 @@ module tb_course_numeric;
         src[4]=1; src[5]=2147483646; src[6]=-2147483647; src[7]=12345678;
         dst[0]=1; dst[1]=-1; dst[2]=0; dst[3]=1;
         dst[4]=-1; dst[5]=2; dst[6]=-2; dst[7]=-12345678;
+        wrap_src[0]=32767; wrap_src[1]=-32768; wrap_src[2]=32760; wrap_src[3]=-32760;
+        wrap_src[4]=-10; wrap_src[5]=10; wrap_src[6]=0; wrap_src[7]=123;
+        wrap_dst[0]=1; wrap_dst[1]=-1; wrap_dst[2]=20; wrap_dst[3]=-20;
+        wrap_dst[4]=5; wrap_dst[5]=-20; wrap_dst[6]=0; wrap_dst[7]=-123;
         repeat (3) @(negedge clk);
         rst = 0;
 
@@ -207,33 +249,61 @@ module tb_course_numeric;
             end
         end
 
-        // Public-port integration: L1 -> L0 -> PE -> OFIFO -> psum -> SFU.
-        // The identical raw nibbles are interpreted by the two parameter modes.
-        for (slot=0; slot<8; slot=slot+1) begin
-            for (lane=0; lane<8; lane=lane+1) weight_word[4*lane +: 4]=weights[7-slot];
-            issue(1, slot, 0, 0, {224'b0, weight_word});
-            issue(3, slot, 0, slot, 0);
-        end
-        issue(4, 0, 0, 0, 0);
+        // Current public-port integration: xmem -> L0 -> PE -> OFIFO -> pmem -> SFU.
+        // Reset per activation clears sfp; SRAM words used below are explicitly written.
         for (a_code=0; a_code<16; a_code=a_code+1) begin
+            @(negedge clk); core_reset=1; inst=IDLE;
+            repeat (2) @(posedge clk);
+            @(negedge clk); core_reset=0;
+            instruction=IDLE; instruction[32]=0; instruction[31]=0; instruction[30:20]=1;
+            tick(instruction, 0, 0); // pmem[1] = zero from the reset sfp register
+            for (slot=0; slot<8; slot=slot+1) begin
+                for (lane=0; lane<8; lane=lane+1) weight_word[4*lane +: 4]=weights[slot];
+                xwrite(1024+slot, weight_word);
+                l0_read(1024+slot);
+            end
+            instruction=IDLE; instruction[0]=1;
+            repeat (8) tick(instruction, 0, 0);
+            tick(IDLE, 0, 0); // finish the delayed eighth weight shift
             for (lane=0; lane<8; lane=lane+1) weight_word[4*lane +: 4]=a_code[3:0];
-            issue(1, 128, 0, 0, {224'b0, weight_word});
-            issue(5, 128, 0, 0, 0);
-            issue(6, 0, 0, 0, 0);
-            issue(7, 0, 0, 0, 0);
-            issue(10, 0, 0, 0, 0); check_core(a_code, 0);
-            issue(5, 128, 0, 0, 0);
-            issue(6, 0, 0, 0, 0);
-            issue(7, 1, 0, 0, 0);
-            issue(11, 2, 0, 0, 0);
-            issue(8, 0, 2, 0, 0);
-            issue(8, 1, 2, 0, 0);
-            issue(10, 2, 0, 0, 0); check_core(a_code, 1);
-            issue(9, 2, 0, 0, 0);
-            issue(10, 2, 0, 0, 0); check_core(a_code, 2);
+            xwrite(128, weight_word);
+            l0_read(128);
+            execute_to_pmem;
+            pmem_read(0);
+            instruction=IDLE; instruction[33]=1;
+            tick(instruction, 0, 0); check_core(a_code, 0);
+            tick(instruction, 0, 0); check_core(a_code, 1);
+            pmem_read(1);
+            tick(instruction, 0, 1); check_core(a_code, 2);
+            tick(IDLE, 0, 0);
         end
-        $fclose(pe_file); $fclose(core_file); $fclose(sfu_file);
-        $display("COURSE_NUMERIC_PASS pe_cases=%0d modes=2 core_vectors=%0d sfu_values=%0d", pe_cases, core_vectors, sfu_values);
+
+        // 16-bit corelet contract: sign extend inputs, add, wrap to 16 bits,
+        // THEN apply ReLU. Independent lane pairs cover both overflow directions.
+        for (phase=0; phase<3; phase=phase+1) begin
+            @(negedge clk); boundary_reset=1; boundary_inst=IDLE;
+            @(posedge clk); #1;
+            @(negedge clk); boundary_reset=0;
+            for (lane=0; lane<8; lane=lane+1) boundary_q[16*lane +: 16]=wrap_src[lane];
+            boundary_inst=IDLE; boundary_inst[33]=1; boundary_relu=0;
+            @(posedge clk); #1;
+            if (phase != 0) begin
+                @(negedge clk);
+                for (lane=0; lane<8; lane=lane+1) boundary_q[16*lane +: 16]=wrap_dst[lane];
+                boundary_relu=(phase == 2);
+                @(posedge clk); #1;
+            end
+            for (lane=0; lane<8; lane=lane+1) begin
+                wrapped=wrap_src[lane] + ((phase == 0) ? 0 : wrap_dst[lane]);
+                if (phase == 2 && wrapped < 0) wrapped=0;
+                if (boundary_sfp[16*lane +: 16] !== wrapped)
+                    $fatal(1, "NUMERIC_WRAP16_MISMATCH phase=%0d lane=%0d", phase, lane);
+                $fdisplay(wrap_file, "%0d %0d %04h", phase, lane, boundary_sfp[16*lane +: 16]);
+                wrap_values=wrap_values+1;
+            end
+        end
+        $fclose(pe_file); $fclose(core_file); $fclose(sfu_file); $fclose(wrap_file);
+        $display("COURSE_NUMERIC_PASS pe_cases=%0d modes=2 core_vectors=%0d sfu_values=%0d wrap_values=%0d", pe_cases, core_vectors, sfu_values, wrap_values);
         $finish;
     end
 endmodule

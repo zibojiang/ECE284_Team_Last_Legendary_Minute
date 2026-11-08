@@ -1,0 +1,44 @@
+# Generated simulations/EDA databases only; vectors and evidence remain visible.
+/Part2_RTL/work/
+/Part4_Verification/work/
+/Part5_FPGA/work/
+/Part6_Alpha/Alpha2_PipelinedArray/work/
+/Part6_Alpha/Alpha3_AX7020_OnBoard/work/
+/docs/verify/**/work/
+/runs/course_vgg/
+
+# Local reference collections; current code uses the vendored Part2 source.
+/284final project往年资料/
+/ece284fa25-main/
+# Historical command-interface archive; current submission is generated from filelists.
+/Part2_RTL/rtl.zip
+
+# External resources must be acquired explicitly; identifiers live in Part1 docs.
+/external/data/
+/external/models/
+# Part1 local dataset/checkpoints are transferred separately; keep logs/vectors visible.
+/Part1_VGGnet/data/*
+!/Part1_VGGnet/data/.gitkeep
+/Part1_VGGnet/artifacts/runs/**/*.pt
+__pycache__/
+*.pyc
+.pytest_cache/
+.Xil/
+xsim.dir/
+*.vvp
+*.wdb
+*.vcd
+
+# Accidental root-level tool output; retained evidence logs elsewhere stay visible.
+/xvlog*.log
+/xvlog*.pb
+/xelab*.log
+/xelab*.pb
+/xsim*.log
+/xsim*.jou
+/vivado*.log
+/vivado*.jou
+
+# Microsoft Office temporary locks/recovery files, never the actual documents.
+~$*
+~WRL*.tmp

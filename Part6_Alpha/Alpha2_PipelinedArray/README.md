@@ -35,8 +35,8 @@ Quartus: [results/quartus/run-20261104T202839Z-ad9d09](results/quartus/run-20261
 | Path | Role |
 | --- | --- |
 | [rtl/corelet.v](rtl/corelet.v) | Copy of `Part2_RTL/rtl/corelet.v`, same ports; streaming array + stream OFIFO; `ofifo_valid = count > inst[6]` |
-| [rtl/course_ws_array_stream.v](rtl/course_ws_array_stream.v) | Input skew + the unchanged `course_ws_pe` ×64 (step=1) |
-| [rtl/course_ofifo_stream.v](rtl/course_ofifo_stream.v) | Per-column deskew + 4-entry shift FIFO (registered head) |
+| [rtl/ws_array_stream.v](rtl/ws_array_stream.v) | Input skew + the unchanged `ws_pe` ×64 (step=1) |
+| [rtl/ofifo_stream.v](rtl/ofifo_stream.v) | Per-column deskew + 4-entry shift FIFO (registered head) |
 | [tb/core_tb_pipelined.v](tb/core_tb_pipelined.v) | `Part3_TB/core_tb.v` with only the kij loop replaced by the pipelined schedule; optional `+skip=1/2`. Derived from the course template: same distribution limit as `Part3_TB/core_tb.v` (private repository / private submission only) |
 | [tb/stage_profiler.v](tb/stage_profiler.v) | Read-only cycle profiler compiled as a second top (works with both TBs) |
 | [filelists/core.f](filelists/core.f), [filelists/corelet.f](filelists/corelet.f) | Simulation / Quartus source lists; unchanged modules come from `Part2_RTL/rtl` by relative path |
@@ -44,7 +44,7 @@ Quartus: [results/quartus/run-20261104T202839Z-ad9d09](results/quartus/run-20261
 | [scripts/prepare_quartus_alpha2.py](scripts/prepare_quartus_alpha2.py) | Part5 package builder with the Alpha2 source list |
 | [scripts/plot_cycles.py](scripts/plot_cycles.py) | Per-stage cycle chart (SVG; matplotlib is not installed on ieng6) |
 
-Reused unchanged (relative paths): `core.v`, `course_ws_pe.v`, `course_l0.v`, `course_sfu.v`, `course_sram.v`,
+Reused unchanged (relative paths): `core.v`, `ws_pe.v`, `l0.v`, `sfu.v`, `sram.v`,
 `sram_32b_w2048.v`, and the Part5 `compile.tcl` / `corelet.sdc` / `reg2reg_sta.tcl` / `summarize_quartus.py`.
 
 ## How to run (repository root, ieng6)

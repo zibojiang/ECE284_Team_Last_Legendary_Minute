@@ -1,5 +1,7 @@
 # ECE284 Fall 2026 要求与验收矩阵
 
+> 当前入口更新（2026-11-07）：旧命令接口已退役，默认验证和提交包使用课程 `core/corelet`。当前结构见 [README](../README.md)，新运行见 [Part2 最新结果](../Part2_RTL/results/latest.json)。以下按日期保留历史验收记录，旧路径和数字不代表当前源码状态。
+
 > **2026-11-02夜间更新（以此为准，下方表格旧行保留历史日期）：**
 > - Part1：复测 test 9179/10000=91.79%、validation 4598/5000=91.96%、features.27 8→8 + features.28 Identity（去BN）、28个4-bit量化器、sample0 prehook恢复误差3.15e-7 → PASS。[复测输出](../Part1_VGGnet/artifacts/rechecks/overnight-20261102/) · [审计](overnight/2026-11-02/AUDIT.md)。缺口：notebook PDF。
 > - Part2：`core`/`corelet` 改为课程模板 `inst[33:0]` 接口（TB即控制器），复用已验证 L0/8×8 PE/OFIFO/SFU/HW7 SRAM；corelet不含SRAM；Verilog-2001（xvlog无`--sv`）编译展开通过。原命令总线设计更名 `cmd_core`/`cmd_corelet`，回归通过。[设计说明](overnight/2026-11-02/PART3_DESIGN.md)

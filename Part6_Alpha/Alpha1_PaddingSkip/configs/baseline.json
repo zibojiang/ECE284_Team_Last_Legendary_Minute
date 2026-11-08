@@ -1,9 +1,0 @@
-{
-  "label": "personal_reference",
-  "role": "imported reference freshly evaluated in the team repository",
-  "rtl_source": "Part2_RTL/rtl",
-  "tb": "Part3_TB/tb/tb_course_vgg.sv",
-  "SKIP_PADDING": 0,
-  "timing_contract": "course-performance-v1",
-  "selection": "default TB behavior; omit --compare-padding-skip for baseline-only verification"
-}

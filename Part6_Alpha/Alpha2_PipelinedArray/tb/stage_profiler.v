@@ -21,7 +21,7 @@
 //      ops of two or more of stages 1/2/3-4/5 overlap. pmem_store = psum SRAM
 //      writes that are not OFIFO pops (stage 6/7 store-backs).
 //      first_exec / last_pop are core_tb.cycles values (+-1 sampling phase).
-// MAC activity: every PE of the 8x8 array (same course_ws_pe in both designs)
+// MAC activity: every PE of the 8x8 array (same ws_pe in both designs)
 // performs a MAC at an edge where step && !clear && act_valid_in && psum_valid_in.
 // The stage 6/7/raw-check/read-back windows are the TB's own c_* markers.
 module stage_profiler;

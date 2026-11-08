@@ -1,0 +1,12 @@
+{
+  "result": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\result.json",
+  "findings": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\findings.md",
+  "history_checks": {
+    "best_embedded_history_matches_first_178_log_records": true,
+    "last_embedded_history_matches_all_200_log_records": true,
+    "best_metadata_is_log_selected_best": true,
+    "all_training_and_validation_records_full_dataset": true
+  },
+  "max_error": 5.681421271219733e-07,
+  "outputs_checked": 384
+}

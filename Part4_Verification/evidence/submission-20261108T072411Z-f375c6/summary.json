@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checks": {
+    "xvlog": "PASS",
+    "xelab": "PASS",
+    "xsim_positive": "PASS",
+    "vcd_written": true,
+    "xsim_bad_psum_must_fail": "FAIL_AS_EXPECTED",
+    "xsim_dropin_readme_names_sample2": "PASS",
+    "iverilog": "PASS",
+    "vvp_positive": "PASS"
+  },
+  "hardware_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\work\\submission\\run-20261108T072411Z-f375c6\\hardware",
+  "sha256": {
+    "datafiles/acc_address.txt": "203ec9c8f821fd1a2cb5d6f08cba0fc228a55ff7764e65d21d3ca4026afd5cf6",
+    "datafiles/input.txt": "0c8f699e48ced6fb89bda541f44747617e64f7b495229c5a54db1ee14ebec20f",
+    "datafiles/psum.txt": "abde7c46cb139413a5e39103448501c895ffcb109b0f9945a276b908090aa98a",
+    "datafiles/psum_acc.txt": "8e57f8906413b45a82bfd16913bee3baed9e8ba69c41088f47c8062fb66f128f",
+    "datafiles/psum_kij.txt": "a79db382aef8ca89a49580c8d3b6d80bafe4886ca0fa5ba76b30d411dbe627b3",
+    "datafiles/weight.txt": "87141a73c6dc9723715481df339abb751b105ffa098014544d0915fa9e5a3e77",
+    "sim/filelist": "fdd1fb281aec45f48a1a19649bf253297684c7699ba1d4445ed9ba35c30e2bf8",
+    "verilog/core.v": "43644fb6d957acd5bc16a7406868edc626ef634881163de92b2cb9f15e6219bd",
+    "verilog/core_tb.v": "11a15ca2f592bfb7a81fd16712bb14f2cfb73edc0f9c486a9396ca30975cbe47",
+    "verilog/corelet.v": "03d366b5e542033c9b4f48793a0a62a5612a48873adfb676fa27522fe824bbce",
+    "verilog/l0.v": "1f7aca45eaedc56c7f96d9c08d4caf40aa37a48cb154be6bf91ea542aeb56587",
+    "verilog/ofifo.v": "9b99101450a835124a4ecceaf8e91a7854b92b37df46599b6f6a77fd748494db",
+    "verilog/sfu.v": "2ef548aff5781bacfcab0210295bf18d3b2008bb64befb97289bac25d524cb97",
+    "verilog/sram.v": "ab38b5135d5c641bdf06878c4720e697bfb2e538e1568aaf9daff21ee6402da5",
+    "verilog/sram_32b_w2048.v": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+    "verilog/ws_array.v": "511ed868dcab5a1991c15e614f2e6e0325193b74442c278d2450d6b34c375694",
+    "verilog/ws_pe.v": "4d711b33ff69d441bd54160855405c5ddd1b466484d41e7db7719671ad248ab9"
+  }
+}

@@ -235,19 +235,19 @@ def pick_flip(orig_dd, naming, fname, scratch):
 
 # ----------------------------------------------------------------------------- RTL mutations
 MUTATIONS = [
-    ("M1_deskew_lane3_short", "course_ofifo_stream.v",
+    ("M1_deskew_lane3_short", "ofifo_stream.v",
      [("localparam integer D = 7 - c;", "localparam integer D = (c == 3) ? 3 : 7 - c;")]),
-    ("M2_input_skew_short", "course_ws_array_stream.v",
+    ("M2_input_skew_short", "ws_array_stream.v",
      [("assign a[r][0]  = sa[4*r-1 -: 4];", "assign a[r][0]  = sa[4*r-5 -: 4];")]),
     ("M3_ofifo_valid_ignores_pending_pop", "corelet.v",
      [("assign ofifo_valid = (fifo_count > {2'b00, ofifo_rd});", "assign ofifo_valid = !fifo_empty;")]),
-    ("M4_new_vector_clears_pes", "course_ws_array_stream.v",
+    ("M4_new_vector_clears_pes", "ws_array_stream.v",
      [(".clear(1'b0)", ".clear(in_valid)")]),
-    ("M5_deskew_lane6_wrong_column", "course_ofifo_stream.v",
+    ("M5_deskew_lane6_wrong_column", "ofifo_stream.v",
      [("else q <= col_data[32*c +: LANE_W];", "else q <= col_data[32*(c+1) +: LANE_W];")]),
-    ("M6_ofifo_head_does_not_advance", "course_ofifo_stream.v",
+    ("M6_ofifo_head_does_not_advance", "ofifo_stream.v",
      [("else st[e*VW +: VW] <= chain[(e+1)*VW +: VW];", "else st[e*VW +: VW] <= st[e*VW +: VW];")]),
-    ("M7_two_entry_fifo_no_push_when_full", "course_ofifo_stream.v",
+    ("M7_two_entry_fifo_no_push_when_full", "ofifo_stream.v",
      [("wire push_ok = push && (!full || pop_ok);", "wire push_ok = push && !full;")],
      ("corelet.v", [(".DEPTH_LOG2(2)", ".DEPTH_LOG2(1)")])),
 ]

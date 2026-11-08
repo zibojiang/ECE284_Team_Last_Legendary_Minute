@@ -1,0 +1,935 @@
+{
+  "status": "PASS",
+  "created_utc": "20261105T204312Z-d26b8c",
+  "work": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\work\\template\\run-20261105T204312Z-d26b8c",
+  "vectors": "Part4_Verification/vectors/course-template-best",
+  "vectors_manifest_sha256": "ffd5519e3b26c4c08400dd0b79a5a884bfecff62ad84a59efd4fac1ab882081e",
+  "sources_sha256": {
+    "Part2_RTL/rtl/course_ws_pe.v": "bb84efd0a7990334bda1b5cca77537bc2c71157c1d9aec70cc3fc9ff7c1b15b3",
+    "Part2_RTL/rtl/course_ws_array.v": "2017fe763590107acea947c9dbbb581ce923d38b73d5b335036224cfa7264bfe",
+    "Part2_RTL/rtl/course_l0.v": "76e9c9ee86734b19378bef86e1ba4123aed1247b27632ec8afa398b9820ea5b9",
+    "Part2_RTL/rtl/course_ofifo.v": "17d7b4268cd9539563559961eb3b284985bbd95bcedf5c9a5928a073e9f39a7d",
+    "Part2_RTL/rtl/course_sfu.v": "7f3c5c67e7c918f834159ce4f77d7a6a7b23ad4e43f3deaf8f67e2c15187fac4",
+    "Part2_RTL/rtl/corelet.v": "e21f200d54ae7b07084a823454643b63198c6fbbbd2b1d6dd9206391474846e0",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+    "Part2_RTL/rtl/course_sram.v": "ada89cba72c06cd6544eef1f696d621ec86c3c655f238d398f138d1c3018a881",
+    "Part2_RTL/rtl/core.v": "35b2d8e378463886bcfb7d62dbcb8d2d0a0e72e63d57d846abfaf4a5447da0de",
+    "Part3_TB/core_tb.v": "11a15ca2f592bfb7a81fd16712bb14f2cfb73edc0f9c486a9396ca30975cbe47"
+  },
+  "runner_sha256": "75cfa34f551730d993edcd75987fddd9823ab5c7ea6e614815265e107edc868b",
+  "simulators": {
+    "xsim": "Vivado Simulator 2018.3",
+    "iverilog": "available"
+  },
+  "cases": [
+    {
+      "case": "sample-00000-v2026-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00001-v2026-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00001-v2025-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00002-v2026-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00002-v2025-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-ta_default",
+      "expect": "PASS",
+      "plusargs": [],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-bad_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "psum.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 32,
+          "errors": 32,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 32,
+          "errors": 32,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-bad_weight-all_kij",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "weight.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 16,
+          "errors": 16,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 16,
+          "errors": 16,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-bad_activation",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "input.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-truncated_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 24,
+          "errors": 30,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 24,
+          "errors": 30,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-ta_default",
+      "expect": "PASS",
+      "plusargs": [],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-bad_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "out.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 32,
+          "errors": 32,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 32,
+          "errors": 32,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-bad_weight-kij4",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "weight_itile0_otile0_kij4.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 20,
+          "errors": 20,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 20,
+          "errors": 20,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-bad_weight-kij8",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "weight_itile0_otile0_kij8.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-bad_activation",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "activation_tile0.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-truncated_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 24,
+          "errors": 30,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 24,
+          "errors": 30,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "dropin-readme-names-sample-00002",
+      "expect": "PASS",
+      "plusargs": [],
+      "oracle_consistent": true,
+      "mutation": "sample-00002 files under README names replace ours",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "dropin-psum-of-other-image",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "only psum.txt replaced by sample-00002's (expected file of another image)",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 64,
+          "errors": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 64,
+          "errors": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "format-comments-blank-crlf",
+      "expect": "PASS",
+      "plusargs": [],
+      "oracle_consistent": true,
+      "mutation": "comment lines with spaces, per-kij comments, blank lines, CRLF",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": true,
+          "fail_marker": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "ambiguous-activation",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": null,
+      "mutation": "activation.txt added next to input.txt",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 0,
+          "errors": 1,
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 0,
+          "errors": 1,
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "ambiguous-expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": null,
+      "mutation": "out.txt added next to psum.txt",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 0,
+          "errors": 1,
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "native_exit": 0,
+          "pass_marker": false,
+          "fail_marker": true,
+          "mismatch_lines": 0,
+          "errors": 1,
+          "status": "FAIL"
+        }
+      }
+    }
+  ],
+  "compile": {
+    "xvlog": "PASS (Verilog-2001, no --sv)",
+    "xelab": "PASS",
+    "iverilog": "PASS"
+  }
+}

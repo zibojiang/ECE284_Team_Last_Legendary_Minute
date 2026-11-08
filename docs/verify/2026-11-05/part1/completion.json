@@ -1,0 +1,11 @@
+{
+  "finished_utc": "2026-11-05T20:42:54.012947+00:00",
+  "source_checkpoint_log_notebook_hashes_unchanged": true,
+  "changed_files": [],
+  "commands_completed": 6,
+  "remaining_commands_pass": true,
+  "initial_unit_error": "2 errors caused by torch.save access denied in sandbox-managed Temp; retried only those tests in audit-local directory",
+  "training_invoked": false,
+  "optimizer_steps": 0,
+  "test_inference_invoked": false
+}

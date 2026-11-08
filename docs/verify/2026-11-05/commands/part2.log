@@ -1,0 +1,4 @@
+COMMAND ["F:\\Anaconda\\python.exe", "-B", "Part2_RTL/run_checks.py", "--vivado-bin", "F:/Vivado/Vivado/2018.3/bin"]
+Part2 run directory: F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\work\run-20261105T204405Z-b5be6d
+FAIL: HW7 source differs from supplied original
+PART2_FAIL exit=1; summary=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\results\run-20261105T204405Z-b5be6d\summary.json

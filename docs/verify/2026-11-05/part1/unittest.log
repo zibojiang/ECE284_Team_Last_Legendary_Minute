@@ -1,0 +1,114 @@
+test_accumulator_width_and_overflow_rejection (verification.tests.test_qat.IntegerReferenceTests.test_accumulator_width_and_overflow_rejection) ... ok
+test_hand_computed_channel_reduction (verification.tests.test_qat.IntegerReferenceTests.test_hand_computed_channel_reduction) ... ok
+test_hand_computed_dilated_kernel (verification.tests.test_qat.IntegerReferenceTests.test_hand_computed_dilated_kernel) ... ok
+test_hand_computed_padding_and_stride (verification.tests.test_qat.IntegerReferenceTests.test_hand_computed_padding_and_stride) ... ok
+test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes (verification.tests.test_qat.QuantizationTests.test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes) ... ERROR
+test_model_config_rejects_removed_training_modes (verification.tests.test_qat.QuantizationTests.test_model_config_rejects_removed_training_modes) ... ok
+test_native_checkpoint_export_and_vector_replay (verification.tests.test_qat.QuantizationTests.test_native_checkpoint_export_and_vector_replay) ... ERROR
+test_nonzero_integer_recovery_matches_real_next_prehook (verification.tests.test_qat.QuantizationTests.test_nonzero_integer_recovery_matches_real_next_prehook) ... ok
+test_signed_rgb_and_symmetric_weight_grids (verification.tests.test_qat.QuantizationTests.test_signed_rgb_and_symmetric_weight_grids) ... ok
+test_squeezed_architecture_has_no_target_batchnorm (verification.tests.test_qat.QuantizationTests.test_squeezed_architecture_has_no_target_batchnorm) ... ok
+test_ste_gradients_and_parameter_identity_survive_repeated_forward (verification.tests.test_qat.QuantizationTests.test_ste_gradients_and_parameter_identity_survive_repeated_forward) ... ok
+test_fresh_qat_uses_training_batchnorm_distribution (verification.tests.test_training.CalibrationTests.test_fresh_qat_uses_training_batchnorm_distribution) ... ok
+test_calibration_failure_disables_observers_and_restores_mode (verification.tests.test_training.CalibrationTests.test_calibration_failure_disables_observers_and_restores_mode) ... ok
+
+======================================================================
+ERROR: test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes (verification.tests.test_qat.QuantizationTests.test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part1_VGGnet\verification\tests\test_qat.py", line 194, in test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes
+    torch.save({
+  File "F:\Anaconda\envs\pytorch\Lib\site-packages\torch\serialization.py", line 1002, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Anaconda\envs\pytorch\Lib\site-packages\torch\serialization.py", line 864, in _open_zipfile_writer
+    return container(name_or_buffer)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Anaconda\envs\pytorch\Lib\site-packages\torch\serialization.py", line 828, in __init__
+    torch._C.PyTorchFileWriter(
+RuntimeError: [enforce fail at inline_container.cc:745] . open file failed with error code: 5
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Anaconda\envs\pytorch\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] ¾Ü¾ø·ÃÎÊ¡£: 'C:\\Users\\Admin\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b91abba4-e6a4-4143-9478-dc41190123f2}\\Temp\\ece284-diagnostic-test-dzd8ge7p'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part1_VGGnet\verification\tests\test_qat.py", line 191, in test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes
+    with tempfile.TemporaryDirectory(prefix="ece284-diagnostic-test-") as directory:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "F:\Anaconda\envs\pytorch\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Anaconda\envs\pytorch\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] ¾Ü¾ø·ÃÎÊ¡£: 'C:\\Users\\Admin\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b91abba4-e6a4-4143-9478-dc41190123f2}\\Temp\\ece284-diagnostic-test-dzd8ge7p'
+
+======================================================================
+ERROR: test_native_checkpoint_export_and_vector_replay (verification.tests.test_qat.QuantizationTests.test_native_checkpoint_export_and_vector_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part1_VGGnet\verification\tests\test_qat.py", line 154, in test_native_checkpoint_export_and_vector_replay
+    torch.save({
+  File "F:\Anaconda\envs\pytorch\Lib\site-packages\torch\serialization.py", line 1002, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Anaconda\envs\pytorch\Lib\site-packages\torch\serialization.py", line 864, in _open_zipfile_writer
+    return container(name_or_buffer)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Anaconda\envs\pytorch\Lib\site-packages\torch\serialization.py", line 828, in __init__
+    torch._C.PyTorchFileWriter(
+RuntimeError: [enforce fail at inline_container.cc:745] . open file failed with error code: 5
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Anaconda\envs\pytorch\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] ¾Ü¾ø·ÃÎÊ¡£: 'C:\\Users\\Admin\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b91abba4-e6a4-4143-9478-dc41190123f2}\\Temp\\ece284-export-test-aozummlu'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part1_VGGnet\verification\tests\test_qat.py", line 151, in test_native_checkpoint_export_and_vector_replay
+    with tempfile.TemporaryDirectory(prefix="ece284-export-test-") as directory:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "F:\Anaconda\envs\pytorch\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Anaconda\envs\pytorch\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "F:\Anaconda\envs\pytorch\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] ¾Ü¾ø·ÃÎÊ¡£: 'C:\\Users\\Admin\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b91abba4-e6a4-4143-9478-dc41190123f2}\\Temp\\ece284-export-test-aozummlu'
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.012s
+
+FAILED (errors=2)

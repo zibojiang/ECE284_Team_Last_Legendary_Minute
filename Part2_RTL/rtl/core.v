@@ -6,7 +6,6 @@
 //   pmem (psum): psum_bw*col bits = 128 -> four 2048 x 32 HW7 banks (psum_bw=16).
 // The SRAM controls come straight from inst; corelet supplies pmem write data.
 // Plain Verilog-2001. Design note: docs/overnight/2026-11-02/PART3_DESIGN.md
-// The previous command-bus design is kept as cmd_core / cmd_corelet.
 module core #(
     parameter integer bw = 4,
     parameter integer psum_bw = 16,
@@ -31,11 +30,11 @@ module core #(
         .xmem_q(xmem_q), .pmem_q(pmem_q), .pmem_d(pmem_d),
         .ofifo_valid(ofifo_valid), .sfp_out(sfp_out)
     );
-    course_sram #(.WIDTH(bw*row), .ADDR_W(11)) u_xmem (
+    sram #(.WIDTH(bw*row), .ADDR_W(11)) u_xmem (
         .clk(clk), .en(~inst[19]), .we(~inst[18]), .addr(inst[17:7]),
         .wdata(D_xmem), .rdata(xmem_q)
     );
-    course_sram #(.WIDTH(psum_bw*col), .ADDR_W(11)) u_pmem (
+    sram #(.WIDTH(psum_bw*col), .ADDR_W(11)) u_pmem (
         .clk(clk), .en(~inst[32]), .we(~inst[31]), .addr(inst[30:20]),
         .wdata(pmem_d), .rdata(pmem_q)
     );

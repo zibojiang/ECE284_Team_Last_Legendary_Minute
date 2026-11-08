@@ -1,0 +1,68 @@
+{
+  "audit_date_local": "2026-11-05",
+  "timezone": "America/Los_Angeles",
+  "generated_utc": "2026-11-05T20:54:08.416291+00:00",
+  "head": "01907130f849d750bd48e9973ed78ad3b3737d19",
+  "overall": "FUNCTIONAL_TESTS_PASS_WITH_ENTRYPOINT_AND_ACCEPTANCE_DEFECTS",
+  "parts": {
+    "Part1": {
+      "status": "NUMERICAL_AND_MODEL_PASS_NOTEBOOK_ENTRYPOINT_FAIL",
+      "fresh_validation": {
+        "loss": 0.5255859438717365,
+        "accuracy": 91.96,
+        "correct": 4598,
+        "samples": 5000,
+        "full_dataset": true
+      },
+      "historical_test_only_percent": 91.79,
+      "max_fresh_prehook_error": 5.681421271219733e-07,
+      "result": "part1/result.json"
+    },
+    "Part2": {
+      "stock_entrypoint_status": "FAIL",
+      "current_hdl_status": "PASS",
+      "result": "part2/direct_hdl_result.json"
+    },
+    "Part3": {
+      "seven_stages_present": true,
+      "template_status": "PASS",
+      "parser_findings": true,
+      "result": "part3/result.json"
+    },
+    "Part4": {
+      "status": "NUMERICAL_PASS_WITH_RUNNER_AND_PORTABILITY_FINDINGS",
+      "fresh_native_files_match": 24,
+      "fresh_template_files_match": 60,
+      "result": "part4/result.json"
+    }
+  },
+  "actual_template_runs": {
+    "distinct_cases": 22,
+    "positive_cases_per_simulator": 10,
+    "negative_cases_per_simulator": 12,
+    "simulator_runs": 44,
+    "compile": {
+      "xvlog": "PASS (Verilog-2001, no --sv)",
+      "xelab": "PASS",
+      "iverilog": "PASS"
+    },
+    "all_cases_expected": true,
+    "all_native_exits_zero": true,
+    "report": "template\\template-tb-20261105T204312Z-d26b8c\\summary.json"
+  },
+  "rtl_mutation_tests": {
+    "status": "PASS",
+    "cases": 14,
+    "all_detected": true
+  },
+  "submission": "PASS",
+  "stock_sram_failure_retained": true,
+  "production_source_files_verified": 61,
+  "production_source_changes": [],
+  "training_or_quartus_launched": false,
+  "remote_tasks_launched": false,
+  "fixes_applied": false,
+  "process_snapshot": "process_snapshot.json",
+  "report": "PART1_4_TEST_REPORT.md",
+  "git_status_final": " M Part2_RTL/results/latest.json\n?? .gitignore\n?? \"284final project\\345\\276\\200\\345\\271\\264\\350\\265\\204\\346\\226\\231/\"\n?? \"ECE 284 Final Project\\350\\246\\201\\346\\261\\202.docx\"\n?? Part2_RTL/results/run-20261105T204405Z-b5be6d/\n?? Part2_RTL/rtl.zip\n?? Part7_Presentation_Report/report_draft/\n?? docs/verify/2026-11-05/\n?? ece284fa25-main/\n?? xvlog.log\n?? xvlog.pb\n"
+}

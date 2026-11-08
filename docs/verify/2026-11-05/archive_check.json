@@ -1,0 +1,55 @@
+{
+  "archive": "Part2_RTL\\rtl.zip",
+  "archive_sha256": "167e71a3d1e53b44aa22df1e058b534df53073b57677f197278d374567a57e77",
+  "rtl": [
+    {
+      "entry": "rtl/core.v",
+      "current_exists": true,
+      "same_normalized": false
+    },
+    {
+      "entry": "rtl/corelet.v",
+      "current_exists": true,
+      "same_normalized": false
+    },
+    {
+      "entry": "rtl/course_l0.v",
+      "current_exists": true,
+      "same_normalized": true
+    },
+    {
+      "entry": "rtl/course_ofifo.v",
+      "current_exists": true,
+      "same_normalized": true
+    },
+    {
+      "entry": "rtl/course_sfu.v",
+      "current_exists": true,
+      "same_normalized": true
+    },
+    {
+      "entry": "rtl/course_sram.v",
+      "current_exists": true,
+      "same_normalized": false
+    },
+    {
+      "entry": "rtl/course_ws_array.v",
+      "current_exists": true,
+      "same_normalized": true
+    },
+    {
+      "entry": "rtl/course_ws_pe.v",
+      "current_exists": true,
+      "same_normalized": true
+    },
+    {
+      "entry": "rtl/sram_32b_w2048.v",
+      "current_exists": true,
+      "same_normalized": true
+    }
+  ],
+  "current_missing_from_archive": [
+    "cmd_core.v",
+    "cmd_corelet.v"
+  ]
+}

@@ -12,6 +12,20 @@ eMMC and SD are never written.
 Full report (Chinese, every command and result):
 [docs/part6/alpha3/ALPHA3_REPORT.md](../../docs/part6/alpha3/ALPHA3_REPORT.md)
 
+## Current GUI board check (2026-11-08)
+
+After the RTL naming cleanup, the user rebuilt the baseline in Vivado 2018.3
+and supplied [two AX7020 VIO screenshots](evidence/gui-20261108-base50/summary.md).
+At 50 MHz, sample 0 and sample 1 with intermediate checking enabled each show
+PASS, 420 checks, 9681 cycles and zero mismatches/watchdog events. These are
+user-provided GUI observations, not an automated `run_hw.py` capture; no current
+sample 2, intermediate-off, 100 MHz or corrupt-golden result is claimed.
+The archived implementation reports show WNS/WHS 10.513/0.043 ns and successful
+bitstream generation with six ordinary DRC warnings, including the unresolved
+asynchronous-reset/BRAM-enable warning. See the linked summary for the original
+screenshots, reports, artifact hashes and evidence limits. The historical results
+below remain unchanged.
+
 ## Result (measured on the board, 2026-11-04)
 
 | Build | Core clock | Setup / hold WNS | Sample 0/1/2, check_intermediate=1 | Sample 0/1/2, check_intermediate=0 |

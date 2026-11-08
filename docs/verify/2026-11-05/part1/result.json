@@ -1,0 +1,360 @@
+{
+  "part": "Part1",
+  "status": "NUMERICAL_AND_MODEL_PASS_NOTEBOOK_ENTRYPOINT_FAIL",
+  "finished_utc": "2026-11-05T20:45:06.659566+00:00",
+  "head": "01907130f849d750bd48e9973ed78ad3b3737d19",
+  "checkpoint": {
+    "path": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+    "sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+    "expected_hash_matches": true,
+    "best_epoch": 178,
+    "best_val_accuracy": 91.96,
+    "last_path": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\last.pt",
+    "last_sha256": "e548ff39bb12e4c5051ba581a0f73ce51da04240995f9efcb3d90eb75ca68849",
+    "last_epoch": 200
+  },
+  "model": {
+    "target": "features.27",
+    "next": "features.30",
+    "target_weight_shape": [
+      8,
+      8,
+      3,
+      3
+    ],
+    "target_bias": false,
+    "target_stride": [
+      1,
+      1
+    ],
+    "target_padding": [
+      1,
+      1
+    ],
+    "after_target": "Identity",
+    "after_identity": "ReLU",
+    "convolution_count": 13,
+    "linear_count": 1,
+    "quantizers_called": 28,
+    "all_28_forward_quantizers_w4a4": true,
+    "all_28_actually_change_values": true,
+    "state_unchanged_by_forward": true,
+    "logit_shape": [
+      1,
+      10
+    ]
+  },
+  "validation_fresh": {
+    "loss": 0.5255859438717365,
+    "accuracy": 91.96,
+    "correct": 4598,
+    "samples": 5000,
+    "full_dataset": true
+  },
+  "validation_runs": 1,
+  "test_historical_only": {
+    "path": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\evaluation_test.json",
+    "report_sha256": "179e3fc90fd5cd4c690889f26259a42751b07d53913f3b320f82b0f9b72958fe",
+    "checkpoint_hash_matches_current": true,
+    "metrics": {
+      "loss": 0.5228197115898132,
+      "accuracy": 91.79,
+      "correct": 9179,
+      "samples": 10000,
+      "full_dataset": true
+    },
+    "acceptance": {
+      "eligible_full_real_test_w4a4_squeezed_model": true,
+      "required_accuracy_percent_strictly_greater_than": 90.0,
+      "accuracy_pass": true,
+      "layer_recovery_verified": false,
+      "note": "Part 1 also requires a separate integer-recovery pre-hook comparison below 1e-5."
+    },
+    "fresh_test_inference_run": false
+  },
+  "test_runs_this_audit": 0,
+  "unit_tests": {
+    "distinct_tests": 13,
+    "passed": 13,
+    "initial_passed": 11,
+    "initial_environment_errors": 2,
+    "retry_passed": 2,
+    "initial_log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\unittest.log",
+    "retry_log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\unittest_temp_retry.log",
+    "skipped": [
+      {
+        "test": "CalibrationTests.test_resume_repairs_best_checkpoint_after_interrupted_save",
+        "reason": "Calls run_training and optimizer steps; excluded by no-training instruction."
+      }
+    ]
+  },
+  "splits": {
+    "sizes": {
+      "train": 45000,
+      "validation": 5000,
+      "test": 10000
+    },
+    "train_validation_overlap": 0,
+    "train_validation_union": 50000,
+    "validation_global_indices_first_three": [
+      16780,
+      11584,
+      32934
+    ],
+    "train_transform": "Compose(\n    RandomCrop(size=(32, 32), padding=4)\n    RandomHorizontalFlip(p=0.5)\n    ToTensor()\n    Normalize(mean=(0.491, 0.482, 0.447), std=(0.247, 0.243, 0.262))\n)",
+    "validation_transform": "Compose(\n    ToTensor()\n    Normalize(mean=(0.491, 0.482, 0.447), std=(0.247, 0.243, 0.262))\n)",
+    "test_source_train_flag": false
+  },
+  "training_log": {
+    "path": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\metrics.jsonl",
+    "sha256": "58da2ded3557403b6950673e8b68f4958676ad57a00336dc118ed52028c5a901",
+    "records": 200,
+    "epochs_contiguous_1_to_200": true,
+    "best_epoch_by_validation": 178,
+    "max_validation_accuracy": 91.96,
+    "last_validation_accuracy": 91.5,
+    "all_train_sample_counts": [
+      45000
+    ],
+    "all_validation_sample_counts": [
+      5000
+    ],
+    "test_metric_keys": [],
+    "run_metadata": {
+      "synthetic": false,
+      "device": "cuda",
+      "training_mode": "from_scratch_qat",
+      "initialization": "random",
+      "objective": "cross_entropy_labels_only",
+      "max_train_batches": null,
+      "max_eval_batches": null,
+      "dataset_sizes": {
+        "train": 45000,
+        "validation": 5000,
+        "test": 10000
+      },
+      "calibration_batches": 16,
+      "note": "Synthetic or limited-batch runs verify execution only; they do not establish the course accuracy target."
+    }
+  },
+  "checkpoint_history_checks": {
+    "best_embedded_history_matches_first_178_log_records": true,
+    "last_embedded_history_matches_all_200_log_records": true,
+    "best_metadata_is_log_selected_best": true,
+    "all_training_and_validation_records_full_dataset": true
+  },
+  "samples": [
+    {
+      "validation_position": 0,
+      "cifar_train_global_index": 16780,
+      "manifest": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\sample_00000\\manifest.json",
+      "manifest_sha256": "0af37425f4c4c6bdaea130b6b7e25d4afa3e54efbbd9b203809fcd7f16537a01",
+      "checkpoint_hash_matches": true,
+      "all_export_file_hashes_match": true,
+      "output_values": 128,
+      "maximum_absolute_error": 3.1485723184232484e-07,
+      "fp32_numerical_gate_passed": true,
+      "strict_less_than_1e_5": true
+    },
+    {
+      "validation_position": 1,
+      "cifar_train_global_index": 11584,
+      "manifest": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\sample_00001\\manifest.json",
+      "manifest_sha256": "8f6d58d058318d6c822e4b29c06d8a48678697725682fcc0b494659f3ebd73bc",
+      "checkpoint_hash_matches": true,
+      "all_export_file_hashes_match": true,
+      "output_values": 128,
+      "maximum_absolute_error": 5.681421271219733e-07,
+      "fp32_numerical_gate_passed": true,
+      "strict_less_than_1e_5": true
+    },
+    {
+      "validation_position": 2,
+      "cifar_train_global_index": 32934,
+      "manifest": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\sample_00002\\manifest.json",
+      "manifest_sha256": "f2672694d6d7b4961e3e2aa61653349ac53148e1df42f24f65139be769b20da6",
+      "checkpoint_hash_matches": true,
+      "all_export_file_hashes_match": true,
+      "output_values": 128,
+      "maximum_absolute_error": 2.143024744327704e-07,
+      "fp32_numerical_gate_passed": true,
+      "strict_less_than_1e_5": true
+    }
+  ],
+  "maximum_absolute_error": 5.681421271219733e-07,
+  "recovery_values_checked": 384,
+  "source_provenance": {
+    "raw_matches": 0,
+    "lf_normalized_matches": 10,
+    "all_12_semantically_linked": true,
+    "evidence": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\source_provenance.json"
+  },
+  "findings": [
+    {
+      "id": "P1-NOTEBOOK-001",
+      "priority": 1,
+      "title": "Default notebook verify stops at byte-sensitive provenance check",
+      "file": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\ECE284_Part1.ipynb",
+      "line": 164,
+      "end_line": 165,
+      "call_line": 311,
+      "evidence": {
+        "passed": false,
+        "exception_type": "ValueError",
+        "exception_message": "Source does not match the checkpoint: software\\__init__.py"
+      },
+      "impact": "Documented Run All entrypoint cannot reach its model checks, accuracy evaluation, exports, or final verdict on this checked-out tree.",
+      "cause": "All 12 files are CRLF while checkpoint hashes use LF. After normalizing line endings, 10 match; uniform.py and train.py additionally contain only comments/formatting changes, with ASTs identical to original files whose raw hashes match checkpoint provenance.",
+      "source_semantic_change_detected": false,
+      "reproduction_script": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\source_probe.py",
+      "evidence_json": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\source_provenance.json",
+      "fix_applied": false
+    }
+  ],
+  "commands": [
+    {
+      "name": "unittest",
+      "args": [
+        "F:\\Anaconda\\envs\\pytorch\\python.exe",
+        "-B",
+        "-c",
+        "import torch, unittest; torch.set_num_threads(2); names=['verification.tests.test_qat','verification.tests.test_training.CalibrationTests.test_fresh_qat_uses_training_batchnorm_distribution','verification.tests.test_training.CalibrationTests.test_calibration_failure_disables_observers_and_restores_mode']; suite=unittest.TestLoader().loadTestsFromNames(names); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\unittest.log",
+      "returncode": 1,
+      "elapsed_seconds": 8.218999999997322
+    },
+    {
+      "name": "unittest_temp_retry",
+      "args": [
+        "F:\\Anaconda\\envs\\pytorch\\python.exe",
+        "-B",
+        "-c",
+        "import torch,unittest,tempfile,sys; tempfile.tempdir=sys.argv[1]; torch.set_num_threads(2); names=['verification.tests.test_qat.QuantizationTests.test_native_checkpoint_export_and_vector_replay','verification.tests.test_qat.QuantizationTests.test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes']; result=unittest.TextTestRunner(verbosity=2).run(unittest.TestLoader().loadTestsFromNames(names)); raise SystemExit(not result.wasSuccessful())",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\temporary_test_files"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\unittest_temp_retry.log",
+      "returncode": 0,
+      "elapsed_seconds": 8.89100000000326
+    },
+    {
+      "name": "validation",
+      "args": [
+        "F:\\Anaconda\\envs\\pytorch\\python.exe",
+        "-B",
+        "-m",
+        "software.training.evaluate",
+        "--checkpoint",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+        "--data-root",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+        "--split",
+        "validation",
+        "--device",
+        "cuda",
+        "--output",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\validation.json"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\validation.log",
+      "returncode": 0,
+      "elapsed_seconds": 11.23399999999674
+    },
+    {
+      "name": "export_sample0",
+      "args": [
+        "F:\\Anaconda\\envs\\pytorch\\python.exe",
+        "-B",
+        "-m",
+        "software.export.export_layer",
+        "--checkpoint",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+        "--data-root",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+        "--split",
+        "validation",
+        "--sample-index",
+        "0",
+        "--output-dir",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\sample_00000"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\export_sample0.log",
+      "returncode": 0,
+      "elapsed_seconds": 9.25
+    },
+    {
+      "name": "export_sample1",
+      "args": [
+        "F:\\Anaconda\\envs\\pytorch\\python.exe",
+        "-B",
+        "-m",
+        "software.export.export_layer",
+        "--checkpoint",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+        "--data-root",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+        "--split",
+        "validation",
+        "--sample-index",
+        "1",
+        "--output-dir",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\sample_00001"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\export_sample1.log",
+      "returncode": 0,
+      "elapsed_seconds": 9.359000000004016
+    },
+    {
+      "name": "export_sample2",
+      "args": [
+        "F:\\Anaconda\\envs\\pytorch\\python.exe",
+        "-B",
+        "-m",
+        "software.export.export_layer",
+        "--checkpoint",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+        "--data-root",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+        "--split",
+        "validation",
+        "--sample-index",
+        "2",
+        "--output-dir",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\sample_00002"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\export_sample2.log",
+      "returncode": 0,
+      "elapsed_seconds": 9.43800000000192
+    }
+  ],
+  "completion": {
+    "finished_utc": "2026-11-05T20:42:54.012947+00:00",
+    "source_checkpoint_log_notebook_hashes_unchanged": true,
+    "changed_files": [],
+    "commands_completed": 6,
+    "remaining_commands_pass": true,
+    "initial_unit_error": "2 errors caused by torch.save access denied in sandbox-managed Temp; retried only those tests in audit-local directory",
+    "training_invoked": false,
+    "optimizer_steps": 0,
+    "test_inference_invoked": false
+  },
+  "limitations": [
+    "Full test accuracy 91.79% is historical evidence linked to the unchanged checkpoint and semantically unchanged source; test inference was not repeated.",
+    "Notebook Run All was not executed because the exact source_check function deterministically fails; direct CLI validation and exports were independently run.",
+    "No training or resume execution was performed, including the unit test that trains synthetic batches.",
+    "Three fixed validation samples establish sampled layer recovery only, not all possible inputs or RTL behavior.",
+    "Initial sandbox-managed Temp rejected torch.save; only affected tests were repeated using an audit-local temp directory.",
+    "No fixes, commits, pushes, latest reports, existing weights, existing vectors, or source changes were made."
+  ],
+  "evidence": {
+    "requirements": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\requirements_excerpt.json",
+    "dataset_hashes": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\dataset_hashes.json",
+    "input_hashes_before": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\hashes_before.json",
+    "input_hashes_after": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\hashes_after.json"
+  }
+}

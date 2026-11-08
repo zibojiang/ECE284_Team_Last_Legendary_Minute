@@ -1,0 +1,2 @@
+F:\iverilog\bin\vvp.EXE core_tb.vvp
+CORE_TB_FAIL errors=1 reason=ambiguous_activation_file (need exactly one of input.txt, activation.txt, activation_tile0.txt in ../datafiles/)

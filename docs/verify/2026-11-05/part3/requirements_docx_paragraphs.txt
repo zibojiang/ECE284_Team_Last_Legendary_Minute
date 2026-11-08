@@ -1,0 +1,229 @@
+001: Project: VGGNet on 2D systolic array and mapping on Cyclone IV GX
+003: DDL
+004: 12月1日课堂展示
+009:  Part1. Train VGG16 with quantization-aware training 
+010:      - Train for 4-bit input activation and 4-bit weight to achieve >90% accuracy.
+011:      - But, this time, squeeze (reduce) a certain convolution layer to be narrow such as input channel number: 8 and output channel number: 8.
+012:      - Also, remove the batch normalization layer after the squeezed convolution.
+013:       e.g., replace "conv -> relu -> batchnorm" with "conv -> relu"
+014:      - This layer will be mapped on your 8x8 2D systolic array. Thus, reducing to 8 channels helps your layer's mapping in an array nicely without tiling.
+015:      - This time, compute your "psum_recovered" such as HW4_prob2 including ReLU and compare with your prehooked input for the next layer (instead of your computed psum_ref).
+016:      - Unlike the HW4_prob2, your "psum_recovered" should be identical (the error is < 10^(-5)) to the next layer's prehooked input as the prehooked data includes the quantization error for both input and weight (whereas your "computed_ref" in HW4_prob2 included only weight quantization error as you computed by "un-quantized input * quantized weight" at that time).
+017:      - [hint] I recommend not placing the squeezed Conv layer at too early layer position because the early layer's feature map size (nij) is large incurring long verification cycles.
+018:        (recommended location: around 27-th layer, e.g., features[27])
+019: - Measure of success: accuracy >90% with 8 input/output channels for one layer at least + error < 10^-3 for psum_recorvered
+026: 第 1 部分：使用量化感知训练来训练 VGG16
+027: 以 4 位输入激活值和 4 位权重进行训练，使准确率达到 90% 以上。
+028: 但是，这一次，需要将某个卷积层压缩得更窄，例如：输入通道数为 8，输出通道数为 8。
+029: 同时，移除这个被压缩的卷积层之后的批归一化层（batch normalization）。
+030: 例如，将：conv -> relu -> batchnorm
+031: 替换为：conv -> relu
+032: 这一层将被映射到你的 8×8 二维脉动阵列上。因此，将通道数减少到 8，有助于将这一层很好地映射到阵列上，而无需分块（tiling）。
+033: 这一次，像 HW4_prob2 中那样计算你的 psum_recovered，其中包括 ReLU，并将其与通过前向预钩子（pre-hook）捕获的下一层输入进行比较，而不是与你计算出的 psum_ref 进行比较。
+034: 与 HW4_prob2 不同，你的 psum_recovered 应当与通过前向预钩子捕获的下一层输入完全一致（误差小于 \(10^{-5}\)）。这是因为，通过前向预钩子捕获的数据同时包含输入和权重的量化误差；而你在 HW4_prob2 中的 computed_ref 只包含权重的量化误差，因为当时你使用的是“未量化的输入 × 量化后的权重”来计算。
+035: **【提示】**我建议不要将被压缩的卷积层放在太靠前的位置，因为前面层的特征图尺寸（nij）较大，会导致较长的验证周期。
+036: 推荐位置：大约第 27 层，例如 features[27]。
+037: 成功标准：至少有一层的输入通道数和输出通道数均为 8，且准确率大于 90%；同时，psum_recorvered 的误差小于 \(10^{-3}\)。
+040: Part2. Complete RTL core design connecting following blocks: 
+041:      - 2D array with mac units
+042:      - Scratchpad memories for 1. activation & weight SRAM, and 2. psum SRAM (for psum you might need multiple banks)
+043:      - L0 and output FIFO (Note you do not use IFIFO in this project because the weight will be given from west to east via L0)
+044:      - Special function processor (for accumulation and ReLU)
+045:      - [hint] Make a core.v, which includes corelet.v and SRAM memories (use your SRAM behavioral .v file from HW7.
+046:      - On the other hand, a corelet.v includes all the other blocks other than SRAMs.
+047:        As only corelet.v will be applied on the FPGA board, the above hierarchy helps Part5.
+048:      - Measure of success: Completion of your entire core design, and no compilation error after all the connection
+070: 第 2 部分：连接以下模块，完成 RTL 核心设计
+071: 由 MAC 单元组成的二维阵列。
+072: 暂存存储器（scratchpad memories），包括：
+073: 激活值和权重 SRAM。
+074: 部分和（psum）SRAM；对于部分和，你可能需要多个存储体（bank）。
+075: L0 和输出 FIFO。注意，在本项目中不使用 IFIFO，因为权重将通过 L0，从西向东送入。
+076: 特殊功能处理器，用于累加和 ReLU。
+077: **【提示】**创建一个 core.v，其中包含 corelet.v 和 SRAM 存储器；使用你在 HW7 中的 SRAM 行为级 .v 文件。
+078: 另一方面，corelet.v 包含除 SRAM 之外的所有其他模块。
+079: 由于只有 corelet.v 会被应用到 FPGA 开发板上，上述层次结构有助于完成第 5 部分。
+080: 成功标准：完成整个核心设计，并且在完成所有连接后，没有编译错误。
+101: PART2_CORE_PASS vectors=31 checks=1353 commands=271 kernel_vectors=9 relu_order_lanes=8 cycles=1538
+121: PART2_SRAM_PASS checks=263 addresses=6 banks=8 depth=204
+122: Part3. Test bench generation to run following stages: 
+123:      - Please use the testbench template (core_tb.v in the "project" directory in git)
+124:      - Your testbench has accessibility to the ports of your core.v (So, your testbench is a sort of controller)
+125:      - Complete the following stages:
+126:        1) L1 scratchpad loading for weight and activation (e.g., from DRAM, which is emulated by your testbench)
+127:        2) Kernel data loading to PE register (via L0)
+128:        3) L0 data loading
+129:        4) Execution with PEs 
+130:        5) psum movement to L1 scratchpad (via OFIFO)
+131:        6) Accumulation in SFU and store back to psum SRAM
+132:        7) ReLU in SFU and store back to psum SRAM
+133:      - Measure of success: Implementation of all above stages without compilation error including your all Verilog + testbench
+153: 第 3 部分：生成测试平台，以运行以下阶段
+154: 请使用测试平台模板：Git 中 project 目录下的 core_tb.v。
+155: 你的测试平台能够访问 core.v 的端口。因此，你的测试平台相当于一种控制器。
+156: 完成以下阶段：
+157: 向 L1 暂存存储器加载权重和激活值，例如从 DRAM 加载，其中 DRAM 由你的测试平台模拟。
+158: 将卷积核数据加载到 PE 寄存器中，通过 L0 完成。
+159: 加载 L0 数据。
+160: 使用 PE 执行运算。
+161: 通过 OFIFO，将部分和移送到 L1 暂存存储器。
+162: 在 SFU 中进行累加，并存回 psum SRAM。
+163: 在 SFU 中执行 ReLU，并存回 psum SRAM。
+164: 成功标准：实现上述所有阶段，并且包括全部 Verilog 代码和测试平台在内，编译时没有错误。
+166: Part4. Verification 
+167:      - Generating text stimulus vector (input.txt, weight.txt) and expected output (psum.txt) text files for the squeezed layer as you did in HW7.
+168:      - Apply the stimulus text file to your testbench (core_tb.v) to run all the stages described in Part3.
+169:      - Verify your results are the same as the expected output text file.
+170:      Measure of success: generation of your stimulus and expected output files, and zero verification error compared psum.txt
+171:  
+172: 第 4 部分：验证
+173: 像在 HW7 中所做的那样，为被压缩的层生成文本格式的激励向量文件（input.txt、weight.txt）和预期输出文件（psum.txt）。
+174: 将激励文本文件应用到你的测试平台（core_tb.v），运行第 3 部分中描述的所有阶段。
+175: 验证你的结果与预期输出文本文件中的结果相同。
+176: 成功标准：生成激励文件和预期输出文件，并且与 psum.txt 比较时，验证错误为零。
+178: Part5. Mapping on FPGA (Cyclone IV GX EP4CGX150DF31I7AD)  
+179:      - Map your corelet.v (not core.v) on FPGA via Quartus Prime 19.1
+180:      - Complete synthesis and placement/route.
+181:      - Measure your frequency at the slow corner.
+182:      - Measure your power with a 20% input activity factor. 
+183:      - Note this is not frequency competition. This is just for students to go through the entire step.
+184:      Measure of success: reporting the final frequency + power numbers
+185:  
+186: 第 5 部分：映射到 FPGA（Cyclone IV GX EP4CGX150DF31I7AD）
+187: 使用 Quartus Prime 19.1，将你的 corelet.v（不是 core.v）映射到 FPGA 上。
+188: 完成综合与布局布线。
+189: 测量慢速角（slow corner）下的频率。
+190: 在输入活动因子为 20% 的情况下测量功耗。
+191: 注意，这不是一场频率竞赛。这只是为了让学生经历整个流程。
+192: 成功标准：报告最终的频率和功耗数值。
+194: Part6. +alpha 
+195:     - Add anything else for example:
+196:       1) any techniques that you learn from the course, or
+197:       2) technique from your own idea, or
+198:       3) thorough verification, e.g., for multiple layers or tiled layers, or
+199:       4) mapping other networks, e.g., ResNet / NLP, or
+200:       5) reconfiguration between weight and output stationary, or
+201:       6) scalable design, e.g., multi-core for tiled layer processing, or
+202:       7) others.
+204: 第 6 部分：+alpha（额外拓展）
+205: 添加任何其他内容，例如：
+206: 你从本课程中学到的任何技术。
+207: 来自你自己想法的技术。
+208: 全面的验证，例如针对多个层或分块后的层进行验证。
+209: 映射其他网络，例如 ResNet / NLP。
+210: 在权重驻留（weight stationary）和输出驻留（output stationary）之间进行重配置。
+211: 可扩展设计，例如使用多核来处理分块后的层。
+212: 其他内容。
+215: Part7. Presentation and Report 
+216:       - There is no strict format for presentation other than following:
+217:       - Presentation length: XX min (without interrupt) + YY min Q&A
+218:       - @ ZZ min, hard stop by the next team. (Stopwatch will be given at the front row of class)   
+219:       - Focus on your unique strength (+alpha part)
+220:       - Skip general intro / general motivation, e.g., the importance of low power machine learning implementation, which everyone knows
+221:       - Explain the idea concisely and prove the efficacy
+222:       - Summary table to show:
+223:         1) Frequency, power, accuracy specs
+224:         2) Verification result
+225:         3) Benefit of your idea
+226:         
+227: NOTE: Report needs to be submitted while the presentation is not needed.
+228: The report needs to be documented with proper explanations for each part of the project. Keep the explanations precise.
+229: The report should have what is done, what results are observed, and what is your inference for each part of the project.
+230: There is no minimum limit on the report. But the max limit is 4 pages. So add your inferences, results accordingly.
+231:  If your report is more pictorial and graphical, then you can make up to 5 pages. 
+243: 第 7 部分：展示与报告
+244: 除以下要求外，展示没有严格的格式要求：
+245: **展示时长：**XX 分钟，不被打断；另加 YY 分钟问答。
+246: 到第 ZZ 分钟时，由下一组强制结束本组展示。教室前排将提供秒表。
+247: 重点展示你们独特的优势，即 +alpha 部分。
+248: 跳过一般性的介绍或背景动机，例如低功耗机器学习实现的重要性，这些内容大家都已经知道。
+249: 简洁地解释想法，并证明其有效性。
+250: 使用汇总表展示：
+251: 频率、功耗和准确率指标。
+252: 验证结果。
+253: 你们的想法带来的收益。
+254: 注意：需要提交报告，但不需要提交演示文稿。
+255: 报告需要对项目的每个部分作出恰当的解释。解释应当准确、简练。
+256: 对于项目的每个部分，报告都应说明：做了什么、观察到了什么结果，以及你从中得出了什么推论。
+257: 报告没有最低页数限制，但最多为 4 页。因此，请据此安排你的推论和结果。
+258: 如果你的报告更多地采用图片和图表，那么最多可以写 5 页。
+261: 25Fall ECE 284 — Final Project Deliverables
+262: 去年的final project
+264: Important: Submission structure and naming
+265: Your submission must be a single ZIP file named exactly: ECE284_Team_<Teamname>.zip.
+266: The ZIP must preserve the directory layout shown below. Not following the structure can incur up to a 15% penalty.
+267: Top-level folders (required):
+268: Part1_Vanilla
+269: Part2_SIMD
+270: Part3_Reconfigurable
+271: Part4_Poster
+272: Part5_Alpha
+273: Part6_Report
+274: Part7_ProgressReport
+275: Each part described below contains required files and folder structure. Follow the naming and paths exactly so TAs can run automated checks.
+277: Part1_Vanilla
+278: Folder layout (summary):
+279: software/ (5%):
+280: VGG16_Quantization_Aware_Training.ipynb
+281: VGG16_Quantization_Aware_Training.pdf
+282: misc/ (any extra scripts or notes)
+283: hardware/ (15%):
+284: verilog/ — all HDL sources, e.g. core.v, corelet.v, mac_array.v, etc.
+285: datafiles/ — input files used by the testbench: weight.txt, activation.txt, psum.txt (may be multiple files for different parameter sets)
+286: sim/ — simulation files and the runtime filelist
+287: filelist — REQUIRED: a plain text file named exactly filelist (no extension). This file should contain relative paths to the design files under verilog/ (example shown later). Do NOT use absolute paths.
+288: synth/ (10%):
+289: FPGA_Report.pdf — include a table with measured parameters (area, LUTs/FFs, freq, power estimates, etc.). The example values in class are illustrative only.
+290: What TAs will do (automated checks):
+291: cd Part1_Vanilla/hardware/sim
+292: iveri filelist (5%) — compile using the provided filelist; successful compile gives full credit for compilation.
+293: irun (5%) — run simulation; your design must produce correct outputs. Passing gives full/half credits per described grading breakdown.
+294: TAs will then replace the weight files in Part1_Vanilla/hardware/datafiles with their own test vectors and re-run irun (5%) to check verification with instructor files. Your design must both pass correct verification and fail when an incorrect psum is provided.
+295: Notes:
+296: Keep filelist entries relative so TAs can compile directly from your submitted folders.
+297: Include a short README in Part1_Vanilla explaining how to invoke the simulation if non-standard steps are required.
+299: Part2_SIMD
+300: Folder layout (summary):
+301: software/ (5%):
+302: VGG16_Quantization_Aware_Training.ipynb (include models for 2-bit activations and 4-bit weights as required)
+303: VGG16_Quantization_Aware_Training.pdf
+304: misc/
+305: hardware/ (15%):
+306: verilog/ (design files)
+307: datafiles/ (separate sets for 2-bit and 4-bit cases)
+308: sim/ (simulation folder with filelist named exactly filelist)
+309: What TAs will do:
+310: cd Part2_SIMD/hardware/sim
+311: iveri filelist (5%) — compile using the provided filelist.
+312: irun (5%) — run simulation. Your default testbench should exercise both the 4-bit-activation and 2-bit-activation modes without requiring recompilation. If your testbench runs both modes automatically, TAs will evaluate outputs accordingly.
+313: TAs will then update Part2_SIMD/hardware/datafiles with instructor-provided weight files and re-run irun (5%) to verify correctness and negative tests (e.g., incorrect psum).
+315: Part3_Reconfigurable
+316: Structure and requirements are analogous to Parts 1 and 2. Use the same layout:
+317: software/ (5%): include training notebook, PDF and misc/.
+318: hardware/ (15%): verilog/, datafiles/, sim/ with filelist.
+319: What TAs will do:
+320: cd Part3_Reconfigurable/hardware/sim
+321: iveri filelist (5%) — compile using the provided filelist.
+322: irun (5%) — run simulation; the default testbench should cover the expected reconfigurable modes without requiring recompilation.
+323: TAs will replace datafiles with instructor vectors and re-run verification (5%). Your design should pass positive tests and fail on intentionally incorrect psum inputs.
+325: Part4_Poster
+326: Place your project poster PDF and the Alpha progress report (from any prior submission) in this folder. Include a short README describing poster authors and any display notes.
+328: Part5_Alpha
+329: For each Alpha submission, include a separate subfolder named like Alpha1_<Name> containing:
+330: Required source files (follow software/hardware layouts from Part1 depending on the alpha type).
+331: A README describing how to validate and run the Alpha submission (commands, expected outputs, and any configuration). This makes it easier to validate your alphas faster and avoids grading delays.
+333: Part6_Report
+334: Your final written report (2–5 pages) should clearly state for each part:
+335: What was implemented
+336: Observed results and measured numbers
+337: Interpretation and conclusions
+338: Keep the report within the 2–5 page limit.
+339: Part7_ProgressReport
+340: Add your progress report files here. Name the main file ProgressReport.pdf (PDF preferred). Just fill in the status of all your parts, and alpha in very short as you did for poster submission.
+341: A template ECE284 Progress Report.docx is present in Part7_ProgressReport/ — replace it with your updated pdf.
+343: General notes and best practices
+344: Always use relative paths inside filelist and other project files; do not include absolute paths with usernames.
+345: Name the filelist exactly filelist with no extension — plain ASCII text listing relative paths to HDL sources.
+346: Include concise READMEs where useful to help run your design without assumptions.
+347: If your project requires special steps or non-standard tools, document those steps and include any scripts needed to reproduce the results.
+348: Example of filelist:
