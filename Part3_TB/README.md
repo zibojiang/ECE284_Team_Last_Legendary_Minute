@@ -1,38 +1,47 @@
-# Part3 · TB、filelist 与仿真启动
+# Part3 · 当前接口 testbench 与提交包
 
-## 课程模板 TB（2026-11-02 新增，主交付）
+[core_tb.v](core_tb.v) 是课程模板适配后的主 testbench，连接 Part2 的 core。TB 逐拍产生 inst[33:0] 和额外的 inst_relu，完成七阶段：
 
-[core_tb.v](core_tb.v) = 课程2025 `core_tb.v` 模板（保留教授原header），所有 `...` 占位已填写，纯 Verilog-2001。TB 即控制器，通过模板 `core` 端口（`clk, reset, inst[33:0], D_xmem, ofifo_valid, sfp_out`，另加1个额外控制位 `inst_relu`）跑完七个阶段：
+1. 将 activation / weight 写入 xmem。
+2. 经 L0 将权重装入 PE。
+3. 将 activation 装入 L0。
+4. 执行阵列计算。
+5. 经 OFIFO 将结果写入 pmem。
+6. 用 SFU 累加并写回。
+7. 用 SFU 执行 ReLU 并写回，随后读回检查。
 
-1. activation / weight 写入 L1(xmem)；2. kernel 经 L0 装入 PE；3. activation 装入 L0；4. PE执行；5. 经 OFIFO 写 psum SRAM；6. SFU 累加并写回 psum SRAM；7. SFU ReLU 并写回。之后再把两段写回区域读回检查。
+RTL 来源由 [core.f](../Part2_RTL/filelists/core.f) 指定。旧命令接口 testbench 和 VGG 编译清单已退役；run.py 默认运行当前模板流程，--numeric 运行当前 RTL 的数值边界检查。
 
-- 设计说明（接口、时序、memory map、16-bit psum 证明）：[PART3_DESIGN.md](../docs/overnight/2026-11-02/PART3_DESIGN.md)
-- RTL：唯一来源 `Part2_RTL/rtl/`，filelist [Part2_RTL/filelists/core.f](../Part2_RTL/filelists/core.f)（模板 `core`）。
-- 数据文件从 `` `DATA_DIR ``（默认 `../datafiles/`，即在 `sim/` 下运行）读取。每个角色**必须恰好存在一个**可接受的文件名，否则 `CORE_TB_FAIL reason=ambiguous_.../missing_...`（不会静默忽略TA放入的文件）：activation = `input.txt | activation.txt | activation_tile0.txt`；weight = `weight.txt`（72行，kij优先）`| weight_itile0_otile0_kij0..8.txt`；expected = `psum.txt | out.txt`；另需 `acc_address.txt`。以 `#` 开头的行和空行全部跳过（表头行数不限、可含空格、CRLF可）。提交目录 `datafiles/` 使用 Part4 命名 `input.txt / weight.txt / psum.txt`。
-- 结果行：`CORE_TB_PASS errors=0 checks=N ...` 或 `CORE_TB_FAIL errors=N`；另有模板原有的 "No error detected / Project Completed" 行与 `CORE_TB_CYCLES`。
-- `+check_intermediate`：另检查全部324个raw psum（`psum_kij.txt`）和16个累加值（`psum_acc.txt`）。
-- XSim 会对不存在的候选文件名打印 `WARNING: file ../datafiles/... could not be opened`，这是文件名探测，属正常。
+## 运行
 
-运行（仓库根目录）：
-
-```powershell
-& 'F:\Anaconda\python.exe' -B Part4_Verification/scripts/run_template_tb.py --vivado-bin 'F:\Vivado\Vivado\2018.3\bin'
-& 'F:\Anaconda\python.exe' -B Part3_TB/make_submission.py --vivado-bin 'F:\Vivado\Vivado\2018.3\bin'
-```
-
-第一条：3张图 × 2种命名（带 `+check_intermediate`）+ TA默认模式 + 负向（错误psum、错误weight（两个kij）、错误activation、截断psum、换入另一张图的psum、两种文件名歧义，均必须FAIL；每个单比特损坏先由独立Python oracle确认确实改变结果）+ 正向特殊格式（另一张图以README命名 `activation.txt/weight.txt/psum.txt` 放入；带空格注释、空行、CRLF）。第二条：在 git-ignored 的 `Part4_Verification/work/submission/` 组装 `hardware/{verilog,datafiles,sim/filelist}`（相对路径），在其 `sim/` 下编译运行，验证改坏 `psum.txt` 后FAIL、以README命名放入另一张图后PASS。本机没有 iverilog；两个脚本在 PATH 上找到 `iverilog/vvp` 时会自动一起跑。
-
-**分发限制：** 模板header写明不得传播；`core_tb.v` 与组装出的提交目录只能放在私有仓库/私下提交。
-
-## 原命令总线功能TB（保留）
-
-`tb/tb_course_vgg.sv` 通过 `cmd_core`（原 `core`，2026-11-02 仅改模块名）公共端口执行整层，golden仅用于比较；`tb_course_numeric.sv` 检查signed/unsigned编码及溢出边界。`filelists/course_vgg.f`、`course_numeric.f` 指向 `cmd_core.v / cmd_corelet.v` 及各自TB。
+从仓库根目录执行：
 
 ```powershell
-& 'F:\Anaconda\python.exe' -B Part3_TB/run.py --manifest Part4_Verification/vectors/vgg-one-epoch/manifest.json --vivado-bin 'F:\Vivado\Vivado\2018.3\bin' --compare-padding-skip --check-performance --check-failure-paths
-& 'F:\Anaconda\python.exe' -B Part3_TB/run.py --numeric --vivado-bin 'F:\Vivado\Vivado\2018.3\bin' --check-failure-paths
+$py = 'F:\Anaconda\python.exe'
+$vivado = 'F:\Vivado\Vivado\2018.3\bin'
+& $py -B Part3_TB/run.py --vivado-bin $vivado
+& $py -B Part3_TB/run.py --numeric --vivado-bin $vivado --check-failure-paths
+& $py -B Part3_TB/make_submission.py --vivado-bin $vivado
 ```
 
-共享 `sim_tools.py` 只包含工具发现、进程/超时管理与日志辅助。XSim2018.3会错误拆分含空格的DATA plusarg，runner因此将刺激文件暂存到该次work目录。
+主流程委托 [run_template_tb.py](../Part4_Verification/scripts/run_template_tb.py)：三张图、两种命名、完整中间值检查，以及错误数据、截断和命名歧义等负例。XSim 使用 Verilog-2001 编译主 RTL/TB；PATH 有 iverilog/vvp 时自动同跑。结果以新运行的 summary 和日志为准。
 
-[验收矩阵](../docs/REQUIREMENTS_MATRIX.md) · [模板TB证据](../Part4_Verification/evidence/)
+[make_submission.py](make_submission.py) 组装 hardware/{verilog,datafiles,sim/filelist}，从 sim/ 编译运行，检查正常数据通过、坏 golden 失败及替换样本通过。提交包从当前源码生成，不使用旧 rtl.zip；最终布局仍应与教师正式要求核对。
+
+## 数据与通过条件
+
+默认数据路径为 ../datafiles/（相对运行时 sim/）。每个角色必须恰好存在一种可接受命名：
+
+- activation：input.txt / activation.txt / activation_tile0.txt。
+- weight：单个 weight.txt，或九个 weight_itile0_otile0_kij0..8.txt。
+- expected：psum.txt / out.txt；另需 acc_address.txt。
+
+支持以 # 开头的注释、空行和 CRLF。+check_intermediate 额外检查逐 kernel offset 的 psum_kij.txt 和累加后的 psum_acc.txt。正常样本有 420 项完整检查或 64 项默认检查。
+
+成功必须有 CORE_TB_PASS errors=0，错误必须被识别；模拟器退出码本身不能证明通过。CORE_TB_CYCLES 分开记录计算阶段、检查和读回开销，性能比较必须使用相同窗口。
+
+[tb_course_numeric.sv](tb/tb_course_numeric.sv) 和 [course_numeric.f](filelists/course_numeric.f) 保留为当前 RTL 数值检查入口；sim_tools.py 提供工具发现、超时管理和日志辅助。
+
+**分发限制：** 课程模板和 HW7 文件保留原作者声明；core_tb.v 及包含它的提交包仅用于私有仓库和课程私下提交。
+
+[Part4 向量与验证](../Part4_Verification/README.md) · [历史模板证据](../Part4_Verification/evidence/)

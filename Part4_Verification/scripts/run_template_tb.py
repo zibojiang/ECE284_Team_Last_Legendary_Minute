@@ -9,7 +9,7 @@ weight (two kij) / activation files (each single-bit flip is first confirmed vis
 independent Python oracle), truncated expected file, another image's psum.txt dropped in,
 and two ambiguous-name folders. A drop-in of another image under the course README names
 (activation.txt, weight.txt, psum.txt) must PASS. The oracle must agree with every verdict.
-Icarus Verilog is used too when `iverilog`/`vvp` are on PATH (not installed on this host).
+Icarus Verilog is used too when `iverilog`/`vvp` are on PATH.
 
 Writes work/template/run-*/ (git-ignored) and copies small logs + summary.json into
 Part4_Verification/evidence/template-tb-<stamp>/.
@@ -29,6 +29,7 @@ import sys
 import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 DEFAULT_VECTORS = ROOT / "Part4_Verification/vectors/course-template-best"
 TB = ROOT / "Part3_TB/core_tb.v"
 FILELIST = ROOT / "Part2_RTL/filelists/core.f"
@@ -37,6 +38,111 @@ BAD_MARKERS = ("CORE_TB_FAIL", "MISMATCH", "FILE_ERROR", "WATCHDOG", "Data ERROR
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_digest(path: Path, expected: str) -> dict:
+    """Accept checkout line endings only; retain the actual byte hash as evidence."""
+    raw = path.read_bytes()
+    lf = raw.replace(b"\r\n", b"\n")
+    candidates = {"raw": raw, "LF": lf, "CRLF": lf.replace(b"\n", b"\r\n")}
+    matched = next((name for name, data in candidates.items()
+                    if hashlib.sha256(data).hexdigest() == expected), None)
+    if matched is None:
+        raise ValueError(f"SHA256 mismatch: {path}")
+    return {"raw_sha256": hashlib.sha256(raw).hexdigest(), "matched_as": matched}
+
+
+def preflight(vectors: Path, selected=None) -> tuple[dict, list[str], dict]:
+    """Tie the complete three-image fixture to its recorded Part1 integer exports."""
+    from Part4_Verification.scripts.gen_template_vectors import EXPECTED_CHECKPOINT_SHA, golden, pack
+
+    manifest = json.loads((vectors / "manifest.json").read_text(encoding="utf-8"))
+    required = {f"sample-{i:05d}" for i in range(3)}
+    if manifest.get("schema") != "course-template-vectors-v1" or set(manifest.get("samples", {})) != required:
+        raise ValueError("Expected the complete three-sample course-template manifest")
+    if (manifest.get("checkpoint_sha256") != EXPECTED_CHECKPOINT_SHA or
+            [manifest.get(k) for k in ("psum_bw", "len_nij", "len_kij", "len_onij")] != [16, 36, 9, 16]):
+        raise ValueError("Unexpected checkpoint or template geometry")
+    samples = sorted(required) if selected is None else list(selected)
+    if not samples or len(samples) != len(set(samples)) or not set(samples) <= required:
+        raise ValueError("Sample selection must contain distinct manifest sample names")
+    expected_files = {"v2026/" + n for n in
+                      ("input.txt", "weight.txt", "psum.txt", "acc_address.txt", "psum_acc.txt", "psum_kij.txt")}
+    expected_files |= {"v2025/" + n for n in
+                       ("activation_tile0.txt", "out.txt", "acc_address.txt", "psum_acc.txt", "psum_kij.txt")}
+    expected_files |= {f"v2025/weight_itile0_otile0_kij{k}.txt" for k in range(9)}
+    audit = {"selected_samples": samples, "complete_sample_selection": set(samples) == required,
+             "hash_policy": "raw or LF/CRLF-equivalent bytes; no other normalization", "files": {},
+             "part1_crosscheck": {}}
+    for name in sorted(required):
+        item = manifest["samples"][name]
+        if item.get("sample") != int(name[-5:]) or set(item.get("files_sha256", {})) != expected_files:
+            raise ValueError(f"Incomplete or inconsistent sample manifest: {name}")
+        actual_files = {p.relative_to(vectors / name).as_posix()
+                        for scheme in ("v2026", "v2025") for p in (vectors / name / scheme).glob("*.txt")}
+        if actual_files != expected_files:
+            raise ValueError(f"Unexpected/missing vector files: {name}")
+        for rel, digest in item["files_sha256"].items():
+            audit["files"][f"{name}/{rel}"] = verify_digest(vectors / name / rel, digest)
+        source = (ROOT / item["source_folder"]).resolve()
+        if not source.is_relative_to(ROOT):
+            raise ValueError("Part1 source folder must be inside this repository")
+        native_path = source / "manifest.json"
+        audit["files"][str(native_path.relative_to(ROOT))] = verify_digest(native_path, item["source_manifest_sha256"])
+        native = json.loads(native_path.read_text(encoding="utf-8"))
+        if native.get("checkpoint", {}).get("sha256") != EXPECTED_CHECKPOINT_SHA or native.get("target_layer") != "features.27":
+            raise ValueError(f"Part1 checkpoint/layer mismatch: {name}")
+        if native.get("sample", {}).get("index") != item["sample"]:
+            raise ValueError(f"Part1 sample identity mismatch: {name}")
+        values = {}
+        counts = {"input.txt": 128, "weight.txt": 576, "psum.txt": 128,
+                  "psum_raw.txt": 128, "kernel_psum.txt": 1152}
+        if set(item.get("source_files_sha256", {})) != set(counts):
+            raise ValueError(f"Incomplete Part1 source manifest: {name}")
+        for filename, count in counts.items():
+            expected = item["source_files_sha256"][filename]
+            if native["files"][filename]["sha256"] != expected:
+                raise ValueError(f"Part1 manifest disagrees with fixture: {name}/{filename}")
+            audit["files"][str((source / filename).relative_to(ROOT))] = verify_digest(source / filename, expected)
+            values[filename] = [int(v) for v in (source / filename).read_text(encoding="ascii").split()]
+            if len(values[filename]) != count:
+                raise ValueError(f"Part1 value count mismatch: {name}/{filename}")
+        act, wgt = values["input.txt"], values["weight.txt"]
+        if not all(0 <= a <= 15 for a in act) or not all(-8 <= w <= 7 for w in wgt):
+            raise ValueError(f"Part1 values outside U4/S4 range: {name}")
+        pad, raw, acc, relu, addresses = golden(act, wgt)
+        for onij in range(16):
+            for oc in range(8):
+                if acc[onij][oc] != values["psum_raw.txt"][oc * 16 + onij] or relu[onij][oc] != values["psum.txt"][oc * 16 + onij]:
+                    raise ValueError(f"Independent golden differs from Part1 outputs: {name}")
+                for kij in range(9):
+                    nij = (onij // 4 + kij // 3) * 6 + onij % 4 + kij % 3
+                    if raw[kij][nij][oc] != values["kernel_psum.txt"][(kij * 8 + oc) * 16 + onij]:
+                        raise ValueError(f"Independent per-kij golden differs from Part1: {name}")
+        expected_payload = {
+            "input.txt": [pack(row, 4, False) for row in pad],
+            "weight.txt": [pack([wgt[(oc * 8 + ic) * 9 + kij] for ic in range(8)], 4, True)
+                           for kij in range(9) for oc in range(8)],
+            "psum.txt": [pack(row, 16, True) for row in relu],
+            "psum_acc.txt": [pack(row, 16, True) for row in acc],
+            "psum_kij.txt": [pack(row, 16, True) for plane in raw for row in plane],
+            "acc_address.txt": [format(a, "011b") for a in addresses],
+        }
+        for filename, payload in expected_payload.items():
+            if _data_lines(vectors / name / "v2026" / filename) != payload:
+                raise ValueError(f"Packed fixture differs from Part1-derived golden: {name}/{filename}")
+            alias = {"input.txt": "activation_tile0.txt", "psum.txt": "out.txt"}.get(filename, filename)
+            if filename == "weight.txt":
+                for kij in range(9):
+                    if _data_lines(vectors / name / "v2025" / f"weight_itile0_otile0_kij{kij}.txt") != payload[kij * 8:(kij + 1) * 8]:
+                        raise ValueError(f"Per-kij weights differ from Part1: {name}/{kij}")
+            elif _data_lines(vectors / name / "v2025" / alias) != payload:
+                raise ValueError(f"Alternate-name fixture differs from Part1: {name}/{alias}")
+        for scheme in ("v2026", "v2025"):
+            if oracle_consistent(vectors / name / scheme) is not True:
+                raise ValueError(f"Independent oracle rejects {name}/{scheme}")
+        audit["part1_crosscheck"][name] = "PASS: input/weight, 128 accumulated, 128 ReLU, 1152 per-kij values"
+    return manifest, samples, audit
 
 
 def rtl_sources() -> list[Path]:
@@ -110,7 +216,7 @@ def oracle_consistent(d: Path, psum_bw: int = 16) -> bool | None:
         exp = [_signed(int(e_lines[onij], 2) >> (psum_bw * c) & ((1 << psum_bw) - 1), psum_bw) for c in range(8)]
         for oc in range(8):
             acc = sum(act[(oi + k // 3) * 6 + oj + k % 3][ic] * wgt[k * 8 + oc][ic] for k in range(9) for ic in range(8))
-            want = max(acc, 0) if min(exp) >= 0 else acc
+            want = max(_signed(acc & ((1 << psum_bw) - 1), psum_bw), 0)
             if exp[oc] != want:
                 return False
     return True
@@ -132,9 +238,14 @@ def corrupt_visible(path: Path, data_dir: Path) -> str:
     raise SystemExit(f"RUNNER_FAIL no visible single-bit corruption found in {path}")
 
 
-def classify(text: str) -> dict:
-    passed = "CORE_TB_PASS" in text and not any(m in text for m in BAD_MARKERS)
-    info = {"pass_marker": "CORE_TB_PASS" in text, "fail_marker": "CORE_TB_FAIL" in text,
+def classify(text: str, native_exit: int = 0) -> dict:
+    pass_lines = re.findall(r"(?m)^CORE_TB_PASS errors=0 checks=([1-9][0-9]*)\b", text)
+    fail_lines = re.findall(r"(?m)^CORE_TB_FAIL errors=[1-9][0-9]*\b[^\r\n]*", text)
+    tool_error = bool(re.search(r"(?im)^\s*(?:ERROR:|FATAL:|Segmentation fault|Traceback)|PARAMETER_ERROR|WATCHDOG|reason=global_timeout", text))
+    passed = native_exit == 0 and len(pass_lines) == 1 and not tool_error and not any(m in text for m in BAD_MARKERS)
+    info = {"pass_marker": bool(pass_lines), "fail_marker": bool(fail_lines),
+            "native_exit": native_exit, "tool_error": tool_error,
+            "expected_failure": native_exit == 0 and len(fail_lines) == 1 and not pass_lines and not tool_error,
             "mismatch_lines": text.count("MISMATCH") + text.count("Data ERROR")}
     m = re.search(r"CORE_TB_PASS errors=0 checks=(\d+)", text)
     if m:
@@ -163,8 +274,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-evidence", action="store_true")
     args = parser.parse_args(argv)
     vectors = args.vectors.resolve()
-    vec_manifest = json.loads((vectors / "manifest.json").read_text(encoding="utf-8"))
-    samples = args.samples or sorted(vec_manifest["samples"])
+    try:
+        vec_manifest, samples, preflight_result = preflight(vectors, args.samples)
+    except (ValueError, KeyError, OSError) as exc:
+        raise SystemExit(f"RUNNER_FAIL preflight: {exc}") from exc
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6]
     work = args.work_root.resolve() / ("run-" + stamp)
     sim, data, logs = work / "sim", work / "datafiles", work / "logs"
@@ -177,7 +290,8 @@ def main(argv: list[str] | None = None) -> int:
                "vectors": vectors.relative_to(ROOT).as_posix() if vectors.is_relative_to(ROOT) else str(vectors),
                "vectors_manifest_sha256": sha256(vectors / "manifest.json"),
                "sources_sha256": {s.relative_to(ROOT).as_posix(): sha256(s) for s in sources},
-               "runner_sha256": sha256(Path(__file__).resolve()), "simulators": {}, "cases": []}
+               "runner_sha256": sha256(Path(__file__).resolve()), "preflight": preflight_result,
+               "simulators": {}, "cases": []}
 
     # ---- XSim: Verilog-2001 compile (no --sv), elaborate once ----
     vbin = args.vivado_bin
@@ -197,6 +311,8 @@ def main(argv: list[str] | None = None) -> int:
         rc, out = run([iverilog, "-g2001", "-DCORE_TB_NO_VCD", "-o", "core_tb.vvp", *[str(s) for s in sources]],
                       sim, logs / "iverilog_compile.log")
         summary["compile"]["iverilog"] = "PASS" if rc == 0 else f"FAIL rc={rc}"
+        if rc:
+            raise SystemExit(f"RUNNER_FAIL iverilog rc={rc}; see {logs / 'iverilog_compile.log'}")
 
     def case(name: str, src: Path, mutate=None, plusargs: tuple[str, ...] = (), expect_pass: bool = True):
         shutil.rmtree(data)
@@ -207,11 +323,11 @@ def main(argv: list[str] | None = None) -> int:
         results = {}
         rc, out = run([xsim, "core_tb_sim", "-R", *sum((["-testplusarg", p] for p in plusargs), [])],
                       sim, logs / f"{name}.xsim.log")
-        results["xsim"] = {"native_exit": rc, **classify(out)}
+        results["xsim"] = classify(out, rc)
         if iverilog and vvp and summary["compile"].get("iverilog") == "PASS":
             rc, out = run([vvp, "core_tb.vvp", *["+" + p for p in plusargs]], sim, logs / f"{name}.vvp.log")
-            results["iverilog"] = {"native_exit": rc, **classify(out)}
-        ok = oracle_ok and all((r["status"] == "PASS") == expect_pass and (expect_pass or r["fail_marker"])
+            results["iverilog"] = classify(out, rc)
+        ok = oracle_ok and all(r["status"] == "PASS" if expect_pass else r["expected_failure"]
                                for r in results.values())
         record = {"case": name, "expect": "PASS" if expect_pass else "FAIL", "plusargs": list(plusargs),
                   "oracle_consistent": verdict, "mutation": note,
@@ -226,7 +342,8 @@ def main(argv: list[str] | None = None) -> int:
     for sample in samples:
         for scheme in ("v2026", "v2025"):
             all_ok &= case(f"{sample}-{scheme}-full", vectors / sample / scheme, plusargs=("check_intermediate",))
-    first, last = samples[0], samples[-1]
+    first = samples[0]
+    last = next(s for s in sorted(vec_manifest["samples"], reverse=True) if s != first)
     for scheme, final, act, weights in (
             ("v2026", "psum.txt", "input.txt", ("weight.txt",)),
             ("v2025", "out.txt", "activation_tile0.txt", ("weight_itile0_otile0_kij4.txt", "weight_itile0_otile0_kij8.txt"))):

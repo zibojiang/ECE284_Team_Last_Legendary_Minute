@@ -1,0 +1,341 @@
+{
+  "head": "01907130f849d750bd48e9973ed78ad3b3737d19",
+  "numeric": {
+    "status": "PASS",
+    "checkpoint": "Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+    "checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+    "generator_sha256_matches": false,
+    "generator_sha256_recorded": "1744b5c7256926dabb0b03e299c1f7f0b354d7a5445314ed6093d38cc35090df",
+    "generator_sha256_current": "089ca46d82148556837a174f7826103d78f7748786b06762bdefa84d838905f4",
+    "hash_comparisons": 104,
+    "samples": [
+      {
+        "sample": "sample-00000",
+        "label": 3,
+        "split": "validation",
+        "activation_range": [
+          0,
+          12
+        ],
+        "weight_range": [
+          -7,
+          7
+        ],
+        "raw_range": [
+          -127,
+          225
+        ],
+        "maximum_absolute_prehook_recovery_error": 3.1485723184232484e-07,
+        "native_checks": {
+          "raw": 128,
+          "relu": 128,
+          "per_kernel": 1152
+        },
+        "schemes": {
+          "v2026": {
+            "status": "PASS",
+            "activation_values": 288,
+            "weight_values": 576,
+            "raw_values": 2592,
+            "acc_values": 128,
+            "relu_values": 128,
+            "addresses": 144
+          },
+          "v2025": {
+            "status": "PASS",
+            "activation_values": 288,
+            "weight_values": 576,
+            "raw_values": 2592,
+            "acc_values": 128,
+            "relu_values": 128,
+            "addresses": 144
+          }
+        }
+      },
+      {
+        "sample": "sample-00001",
+        "label": 6,
+        "split": "validation",
+        "activation_range": [
+          0,
+          11
+        ],
+        "weight_range": [
+          -7,
+          7
+        ],
+        "raw_range": [
+          -132,
+          302
+        ],
+        "maximum_absolute_prehook_recovery_error": 5.681421271219733e-07,
+        "native_checks": {
+          "raw": 128,
+          "relu": 128,
+          "per_kernel": 1152
+        },
+        "schemes": {
+          "v2026": {
+            "status": "PASS",
+            "activation_values": 288,
+            "weight_values": 576,
+            "raw_values": 2592,
+            "acc_values": 128,
+            "relu_values": 128,
+            "addresses": 144
+          },
+          "v2025": {
+            "status": "PASS",
+            "activation_values": 288,
+            "weight_values": 576,
+            "raw_values": 2592,
+            "acc_values": 128,
+            "relu_values": 128,
+            "addresses": 144
+          }
+        }
+      },
+      {
+        "sample": "sample-00002",
+        "label": 0,
+        "split": "validation",
+        "activation_range": [
+          0,
+          6
+        ],
+        "weight_range": [
+          -7,
+          7
+        ],
+        "raw_range": [
+          -93,
+          200
+        ],
+        "maximum_absolute_prehook_recovery_error": 2.143024744327704e-07,
+        "native_checks": {
+          "raw": 128,
+          "relu": 128,
+          "per_kernel": 1152
+        },
+        "schemes": {
+          "v2026": {
+            "status": "PASS",
+            "activation_values": 288,
+            "weight_values": 576,
+            "raw_values": 2592,
+            "acc_values": 128,
+            "relu_values": 128,
+            "addresses": 144
+          },
+          "v2025": {
+            "status": "PASS",
+            "activation_values": 288,
+            "weight_values": 576,
+            "raw_values": 2592,
+            "acc_values": 128,
+            "relu_values": 128,
+            "addresses": 144
+          }
+        }
+      }
+    ],
+    "historical_command_bus_manifest_preflight": "PASS",
+    "historical_checkpoint_sha256": "9e68b2a14630d9e941ef2ed3ea3e2d99e38cf2705000afff9e3e8d4679737f66",
+    "scope": "Current native exports, saved hook tensors, binary templates and actual checkpoint hash; no fresh model forward or RTL simulation in this probe."
+  },
+  "runner_acceptance_probes": {
+    "nonzero_simulator_exit_accepted": {
+      "runner_exit": 0,
+      "summary_status": "PASS",
+      "compile": {
+        "xvlog": "PASS (Verilog-2001, no --sv)",
+        "xelab": "PASS",
+        "iverilog": "PASS"
+      },
+      "case_count": 8,
+      "first_case": {
+        "case": "sample-00000-v2026-full",
+        "expect": "PASS",
+        "plusargs": [
+          "check_intermediate"
+        ],
+        "oracle_consistent": true,
+        "mutation": null,
+        "result": "OK",
+        "simulators": {
+          "xsim": {
+            "native_exit": 37,
+            "pass_marker": true,
+            "fail_marker": false,
+            "mismatch_lines": 0,
+            "checks": 420,
+            "status": "PASS"
+          },
+          "iverilog": {
+            "native_exit": 0,
+            "pass_marker": true,
+            "fail_marker": false,
+            "mismatch_lines": 0,
+            "checks": 420,
+            "status": "PASS"
+          }
+        }
+      },
+      "summary": "runner-probes\\nonzero-sim\\run-20261105T204228Z-fb5549\\summary.json",
+      "simulation": "MOCKED; tests runner acceptance only"
+    },
+    "zero_checks_and_nonzero_error_pass_line_accepted": {
+      "runner_exit": 0,
+      "summary_status": "PASS",
+      "compile": {
+        "xvlog": "PASS (Verilog-2001, no --sv)",
+        "xelab": "PASS",
+        "iverilog": "PASS"
+      },
+      "case_count": 8,
+      "first_case": {
+        "case": "sample-00000-v2026-full",
+        "expect": "PASS",
+        "plusargs": [
+          "check_intermediate"
+        ],
+        "oracle_consistent": true,
+        "mutation": null,
+        "result": "OK",
+        "simulators": {
+          "xsim": {
+            "native_exit": 0,
+            "pass_marker": true,
+            "fail_marker": false,
+            "mismatch_lines": 0,
+            "status": "PASS"
+          },
+          "iverilog": {
+            "native_exit": 0,
+            "pass_marker": true,
+            "fail_marker": false,
+            "mismatch_lines": 0,
+            "checks": 420,
+            "status": "PASS"
+          }
+        }
+      },
+      "summary": "runner-probes\\invalid-completion\\run-20261105T204228Z-269f71\\summary.json",
+      "simulation": "MOCKED; tests runner acceptance only"
+    },
+    "iverilog_compile_failure_ignored": {
+      "runner_exit": 0,
+      "summary_status": "PASS",
+      "compile": {
+        "xvlog": "PASS (Verilog-2001, no --sv)",
+        "xelab": "PASS",
+        "iverilog": "FAIL rc=17"
+      },
+      "case_count": 8,
+      "first_case": {
+        "case": "sample-00000-v2026-full",
+        "expect": "PASS",
+        "plusargs": [
+          "check_intermediate"
+        ],
+        "oracle_consistent": true,
+        "mutation": null,
+        "result": "OK",
+        "simulators": {
+          "xsim": {
+            "native_exit": 0,
+            "pass_marker": true,
+            "fail_marker": false,
+            "mismatch_lines": 0,
+            "checks": 420,
+            "status": "PASS"
+          }
+        }
+      },
+      "summary": "runner-probes\\iverilog-compile-fail\\run-20261105T204228Z-8425b2\\summary.json",
+      "simulation": "MOCKED; tests runner acceptance only"
+    },
+    "manifest_file_hashes_not_enforced": {
+      "runner_exit": 0,
+      "summary_status": "PASS",
+      "compile": {
+        "xvlog": "PASS (Verilog-2001, no --sv)",
+        "xelab": "PASS",
+        "iverilog": "PASS"
+      },
+      "case_count": 8,
+      "first_case": {
+        "case": "sample-00000-v2026-full",
+        "expect": "PASS",
+        "plusargs": [
+          "check_intermediate"
+        ],
+        "oracle_consistent": true,
+        "mutation": null,
+        "result": "OK",
+        "simulators": {
+          "xsim": {
+            "native_exit": 0,
+            "pass_marker": true,
+            "fail_marker": false,
+            "mismatch_lines": 0,
+            "checks": 420,
+            "status": "PASS"
+          },
+          "iverilog": {
+            "native_exit": 0,
+            "pass_marker": true,
+            "fail_marker": false,
+            "mismatch_lines": 0,
+            "checks": 420,
+            "status": "PASS"
+          }
+        }
+      },
+      "summary": "runner-probes\\stale-manifest\\run-20261105T204229Z-edeb48\\summary.json",
+      "simulation": "MOCKED; tests runner acceptance only",
+      "actual_manifest_hash_mismatches": [
+        "v2026/input.txt",
+        "v2026/psum.txt",
+        "v2026/psum_acc.txt",
+        "v2026/psum_kij.txt",
+        "v2025/activation_tile0.txt",
+        "v2025/out.txt",
+        "v2025/psum_acc.txt",
+        "v2025/psum_kij.txt"
+      ]
+    },
+    "substring_classifier": {
+      "CORE_TB_PASS errors=7 checks=0": {
+        "pass_marker": true,
+        "fail_marker": false,
+        "mismatch_lines": 0,
+        "status": "PASS"
+      },
+      "NOT_CORE_TB_PASS": {
+        "pass_marker": true,
+        "fail_marker": false,
+        "mismatch_lines": 0,
+        "status": "PASS"
+      },
+      "CORE_TB_PASS errors=0 checks=420\nFatal: shutdown failed": {
+        "pass_marker": true,
+        "fail_marker": false,
+        "mismatch_lines": 0,
+        "checks": 420,
+        "status": "PASS"
+      },
+      "CORE_TB_PASS errors=0 checks=420\nCORE_TB_PASS errors=0 checks=420": {
+        "pass_marker": true,
+        "fail_marker": false,
+        "mismatch_lines": 0,
+        "checks": 420,
+        "status": "PASS"
+      }
+    },
+    "submission_verdict": {
+      "CORE_TB_PASS errors=7 checks=0": "PASS",
+      "CORE_TB_PASS errors=0 checks=16\nFatal: shutdown failed": "PASS"
+    }
+  }
+}

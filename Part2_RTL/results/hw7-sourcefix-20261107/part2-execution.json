@@ -1,0 +1,27 @@
+{
+  "mode": "part2",
+  "commands": [
+    {
+      "argv": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "Part2_RTL/run_checks.py",
+        "--vivado-bin",
+        "F:/Vivado/Vivado/2018.3/bin"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\results\\hw7-sourcefix-20261107\\part2-console.log",
+      "timeout_seconds": 1200,
+      "pid": 36880,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 279,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 113.36
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,1351 @@
+{
+  "status": "PASS",
+  "created_utc": "20261108T071747Z-e062ae",
+  "work": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\template\\run-20261108T071747Z-e062ae",
+  "vectors": "Part4_Verification/vectors/course-template-best",
+  "vectors_manifest_sha256": "ffd5519e3b26c4c08400dd0b79a5a884bfecff62ad84a59efd4fac1ab882081e",
+  "sources_sha256": {
+    "Part2_RTL/rtl/ws_pe.v": "4d711b33ff69d441bd54160855405c5ddd1b466484d41e7db7719671ad248ab9",
+    "Part2_RTL/rtl/ws_array.v": "511ed868dcab5a1991c15e614f2e6e0325193b74442c278d2450d6b34c375694",
+    "Part2_RTL/rtl/l0.v": "1f7aca45eaedc56c7f96d9c08d4caf40aa37a48cb154be6bf91ea542aeb56587",
+    "Part2_RTL/rtl/ofifo.v": "9b99101450a835124a4ecceaf8e91a7854b92b37df46599b6f6a77fd748494db",
+    "Part2_RTL/rtl/sfu.v": "2ef548aff5781bacfcab0210295bf18d3b2008bb64befb97289bac25d524cb97",
+    "Part2_RTL/rtl/corelet.v": "03d366b5e542033c9b4f48793a0a62a5612a48873adfb676fa27522fe824bbce",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+    "Part2_RTL/rtl/sram.v": "ab38b5135d5c641bdf06878c4720e697bfb2e538e1568aaf9daff21ee6402da5",
+    "Part2_RTL/rtl/core.v": "43644fb6d957acd5bc16a7406868edc626ef634881163de92b2cb9f15e6219bd",
+    "Part3_TB/core_tb.v": "11a15ca2f592bfb7a81fd16712bb14f2cfb73edc0f9c486a9396ca30975cbe47"
+  },
+  "runner_sha256": "0b3d9ad667da7e10a9fdb12b6574d2e09f55b56f46816465f7c245d031ab6c47",
+  "preflight": {
+    "selected_samples": [
+      "sample-00000",
+      "sample-00001",
+      "sample-00002"
+    ],
+    "complete_sample_selection": true,
+    "hash_policy": "raw or LF/CRLF-equivalent bytes; no other normalization",
+    "files": {
+      "sample-00000/v2026/acc_address.txt": {
+        "raw_sha256": "203ec9c8f821fd1a2cb5d6f08cba0fc228a55ff7764e65d21d3ca4026afd5cf6",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2026/input.txt": {
+        "raw_sha256": "0c8f699e48ced6fb89bda541f44747617e64f7b495229c5a54db1ee14ebec20f",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2026/psum.txt": {
+        "raw_sha256": "abde7c46cb139413a5e39103448501c895ffcb109b0f9945a276b908090aa98a",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2026/psum_acc.txt": {
+        "raw_sha256": "8e57f8906413b45a82bfd16913bee3baed9e8ba69c41088f47c8062fb66f128f",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2026/psum_kij.txt": {
+        "raw_sha256": "a79db382aef8ca89a49580c8d3b6d80bafe4886ca0fa5ba76b30d411dbe627b3",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2026/weight.txt": {
+        "raw_sha256": "87141a73c6dc9723715481df339abb751b105ffa098014544d0915fa9e5a3e77",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/acc_address.txt": {
+        "raw_sha256": "203ec9c8f821fd1a2cb5d6f08cba0fc228a55ff7764e65d21d3ca4026afd5cf6",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/activation_tile0.txt": {
+        "raw_sha256": "0c8f699e48ced6fb89bda541f44747617e64f7b495229c5a54db1ee14ebec20f",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/out.txt": {
+        "raw_sha256": "abde7c46cb139413a5e39103448501c895ffcb109b0f9945a276b908090aa98a",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/psum_acc.txt": {
+        "raw_sha256": "8e57f8906413b45a82bfd16913bee3baed9e8ba69c41088f47c8062fb66f128f",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/psum_kij.txt": {
+        "raw_sha256": "a79db382aef8ca89a49580c8d3b6d80bafe4886ca0fa5ba76b30d411dbe627b3",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/weight_itile0_otile0_kij0.txt": {
+        "raw_sha256": "f90c415a85200097458f566983b3976a0d5feffc398cf70488f032a81a501bd9",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/weight_itile0_otile0_kij1.txt": {
+        "raw_sha256": "5d43aaf3fb9bb889ad19584725e2ddd4aef08c9495d0aa2ea14f0b7d41b36aa5",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/weight_itile0_otile0_kij2.txt": {
+        "raw_sha256": "00718ac79c478d155fb025622782b194db170e569bcd2a011e4ed97735e16930",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/weight_itile0_otile0_kij3.txt": {
+        "raw_sha256": "392c17590e5f1160b780f1c96c49a18b86364de2deef4be87334bd8f08be70fe",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/weight_itile0_otile0_kij4.txt": {
+        "raw_sha256": "83d0389f6df921891a25fe6287264c1c2b89f1a369f86a1ed047069c2f4d5dc9",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/weight_itile0_otile0_kij5.txt": {
+        "raw_sha256": "9d47baa318b2e526c491ff68a2e6260b944c0a6399a08ef2be299e1c6669056c",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/weight_itile0_otile0_kij6.txt": {
+        "raw_sha256": "988cbd4041be075dc50191b288a7c2461c2260873ee8fb62218d4910f443206b",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/weight_itile0_otile0_kij7.txt": {
+        "raw_sha256": "13b49cb14f8c26ce4303ca50eb65691948bf0478142aea0d4a36359449242e4d",
+        "matched_as": "raw"
+      },
+      "sample-00000/v2025/weight_itile0_otile0_kij8.txt": {
+        "raw_sha256": "abcb2051b9bdbd07e36302b54aeac1de77847b0215a376c70f9717e4e9df9d30",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00000\\manifest.json": {
+        "raw_sha256": "5188b89d5cff04162f9dd2b961e2b4df017206411370299ea901079ef1a96d93",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00000\\input.txt": {
+        "raw_sha256": "1626a0f7d001d154115445f33b8ee76376acd605766dad13daf985248ff62107",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00000\\weight.txt": {
+        "raw_sha256": "2e6e18b10f9f7da25dc17266cd5d478207039639c5ffdf47fc173bc5686b5383",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00000\\psum.txt": {
+        "raw_sha256": "99ea0698693ae969a2cc611fd46f74291d9c7d680b7ef6206fbbcc91243ca051",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00000\\psum_raw.txt": {
+        "raw_sha256": "de571cf418659fa82ea7427912454806dc22b5869fa52759445ca5a3f76e2a06",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00000\\kernel_psum.txt": {
+        "raw_sha256": "9851b723dbf4b121bf92ed44fe45719b60a207e0625908f03966440a63a348da",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2026/acc_address.txt": {
+        "raw_sha256": "203ec9c8f821fd1a2cb5d6f08cba0fc228a55ff7764e65d21d3ca4026afd5cf6",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2026/input.txt": {
+        "raw_sha256": "d0b5e6d86316ffd602e6cca0486a92de3e7edd71f14bdb01867d4a692a762ed4",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2026/psum.txt": {
+        "raw_sha256": "15c76bba33405d10afe3112708f960b67b5682bf56f57eec487db8913c79db44",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2026/psum_acc.txt": {
+        "raw_sha256": "ef0fdca3ee4247afe315ed2398490faf2cbd0badfb90cfcb4ef9d81511e0d936",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2026/psum_kij.txt": {
+        "raw_sha256": "5d27b0c601b29ccd9e30f62b050666f8b63434ffbf947bb643d07e86025cbc37",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2026/weight.txt": {
+        "raw_sha256": "87141a73c6dc9723715481df339abb751b105ffa098014544d0915fa9e5a3e77",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/acc_address.txt": {
+        "raw_sha256": "203ec9c8f821fd1a2cb5d6f08cba0fc228a55ff7764e65d21d3ca4026afd5cf6",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/activation_tile0.txt": {
+        "raw_sha256": "d0b5e6d86316ffd602e6cca0486a92de3e7edd71f14bdb01867d4a692a762ed4",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/out.txt": {
+        "raw_sha256": "15c76bba33405d10afe3112708f960b67b5682bf56f57eec487db8913c79db44",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/psum_acc.txt": {
+        "raw_sha256": "ef0fdca3ee4247afe315ed2398490faf2cbd0badfb90cfcb4ef9d81511e0d936",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/psum_kij.txt": {
+        "raw_sha256": "5d27b0c601b29ccd9e30f62b050666f8b63434ffbf947bb643d07e86025cbc37",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/weight_itile0_otile0_kij0.txt": {
+        "raw_sha256": "f90c415a85200097458f566983b3976a0d5feffc398cf70488f032a81a501bd9",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/weight_itile0_otile0_kij1.txt": {
+        "raw_sha256": "5d43aaf3fb9bb889ad19584725e2ddd4aef08c9495d0aa2ea14f0b7d41b36aa5",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/weight_itile0_otile0_kij2.txt": {
+        "raw_sha256": "00718ac79c478d155fb025622782b194db170e569bcd2a011e4ed97735e16930",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/weight_itile0_otile0_kij3.txt": {
+        "raw_sha256": "392c17590e5f1160b780f1c96c49a18b86364de2deef4be87334bd8f08be70fe",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/weight_itile0_otile0_kij4.txt": {
+        "raw_sha256": "83d0389f6df921891a25fe6287264c1c2b89f1a369f86a1ed047069c2f4d5dc9",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/weight_itile0_otile0_kij5.txt": {
+        "raw_sha256": "9d47baa318b2e526c491ff68a2e6260b944c0a6399a08ef2be299e1c6669056c",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/weight_itile0_otile0_kij6.txt": {
+        "raw_sha256": "988cbd4041be075dc50191b288a7c2461c2260873ee8fb62218d4910f443206b",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/weight_itile0_otile0_kij7.txt": {
+        "raw_sha256": "13b49cb14f8c26ce4303ca50eb65691948bf0478142aea0d4a36359449242e4d",
+        "matched_as": "raw"
+      },
+      "sample-00001/v2025/weight_itile0_otile0_kij8.txt": {
+        "raw_sha256": "abcb2051b9bdbd07e36302b54aeac1de77847b0215a376c70f9717e4e9df9d30",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00001\\manifest.json": {
+        "raw_sha256": "c51ab511b065fea4fd28bf69aa4ffb95c56cae41d618c3763ae22df8a87b6962",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00001\\input.txt": {
+        "raw_sha256": "0d0192f9d6e654bd233f56c3e1ed9f5754e6afcd2ce660cc330eb324234a70c3",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00001\\weight.txt": {
+        "raw_sha256": "2e6e18b10f9f7da25dc17266cd5d478207039639c5ffdf47fc173bc5686b5383",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00001\\psum.txt": {
+        "raw_sha256": "b216eb8f191c6aadd149a5fd056300da7bb22e91ef45f6ee58fba295f1f2484e",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00001\\psum_raw.txt": {
+        "raw_sha256": "7b6217de5d7d6801cfdfa8124a36c8a255e1eb6fa13ba4abd5be641e8e25fd60",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00001\\kernel_psum.txt": {
+        "raw_sha256": "f34f8c5c7d3bf6682cfbf9683f56ad0da17e893c47f24b379f250adb31ff0eda",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2026/acc_address.txt": {
+        "raw_sha256": "203ec9c8f821fd1a2cb5d6f08cba0fc228a55ff7764e65d21d3ca4026afd5cf6",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2026/input.txt": {
+        "raw_sha256": "902a35d7111bd85083ca3e9dd20ccc0cd29841ba0c03a41d77f0c227af6ec4f7",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2026/psum.txt": {
+        "raw_sha256": "3aea2f5d5ed82fe2c592711aaf16e390fef52ec29084b4ad33d02985a2d309d0",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2026/psum_acc.txt": {
+        "raw_sha256": "591dc00bb80279b75b32c1b0d8faa65e49cb762cbd9c0c0f412be43ef2e5a1ce",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2026/psum_kij.txt": {
+        "raw_sha256": "9c831b2a8869cdee2c3d0379606d2a2600e0b4f3f01a52f33446da9d544226e3",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2026/weight.txt": {
+        "raw_sha256": "87141a73c6dc9723715481df339abb751b105ffa098014544d0915fa9e5a3e77",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/acc_address.txt": {
+        "raw_sha256": "203ec9c8f821fd1a2cb5d6f08cba0fc228a55ff7764e65d21d3ca4026afd5cf6",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/activation_tile0.txt": {
+        "raw_sha256": "902a35d7111bd85083ca3e9dd20ccc0cd29841ba0c03a41d77f0c227af6ec4f7",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/out.txt": {
+        "raw_sha256": "3aea2f5d5ed82fe2c592711aaf16e390fef52ec29084b4ad33d02985a2d309d0",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/psum_acc.txt": {
+        "raw_sha256": "591dc00bb80279b75b32c1b0d8faa65e49cb762cbd9c0c0f412be43ef2e5a1ce",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/psum_kij.txt": {
+        "raw_sha256": "9c831b2a8869cdee2c3d0379606d2a2600e0b4f3f01a52f33446da9d544226e3",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/weight_itile0_otile0_kij0.txt": {
+        "raw_sha256": "f90c415a85200097458f566983b3976a0d5feffc398cf70488f032a81a501bd9",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/weight_itile0_otile0_kij1.txt": {
+        "raw_sha256": "5d43aaf3fb9bb889ad19584725e2ddd4aef08c9495d0aa2ea14f0b7d41b36aa5",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/weight_itile0_otile0_kij2.txt": {
+        "raw_sha256": "00718ac79c478d155fb025622782b194db170e569bcd2a011e4ed97735e16930",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/weight_itile0_otile0_kij3.txt": {
+        "raw_sha256": "392c17590e5f1160b780f1c96c49a18b86364de2deef4be87334bd8f08be70fe",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/weight_itile0_otile0_kij4.txt": {
+        "raw_sha256": "83d0389f6df921891a25fe6287264c1c2b89f1a369f86a1ed047069c2f4d5dc9",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/weight_itile0_otile0_kij5.txt": {
+        "raw_sha256": "9d47baa318b2e526c491ff68a2e6260b944c0a6399a08ef2be299e1c6669056c",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/weight_itile0_otile0_kij6.txt": {
+        "raw_sha256": "988cbd4041be075dc50191b288a7c2461c2260873ee8fb62218d4910f443206b",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/weight_itile0_otile0_kij7.txt": {
+        "raw_sha256": "13b49cb14f8c26ce4303ca50eb65691948bf0478142aea0d4a36359449242e4d",
+        "matched_as": "raw"
+      },
+      "sample-00002/v2025/weight_itile0_otile0_kij8.txt": {
+        "raw_sha256": "abcb2051b9bdbd07e36302b54aeac1de77847b0215a376c70f9717e4e9df9d30",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00002\\manifest.json": {
+        "raw_sha256": "acd217625239117272734f1f08c73715c9ead9eda17c7ed20a8e029b0b6c6992",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00002\\input.txt": {
+        "raw_sha256": "bd1560e607b6ad5bdc7c1e200ea1b7f9060ccda474ca9a8dc77fa79ef080bb1f",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00002\\weight.txt": {
+        "raw_sha256": "2e6e18b10f9f7da25dc17266cd5d478207039639c5ffdf47fc173bc5686b5383",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00002\\psum.txt": {
+        "raw_sha256": "8a284d2c35603860682870d966412123bc5f6f483bc0f8343074d8a90879e8be",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00002\\psum_raw.txt": {
+        "raw_sha256": "a170120f1aa0ef0614e6841f94e07a6c75442d5e1eb400dec8c3239158f42d06",
+        "matched_as": "raw"
+      },
+      "Part1_VGGnet\\artifacts\\notebook_runs\\20261031\\sample_00002\\kernel_psum.txt": {
+        "raw_sha256": "b52aa7cc8ab5fe178fbad2ee1ecc727370f70d43ff19b40858e5c2eec8efdea4",
+        "matched_as": "raw"
+      }
+    },
+    "part1_crosscheck": {
+      "sample-00000": "PASS: input/weight, 128 accumulated, 128 ReLU, 1152 per-kij values",
+      "sample-00001": "PASS: input/weight, 128 accumulated, 128 ReLU, 1152 per-kij values",
+      "sample-00002": "PASS: input/weight, 128 accumulated, 128 ReLU, 1152 per-kij values"
+    }
+  },
+  "simulators": {
+    "xsim": "Vivado Simulator 2018.3",
+    "iverilog": "available"
+  },
+  "cases": [
+    {
+      "case": "sample-00000-v2026-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00001-v2026-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00001-v2025-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00002-v2026-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00002-v2025-full",
+      "expect": "PASS",
+      "plusargs": [
+        "check_intermediate"
+      ],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 420,
+          "cycles": {
+            "total": "9681",
+            "stages1to5": "7951",
+            "raw_check": "1297",
+            "stage6": "224",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-ta_default",
+      "expect": "PASS",
+      "plusargs": [],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-bad_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "psum.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 32,
+          "errors": 32,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 32,
+          "errors": 32,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-bad_weight-all_kij",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "weight.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 16,
+          "errors": 16,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 16,
+          "errors": 16,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-bad_activation",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "input.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2026-truncated_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 24,
+          "errors": 30,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 24,
+          "errors": 30,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-ta_default",
+      "expect": "PASS",
+      "plusargs": [],
+      "oracle_consistent": true,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-bad_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "out.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 32,
+          "errors": 32,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 32,
+          "errors": 32,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-bad_weight-kij4",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "weight_itile0_otile0_kij4.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 20,
+          "errors": 20,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 20,
+          "errors": 20,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-bad_weight-kij8",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "weight_itile0_otile0_kij8.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-bad_activation",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "activation_tile0.txt: data line 0 column 0",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 4,
+          "errors": 4,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "sample-00000-v2025-truncated_expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": null,
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 24,
+          "errors": 30,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 24,
+          "errors": 30,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "dropin-readme-names-sample-00002",
+      "expect": "PASS",
+      "plusargs": [],
+      "oracle_consistent": true,
+      "mutation": "sample-00002 files under README names replace ours",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "dropin-psum-of-other-image",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": false,
+      "mutation": "only psum.txt replaced by sample-00002's (expected file of another image)",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 64,
+          "errors": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 64,
+          "errors": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "format-comments-blank-crlf",
+      "expect": "PASS",
+      "plusargs": [],
+      "oracle_consistent": true,
+      "mutation": "comment lines with spaces, per-kij comments, blank lines, CRLF",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        },
+        "iverilog": {
+          "pass_marker": true,
+          "fail_marker": false,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": false,
+          "mismatch_lines": 0,
+          "checks": 64,
+          "cycles": {
+            "total": "8385",
+            "stages1to5": "7951",
+            "raw_check": "0",
+            "stage6": "225",
+            "stage7": "80",
+            "readback": "129"
+          },
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "case": "ambiguous-activation",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": null,
+      "mutation": "activation.txt added next to input.txt",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 0,
+          "errors": 1,
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 0,
+          "errors": 1,
+          "status": "FAIL"
+        }
+      }
+    },
+    {
+      "case": "ambiguous-expected",
+      "expect": "FAIL",
+      "plusargs": [],
+      "oracle_consistent": null,
+      "mutation": "out.txt added next to psum.txt",
+      "result": "OK",
+      "simulators": {
+        "xsim": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 0,
+          "errors": 1,
+          "status": "FAIL"
+        },
+        "iverilog": {
+          "pass_marker": false,
+          "fail_marker": true,
+          "native_exit": 0,
+          "tool_error": false,
+          "expected_failure": true,
+          "mismatch_lines": 0,
+          "errors": 1,
+          "status": "FAIL"
+        }
+      }
+    }
+  ],
+  "compile": {
+    "xvlog": "PASS (Verilog-2001, no --sv)",
+    "xelab": "PASS",
+    "iverilog": "PASS"
+  }
+}

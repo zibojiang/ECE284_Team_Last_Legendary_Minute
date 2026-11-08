@@ -9,10 +9,10 @@ module tb_hw7_sram;
     reg [255:0] wdata = 0;
     wire [31:0] q32;
     wire [255:0] q256;
-    course_sram #(.WIDTH(32), .ADDR_W(11)) narrow (
+    sram #(.WIDTH(32), .ADDR_W(11)) narrow (
         .clk(clk), .en(en), .we(we), .addr(addr), .wdata(wdata[31:0]), .rdata(q32)
     );
-    course_sram #(.WIDTH(256), .ADDR_W(11)) banks (
+    sram #(.WIDTH(256), .ADDR_W(11)) banks (
         .clk(clk), .en(en), .we(we), .addr(addr), .wdata(wdata), .rdata(q256)
     );
     integer addresses [0:5];

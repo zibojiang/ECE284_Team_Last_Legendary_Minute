@@ -1,0 +1,2 @@
+COMMAND ["F:\\Anaconda\\python.exe", "-B", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\scripts\\gen_template_vectors.py", "--source-dir", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part4\\git-raw-blob-snapshot\\Part1_VGGnet\\artifacts\\notebook_runs\\20261031", "--out", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part4\\git-raw-blob-regenerated"]
+GENERATOR_FAIL sample_00000/input.txt SHA256 differs from its manifest

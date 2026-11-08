@@ -35,7 +35,7 @@ Per activation vector the TB loop takes exactly 23 cycles (cycle trace, `work/` 
 | 22 | `{ofifo_rd, psum write}` | stage 5 |
 | 23 | idle instruction (template clears `ofifo_rd`) | TB code shape |
 
-The array itself is a correct systolic array, but `course_ws_array` accepts a new vector only when idle
+The array itself is a correct systolic array, but `ws_array` accepts a new vector only when idle
 (`!array_busy`), and the TB waits for `ofifo_valid` before the next vector. So 64 PEs do one MAC each per
 23 cycles: **MAC utilization 20736 / (64 × 7951) = 4.1 %** over stages 1–5. Only 2 of the 23 cycles per vector
 (≈ 9 %) are issue slots; 16 are pipeline latency that a streaming array can hide.
@@ -45,7 +45,7 @@ per output 2 reset cycles + 9 reads + 1 drain + 1 store-back (14 × 16 + 1 = 225
 
 ## 2. Idea
 
-Keep the weight-stationary dataflow and the same 64 `course_ws_pe` instances, but stream: **one activation
+Keep the weight-stationary dataflow and the same 64 `ws_pe` instances, but stream: **one activation
 vector enters the array every cycle**. Row r gets the vector r cycles late (input skew), every PE steps every
 cycle, so vector k's MAC at PE(r,c) happens at time k + r + c and successive vectors follow each other one
 cycle apart. Column c of a result leaves the bottom row c cycles after column 0; the OFIFO deskews the
@@ -57,11 +57,11 @@ continues** (the course template's own comment: "Ideally, OFIFO should be read w
 ```text
 core (Part2_RTL/rtl/core.v, UNCHANGED, same ports)
   corelet (Alpha2 copy, same ports and inst encoding)
-    course_l0                   UNCHANGED (activation register = 1-entry pipeline register)
-    course_ws_array_stream      NEW: input skew + 64 x course_ws_pe (UNCHANGED, step=1, clear=0)
-    course_ofifo_stream         NEW: per-column deskew + 4-entry shift FIFO (head = register)
-    course_sfu x2               UNCHANGED
-  u_xmem / u_pmem: course_sram + sram_32b_w2048 (HW7)  UNCHANGED
+    l0                   UNCHANGED (activation register = 1-entry pipeline register)
+    ws_array_stream      NEW: input skew + 64 x ws_pe (UNCHANGED, step=1, clear=0)
+    ofifo_stream         NEW: per-column deskew + 4-entry shift FIFO (head = register)
+    sfu x2               UNCHANGED
+  u_xmem / u_pmem: sram + sram_32b_w2048 (HW7)  UNCHANGED
 ```
 
 | Block | Baseline | Alpha2 | Cost |

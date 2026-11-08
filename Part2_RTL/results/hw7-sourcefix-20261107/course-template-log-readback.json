@@ -1,0 +1,426 @@
+{
+  "status": "PASS",
+  "scope": "Readback only; no simulation or edits to input files",
+  "template_summary": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\results\\hw7-sourcefix-20261107\\course-template\\template-tb-20261107T223211Z-1266b2\\summary.json",
+  "template_summary_sha256": "b7c209da882477b1c45f78fcf433afbb9ab81dca8a1eba4b2eca79fd3152b4fa",
+  "simulations_checked": 44,
+  "positive_simulations": 20,
+  "expected_failure_simulations": 24,
+  "raw_completion_marker_and_check_counts_verified": true,
+  "all_simulation_native_exits_zero": true,
+  "all_reported_compiles_pass": true,
+  "current_source_files_match": {
+    "Part2_RTL/rtl/course_ws_pe.v": "bb84efd0a7990334bda1b5cca77537bc2c71157c1d9aec70cc3fc9ff7c1b15b3",
+    "Part2_RTL/rtl/course_ws_array.v": "2017fe763590107acea947c9dbbb581ce923d38b73d5b335036224cfa7264bfe",
+    "Part2_RTL/rtl/course_l0.v": "76e9c9ee86734b19378bef86e1ba4123aed1247b27632ec8afa398b9820ea5b9",
+    "Part2_RTL/rtl/course_ofifo.v": "17d7b4268cd9539563559961eb3b284985bbd95bcedf5c9a5928a073e9f39a7d",
+    "Part2_RTL/rtl/course_sfu.v": "7f3c5c67e7c918f834159ce4f77d7a6a7b23ad4e43f3deaf8f67e2c15187fac4",
+    "Part2_RTL/rtl/corelet.v": "e21f200d54ae7b07084a823454643b63198c6fbbbd2b1d6dd9206391474846e0",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+    "Part2_RTL/rtl/course_sram.v": "ada89cba72c06cd6544eef1f696d621ec86c3c655f238d398f138d1c3018a881",
+    "Part2_RTL/rtl/core.v": "35b2d8e378463886bcfb7d62dbcb8d2d0a0e72e63d57d846abfaf4a5447da0de",
+    "Part3_TB/core_tb.v": "11a15ca2f592bfb7a81fd16712bb14f2cfb73edc0f9c486a9396ca30975cbe47"
+  },
+  "generated_vector_hashes_checked": 60,
+  "native_input_and_manifest_hashes_checked": 18,
+  "checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+  "vector_manifest_sha256": "ffd5519e3b26c4c08400dd0b79a5a884bfecff62ad84a59efd4fac1ab882081e",
+  "cases": [
+    {
+      "case": "sample-00000-v2026-full",
+      "engine": "xsim",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "e1c87c3defb047aef075aebbf9c45a8475d234358c1cffd531a3e7033f805bc9",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00000-v2026-full",
+      "engine": "iverilog",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "c9f7b68a11e75360557af17c27612ca25bed0478a70f91b3adafbe0c7e07ca1d",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00000-v2025-full",
+      "engine": "xsim",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "666bbb9625b4f4fadcf669ecfbc1c73e0664020bb99ca8a250b504947fe3e21d",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00000-v2025-full",
+      "engine": "iverilog",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "f40f7f8c7ca52cd45fd2c32d44c2b8f87dc46b898819fc38227dd297a619866b",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00001-v2026-full",
+      "engine": "xsim",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "f51323bfa2ddcf0f87612e58f55f693558df586f4bacd038d7db3f715d048daf",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00001-v2026-full",
+      "engine": "iverilog",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "c9f7b68a11e75360557af17c27612ca25bed0478a70f91b3adafbe0c7e07ca1d",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00001-v2025-full",
+      "engine": "xsim",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "c6826a4aca81d0162017bf35b0b705f5bc4b62ebf3914e1d080a747644074089",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00001-v2025-full",
+      "engine": "iverilog",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "f40f7f8c7ca52cd45fd2c32d44c2b8f87dc46b898819fc38227dd297a619866b",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00002-v2026-full",
+      "engine": "xsim",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "ae8445d8dc441a6dc1fa1d6449e820f05493d4d2410c78c11d95291d17f6fe55",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00002-v2026-full",
+      "engine": "iverilog",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "c9f7b68a11e75360557af17c27612ca25bed0478a70f91b3adafbe0c7e07ca1d",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00002-v2025-full",
+      "engine": "xsim",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "fdb729097f9dc5bd4a6e2c384bce0ab4793df5ae91c40f8c332b9fb1ce5c2bdf",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00002-v2025-full",
+      "engine": "iverilog",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "f40f7f8c7ca52cd45fd2c32d44c2b8f87dc46b898819fc38227dd297a619866b",
+      "checks": 420,
+      "errors": null
+    },
+    {
+      "case": "sample-00000-v2026-ta_default",
+      "engine": "xsim",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "4049c886046259e62cb4470666a5822a98e4ae23f677b586083474d3c09d3224",
+      "checks": 64,
+      "errors": null
+    },
+    {
+      "case": "sample-00000-v2026-ta_default",
+      "engine": "iverilog",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "2b335b48ed96fe67be095d92e9779c8f1618c05e2a91a8427f87498c4669d954",
+      "checks": 64,
+      "errors": null
+    },
+    {
+      "case": "sample-00000-v2026-bad_expected",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "f8913290705ebe8e735a6de98cd96220b0b13de745e520c33f3f5272a352f047",
+      "checks": null,
+      "errors": 32
+    },
+    {
+      "case": "sample-00000-v2026-bad_expected",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "d9f603876ce1aaa3460cbd339eb27ed927b2070f8dc49411fa3888b8193d832f",
+      "checks": null,
+      "errors": 32
+    },
+    {
+      "case": "sample-00000-v2026-bad_weight-all_kij",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "2174423e1412dab73272af35ae7ef49bd5524936c24f22319093bfe592c4f32c",
+      "checks": null,
+      "errors": 16
+    },
+    {
+      "case": "sample-00000-v2026-bad_weight-all_kij",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "0bb071414cb714b9788a63755cea31fc3059c1d7e12c06bca31a487d9ec854ad",
+      "checks": null,
+      "errors": 16
+    },
+    {
+      "case": "sample-00000-v2026-bad_activation",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "94807e29e2392df683068d85d29749f2a97e12feab09a6f40b040131d1abbe78",
+      "checks": null,
+      "errors": 4
+    },
+    {
+      "case": "sample-00000-v2026-bad_activation",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "28453042654411431c53fbbd5a204408c203deda8747aa20d6b5ddcde5d44fdb",
+      "checks": null,
+      "errors": 4
+    },
+    {
+      "case": "sample-00000-v2026-truncated_expected",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "477ab9317492bdca761183f0eeda10cc9aa107b273cf10dae416edeeae2da36f",
+      "checks": null,
+      "errors": 30
+    },
+    {
+      "case": "sample-00000-v2026-truncated_expected",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "0baf5dbb3ccab7a71bc4cb8bfad79e895a16add5c951fde8544aebf9700010ce",
+      "checks": null,
+      "errors": 30
+    },
+    {
+      "case": "sample-00000-v2025-ta_default",
+      "engine": "xsim",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "d4e0b88aab0d245131c8a0e7a70a6fde6e76d48ff7175350032170efd621f14d",
+      "checks": 64,
+      "errors": null
+    },
+    {
+      "case": "sample-00000-v2025-ta_default",
+      "engine": "iverilog",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "ee50a51c2d4df4c3863ef11b9c3be7f86baab1d0fc0b2ac81fff3987fe969460",
+      "checks": 64,
+      "errors": null
+    },
+    {
+      "case": "sample-00000-v2025-bad_expected",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "652100041ae413b140e1bc5bb57da054e9600258485dcbece055a55849a6f8aa",
+      "checks": null,
+      "errors": 32
+    },
+    {
+      "case": "sample-00000-v2025-bad_expected",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "9773bcec52fccff6accb48d4682fe804956316b8565e742874d075288965e391",
+      "checks": null,
+      "errors": 32
+    },
+    {
+      "case": "sample-00000-v2025-bad_weight-kij4",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "2b0616b7b74d4146a2ec73b258e2fee96593e8c172f10ad98df887c3e3f8282a",
+      "checks": null,
+      "errors": 20
+    },
+    {
+      "case": "sample-00000-v2025-bad_weight-kij4",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "630a4a5a64f3218dbfca13c7ce77945e76ab0b03aebccf26e77b76effc35ad8a",
+      "checks": null,
+      "errors": 20
+    },
+    {
+      "case": "sample-00000-v2025-bad_weight-kij8",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "2ebdf6a27eabbd5f2fbf8481833e159d5d801dda5022b08c1db88c5add84b8b9",
+      "checks": null,
+      "errors": 4
+    },
+    {
+      "case": "sample-00000-v2025-bad_weight-kij8",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "4fd9f52c3603a2432ed13ece187b6bb7c5b8bd8bade2776eb2afc17ef4994263",
+      "checks": null,
+      "errors": 4
+    },
+    {
+      "case": "sample-00000-v2025-bad_activation",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "0957db79ced0500d0955596f53a2ab56019fbab4b7fdb39bac0985e89e208310",
+      "checks": null,
+      "errors": 4
+    },
+    {
+      "case": "sample-00000-v2025-bad_activation",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "830aa2e56d72c34180d3e71c0ec819bef5250e7ec7cecb5a86ed80f5feca9028",
+      "checks": null,
+      "errors": 4
+    },
+    {
+      "case": "sample-00000-v2025-truncated_expected",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "7cb636718eaaf31fee217e9db67c8ca8b9ffa52c2682d7ce0eb750208bc65e45",
+      "checks": null,
+      "errors": 30
+    },
+    {
+      "case": "sample-00000-v2025-truncated_expected",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "34e7b7496c89e33a1e02556646081804b5ba094280abb01ba021d869c6c31cb1",
+      "checks": null,
+      "errors": 30
+    },
+    {
+      "case": "dropin-readme-names-sample-00002",
+      "engine": "xsim",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "ac530373055ed00283750a4dc4dd7e713e4c242beaa46f897df24299c14403b3",
+      "checks": 64,
+      "errors": null
+    },
+    {
+      "case": "dropin-readme-names-sample-00002",
+      "engine": "iverilog",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "eec8062c334d9c86735ed660e126eb2c7c3aade8576da06ab2a64f1a62f4b327",
+      "checks": 64,
+      "errors": null
+    },
+    {
+      "case": "dropin-psum-of-other-image",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "3a69bb4e78823298d8402418f3262ccf55413c412743dfac90dc8eaf3930b480",
+      "checks": null,
+      "errors": 64
+    },
+    {
+      "case": "dropin-psum-of-other-image",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "7b087c24d20d46bb001551a84280f11fd03facd55ad16c71e36524d65edaf8f6",
+      "checks": null,
+      "errors": 64
+    },
+    {
+      "case": "format-comments-blank-crlf",
+      "engine": "xsim",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "881334cfeb8f0853177641eff0dd307747a827fd82169414f6afd39f7073bd49",
+      "checks": 64,
+      "errors": null
+    },
+    {
+      "case": "format-comments-blank-crlf",
+      "engine": "iverilog",
+      "expected": "PASS",
+      "verified": true,
+      "log_sha256": "2b335b48ed96fe67be095d92e9779c8f1618c05e2a91a8427f87498c4669d954",
+      "checks": 64,
+      "errors": null
+    },
+    {
+      "case": "ambiguous-activation",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "1be5af06739041e8d00585bbaa56573f17d2dbe5479c632f2170e39a9a5b6bd9",
+      "checks": null,
+      "errors": 1
+    },
+    {
+      "case": "ambiguous-activation",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "ed32d84b218bf04f2e028f4336d1ce380d5d3836d930b616c3c817ee650853e1",
+      "checks": null,
+      "errors": 1
+    },
+    {
+      "case": "ambiguous-expected",
+      "engine": "xsim",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "0441c1c4724a41a952c025bcf21151ecd74169790edc713a488d8a2b945e5ba4",
+      "checks": null,
+      "errors": 1
+    },
+    {
+      "case": "ambiguous-expected",
+      "engine": "iverilog",
+      "expected": "FAIL",
+      "verified": true,
+      "log_sha256": "2bd46281f04d4a2055282129d3f6e86860dca2b1beb33e49b1aa1ae8084e1c29",
+      "checks": null,
+      "errors": 1
+    }
+  ]
+}

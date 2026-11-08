@@ -1,0 +1,11 @@
+F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v:130: warning: parameter bw not found in core_tb.core_instance.
+F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v:130: warning: parameter col not found in core_tb.core_instance.
+F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v:130: warning: parameter psum_bw not found in core_tb.core_instance.
+F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v:130: warning: parameter row not found in core_tb.core_instance.
+F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v:130: error: port ``inst'' is not a port of core_instance.
+F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v:130: error: port ``inst_relu'' is not a port of core_instance.
+F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v:130: error: port ``ofifo_valid'' is not a port of core_instance.
+F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v:130: error: port ``D_xmem'' is not a port of core_instance.
+F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v:130: error: port ``sfp_out'' is not a port of core_instance.
+F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part3_TB\core_tb.v:130: error: port ``reset'' is not a port of core_instance.
+6 error(s) during elaboration.

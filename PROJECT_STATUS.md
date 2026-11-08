@@ -1,3 +1,28 @@
+# 当前工程状态 · 2026-11-08 GitHub / ieng6 同步
+
+Git 同步范围包括当前源码、测试工具、必要的 Part1 整数导出与 Part4 向量、HW7 来源记录、根目录需求文档、选定验收证据及 Part7 报告草稿。数据集、模型权重、编译缓存、工作目录和本地参考资料集合保留在 Git 之外。[同步与复现指南](docs/IENG6_WORKFLOW.md)区分 Windows/XSim 验证和 ieng6/Quartus 流程。
+
+2026-11-08 已确认 ieng6 的历史 Part5 工程与完整报告仍存在；远端当前源码仍有旧 `course_` 命名及旧命令模块。当前 Windows 的六模块 Quartus 输入预检通过，但尚未对清理后的源码重新运行 Quartus。旧 Part5 98.16 MHz / 163.87 mW 数字仍属于原运行。
+
+[本轮 AX7020 GUI 证据](Part6_Alpha/Alpha3_AX7020_OnBoard/evidence/gui-20261108-base50/summary.md)：50 MHz 实现 WNS 10.513 ns、WHS 0.043 ns；用户 VIO 截图确认 sample 0/1、inter=1 均为 420 checks、9681 cycles、0 mismatches、0 watchdog。该记录不把尚未提供本轮证据的其他样本/模式算作通过。
+
+## 2026-11-07 主线整理与回归
+
+当前基线只保留课程 `core/corelet`：9 个 RTL 源文件。旧命令接口、专用集成/VGG 测试、编译清单和对应性能模型已清理；数值检查迁移到当前指令接口，保留独立 PE/SFU 检查并增加 signed-16 回绕后 ReLU 验证。Alpha1 的可执行入口统一到 Alpha2 的 padding-skip 模式。旧通用离线转换工具与历史报告用于追溯，旧 `rtl.zip` 不用于当前提交。
+
+本次已完成的检查：
+
+- Python 单元测试 44 项通过（Part4 20、Part5 15、Part2 来源检查 9）。
+- [最终 Part2 验收](Part2_RTL/results/run-20261108T072434Z-a7ce1e/summary.json)：当前 core/corelet Verilog-2001 编译展开通过；SRAM 263 项；PE 3584、当前 core 768、SFU 24、16-bit wrap/ReLU 24 个标量结果匹配；源码和输入快照稳定。
+- 课程模板 22 个用例在 XSim 与 Icarus 各跑一遍，全部符合预期；核验三张 Part1 导出及两种命名、正常结果和预期失败。
+- [Alpha2 新回归](Part6_Alpha/Alpha2_PipelinedArray/results/verify-20261108T071620Z-0985c6/summary.md)：70 例全部符合预期，包含基线、流水化、padding-skip、兼容调度及错误注入。
+- [当前提交目录验收](Part4_Verification/evidence/submission-20261108T072411Z-f375c6/summary.json)通过；[源码包](Part4_Verification/evidence/submission-20261108T072411Z-f375c6/hardware-source.zip)包含 9 个 RTL、core_tb、数据及相对 filelist，不含 EDA 缓存。上述两项从原 work 逐字节归档；work/ 本身可重建且不入 Git。
+- Part5 输入预检通过。本次没有重新运行 Quartus、训练或实板下载；历史面积/频率/功耗和实板记录仍对应各自冻结源码。最终材料入口见 [Part7](Part7_Presentation_Report/README.md)。
+
+以下保留历史记录，按日期和源码快照解读。
+
+---
+
 # ECE284 团队工程状态 · 最新更新2026-11-04（Part6 Alpha2）
 
 **2026-11-04（分支 `part6-alpha2-pipelined`，已push）：Part6 Alpha2 流式脉动阵列完成。** Part6目录重组为 `Alpha1_PaddingSkip/`、`Alpha2_PipelinedArray/`（Alpha3实板在另一分支）。Alpha2只改 `corelet`（端口与inst编码不变）并新增 `course_ws_array_stream`、`course_ofifo_stream`，其余模块按相对路径复用；TB `core_tb_pipelined.v` 只替换kij循环。iverilog 10.2：每层 stage1–7 **8256 → 921 cycles（8.96×）**，stage1–5 7951 → 616，MAC利用率 4.1% → 52.6%；`+skip=2`（叠加padding-skip）653。70例回归全部符合预期（基线12例不变PASS、Alpha2 24例PASS、兼容3例PASS、7负例FAIL、7个RTL变异+1个调度变异FAIL）。Quartus 19.1（同Part5流程）：**Fmax 99.03 MHz**（Slow 1200mV 100C；基线98.16），5,269 LE（+11%）、2,806 reg（+24%）、0 memory bit、**168.44 mW**（+2.8%）；推导：每层latency 84.11 → 9.30 µs，50 MHz下每层能量 27.06 → 3.10 µJ。[Alpha2](Part6_Alpha/Alpha2_PipelinedArray/README.md) · [报告](docs/part6/alpha2/ALPHA2_REPORT.md)。

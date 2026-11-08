@@ -1,6 +1,6 @@
 """Launch the repository's verification module from any working directory.
 
-Relative --manifest paths are relative to the team repository. --numeric selects
+The default launches current instruction-interface core_tb verification. --numeric selects
 the signed/unsigned boundary test. Tool paths are explicit external dependencies.
 """
 from pathlib import Path
@@ -10,7 +10,7 @@ import sys
 
 def main():
     args = sys.argv[1:]
-    module = "Part4_Verification.scripts.verify_course_vgg"
+    module = "Part4_Verification.scripts.run_template_tb"
     if args and args[0] == "--numeric":
         module = "Part4_Verification.scripts.verify_course_numeric"
         args = args[1:]

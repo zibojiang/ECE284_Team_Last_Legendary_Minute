@@ -1,0 +1,20 @@
+Vivado Simulator 2018.3
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: F:/Vivado/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe work.core -s template_core_sim --debug typical --mt off 
+Turned off multi-threading.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.course_l0
+Compiling module work.course_ws_pe(ACT_UNSIGNED=1)
+Compiling module work.course_ws_array(ACT_UNSIGNED=1)
+Compiling module work.course_ofifo
+Compiling module work.course_sfu
+Compiling module work.corelet
+Compiling module work.sram_32b_w2048
+Compiling module work.course_sram_default
+Compiling module work.course_sram(WIDTH=128)
+Compiling module work.core
+Built simulation snapshot template_core_sim

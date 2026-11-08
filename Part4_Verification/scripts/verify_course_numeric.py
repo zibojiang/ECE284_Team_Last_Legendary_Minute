@@ -1,7 +1,8 @@
 """Exhaustive S4/U4 by S4 arithmetic and public-core numeric boundary checks.
 
-Synthetic directed verification only, not VGG accuracy or real-layer evidence.
-The original signed course runner/testbench and its expected values are intact.
+Synthetic directed verification of the current inst-bus core/corelet, not VGG
+accuracy or real-layer evidence. Standalone PE/SFU checks cover signed-32 math;
+current corelet checks additionally cover signed-16 wrapping before ReLU.
 """
 
 import argparse
@@ -20,6 +21,8 @@ BASES = (0, 1, -1, 2147483647, -2147483648, 2147483600, -2147483600)
 WEIGHTS = (-8, -1, 0, 1, 7, -7, 3, -3)
 SFU_SOURCE = (2147483647, -2147483648, 0, -1, 1, 2147483646, -2147483647, 12345678)
 SFU_DESTINATION = (1, -1, 0, 1, -1, 2, -2, -12345678)
+WRAP_SOURCE = (32767, -32768, 32760, -32760, -10, 10, 0, 123)
+WRAP_DESTINATION = (1, -1, 20, -20, 5, -20, 0, -123)
 
 
 def signed(value, bits):
@@ -80,6 +83,8 @@ def check_core(path):
                     raise VerificationFailure(f"core numeric mismatch a={a}, phase={phase}, mode={mode}, lane={lane}",
                                               kind="comparison")
     return {"public_core_modes": 2, "activation_encodings": 16, "read_vectors_per_mode": len(rows),
+            "core_interface": "inst[33:0], inst_relu, D_xmem, ofifo_valid, sfp_out",
+            "core_psum_bits": 16,
             "core_scalar_results": len(rows) * 8 * 2,
             "stages": ["L1", "L0", "array", "OFIFO", "psum SRAM", "SFU accumulation", "SFU ReLU"]}
 
@@ -98,6 +103,21 @@ def check_sfu(path):
     return {"sfu_scalar_results": len(rows), "phases": ["wrapping_add", "source_relu", "wrapped_add_relu"]}
 
 
+def check_wrap(path):
+    rows = read_rows(path, 3 * 8, 3)
+    for index, row in enumerate(rows):
+        phase, lane = divmod(index, 8)
+        if tuple(map(int, row[:2])) != (phase, lane):
+            raise VerificationFailure(f"16-bit trace order mismatch at {index}", kind="comparison")
+        expected = signed(WRAP_SOURCE[lane] + (WRAP_DESTINATION[lane] if phase else 0), 16)
+        if phase == 2:
+            expected = max(0, expected)
+        if signed(hex_value(row[2], 4), 16) != expected:
+            raise VerificationFailure(f"corelet wrap/ReLU mismatch phase={phase}, lane={lane}", kind="comparison")
+    return {"corelet_wrap16_scalar_results": len(rows), "corelet_wrap16_phases":
+            ["signed_input", "wrapping_add", "wrap_then_relu"]}
+
+
 def simulate(directory, tools, commands, timeout, injected=False):
     label = "injected" if injected else "numeric"
     (directory / f"{label}.tcl").write_text("run all\nquit\n", encoding="ascii")
@@ -106,12 +126,12 @@ def simulate(directory, tools, commands, timeout, injected=False):
     if injected:
         argv += ["--testplusarg", "INJECT_MISMATCH=1", "--testplusarg", "TRACE_PREFIX=fault-"]
     output = run_tool(argv, directory, f"{label}.console.log", timeout, commands)
-    if not re.search(r"COURSE_NUMERIC_PASS pe_cases=1792 modes=2 core_vectors=48 sfu_values=24", output):
+    if not re.search(r"COURSE_NUMERIC_PASS pe_cases=1792 modes=2 core_vectors=48 sfu_values=24 wrap_values=24", output):
         raise VerificationFailure("missing numeric completion marker", kind="completion")
     if injected:
         raise VerificationFailure("numeric injected mismatch unexpectedly passed", kind="harness")
     return {**check_pe(directory / "pe.trace.txt"), **check_core(directory / "core.trace.txt"),
-            **check_sfu(directory / "sfu.trace.txt")}
+            **check_sfu(directory / "sfu.trace.txt"), **check_wrap(directory / "wrap.trace.txt")}
 
 
 def main(argv=None):
@@ -119,8 +139,9 @@ def main(argv=None):
     parser.add_argument("--vivado-bin")
     parser.add_argument("--sim-timeout", type=int, default=90)
     parser.add_argument("--check-failure-paths", action="store_true")
+    parser.add_argument("--work-root", type=Path, default=ROOT / "Part4_Verification/work/numeric")
     args = parser.parse_args(argv)
-    directory = ROOT / "Part4_Verification/work/numeric" / ("run-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    directory = args.work_root.resolve() / ("run-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
                                                  + "-" + uuid.uuid4().hex[:6])
     directory.mkdir(parents=True)
     summary = {"status": "RUNNING", "scope": "synthetic signed/unsigned course arithmetic, no model accuracy claim",
@@ -183,7 +204,7 @@ def main(argv=None):
             summary.update(status="FAIL", failure={"kind": "source_changed", "message": "numeric source changed during run"})
     summary["returncode"] = code
     write_json(directory / "summary.json", summary)
-    write_json(ROOT / "Part4_Verification/work/numeric/latest.json", {"directory": str(directory), "status": summary["status"], "returncode": code})
+    write_json(args.work_root.resolve() / "latest.json", {"directory": str(directory), "status": summary["status"], "returncode": code})
     print(f"{summary['status']} exit={code}; summary={directory / 'summary.json'}", flush=True)
     if "failure" in summary:
         print(json.dumps(summary["failure"], ensure_ascii=False), flush=True)

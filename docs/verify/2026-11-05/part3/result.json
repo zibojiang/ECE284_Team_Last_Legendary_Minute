@@ -1,0 +1,120 @@
+{
+  "audit": "Part3 requirement, template, controller and parser audit",
+  "source_commit": "01907130f849d750bd48e9973ed78ad3b3737d19",
+  "date": "2026-11-05",
+  "overall": "PASS_VALID_VECTORS_WITH_INPUT_VALIDATION_FINDINGS",
+  "source_modified": false,
+  "requirements": {
+    "source": "ECE 284 Final Project要求.docx",
+    "extraction": "requirements_docx_paragraphs.txt",
+    "main_part1_paragraphs": [9, 19],
+    "main_part2_paragraphs": [40, 48],
+    "main_part3_paragraphs": [122, 133],
+    "main_part4_paragraphs": [166, 170],
+    "historical_2025_deliverables_start_paragraph": 261,
+    "historical_2025_not_assumed_current": true,
+    "available_template": "ece284fa25-main/project/core_tb.v",
+    "official_2026_template_found_locally": false,
+    "part1_thresholds": {
+      "strict_reconstruction_text": "<1e-5",
+      "success_measure_text": "<1e-3"
+    }
+  },
+  "part3_static": {
+    "all_seven_stages_present": true,
+    "golden_to_dut_injection_found": false,
+    "instruction_mapping_matches_2025_template": true,
+    "default_psum_width_matches_2025_template": true,
+    "default_psum_width": 16,
+    "accumulation_absolute_bound": 8640,
+    "extra_port": "inst_relu",
+    "extra_port_forbidden_by_main_requirement": false,
+    "stage6_and_stage7_storeback_readback_checked": true,
+    "ififo_instantiated": false,
+    "finite_ofifo_watchdog": true,
+    "global_watchdog": true,
+    "compile_actual_verilog2001": "PASS"
+  },
+  "fresh_cases": [
+    {"name": "baseline", "result": "PASS", "checks": 64, "cycles": 8385, "native_exit": 0},
+    {"name": "flipped_expected_bit", "result": "FAIL_AS_EXPECTED", "errors": 4, "checks": 64, "native_exit": 0},
+    {"name": "oversized_expected_line", "result": "MALFORMED_INPUT_ACCEPTED", "pass_marker": true, "file_error": false, "native_exit": 0},
+    {"name": "trailing_nonbinary_expected_line", "result": "CONTRADICTORY_FILE_ERROR_AND_PASS", "pass_marker": true, "fail_marker": false, "file_error": true, "native_exit": 0},
+    {"name": "extra_activation_line", "result": "EXTRA_INPUT_IGNORED", "pass_marker": true, "native_exit": 0}
+  ],
+  "findings": [
+    {
+      "id": "PART2-STALE-LOCAL-ZIP",
+      "priority": "P2",
+      "status": "REPRODUCED",
+      "summary": "Local rtl.zip contains old command-bus core and cannot compile with current core_tb",
+      "file": "Part2_RTL/rtl.zip",
+      "tb_instantiation": "Part3_TB/core_tb.v:130",
+      "evidence": "archive_probe.json",
+      "compile_exit": 6,
+      "missing_ports": ["inst", "inst_relu", "ofifo_valid", "D_xmem", "sfp_out", "reset"],
+      "archive_git_tracked": false,
+      "scope": "Stale local handoff archive; does not invalidate current tracked RTL or freshly assembled submission"
+    },
+    {
+      "id": "PART3-PARSER-WIDTH",
+      "priority": "P2",
+      "status": "REPRODUCED",
+      "summary": "Oversized expected binary vector is silently truncated before comparison",
+      "file": "Part3_TB/core_tb.v",
+      "lines": [205, 311],
+      "evidence": "oversized_expected_line.log",
+      "affects_valid_vector_convolution": false
+    },
+    {
+      "id": "PART3-PARSER-TRAILING",
+      "priority": "P2",
+      "status": "REPRODUCED",
+      "summary": "Malformed trailing expected line emits FILE_ERROR but does not increment error, then prints CORE_TB_PASS",
+      "file": "Part3_TB/core_tb.v",
+      "lines": [206, 313, 314, 628, 631],
+      "evidence": "trailing_nonbinary_expected_line.log",
+      "repository_runner_rejects_file_error": true,
+      "affects_valid_vector_convolution": false
+    }
+  ],
+  "additional_limitations": [
+    {
+      "id": "PART3-EXTRA-INPUT",
+      "status": "REPRODUCED",
+      "summary": "Extra activation data lines are ignored after 36 vectors",
+      "file": "Part3_TB/core_tb.v",
+      "lines": [361, 370],
+      "evidence": "extra_activation_line.log"
+    },
+    {
+      "id": "RUNNER-EXIT-CODE",
+      "status": "SOURCE_CONFIRMED_NOT_FAULT_INJECTED",
+      "summary": "Runtime exit codes are recorded but not included in acceptance predicate",
+      "file": "Part4_Verification/scripts/run_template_tb.py",
+      "lines": [210, 213, 214, 215]
+    },
+    {
+      "id": "RUNNER-OPTIONAL-COMPILE",
+      "status": "SOURCE_CONFIRMED_NOT_FAULT_INJECTED",
+      "summary": "Optional Icarus compile failure skips its simulation and does not force overall failure",
+      "file": "Part4_Verification/scripts/run_template_tb.py",
+      "lines": [199, 211]
+    }
+  ],
+  "evidence": {
+    "report": "findings.md",
+    "probe_script": "run_parser_probes.py",
+    "probe_results_and_source_hashes": "parser_probes.json",
+    "compile_log": "parser_compile.log"
+  },
+  "environment": {
+    "initial_sandbox_launch": "WinError 623 starting Windows Icarus",
+    "approved_outside_sandbox_run": "PASS_COMPILE_AND_ALL_FIVE_PROBES"
+  },
+  "limitations": [
+    "This subaudit did not rerun the parent's complete EDA matrix.",
+    "The local 2026 course repository was searched; no remote official template was assumed or fetched.",
+    "Unknown future course instructions cannot be certified from the historical 2025 deliverables."
+  ]
+}

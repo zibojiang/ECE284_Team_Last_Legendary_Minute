@@ -1,0 +1,11 @@
+# These newly archived runs contain raw-byte hashes. Preserve their original
+# line endings on every platform; source checkouts retain Git's normal policy.
+/Part2_RTL/results/hw7-sourcefix-20261107/** -text
+/Part2_RTL/results/run-20261105T204405Z-b5be6d/** -text
+/Part2_RTL/results/run-20261107T223208Z-ffc494/** -text
+/Part2_RTL/results/run-20261108T071701Z-4d0d6d/** -text
+/Part2_RTL/results/run-20261108T072434Z-a7ce1e/** -text
+/Part4_Verification/evidence/submission-20261108T072411Z-f375c6/** -text
+/Part6_Alpha/Alpha2_PipelinedArray/results/verify-20261108T071620Z-0985c6/** -text
+/Part6_Alpha/Alpha3_AX7020_OnBoard/evidence/gui-20261108-base50/** -text
+/docs/verify/2026-11-05/** -text

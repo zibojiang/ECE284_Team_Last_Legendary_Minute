@@ -1,15 +1,29 @@
-# Part6 · Alpha（+α）
+# Part6 · 优化与实板扩展
 
-课程Part6要求："+alpha: add anything else, e.g. techniques you learned from the course, your own idea,
-thorough verification, mapping other networks, WS/OS reconfiguration, scalable multi-core design, others."
-展示需聚焦本组独有的+α，简洁说明思路并证明效果（频率、功耗、精度、验证结果、收益汇总表）。
+基线为 Part2 的课程接口 core/corelet：8×8 weight-stationary W4A4 阵列、L0、OFIFO、SFU 与 HW7 SRAM。各扩展复用当前 Part2 模块和 Part4 golden，独立 filelist 指定改变的模块。
 
-基线（Part2–5，冻结）：模板兼容 `core`/`corelet`，8×8 weight-stationary 4-bit阵列 + L0 + OFIFO + SFU + HW7 SRAM，
-层 features.27（8→8，3×3，pad 1，4×4输出）。各Alpha只在自己的子目录里工作，复用的基线模块按相对路径引用，不修改
-`Part2_RTL/rtl`、`Part3_TB/core_tb.v`、Part4向量/脚本或Part5结果。
+- [Alpha1 PaddingSkip](Alpha1_PaddingSkip/README.md)：跳过 padding 零贡献。旧命令接口配置已退役，当前由 Alpha2 testbench 的 +skip=2 执行和验证。
+- [Alpha2 PipelinedArray](Alpha2_PipelinedArray/README.md)：行输入错位、逐列输出对齐、连续发射和并行排空 OFIFO，保留课程接口。完整 runner 比较基线、流式版本、skip 模式和兼容调度，并检测坏输入与 RTL 变异。
+- [Alpha3 AX7020 OnBoard](Alpha3_AX7020_OnBoard/README.md)：板级 sequencer 重放课程 TB，通过 ROM、比较器和 VIO 完成三图自检。目录和历史实板证据已在本仓库中。
 
-| Alpha | 目录 | 内容 | 状态 |
-| --- | --- | --- | --- |
-| Alpha1 | [Alpha1_PaddingSkip](Alpha1_PaddingSkip/README.md) | Padding-skip调度：越界kernel位置的贡献恒为0，host/TB省去对应命令（原命令总线 `cmd_core` 流程，未改DUT） | 仿真范围已复验：每图 6606 → 4934 cycles（−25.3%）；无硬件代价数据 |
-| Alpha2 | [Alpha2_PipelinedArray](Alpha2_PipelinedArray/README.md) | 流式（pipelined）WS阵列：每拍发射一个激活向量，行skew输入、OFIFO内逐列deskew，OFIFO在执行期间同时排空到psum SRAM；core端口与inst编码不变 | ✅ 每层 8256 → 921 cycles（8.96×），+padding-skip 653；Fmax 99.03 MHz（基线98.16）；168.44 mW；5,269 LE / 2,806 reg；70例回归全部符合预期。[报告](../docs/part6/alpha2/ALPHA2_REPORT.md) |
-| Alpha3 | `Alpha3_AX7020_OnBoard/` | ALINX AX7020（Zynq XC7Z020）实板运行 | 在单独分支中进行（in progress in a separate branch），本分支不包含该目录 |
+## 当前验证入口
+
+从仓库根目录执行完整 Alpha2 回归（Windows 安装示例）：
+
+```powershell
+& 'F:\Anaconda\python.exe' -B Part6_Alpha/Alpha2_PipelinedArray/scripts/run_alpha2.py --iverilog 'F:\iverilog\bin\iverilog.exe' --vvp 'F:\iverilog\bin\vvp.exe'
+```
+
+--quick 仅适合开发检查；正式比较使用完整三图套件。+skip=0/1/2 分别选择完整计算、只计算将被累加的空间位置、进一步跳过 padding 零贡献；runner 自动覆盖这些模式。
+
+## 归档结果与报告边界
+
+Alpha2 的[归档仿真](Alpha2_PipelinedArray/results/verify-20261104T204101Z-4e4d7d/summary.md)记录阶段 1–7 从 8256 降到 921 cycles，叠加 skip=2 为 653 cycles。该窗口排除验证读回等开销，不能与 TB 的 total 混用。
+
+[归档 Quartus 结果](Alpha2_PipelinedArray/results/quartus/run-20261104T202839Z-ad9d09/summary.md)为 Slow 1200mV 100C 下 99.03 MHz、5,269 LE、168.44 mW；功耗对应 50 MHz、20% 输入活动率的 vectorless 估算。当前清理没有重新综合，这些数字仍对应归档源码。
+
+Alpha3 的[历史实板报告](../docs/part6/alpha3/ALPHA3_REPORT.md)记录基线在 AX7020 上以 50/100 MHz 完成三图自检，以及损坏 golden 后按预期失败。实板功能验证、Vivado 估算功耗和 Part5 Cyclone IV corelet 结果须分别说明；没有板级实测功耗。
+
+[2026-11-08 GUI 实板记录](Alpha3_AX7020_OnBoard/evidence/gui-20261108-base50/summary.md)另存本轮 50 MHz 实现报告和用户的 sample 0/1、inter=1 截图；这两组均为 420 checks、9681 cycles、0 mismatches。其余样本/模式、100 MHz 和负向测试没有计入本轮确认范围。
+
+展示应解释可复现的改进和代价：相同输入、golden、周期窗口，以及面积/频率/估算能量的条件。结论以相应日志为依据。

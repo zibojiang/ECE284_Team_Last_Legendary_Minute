@@ -1,0 +1,21 @@
+#-----------------------------------------------------------
+# xsim v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Sat Nov  7 23:17:37 2026
+# Process ID: 14068
+# Current directory: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261108T071701Z-4d0d6d
+# Command line: xsim.exe -log numeric.xsim.log -mode tcl -source {xsim.dir/numeric_sim/xsim_script.tcl}
+# Log file: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261108T071701Z-4d0d6d/numeric.xsim.log
+# Journal file: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261108T071701Z-4d0d6d\xsim.jou
+#-----------------------------------------------------------
+source xsim.dir/numeric_sim/xsim_script.tcl
+# xsim {numeric_sim} -wdb {numeric.wdb} -autoloadwcfg -tclbatch {numeric.tcl}
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+source numeric.tcl
+## run all
+COURSE_NUMERIC_PASS pe_cases=1792 modes=2 core_vectors=48 sfu_values=24 wrap_values=24
+$finish called at time : 31356 ns : File "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_numeric.sv" Line 307
+## quit
+INFO: [Common 17-206] Exiting xsim at Sat Nov  7 23:17:43 2026...

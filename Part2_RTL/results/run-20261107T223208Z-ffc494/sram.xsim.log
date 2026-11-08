@@ -1,0 +1,21 @@
+#-----------------------------------------------------------
+# xsim v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Sat Nov  7 14:33:02 2026
+# Process ID: 39924
+# Current directory: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261107T223208Z-ffc494
+# Command line: xsim.exe -log sram.xsim.log -mode tcl -source {xsim.dir/part2_sram_sim/xsim_script.tcl}
+# Log file: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261107T223208Z-ffc494/sram.xsim.log
+# Journal file: F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261107T223208Z-ffc494\xsim.jou
+#-----------------------------------------------------------
+source xsim.dir/part2_sram_sim/xsim_script.tcl
+# xsim {part2_sram_sim} -wdb {sram.wdb} -autoloadwcfg -tclbatch {sram.tcl}
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+source sram.tcl
+## run all
+PART2_SRAM_PASS checks=263 addresses=6 banks=8 depth=2048
+$finish called at time : 336 ns : File "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/tb/tb_hw7_sram.sv" Line 122
+## quit
+INFO: [Common 17-206] Exiting xsim at Sat Nov  7 14:33:07 2026...

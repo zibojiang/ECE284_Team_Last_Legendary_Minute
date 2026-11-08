@@ -1,0 +1,9 @@
+OK  sample-00000-v2026-full: expect=PASS xsim=PASS (None)
+OK  sample-00000-v2025-full: expect=PASS xsim=PASS (None)
+OK  sample-00001-v2026-full: expect=PASS xsim=PASS (None)
+OK  sample-00001-v2025-full: expect=PASS xsim=PASS (None)
+OK  sample-00002-v2026-full: expect=PASS xsim=PASS (None)
+OK  sample-00002-v2025-full: expect=PASS xsim=PASS (None)
+OK  sample-00000-v2026-ta_default: expect=PASS xsim=PASS (None)
+OK  sample-00000-v2025-ta_default: expect=PASS xsim=PASS (None)
+TEMPLATE_TB_PASS cases=8 work=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\docs\verify\2026-11-05\part4\runner-probes\invalid-completion\run-20261105T204228Z-269f71

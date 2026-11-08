@@ -1,96 +1,77 @@
-# 2026 团队项目目录
+# 团队工程目录与依赖
 
-更新：2026-10-31。Part1已采用通过软件验收的队友工程，直接位于 `Part1_VGGnet` 根目录；旧实现已移到仓库外归档。见 [Part1复现入口](Part1_VGGnet/ECE284_Part1.ipynb)。其余Part保留既有实现。以下名称是团队开发结构，**不声明教师已指定最终 ZIP 目录**。课程验收结果与缺口见 [PROJECT_STATUS](PROJECT_STATUS.md)、[要求矩阵](docs/REQUIREMENTS_MATRIX.md)；旧迁移见 [MIGRATION_2026](docs/MIGRATION_2026.md)。
+当前主线使用课程 inst[33:0] 接口。Part2 是基础 RTL 的唯一维护位置；其他 Part 通过明确的 filelist 引用复用模块。旧命令接口及其专用测试、清单已退役。
 
 ```text
-ECE284_Team_Last_Legendary_Minute/
-├─ README.md                         团队协作与运行入口
-├─ README_STRUCTURE.md               本目录说明
-├─ PROJECT_STATUS.md                 按 Part 区分历史、接入、本轮复验和缺口
-├─ LICENSE                           原文件保留
-├─ .gitignore                        定向排除工作产物/缓存/外部资源
-├─ Part1_VGGnet/
-│  ├─ software/{models,quantization,training,export}/
-│  ├─ configs/qat_w4a4.json           原训练配置
-│  ├─ artifacts/runs/                已训练best/last、日志；权重不进Git
-│  ├─ artifacts/vectors/             新模型十进制导出及manifest
-│  ├─ data/                          本地CIFAR-10；数据不进Git
-│  ├─ verification/{golden,tests}/    本实现的软件整数参考及测试
-│  ├─ ECE284_Part1.ipynb             默认复验；可选完整训练/恢复
-│  └─ README.md
-├─ Part2_RTL/
-│  ├─ rtl/                           基础RTL与HW7 SRAM：9个模块
-│  │  ├─ core.v                      corelet + 两块 SRAM
-│  │  ├─ corelet.v                   不含 scratchpad SRAM
-│  │  ├─ course_ws_array.v
-│  │  ├─ course_ws_pe.v
-│  │  ├─ course_l0.v
-│  │  ├─ course_ofifo.v
-│  │  ├─ course_sfu.v
-│  │  ├─ course_sram.v              HW7 SRAM bank adapter
-│  │  └─ sram_32b_w2048.v            原版2025 HW7行为模型
-│  ├─ filelists/{core.f,corelet.f}
-│  ├─ tb/                            SRAM与core集成自检
-│  ├─ run_checks.py                  编译、集成及当前模型回归入口
-│  ├─ results/                       实际报告与选取的运行记录
-│  └─ README.md
-├─ Part3_TB/
-│  ├─ tb/{tb_course_vgg.sv,tb_course_numeric.sv}
-│  ├─ filelists/{course_vgg.f,course_numeric.f}
-│  ├─ run.py                         仿真启动；定位本仓库根
-│  ├─ sim_tools.py                   工具、进程和日志辅助
-│  └─ README.md
-├─ Part4_Verification/
-│  ├─ model/{course_integer.py,course_performance.py}
-│  ├─ scripts/
-│  │  ├─ export_course_vgg.py
-│  │  ├─ verify_course_vgg.py
-│  │  └─ verify_course_numeric.py
-│  ├─ tests/                         整数、性能、门控、FPGA输入
-│  ├─ vectors/vgg-one-epoch/
-│  │  ├─ manifest.json
-│  │  └─ sample-00000/..00002/        input/weight/raw_psum/psum/oracle
-│  ├─ evidence/migration-20261014/    团队本轮复验与路径修复证据
-│  ├─ work/                          新编译/运行临时产物，不入版本库
-│  └─ README.md
-├─ Part5_FPGA/
-│  ├─ config/{compile.tcl,corelet.sdc}
-│  ├─ scripts/{prepare_course_quartus.py,tool_discovery.py}
-│  ├─ evidence/migration-20261014/    本地及独立目录输入检查
-│  ├─ work/                          可重建输入包/EDA产物，不入版本库
-│  └─ README.md
-├─ Part6_Alpha/
-│  ├─ README.md                      Alpha索引
-│  ├─ Alpha1_PaddingSkip/
-│  │  ├─ configs/{baseline.json,padding_skip.json}
-│  │  └─ README.md                   共用 Part2/3/4，无重复基础 RTL
-│  └─ Alpha2_PipelinedArray/         流式阵列：只放改动模块，其余按相对路径复用 Part2
-├─ Part7_Presentation_Report/
-│  └─ README.md                      草稿入口；最终报告/展示尚待完成
-└─ docs/
-   ├─ REQUIREMENTS_MATRIX.md
-   ├─ MIGRATION_2026.md
-   ├─ SOURCES.md
-   ├─ migration/                     旧文件清单、来源/目标hash、独立复验输入
-   └─ history/personal/              原样保留的个人历史日志/摘要
+Part1_VGGnet/                       模型、训练、评估、导出与复现 notebook
+Part2_RTL/
+  rtl/                             当前基线九个 Verilog 源文件
+    core.v                         corelet + xmem / pmem SRAM
+    corelet.v                      计算核心，Part5 顶层
+    l0.v / ws_array.v / ws_pe.v     数据暂存与 64-PE 阵列
+    ofifo.v / sfu.v                输出缓存、累加与 ReLU
+    sram.v / sram_32b_w2048.v       SRAM 适配与课程原始模型
+  filelists/core.f / corelet.f     完整核心 / SRAM-free 核心清单
+  tb/                              SRAM 等独立硬件检查
+  tests/                           来源校验与输入检查
+  provenance/                      Fall 2026 WK7 来源与固定 hash
+  run_checks.py                    当前接口的汇总验证入口
+  results/                         每次运行的证据与来源记录
+Part3_TB/
+  core_tb.v                        课程模板七阶段主 testbench
+  tb/tb_course_numeric.sv          当前 RTL 的数值边界检查
+  filelists/course_numeric.f       数值检查清单
+  run.py                           默认模板回归；--numeric 数值回归
+  make_submission.py               生成并验证 hardware/{verilog,datafiles,sim}
+  sim_tools.py                     工具发现、进程控制、日志
+Part4_Verification/
+  scripts/gen_template_vectors.py  Part1 导出 → 独立 golden 与模板格式
+  scripts/run_template_tb.py       当前模板的正向 / 负向回归
+  scripts/verify_course_numeric.py 数值 trace 检查与错误注入
+  model/                          独立整数参考工具
+  tests/                          支撑工具的单元测试
+  vectors/course-template-best/   当前三图、两种命名的输入
+  evidence/                       向量→RTL与提交目录证据
+Part5_FPGA/
+  config/                         Quartus Tcl、SDC、补充 STA
+  scripts/                        自动打包与报告提取
+  tests/                          端口推导、配置与打包检查
+  results/                        Quartus 归档报告
+Part6_Alpha/
+  Alpha1_PaddingSkip/              零贡献跳过原理；执行入口在 Alpha2
+  Alpha2_PipelinedArray/           流式 RTL、TB、profiler、回归、Quartus
+  Alpha3_AX7020_OnBoard/           板级 sequencer、自检与实板证据
+Part7_Presentation_Report/
+  report_draft/                   DOCX / PDF / Overleaf 草稿，待最终对齐
+docs/                            需求、来源、设计与历史记录
 ```
 
-Python 包目录另有 `__init__.py`，树中省略；`work/` 是运行时输出目录，不是待维护的第二套源码。Part7 目前只有说明，不能标作已完成报告。
+## GitHub 与本地文件边界
 
-## 职责与依赖
+GitHub 保存可重建工程需要的源码、filelist、Tcl/SDC/XDC、测试、文档，以及以下输入和证据：
 
-- Part1 的 `software` 定义 QAT、训练、评估与目标层导出；`verification/golden` 是其独立软件整数参考。运行这些模块时 cwd 必须为 `Part1_VGGnet`。
-- Part4 保留旧capture格式的整数参考、packed-hex打包和RTL验证脚本。Part1的新十进制导出尚需适配此接口；目录整合不表示新模型已经通过RTL闭环。
-- Part2 保留唯一基础 RTL。Part3 两份真实 filelist 使用仓库根相对路径，引用 Part2 与各自 TB；运行器展开路径后新编译。
-- Part4 使用 Part3 工具和 TB，读取仓库内已导出的三图向量。该向量→RTL 闭环无需个人目录、PyTorch、数据集或模型权重。
-- Part5 主配置只引用 Part2 的 corelet 六模块闭包；不含 core、SRAM 或 TB。生成包中的 RTL 是记录 hash 的输入快照，不另外维护。
-- Part6 两种配置复用 Part3 的调度和 Part4 的计数/验证，保留七阶段基线可切回；当前 padding-skip 没有改变 DUT。
-- Part7 汇集最终报告和展示材料；历史与新运行证据必须明确标识，未测频率/功耗不填入虚构值。
+- Part4 的三图模板向量及其 manifest；无需下载 CIFAR 或加载模型即可进行当前 RTL 回归。
+- Part1 已有的小型整数导出、评估记录和来源标识；重新训练/评估所需 checkpoint 与完整数据集单独准备。
+- Part2 的 HW7 原始源码和 provenance；当前运行不依赖仓库外的课程 checkout。
+- 各 Part 的 results/、evidence/ 和 docs/verify/ 中选定的报告、日志、hash 清单、审计脚本与必要源码快照。
+- 根目录 ECE 284 Final Project Requirements.docx，以及 Part7 report_draft/ 的 DOCX、PDF、Overleaf 源码与草稿包。草稿不是最终验收结论，使用其中数字前需核对相应版本的证据。
 
-仓库内导入与相对路径不回绕个人 `2D_Systolic_Array`。来源清单和历史 manifest 中的个人绝对路径用于追溯，运行不读取它们。checkpoint/数据集不入 Git，标识、hash 和获取边界见 [Part1](Part1_VGGnet/README.md)。工具安装位置由参数/环境明确提供。
+本地保留但由 .gitignore 排除的内容：
 
-## 旧七目录的处理
+- 284final project往年资料/、ece284fa25-main/：本地课程与往年参考资料，当前 Part1–6 入口不读取它们。
+- Part1_VGGnet/data/ 和 artifacts/runs/ 下的 .pt 权重，以及 external/data/、external/models/：大体积外部资源，按 Part1 README 的身份与 hash 单独准备。
+- 各 Part 的 work/、docs/verify/**/work/、xsim.dir/、.Xil/、波形和编译出的 .vvp：可重新生成的仿真/EDA 产物。
+- 根目录 xvlog 等临时输出、Python 缓存、Word 的 ~$ 锁文件与 ~WRL 临时文件。
+- Part2_RTL/rtl.zip：旧命令接口的本地快照。当前提交包必须通过 make_submission.py 从现有 filelist 生成。
 
-旧 `Part1_Vanilla`、`Part2_SIMD`、`Part3_Reconfigurable`、`Part4_Poster`、`Part5_Alpha`、`Part6_Report`、`Part7_ProgressReport` 经实际检查均只有占位，20 个 README/.gitkeep 已逐 hash 备份后清理，根目录不再同时摆两套 Part。旧内容、备份位置与新职责对应见 [迁移记录](docs/MIGRATION_2026.md)。
+这些忽略规则不会删除或移动本地文件，也不会隐藏 vectors/ 或 evidence/ 下的文本日志。归档 source_snapshot、旧模块名和 hash 保持原样，用于解释历史结果。
 
-本次整合时分支为 `part6`，HEAD `19a3b12`，既有dirty状态保留，未提交或推送。旧Part1模型/训练入口及其3个专用Part4依赖已归档；旧文件位于团队仓库外归档；当前Part1不保留evidence目录。不要把大型数据、权重或生成数据库一并加入Git；转移到另一台电脑时另行复制数据和权重。
+docs/verify/ 中的历史脚本保留当时的接口和路径；例如 2026-11-05/run_part2_direct.py 引用了本地参考目录与已退役命令接口，不是 clone 后的默认执行入口。当前复现从根 README、Part2_RTL/run_checks.py、Part3_TB/run.py 和各 Alpha README 进入。
+
+ieng6 clone 后可使用仓库中的 RTL、向量和配置重新编译；Python、Icarus/XSim、Quartus 等工具需由目标机器提供。训练/模型准确率复验还需另行准备数据与 checkpoint，不能由向量仿真替代。
+
+基线流程：Part1 → Part4 独立整数向量 → Part3 testbench → Part2 core；Part5 单独实现 corelet。Alpha2 使用相同接口和 golden 比较吞吐量，+skip=2 同时检查 padding-skip。Alpha3 实板自检复用基线，属于不同器件和实现边界的证据。
+
+软件准确率、仿真一致性、布局布线频率、vectorless 功耗和实板观察分别引用原始报告。当前源码尚待重新生成 Quartus 结果；[本轮 AX7020 GUI 证据](Part6_Alpha/Alpha3_AX7020_OnBoard/evidence/gui-20261108-base50/summary.md)仅覆盖其中明确列出的两组实板观察。最终报告需明确版本、统计窗口与测量条件。
+
+入口见 [README](README.md) 和各 Part README；[PROJECT_STATUS](PROJECT_STATUS.md)、[迁移记录](docs/MIGRATION_2026.md)保留历史上下文。

@@ -1,105 +1,79 @@
 # ECE 284 Final Project · Team Last Legendary Minute
 
-4-bit量化VGG16（CIFAR-10）在 **8×8 weight-stationary systolic array** 上的软硬件协同实现：QAT训练 → 整数golden导出 → RTL → 仿真验证 → Quartus FPGA实现 → Alpha优化 → 报告。
+W4A4 量化 VGG16（CIFAR-10）与 8×8 weight-stationary 阵列的软硬件实现：训练与整数恢复 → 独立 golden → 课程接口 RTL → 仿真 → FPGA 分析 → 流式优化与实板自检。
 
-> 本页是仓库入口，只放"是什么、在哪、怎么跑"。详细的逐项证据与历史记录见 [PROJECT_STATUS.md](PROJECT_STATUS.md) 和 [docs/REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md)。
+当前主线只保留课程 core/corelet 接口。默认入口和提交打包都引用当前源码；旧命令接口及其专用测试、清单已经退役。目录详见 [README_STRUCTURE](README_STRUCTURE.md)。 本次完整验收与证据见 [当前工程状态](PROJECT_STATUS.md)。
 
-## Status (2026-11-03)
+Windows 与 ieng6 同步、首次 clone、Linux 工具边界和 Part5 重建步骤见 [GitHub → ieng6 操作指南](docs/IENG6_WORKFLOW.md)。源码、必要测试向量、来源记录及选定报告进入 Git；数据集、模型 checkpoint 和 EDA 工作目录单独准备。
 
-| Part | 目录 | 当前状态 |
-| --- | --- | --- |
-| 1 VGGnet | [Part1_VGGnet](Part1_VGGnet/README.md) | ✅ W4A4 QAT通过：validation **91.96%**，test **91.79%**；8→8层、去BN、整数恢复误差 < 1e-5（2026-11-02复测：[rechecks](Part1_VGGnet/artifacts/rechecks/overnight-20261102/)）；缺notebook PDF导出 |
-| 2 RTL | [Part2_RTL](Part2_RTL/README.md) | ✅ 课程模板接口的 `core`/`corelet`（`inst[33:0]` 总线，L0 / 8×8 PE / OFIFO / SFU + HW7 SRAM，11-bit地址，Verilog-2001）；原命令总线设计保留为 `cmd_core`/`cmd_corelet` 且回归通过 |
-| 3 TB | [Part3_TB](Part3_TB/README.md) | ✅ 课程 `core_tb.v` 模板全部占位已填，七阶段（含SFU累加/ReLU写回）+ 读回检查；提交目录式 `sim/filelist` 相对路径运行通过（XSim；2026-11-03 在ieng6用 **Icarus Verilog 10.2** 按课程流程 `iverilog -o compiled -c filelist` + `vvp compiled` 复跑：6个正例PASS、3个负例FAIL，[日志](docs/part5/2026-11-03/step0_iverilog102/)） |
-| 4 Verification | [Part4_Verification](Part4_Verification/README.md) | ✅ 模板格式向量（两种命名）3张图 × 每图420项检查零mismatch；错误psum/错误weight/截断psum均FAIL；[证据](Part4_Verification/evidence/)。单元测试：29项套件（`Part4_Verification/tests/`）不在本仓库版本中，ieng6上未运行；Part5预检已在Part5内重建（15/15） |
-| 5 FPGA | [Part5_FPGA](Part5_FPGA/README.md) | ✅ Quartus 19.1 / EP4CGX150DF31I7AD / top=corelet 完整综合+P&R（0 errors）：slow corner（Slow 1200mV 100C）**Fmax 98.16 MHz**；20%输入toggle功耗 **163.87 mW**（core dynamic 34.96 / static 118.87 / I/O 10.04 mW，confidence Low/vectorless）；4,743 LE、2,259 reg、0 DSP/RAM。[结果](Part5_FPGA/results/run-20261104T041133Z-41eec2/summary.md) · [报告](docs/part5/2026-11-03/PART5_REPORT.md) |
-| 6 Alpha | [Part6_Alpha](Part6_Alpha/README.md) | ✅ **Alpha2 流式阵列**（分支 `part6-alpha2-pipelined`）：每层 8256 → **921** cycles（8.96×；+padding-skip 653），bit-exact；Quartus Fmax **99.03 MHz**（基线98.16）、168.44 mW、5,269 LE；iverilog 10.2 70例全部符合预期。[Alpha2](Part6_Alpha/Alpha2_PipelinedArray/README.md) · [报告](docs/part6/alpha2/ALPHA2_REPORT.md)。🟡 Alpha1 padding-skip（6606 → 4934 cycles，无硬件代价数据）；Alpha3 实板在另一分支 |
-| 7 Report | [Part7_Presentation_Report](Part7_Presentation_Report/README.md) | ⬜ 尚未开始最终报告/展示 |
+## 各 Part 与证据
 
-**下一步：** Part7报告（Part6 Alpha2结果见 [ALPHA2_REPORT](docs/part6/alpha2/ALPHA2_REPORT.md)，第9节有可直接粘贴的英文段落与表格）（Part5结果已出，见 [PART5_REPORT](docs/part5/2026-11-03/PART5_REPORT.md)）。夜间记录：[docs/overnight/2026-11-02/](docs/overnight/2026-11-02/MORNING_REPORT.md)。
+- [Part1 VGGnet](Part1_VGGnet/README.md)：归档复测 validation 91.96%、test 91.79%，整数恢复误差严格小于 1e-5；当前模型复验从 notebook 进入。
+- [Part2 RTL](Part2_RTL/README.md)：九个基线源文件，课程 inst[33:0] 接口、11-bit 字地址、HW7 SRAM 来源记录。默认 core 的 xmem/pmem 分别为 32/128 bit。
+- [Part3 TB](Part3_TB/README.md)：七阶段课程模板、数值边界检查及可重建提交包。
+- [Part4 Verification](Part4_Verification/README.md)：独立 Python golden、三图两种命名、完整中间值及错误输入检测。每次运行记录其实际完成范围。
+- [Part5 FPGA](Part5_FPGA/README.md)：[归档 Quartus 实现](Part5_FPGA/results/run-20261104T041133Z-41eec2/summary.md)为 98.16 MHz（Slow 1200mV 100C），4,743 LE、2,259 registers；50 MHz / 20% 输入活动率下 vectorless 功耗 163.87 mW，confidence Low。
+- [Part6 Alpha](Part6_Alpha/README.md)：Alpha2 流式阵列及 padding-skip；归档阶段 1–7 周期为基线 8256、流式 921、叠加 skip=2 为 653。Alpha3 的 AX7020 基线自检和历史实板证据也在本仓库中。
+- [Part7 Report](Part7_Presentation_Report/README.md)：[报告草稿](Part7_Presentation_Report/report_draft/)已包含 DOCX、PDF 和 Overleaf 材料，需要与最终源码、运行证据和教师格式逐项对齐。
 
-## Repository layout
+Part5 和 Alpha2 的 Quartus 数字仍对应归档源码快照，当前清理后的源码待重新实现。2026-11-08 的 [AX7020 50 MHz GUI 验证](Part6_Alpha/Alpha3_AX7020_OnBoard/evidence/gui-20261108-base50/summary.md)记录本轮实现结果与 sample 0/1 开启中间检查的两组用户实板截图；其余组合按该记录的范围解读。软件准确率、RTL 一致性、时序、估算功耗、实板功能分别引用证据。
 
-```text
-Part1_VGGnet/               PyTorch模型、QAT、训练/评估/导出、复现notebook
-Part2_RTL/                  唯一一份RTL源码（rtl/）、filelists、自检TB、run_checks.py
-Part3_TB/                   整层/数值TB、filelists、仿真启动器 run.py
-Part4_Verification/         整数golden、性能模型、验证脚本、测试、导出向量
-Part5_FPGA/                 Quartus配置（compile.tcl / corelet.sdc）与输入包生成
-Part6_Alpha/                Alpha索引：Alpha1_PaddingSkip（调度配置）、Alpha2_PipelinedArray（流式阵列RTL/TB）、Alpha3（另一分支）
-Part7_Presentation_Report/  报告与展示材料
-docs/                       要求矩阵、迁移记录、来源说明
-ece284fa25-main/            课程参考资料（2025 HW，未纳入版本库）
-```
+## 环境与运行
 
-完整目录树与各Part依赖关系见 [README_STRUCTURE.md](README_STRUCTURE.md)。RTL只在 `Part2_RTL/rtl/` 维护，其他Part通过相对路径引用。
-
-## Prerequisites
-
-| 用途 | 工具 |
-| --- | --- |
-| Part1 训练/评估 | Python 3 + PyTorch、torchvision、NumPy、Matplotlib、Jupyter |
-| Part2–4 仿真 | Python 3（+ NumPy）、Vivado/XSim **2018.3** |
-| Part5 FPGA | Quartus Prime **19.1** + Cyclone IV GX 器件库 |
-
-**数据和权重不在Git里。** CIFAR-10（`Part1_VGGnet/data/`）和 checkpoint（`Part1_VGGnet/artifacts/runs/**/*.pt`，约107 MB）需要另行拷贝，并按 [Part1 README](Part1_VGGnet/README.md) 中的SHA256核对。只做向量→RTL回归时不需要它们。
-
-## Quick start
-
-以下命令在**仓库根目录**运行；把 Python / Vivado 路径换成你自己的安装位置（也可以设置 `VIVADO_BIN` 或加入 PATH）。
+所有命令从仓库根目录执行，按本机修改路径：
 
 ```powershell
-$py     = 'F:\Anaconda\python.exe'               # 标准Python + NumPy
-$torch  = 'F:\Anaconda\envs\pytorch\python.exe'  # 带PyTorch的环境
+$py = 'F:\Anaconda\python.exe'
+$torch = 'F:\Anaconda\envs\pytorch\python.exe'
 $vivado = 'F:\Vivado\Vivado\2018.3\bin'
 ```
 
-**Part1 — 复验模型**：打开 [Part1_VGGnet/ECE284_Part1.ipynb](Part1_VGGnet/ECE284_Part1.ipynb)，选PyTorch kernel后 Run All（默认 `MODE="verify"`，不会重新训练）。命令行版本：
+Part1 使用 PyTorch、torchvision、NumPy 和 Jupyter。打开 [ECE284_Part1.ipynb](Part1_VGGnet/ECE284_Part1.ipynb)，在 PyTorch kernel 下运行默认 verify 模式。数据与 checkpoint 不在 Git 中，准备方法和 hash 见 Part1 README；现有向量→RTL 仿真无需加载模型。
 
-```powershell
-Set-Location Part1_VGGnet   # Part1模块必须在此目录下运行
-& $torch -B -m software.training.evaluate --checkpoint artifacts/runs/vgg16_qat_w4a4_20261031_011045/best.pt --data-root data --split validation --output artifacts/rechecks/validation.json
-Set-Location ..
-```
-
-**Part2 — RTL全套检查**（编译、SRAM/集成测试、当前模型3图整层比对、负向探针）：
+当前 RTL 汇总验证和单独课程模板验证：
 
 ```powershell
 & $py -B Part2_RTL/run_checks.py --vivado-bin $vivado
-```
-
-**Part3/4 — 课程模板TB（主交付）**：生成模板格式向量（已生成在 `Part4_Verification/vectors/course-template-best/`），逐图运行 `Part3_TB/core_tb.v` 并做负向检查；再组装提交目录式文件夹从其 `sim/` 运行：
-
-```powershell
-& $py -B Part4_Verification/scripts/run_template_tb.py --vivado-bin $vivado
-& $py -B Part3_TB/make_submission.py --vivado-bin $vivado
-```
-
-**Part3/4 — 单元测试与原命令总线整层A/B仿真**：
-
-```powershell
-& $py -B -m unittest discover -s Part4_Verification/tests -v
-& $py -B Part3_TB/run.py --manifest Part4_Verification/vectors/vgg-one-epoch/manifest.json --vivado-bin $vivado --compare-padding-skip --check-performance --check-failure-paths
+& $py -B Part3_TB/run.py --vivado-bin $vivado
 & $py -B Part3_TB/run.py --numeric --vivado-bin $vivado --check-failure-paths
 ```
 
-**Part5 — 生成Quartus输入包并运行**（端口列表由 `corelet.v` 自动推导；ieng6上需Python ≥3.7）：
+Part2 汇总入口包含主流程检查，后两条适合单独重跑对应部分。XSim 为 Vivado 2018.3；模板 runner 在 PATH 上发现 Icarus 时会一起验证。完整模板套件每个模拟器 22 例，包含预期失败用例；实际结果以新运行 summary 为准。
+
+支撑测试和当前提交目录：
 
 ```powershell
+& $py -B -m unittest discover -s Part4_Verification/tests -v
+& $py -B -m unittest Part2_RTL.tests.test_source_inputs Part5_FPGA.tests.test_prepare_course_quartus -v
+& $py -B Part3_TB/make_submission.py --vivado-bin $vivado
+```
+
+make_submission.py 从当前 filelist 生成 hardware/{verilog,datafiles,sim} 并实际运行检查；旧 rtl.zip 是历史快照，不用于当前提交。最终提交布局和课程源文件分发限制见 [Part3](Part3_TB/README.md)。
+
+Part5 使用 Quartus Prime 19.1 和 Cyclone IV GX EP4CGX150DF31I7AD：
+
+```powershell
+& $py -B -m Part5_FPGA.scripts.prepare_course_quartus --check-only
 & $py -B -m Part5_FPGA.scripts.prepare_course_quartus
 ```
 
-然后在生成的 `Part5_FPGA/work/run-*/` 中执行 `quartus_sh -t compile.tcl`，再用 `python -m Part5_FPGA.scripts.summarize_quartus <package>` 提取结果。完整命令见 [Part5_FPGA/README.md](Part5_FPGA/README.md)。
+进入生成的 Part5_FPGA/work/run-*/，执行 quartus_sh -t compile.tcl，再用 summarize_quartus 提取报告。打包和预检通过不等于已经重新综合；完整步骤见 [Part5 README](Part5_FPGA/README.md)。
 
-运行输出写入各Part的 `work/`（已被Git忽略）；需要保留的报告放在 `Part2_RTL/results/` 或 `Part4_Verification/evidence/`。
+Alpha2 的完整三图、性能和错误检测回归：
 
-## Documentation
+```powershell
+& $py -B Part6_Alpha/Alpha2_PipelinedArray/scripts/run_alpha2.py --iverilog 'F:\iverilog\bin\iverilog.exe' --vvp 'F:\iverilog\bin\vvp.exe'
+```
 
-- [PROJECT_STATUS.md](PROJECT_STATUS.md) — 按Part的验收状态与历史记录
-- [docs/REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md) — 课程要求 ↔ 代码/证据对照
-- [docs/MIGRATION_2026.md](docs/MIGRATION_2026.md) — 旧目录清理与文件来源hash
-- [docs/SOURCES.md](docs/SOURCES.md) — 外部来源与许可边界
-- `ECE 284 Final Project要求.docx` — 今年项目要求原文（最终ZIP提交结构仍待老师正式说明）
+work/ 保存可重建产物，results/ 和 evidence/ 保存需要追溯的运行证据。检查报告时同时确认源码版本、输入 hash、统计窗口和工具条件。
+
+## 文档与来源
+
+- [README_STRUCTURE](README_STRUCTURE.md)：当前目录和依赖。
+- [PROJECT_STATUS](PROJECT_STATUS.md)、[需求矩阵](docs/REQUIREMENTS_MATRIX.md)：包含历史验收记录，按日期和源码版本解读。
+- [迁移记录](docs/MIGRATION_2026.md)、[来源说明](docs/SOURCES.md)：导入来源与许可边界。
+- [HW7 来源记录](Part2_RTL/provenance/wk7_sram_2026.json)：Fall 2026 课程 SRAM 身份，运行不依赖外部 checkout。
+- 根目录 ECE 284 Final Project Requirements.docx：当前本地要求文档；最终报告和提交格式需与教师正式要求一致。
 
 ## Collaboration
 

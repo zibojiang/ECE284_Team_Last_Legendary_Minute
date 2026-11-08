@@ -1,0 +1,504 @@
+{
+  "status": "PASS",
+  "scope": "Current instruction-interface core/corelet and HW7 SRAM",
+  "run_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d",
+  "commands": [
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "--version"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\version.log",
+      "timeout_seconds": 30,
+      "pid": 23088,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.172
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\ws_pe.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\ws_array.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\l0.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\ofifo.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\sfu.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\corelet.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\sram_32b_w2048.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\sram.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\core.v"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\core",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\core\\compile.log",
+      "timeout_seconds": 120,
+      "pid": 26796,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.438
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.core",
+        "-s",
+        "core_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\core",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\core\\elaborate.log",
+      "timeout_seconds": 180,
+      "pid": 26944,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 22,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 4.765
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\ws_pe.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\ws_array.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\l0.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\ofifo.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\sfu.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\corelet.v"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\corelet",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\corelet\\compile.log",
+      "timeout_seconds": 120,
+      "pid": 17436,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.375
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.corelet",
+        "-s",
+        "corelet_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\corelet",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\corelet\\elaborate.log",
+      "timeout_seconds": 180,
+      "pid": 47828,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 22,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 4.672
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xvlog.bat",
+        "--sv",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\core.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\corelet.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\l0.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\ofifo.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\sfu.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\sram.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\sram_32b_w2048.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\ws_array.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\rtl\\ws_pe.v",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_TB\\tb\\tb_course_numeric.sv",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\tb\\tb_hw7_sram.sv"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\compile.log",
+      "timeout_seconds": 120,
+      "pid": 29864,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 3,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 1.437
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.tb_hw7_sram",
+        "-s",
+        "part2_sram_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\elaborate-tb_hw7_sram.log",
+      "timeout_seconds": 180,
+      "pid": 13140,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 22,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 4.907
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat",
+        "work.tb_course_numeric",
+        "-s",
+        "numeric_sim",
+        "--debug",
+        "typical",
+        "--mt",
+        "off"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\elaborate-tb_course_numeric.log",
+      "timeout_seconds": 180,
+      "pid": 34676,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 22,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 5.453
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "part2_sram_sim",
+        "--tclbatch",
+        "sram.tcl",
+        "--log",
+        "sram.xsim.log",
+        "--wdb",
+        "sram.wdb"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\sram.console.log",
+      "timeout_seconds": 120,
+      "pid": 14544,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 16,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 5.953
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "part2_sram_sim",
+        "--tclbatch",
+        "sram-negative.tcl",
+        "--log",
+        "sram-negative.xsim.log",
+        "--wdb",
+        "sram-negative.wdb",
+        "--testplusarg",
+        "INJECT_EXPECTED_ERROR=1"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\sram-negative.console.log",
+      "timeout_seconds": 120,
+      "pid": 23832,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.641
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "numeric_sim",
+        "--tclbatch",
+        "numeric.tcl",
+        "--wdb",
+        "numeric.wdb",
+        "--log",
+        "numeric.xsim.log"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\numeric.console.log",
+      "timeout_seconds": 120,
+      "pid": 31208,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 16,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 6.672
+    },
+    {
+      "argv": [
+        "F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat",
+        "numeric_sim",
+        "--tclbatch",
+        "injected.tcl",
+        "--wdb",
+        "injected.wdb",
+        "--log",
+        "injected.xsim.log",
+        "--testplusarg",
+        "INJECT_MISMATCH=1",
+        "--testplusarg",
+        "TRACE_PREFIX=fault-"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\injected.console.log",
+      "timeout_seconds": 120,
+      "pid": 17312,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 5,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 3.562
+    },
+    {
+      "argv": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\scripts\\run_template_tb.py",
+        "--vectors",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\vectors\\course-template-best",
+        "--work-root",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\template",
+        "--evidence-root",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\template-evidence",
+        "--vivado-bin",
+        "F:/Vivado/Vivado/2018.3/bin"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\run-20261108T071701Z-4d0d6d\\template.console.log",
+      "timeout_seconds": 900,
+      "pid": 48976,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 176,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 128.609
+    }
+  ],
+  "tests": {
+    "core": "VERILOG2001_COMPILE_AND_ELABORATE_PASS",
+    "corelet": "VERILOG2001_COMPILE_AND_ELABORATE_PASS",
+    "sram": {
+      "checks": 263,
+      "addresses": 6,
+      "banks": 8,
+      "depth": 2048
+    },
+    "signed_unsigned_numeric": {
+      "encoding_pairs_per_mode": 256,
+      "modes": 2,
+      "psum_inputs_per_pair": 7,
+      "pe_scalar_results": 3584,
+      "all_7_8_15_activation_encodings_included": true,
+      "public_core_modes": 2,
+      "activation_encodings": 16,
+      "read_vectors_per_mode": 48,
+      "core_interface": "inst[33:0], inst_relu, D_xmem, ofifo_valid, sfp_out",
+      "core_psum_bits": 16,
+      "core_scalar_results": 768,
+      "stages": [
+        "L1",
+        "L0",
+        "array",
+        "OFIFO",
+        "psum SRAM",
+        "SFU accumulation",
+        "SFU ReLU"
+      ],
+      "sfu_scalar_results": 24,
+      "phases": [
+        "wrapping_add",
+        "source_relu",
+        "wrapped_add_relu"
+      ],
+      "corelet_wrap16_scalar_results": 24,
+      "corelet_wrap16_phases": [
+        "signed_input",
+        "wrapping_add",
+        "wrap_then_relu"
+      ]
+    },
+    "course_template": {
+      "status": "PASS",
+      "cases": 22,
+      "simulators": {
+        "xsim": "Vivado Simulator 2018.3",
+        "iverilog": "available"
+      },
+      "summary": "template\\run-20261108T071747Z-e062ae\\summary.json"
+    }
+  },
+  "negative_checks": [
+    {
+      "status": "PASS_EXPECTED_FAILURE",
+      "native_exit": 0,
+      "checked_log": "sram-negative.console.log",
+      "detected_by": "tool"
+    },
+    {
+      "status": "PASS_EXPECTED_FAILURE",
+      "native_exit": 0,
+      "checked_log": "injected.console.log",
+      "detected_by": "tool"
+    }
+  ],
+  "limitations": [
+    "Simulation and source checks do not replace Quartus or board validation",
+    "Vectors identify an existing Part1 export; training is not rerun"
+  ],
+  "invocation": [
+    "F:\\Anaconda\\python.exe",
+    "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\run_checks.py",
+    "--vivado-bin",
+    "F:/Vivado/Vivado/2018.3/bin"
+  ],
+  "source_sha256": {
+    "Part2_RTL/filelists/core.f": "246e8b1a4c89040098025bb6c82aa49c3cde707348c4223476abda0d1d7a9656",
+    "Part2_RTL/filelists/corelet.f": "4ea486af8de721988c48230621033ef24dcdd0d4f65f2354b3d0440197820c03",
+    "Part2_RTL/provenance/wk7_sram_2026.json": "1ecb7432247b28627d0a73ba2d000d1d6eeae69e44a543e684c4fb246fbc0bb3",
+    "Part2_RTL/rtl/core.v": "43644fb6d957acd5bc16a7406868edc626ef634881163de92b2cb9f15e6219bd",
+    "Part2_RTL/rtl/corelet.v": "03d366b5e542033c9b4f48793a0a62a5612a48873adfb676fa27522fe824bbce",
+    "Part2_RTL/rtl/l0.v": "1f7aca45eaedc56c7f96d9c08d4caf40aa37a48cb154be6bf91ea542aeb56587",
+    "Part2_RTL/rtl/ofifo.v": "9b99101450a835124a4ecceaf8e91a7854b92b37df46599b6f6a77fd748494db",
+    "Part2_RTL/rtl/sfu.v": "2ef548aff5781bacfcab0210295bf18d3b2008bb64befb97289bac25d524cb97",
+    "Part2_RTL/rtl/sram.v": "ab38b5135d5c641bdf06878c4720e697bfb2e538e1568aaf9daff21ee6402da5",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+    "Part2_RTL/rtl/ws_array.v": "511ed868dcab5a1991c15e614f2e6e0325193b74442c278d2450d6b34c375694",
+    "Part2_RTL/rtl/ws_pe.v": "4d711b33ff69d441bd54160855405c5ddd1b466484d41e7db7719671ad248ab9",
+    "Part2_RTL/run_checks.py": "5f6afebba8a921fee10244c25f19fdfc9eec060d1bf96cdc721e139a77fabcbf",
+    "Part2_RTL/tb/tb_hw7_sram.sv": "22c77b0cc2fe6a5e321fdfd12ba387a3aca3c6688b37ae8e513498fbe6d4e47a",
+    "Part3_TB/core_tb.v": "11a15ca2f592bfb7a81fd16712bb14f2cfb73edc0f9c486a9396ca30975cbe47",
+    "Part3_TB/filelists/course_numeric.f": "197f9db5eb209c289b839492402ccf82159a0fbfdba7c2dccfb30c3cc6799491",
+    "Part3_TB/sim_tools.py": "8ceab3edaa0a86c259051d55aa1c339c65dae17eefc2a44422b122484f07a4c5",
+    "Part3_TB/tb/tb_course_numeric.sv": "f2b56b5feea134043d902d999f54178bccd8c6b5f2f7a5ee0a97753e5c1b3ad2",
+    "Part4_Verification/scripts/run_template_tb.py": "0b3d9ad667da7e10a9fdb12b6574d2e09f55b56f46816465f7c245d031ab6c47",
+    "Part4_Verification/scripts/verify_course_numeric.py": "a6fa073081cba9d76a462f0b43f364d08b0629f7c30a3f1f2770e31d3be30b57"
+  },
+  "hw7_source": {
+    "reference": {
+      "course": "ECE284 Fall 2026",
+      "repository": "ece284fa26",
+      "repository_url": "https://github.com/VVIPLab/ece284fa26.git",
+      "repository_head_when_checked": "9275763cb84efcabde86329c69b83f71ba797000",
+      "path_in_repository": "hardware/wk7/hw1/verilog/sram_32b_w2048.v",
+      "last_change_commit": "5ed6e76af8d6d1ddf5a29ebf1284117143ef078a",
+      "last_change_time": "2026-11-04T13:45:42-08:00",
+      "git_blob_oid": "6319f740e8f7b55e57345ec23dd97e9f4c41d3a1",
+      "canonical_lf_sha256": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669",
+      "git_blob_bytes": 521,
+      "observed_checkout_raw_sha256": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+      "observed_checkout_bytes": 547,
+      "observed_checkout_crlf_pairs": 26
+    },
+    "provenance_record": "Part2_RTL/provenance/wk7_sram_2026.json",
+    "provenance_record_sha256": "1ecb7432247b28627d0a73ba2d000d1d6eeae69e44a543e684c4fb246fbc0bb3",
+    "actual_raw_sha256": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+    "actual_canonical_lf_sha256": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669",
+    "expected_canonical_lf_sha256": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669",
+    "normalization": "CRLF-to-LF only; every other byte preserved",
+    "crlf_pairs": 26,
+    "raw_bytes": 547,
+    "canonical_bytes": 521,
+    "content_matches_2026_source": true,
+    "byte_identical_to_observed_2026_checkout": true,
+    "instances": {
+      "core": {
+        "xmem": 1,
+        "pmem": 4
+      }
+    }
+  },
+  "requirements": {
+    "path": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\ECE 284 Final Project Requirements.docx",
+    "sha256": "dc3cd27fa9e2818348b236ed14509799353a0143a979a33cc78d81d7bccbf287",
+    "part2_text": [
+      "Part2. Complete RTL core design connecting following blocks: ",
+      "     - 2D array with mac units",
+      "     - Scratchpad memories for 1. activation & weight SRAM, and 2. psum SRAM (for psum you might need multiple banks)",
+      "     - L0 and output FIFO (Note you do not use IFIFO in this project because the weight will be given from west to east via L0)",
+      "     - Special function processor (for accumulation and ReLU)",
+      "     - [hint] Make a core.v, which includes corelet.v and SRAM memories (use your SRAM behavioral .v file from HW7.",
+      "     - On the other hand, a corelet.v includes all the other blocks other than SRAMs.",
+      "       As only corelet.v will be applied on the FPGA board, the above hierarchy helps Part5.",
+      "     - Measure of success: Completion of your entire core design, and no compilation error after all the connection"
+    ]
+  },
+  "tool_version": "COMMAND [\"F:\\\\Vivado\\\\Vivado\\\\2018.3\\\\bin\\\\xvlog.bat\", \"--version\"]\nVivado Simulator 2018.3",
+  "source_snapshot_stable": true,
+  "source_sha256_after": {
+    "Part2_RTL/filelists/core.f": "246e8b1a4c89040098025bb6c82aa49c3cde707348c4223476abda0d1d7a9656",
+    "Part2_RTL/filelists/corelet.f": "4ea486af8de721988c48230621033ef24dcdd0d4f65f2354b3d0440197820c03",
+    "Part2_RTL/provenance/wk7_sram_2026.json": "1ecb7432247b28627d0a73ba2d000d1d6eeae69e44a543e684c4fb246fbc0bb3",
+    "Part2_RTL/rtl/core.v": "43644fb6d957acd5bc16a7406868edc626ef634881163de92b2cb9f15e6219bd",
+    "Part2_RTL/rtl/corelet.v": "03d366b5e542033c9b4f48793a0a62a5612a48873adfb676fa27522fe824bbce",
+    "Part2_RTL/rtl/l0.v": "1f7aca45eaedc56c7f96d9c08d4caf40aa37a48cb154be6bf91ea542aeb56587",
+    "Part2_RTL/rtl/ofifo.v": "9b99101450a835124a4ecceaf8e91a7854b92b37df46599b6f6a77fd748494db",
+    "Part2_RTL/rtl/sfu.v": "2ef548aff5781bacfcab0210295bf18d3b2008bb64befb97289bac25d524cb97",
+    "Part2_RTL/rtl/sram.v": "ab38b5135d5c641bdf06878c4720e697bfb2e538e1568aaf9daff21ee6402da5",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+    "Part2_RTL/rtl/ws_array.v": "511ed868dcab5a1991c15e614f2e6e0325193b74442c278d2450d6b34c375694",
+    "Part2_RTL/rtl/ws_pe.v": "4d711b33ff69d441bd54160855405c5ddd1b466484d41e7db7719671ad248ab9",
+    "Part2_RTL/run_checks.py": "5f6afebba8a921fee10244c25f19fdfc9eec060d1bf96cdc721e139a77fabcbf",
+    "Part2_RTL/tb/tb_hw7_sram.sv": "22c77b0cc2fe6a5e321fdfd12ba387a3aca3c6688b37ae8e513498fbe6d4e47a",
+    "Part3_TB/core_tb.v": "11a15ca2f592bfb7a81fd16712bb14f2cfb73edc0f9c486a9396ca30975cbe47",
+    "Part3_TB/filelists/course_numeric.f": "197f9db5eb209c289b839492402ccf82159a0fbfdba7c2dccfb30c3cc6799491",
+    "Part3_TB/sim_tools.py": "8ceab3edaa0a86c259051d55aa1c339c65dae17eefc2a44422b122484f07a4c5",
+    "Part3_TB/tb/tb_course_numeric.sv": "f2b56b5feea134043d902d999f54178bccd8c6b5f2f7a5ee0a97753e5c1b3ad2",
+    "Part4_Verification/scripts/run_template_tb.py": "0b3d9ad667da7e10a9fdb12b6574d2e09f55b56f46816465f7c245d031ab6c47",
+    "Part4_Verification/scripts/verify_course_numeric.py": "a6fa073081cba9d76a462f0b43f364d08b0629f7c30a3f1f2770e31d3be30b57"
+  },
+  "protected_data_file_count": 63,
+  "data_snapshot_stable": true,
+  "returncode": 0,
+  "finished_utc": "2026-11-08T07:19:55.598343+00:00"
+}

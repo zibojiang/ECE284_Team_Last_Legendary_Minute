@@ -4,6 +4,12 @@ Course requirement: map `corelet.v` (not `core.v`) onto Cyclone IV GX **EP4CGX15
 Quartus Prime **19.1**, complete synthesis and place & route, measure the frequency at the slow corner, and
 measure the power with a **20% input activity factor**.
 
+Current Part2 RTL module/file names omit the former `course_` prefix (for example,
+`course_ws_pe` is now `ws_pe`). The package generator reads the current filelist.
+The archived run below retains its original module names and source hashes;
+the renamed source has not been rerun through Quartus. The Quartus project name
+`course_corelet` is independent of the RTL module names and remains unchanged.
+
 ## Result (2026-11-03, ieng6, Quartus Prime 19.1.0 Build 670 Lite)
 
 Run `run-20261104T041133Z-41eec2` (UTC run ID; local date 2026-11-03), source = Part2_RTL at branch

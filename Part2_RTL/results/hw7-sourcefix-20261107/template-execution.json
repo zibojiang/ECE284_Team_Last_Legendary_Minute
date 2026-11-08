@@ -1,0 +1,31 @@
+{
+  "mode": "template",
+  "commands": [
+    {
+      "argv": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "Part4_Verification/scripts/run_template_tb.py",
+        "--vivado-bin",
+        "F:/Vivado/Vivado/2018.3/bin",
+        "--work-root",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\sourcefix-template",
+        "--evidence-root",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\results\\hw7-sourcefix-20261107\\course-template"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\results\\hw7-sourcefix-20261107\\template-console.log",
+      "timeout_seconds": 1200,
+      "pid": 37292,
+      "process_tree": "Windows Job Object; assigned while suspended; kill-on-close",
+      "job_at_parent_exit": {
+        "total_processes": 176,
+        "active_processes": 0,
+        "terminated_processes": 0
+      },
+      "returncode": 0,
+      "elapsed_seconds": 139.015
+    }
+  ],
+  "status": "PASS"
+}

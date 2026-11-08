@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -28,6 +30,9 @@ import sys
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from Part4_Verification.scripts.run_template_tb import classify
+
 FILELIST = ROOT / "Part2_RTL/filelists/core.f"
 VECTORS = ROOT / "Part4_Verification/vectors/course-template-best"
 
@@ -50,9 +55,8 @@ def run(cmd, cwd, log):
     return proc.returncode, proc.stdout
 
 
-def verdict(text):
-    bad = any(m in text for m in ("CORE_TB_FAIL", "MISMATCH", "FILE_ERROR", "WATCHDOG", "Data ERROR"))
-    return "PASS" if ("CORE_TB_PASS" in text and not bad) else "FAIL"
+def verdict(text, native_exit=0):
+    return classify(text, native_exit)["status"]
 
 
 def main(argv=None):
@@ -95,14 +99,14 @@ def main(argv=None):
     rc, out = run([xelab, "work.core_tb", "-s", "core_tb_sim", "--mt", "off"], sim, sim / "xelab.log")
     results["xelab"] = "PASS" if rc == 0 and "ERROR" not in out else f"FAIL rc={rc}"
     rc, out = run([xsim, "core_tb_sim", "-R"], sim, sim / "xsim_positive.log")
-    results["xsim_positive"] = verdict(out)
+    results["xsim_positive"] = verdict(out, rc)
     results["vcd_written"] = (sim / "core_tb.vcd").exists()
     original = (data / "psum.txt").read_text(encoding="ascii")
     lines = original.splitlines()
     lines[3 + 7] = lines[3 + 7][:-1] + ("1" if lines[3 + 7][-1] == "0" else "0")
     (data / "psum.txt").write_text("\n".join(lines) + "\n", encoding="ascii", newline="\n")
     rc, out = run([xsim, "core_tb_sim", "-R"], sim, sim / "xsim_bad_psum.log")
-    results["xsim_bad_psum_must_fail"] = "FAIL_AS_EXPECTED" if verdict(out) == "FAIL" and "CORE_TB_FAIL" in out else "UNEXPECTED_PASS"
+    results["xsim_bad_psum_must_fail"] = "FAIL_AS_EXPECTED" if classify(out, rc)["expected_failure"] else "UNEXPECTED_RESULT"
     (data / "psum.txt").write_text(original, encoding="ascii", newline="\n")
     # Grader-style drop-in under the course README names (activation.txt replaces our input.txt).
     (data / "input.txt").rename(sim.parent / "input.txt.saved")
@@ -110,7 +114,7 @@ def main(argv=None):
     for f in ("weight.txt", "psum.txt"):
         shutil.copy2(VECTORS / "sample-00002" / "v2026" / f, data / f)
     rc, out = run([xsim, "core_tb_sim", "-R"], sim, sim / "xsim_dropin_readme_names.log")
-    results["xsim_dropin_readme_names_sample2"] = verdict(out)
+    results["xsim_dropin_readme_names_sample2"] = verdict(out, rc)
     (data / "activation.txt").unlink()
     (sim.parent / "input.txt.saved").rename(data / "input.txt")
     for f in ("weight.txt", "psum.txt"):
@@ -121,13 +125,20 @@ def main(argv=None):
         rc, out = run([iverilog, "-o", "compiled", "-c", "filelist"], sim, sim / "iverilog.log")
         results["iverilog"] = "PASS" if rc == 0 else f"FAIL rc={rc}"
         rc, out = run([vvp, "compiled"], sim, sim / "vvp_positive.log")
-        results["vvp_positive"] = verdict(out)
+        results["vvp_positive"] = verdict(out, rc)
     else:
         results["iverilog"] = "NOT_INSTALLED (not run)"
     ok = (results["xvlog"] == "PASS" and results["xelab"] == "PASS" and results["xsim_positive"] == "PASS"
           and results["xsim_bad_psum_must_fail"] == "FAIL_AS_EXPECTED"
           and results["xsim_dropin_readme_names_sample2"] == "PASS"
-          and results.get("vvp_positive", "PASS") == "PASS")
+          and results.get("vvp_positive", "PASS") == "PASS"
+          and results["iverilog"] in ("PASS", "NOT_INSTALLED (not run)"))
+    packaged = [*verilog.glob("*.v"), sim / "filelist", *data.glob("*.txt")]
+    summary = {"status": "PASS" if ok else "FAIL", "checks": results,
+               "hardware_directory": str(hw),
+               "sha256": {p.relative_to(hw).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                          for p in sorted(packaged)}}
+    (hw.parent / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     for k, v in results.items():
         print(f"{k}: {v}")
     print(f"SUBMISSION_{'PASS' if ok else 'FAIL'} folder={hw}")

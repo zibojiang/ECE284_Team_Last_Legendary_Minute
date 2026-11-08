@@ -1,0 +1,121 @@
+[
+  {
+    "name": "unittest",
+    "args": [
+      "F:\\Anaconda\\envs\\pytorch\\python.exe",
+      "-B",
+      "-c",
+      "import torch, unittest; torch.set_num_threads(2); names=['verification.tests.test_qat','verification.tests.test_training.CalibrationTests.test_fresh_qat_uses_training_batchnorm_distribution','verification.tests.test_training.CalibrationTests.test_calibration_failure_disables_observers_and_restores_mode']; suite=unittest.TestLoader().loadTestsFromNames(names); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
+    ],
+    "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+    "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\unittest.log",
+    "returncode": 1,
+    "elapsed_seconds": 8.218999999997322
+  },
+  {
+    "name": "unittest_temp_retry",
+    "args": [
+      "F:\\Anaconda\\envs\\pytorch\\python.exe",
+      "-B",
+      "-c",
+      "import torch,unittest,tempfile,sys; tempfile.tempdir=sys.argv[1]; torch.set_num_threads(2); names=['verification.tests.test_qat.QuantizationTests.test_native_checkpoint_export_and_vector_replay','verification.tests.test_qat.QuantizationTests.test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes']; result=unittest.TextTestRunner(verbosity=2).run(unittest.TestLoader().loadTestsFromNames(names)); raise SystemExit(not result.wasSuccessful())",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\temporary_test_files"
+    ],
+    "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+    "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\unittest_temp_retry.log",
+    "returncode": 0,
+    "elapsed_seconds": 8.89100000000326
+  },
+  {
+    "name": "validation",
+    "args": [
+      "F:\\Anaconda\\envs\\pytorch\\python.exe",
+      "-B",
+      "-m",
+      "software.training.evaluate",
+      "--checkpoint",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+      "--data-root",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+      "--split",
+      "validation",
+      "--device",
+      "cuda",
+      "--output",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\validation.json"
+    ],
+    "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+    "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\validation.log",
+    "returncode": 0,
+    "elapsed_seconds": 11.23399999999674
+  },
+  {
+    "name": "export_sample0",
+    "args": [
+      "F:\\Anaconda\\envs\\pytorch\\python.exe",
+      "-B",
+      "-m",
+      "software.export.export_layer",
+      "--checkpoint",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+      "--data-root",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+      "--split",
+      "validation",
+      "--sample-index",
+      "0",
+      "--output-dir",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\sample_00000"
+    ],
+    "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+    "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\export_sample0.log",
+    "returncode": 0,
+    "elapsed_seconds": 9.25
+  },
+  {
+    "name": "export_sample1",
+    "args": [
+      "F:\\Anaconda\\envs\\pytorch\\python.exe",
+      "-B",
+      "-m",
+      "software.export.export_layer",
+      "--checkpoint",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+      "--data-root",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+      "--split",
+      "validation",
+      "--sample-index",
+      "1",
+      "--output-dir",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\sample_00001"
+    ],
+    "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+    "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\export_sample1.log",
+    "returncode": 0,
+    "elapsed_seconds": 9.359000000004016
+  },
+  {
+    "name": "export_sample2",
+    "args": [
+      "F:\\Anaconda\\envs\\pytorch\\python.exe",
+      "-B",
+      "-m",
+      "software.export.export_layer",
+      "--checkpoint",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\runs\\vgg16_qat_w4a4_20261031_011045\\best.pt",
+      "--data-root",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\data",
+      "--split",
+      "validation",
+      "--sample-index",
+      "2",
+      "--output-dir",
+      "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\sample_00002"
+    ],
+    "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet",
+    "log": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\verify\\2026-11-05\\part1\\export_sample2.log",
+    "returncode": 0,
+    "elapsed_seconds": 9.43800000000192
+  }
+]

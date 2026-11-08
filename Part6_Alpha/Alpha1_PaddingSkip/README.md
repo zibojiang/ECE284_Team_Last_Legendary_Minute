@@ -1,13 +1,11 @@
-# Part6 · Alpha1 · Padding-skip 调度原型
+# Alpha1 · Padding-skip
 
-实际实现位于共享 [TB](../../Part3_TB/tb/tb_course_vgg.sv) 的`SKIP_PADDING`分支，性能分析位于 [Part4](../../Part4_Verification/model/course_performance.py)。本目录的两个JSON记录实验配置；可执行选择由TB参数及runner的`--compare-padding-skip`提供，JSON不是另一套运行器或RTL。
+当 activation / weight 的 zero-point 均为 0、padding 为整数 0 且无 bias 时，padding 区域对应的乘积恒为 0。调度可省去这些输入的执行和相关部分和累加，得到相同输出。
 
-za=zw=padding=0、无bias时，越界kernel位置必定贡献零；优化仅省去对应ACT_LOAD/EXEC/OFIFO_STORE/SFU_ACC四条命令。全部权重装载、psum初始化、最终ReLU和raw/final比较保留。基线可单独运行，未改DUT、等待、SRAM端口、FIFO或数值golden。
+当前实现位于 [Alpha2 testbench](../Alpha2_PipelinedArray/tb/core_tb_pipelined.v)，通过 +skip=2 启用。+skip=0 为完整流式调度，+skip=1 先去掉不会被最终累加的空间位置，+skip=2 再去掉 padding 零贡献项。
 
-仓库根运行 [Part3命令](../../Part3_TB/README.md) 即可得到同输入/golden的完整A/B与负向回归。配置标签`personal_reference`表示导入的参考方案，在团队目录中重新测量；不是把旧个人日志当新结果。尚没有另一位队友提供的独立候选实现。
+[run_alpha2.py](../Alpha2_PipelinedArray/scripts/run_alpha2.py) 对相同三张图和 golden 比较这些模式，包含中间值、最终值、错误数据和周期统计。运行命令见 [Alpha2 README](../Alpha2_PipelinedArray/README.md)。
 
-测量首尾含：首条权重写命令接受拍→最后结果读命令完成拍。包含装载、psum初始化/搬运、SFU、raw验证读、最终读、命令空拍；排除复位/首命令前5拍。计算窗口是首psum初始化接受→末ReLU完成，也包含raw验证读。命令占用+间隔互斥；state分解是另一视角，SRAM/array/MAC重叠计数不能再相加。
+原先依赖旧命令接口的两个 JSON 配置和入口已退役。旧 6606→4934 cycles 记录保存在[迁移证据](../../Part4_Verification/evidence/migration-20261014/)中，仅用于历史追溯，不能与当前课程接口的周期口径直接比较。
 
-比较保持相同三图、checkpoint标识、shape、编码、RTL、单端口L1/psum及双向量OFIFO。1×1/2×3/3×2是合成校准，不冒充真实VGG层。本轮结果见 [证据](../../Part4_Verification/evidence/migration-20261014/)；个人历史6606→4934拍、22212→16404字节与团队新结果分别记录。
-
-这不是连续流式阵列或新算术架构。真实host开销、课程是否接受零贡献阶段省略尚待确认；保留七阶段基线用于验收。资源/Fmax/功耗/实板结果未取得，不以周期替代能效；仅映射corelet时更不能称外部SRAM/DRAM系统功耗。
+当前展示使用 Alpha2 同口径结果：阶段 1–7 为 921 cycles，叠加 skip=2 为 653 cycles（[归档回归](../Alpha2_PipelinedArray/results/verify-20261104T204101Z-4e4d7d/summary.md)）。硬件 RTL 相同，但实际活动率可能随调度改变；vectorless 功耗无法单独证明 padding-skip 的实际功耗收益。

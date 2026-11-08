@@ -1,0 +1,30 @@
+{
+  "captured_utc": "2026-11-07T22:37:48.8278795Z",
+  "processes": [
+    {
+      "ProcessId": 39460,
+      "ParentProcessId": 39404,
+      "Name": "python.exe",
+      "ExecutablePath": "f:\\Anaconda\\envs\\pytorch\\python.exe"
+    },
+    {
+      "ProcessId": 44392,
+      "ParentProcessId": 39404,
+      "Name": "python.exe",
+      "ExecutablePath": "f:\\Anaconda\\envs\\pytorch\\python.exe"
+    },
+    {
+      "ProcessId": 40540,
+      "ParentProcessId": 39404,
+      "Name": "python.exe",
+      "ExecutablePath": "f:\\Anaconda\\envs\\pytorch\\python.exe"
+    },
+    {
+      "ProcessId": 24988,
+      "ParentProcessId": 44392,
+      "Name": "python.exe",
+      "ExecutablePath": "f:\\Anaconda\\envs\\pytorch\\python.exe"
+    }
+  ],
+  "scope": "Local process snapshot; no remote job was started or accessed in this Part2 task"
+}

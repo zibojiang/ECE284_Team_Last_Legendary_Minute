@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "verified_local_date": "2026-11-07",
+  "reference": {
+    "course": "ECE284 Fall 2026",
+    "repository": "ece284fa26",
+    "repository_url": "https://github.com/VVIPLab/ece284fa26.git",
+    "repository_head_when_checked": "9275763cb84efcabde86329c69b83f71ba797000",
+    "path_in_repository": "hardware/wk7/hw1/verilog/sram_32b_w2048.v",
+    "last_change_commit": "5ed6e76af8d6d1ddf5a29ebf1284117143ef078a",
+    "last_change_time": "2026-11-04T13:45:42-08:00",
+    "git_blob_oid": "6319f740e8f7b55e57345ec23dd97e9f4c41d3a1",
+    "canonical_lf_sha256": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669",
+    "git_blob_bytes": 521,
+    "observed_checkout_raw_sha256": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+    "observed_checkout_bytes": 547,
+    "observed_checkout_crlf_pairs": 26
+  },
+  "verification": {
+    "local_reference_checkout": "F:/projects/zynq_research/ECE 284/homework/ece284fa26",
+    "local_reference_path_is_informational_not_a_runtime_dependency": true,
+    "reference_file_git_status_clean": true,
+    "team_copy_byte_identical_to_reference_checkout_at_verification": true,
+    "crlf_normalized_reference_equals_git_blob": true,
+    "normalization": "Replace CRLF pairs with LF only; do not trim, strip BOM, normalize bare CR, or remove comments",
+    "compared_to_prior_2025_reference": "LF contents identical; 2026 provenance independently verified from the supplied course repository"
+  },
+  "scope": "SRAM source identity and behavioral interface only; not a claim that a 2026 final-project core_tb template has been published",
+  "attribution": "Original professor attribution and distribution notice remain intact in rtl/sram_32b_w2048.v"
+}

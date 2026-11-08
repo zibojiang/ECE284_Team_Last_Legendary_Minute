@@ -1,0 +1,17 @@
+COMMAND ["F:\\Vivado\\Vivado\\2018.3\\bin\\xsim.bat", "numeric_sim", "--tclbatch", "numeric.tcl", "--wdb", "numeric.wdb", "--log", "numeric.xsim.log"]
+
+****** xsim v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/numeric_sim/xsim_script.tcl
+# xsim {numeric_sim} -wdb {numeric.wdb} -autoloadwcfg -tclbatch {numeric.tcl}
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+source numeric.tcl
+## run all
+COURSE_NUMERIC_PASS pe_cases=1792 modes=2 core_vectors=48 sfu_values=24 wrap_values=24
+$finish called at time : 31356 ns : File "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_TB/tb/tb_course_numeric.sv" Line 307
+## quit
+INFO: [Common 17-206] Exiting xsim at Sat Nov  7 23:25:23 2026...

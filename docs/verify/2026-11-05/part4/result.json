@@ -1,0 +1,43 @@
+{
+  "head": "01907130f849d750bd48e9973ed78ad3b3737d19",
+  "scope": "Part4 independent reference/vector audit, Part3/4 runner acceptance and portability; no source fixes or EDA runs",
+  "status": "NUMERICAL_PASS_WITH_RUNNER_AND_PORTABILITY_FINDINGS",
+  "python_unit_tests": {"pass": 25, "fail": 0, "part5_excluded": true},
+  "current_checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+  "current_numeric": {
+    "samples": 3,
+    "binary_schemes_per_sample": 2,
+    "native_raw_values_compared": 384,
+    "native_relu_values_compared": 384,
+    "native_kernel_values_compared": 3456,
+    "binary_raw_values_compared": 15552,
+    "binary_accumulated_values_compared": 768,
+    "binary_relu_values_compared": 768,
+    "binary_addresses_compared": 864,
+    "numeric_mismatches": 0,
+    "maximum_prehook_errors": [3.1485723184232484e-7, 5.681421271219733e-7, 2.143024744327704e-7],
+    "current_source_vector_hash_mismatches": 0,
+    "current_generator_digest_matches_recorded": false
+  },
+  "fresh_cpu_export_linkage": {
+    "status": "PASS",
+    "native_files_tensor_and_byte_identical": 24,
+    "fresh_template_data_files_byte_identical": 60,
+    "manifest_run_metadata_changed_expected": true
+  },
+  "current_working_tree_regeneration": {"data_files": 60, "byte_mismatches": 0},
+  "committed_template_bytes": {"data_files": 60, "hash_mismatches": 0},
+  "committed_native_generator": {"exit": 1, "error": "sample_00000/input.txt SHA256 differs from its manifest"},
+  "committed_historical_preflight": {"status": "FAIL", "error": "hash mismatch: input.txt"},
+  "findings": [
+    {"id": "P4-RUN-EXIT", "priority": "P2", "title": "Template runner accepts nonzero simulator exit and invalid completion records", "reproduction": "Actual runner main, tools mocked: rc37 or PASS errors19 checks0 both return0/statusPASS", "real_simulator_failure_observed": false},
+    {"id": "P4-IV-COMPILE", "priority": "P2", "title": "Icarus compile failure omitted from aggregate success", "reproduction": "Actual runner main, tools mocked: compile rc17 and overall statusPASS"},
+    {"id": "P4-LF-PORTABILITY", "priority": "P2", "title": "Hash-pinned native and historical vectors fail on committed LF bytes", "reproduction": "Exact git cat-file blob copies fail current generator and historical verifier preflight"},
+    {"id": "P4-MANIFEST", "priority": "P2", "title": "Template runner does not enforce declared per-file provenance", "reproduction": "Coherent replacement of sample0 with sample1 produces8 hash mismatches but oracle true and mocked runner overallPASS"},
+    {"id": "P4-GENERATOR-DIGEST", "priority": "P3", "title": "Template manifest records earlier generator digest", "impact": "Provenance metadata only; current generator produces identical60 data files"}
+  ],
+  "evidence": ["findings.md", "unittest.log", "audit-reference.json", "audit-portability.json", "fresh-linkage.json", "regenerate.log", "fresh-generator.log", "git-blob-generator.log"],
+  "source_files_modified": false,
+  "rtl_simulations_run_by_this_subtask": 0,
+  "limitations": ["Parent task owns actual template and legacy RTL simulation results", "Part1 agent owns fresh model execution and accuracy conclusions", "Runner fault probes mock external tools and are not hardware execution evidence"]
+}

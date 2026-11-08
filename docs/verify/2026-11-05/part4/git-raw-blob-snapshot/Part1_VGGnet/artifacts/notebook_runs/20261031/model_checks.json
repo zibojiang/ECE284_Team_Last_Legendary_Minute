@@ -1,0 +1,235 @@
+{
+  "w4a4_executed": true,
+  "quantizers_executed": 28,
+  "target_8_to_8": true,
+  "target_bn_removed": true,
+  "state_unchanged": true,
+  "training_source_files_matched": 12,
+  "checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+  "coverage": {
+    "features.0.input_quant": {
+      "bits": 4,
+      "range": [
+        -8,
+        7
+      ],
+      "passed": true
+    },
+    "features.0.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.3.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.3.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.7.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.7.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.10.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.10.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.14.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.14.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.17.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.17.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.20.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.20.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.24.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.24.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.27.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.27.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.30.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.30.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.34.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.34.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.37.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.37.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "features.40.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "features.40.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    },
+    "classifier.input_quant": {
+      "bits": 4,
+      "range": [
+        0,
+        15
+      ],
+      "passed": true
+    },
+    "classifier.weight_quant": {
+      "bits": 4,
+      "range": [
+        -7,
+        7
+      ],
+      "passed": true
+    }
+  }
+}

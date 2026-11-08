@@ -3,9 +3,9 @@
 // (pipelined) array. PORTS AND INST ENCODING ARE IDENTICAL to the baseline, so
 // the unchanged Part2_RTL/rtl/core.v instantiates it. Differences from the
 // baseline corelet (everything else is byte-for-byte the same logic):
-//  1. course_ws_array -> course_ws_array_stream: a new activation vector can
+//  1. ws_array -> ws_array_stream: a new activation vector can
 //     enter every cycle (exec_start no longer waits for an idle array).
-//  2. course_ofifo -> course_ofifo_stream: per-column deskew + 4-entry shift
+//  2. ofifo -> ofifo_stream: per-column deskew + 4-entry shift
 //     FIFO of psum_bw-bit lanes whose head is a register (push and pop in the
 //     same cycle allowed).
 //  3. ofifo_valid = "the OFIFO holds a vector that is not already claimed by
@@ -76,7 +76,7 @@ module corelet #(
 
     // k-th weight word (file line k = output channel k) -> slot 7-k; slot 0 is
     // shifted first and ends in column 7 after eight shifts, so channel k = lane k.
-    course_l0 u_l0 (
+    l0 u_l0 (
         .clk(clk), .rst(reset),
         .weight_we(l0_weight_we), .weight_slot(~weight_write_count),
         .write_data(xmem_q), .weight_read_slot(weight_shift_count),
@@ -84,13 +84,13 @@ module corelet #(
         .act_we(l0_act_we), .act_consume(exec_start),
         .act_data(l0_act_data), .act_valid(act_valid)
     );
-    course_ws_array_stream #(.ACT_UNSIGNED(ACT_UNSIGNED)) u_array (
+    ws_array_stream #(.ACT_UNSIGNED(ACT_UNSIGNED)) u_array (
         .clk(clk), .rst(reset),
         .weight_shift(load_d), .weight_data(l0_weight_data),
         .in_valid(exec_start), .act_data(l0_act_data),
         .col_valid(array_col_valid), .col_data(array_col_data)
     );
-    course_ofifo_stream #(.LANE_W(psum_bw), .DEPTH_LOG2(2)) u_ofifo (
+    ofifo_stream #(.LANE_W(psum_bw), .DEPTH_LOG2(2)) u_ofifo (
         .clk(clk), .rst(reset),
         .col_valid(array_col_valid), .col_data(array_col_data), .pop(ofifo_rd),
         .front_data(fifo_front), .full(fifo_full), .empty(fifo_empty), .count(fifo_count)
@@ -122,10 +122,10 @@ module corelet #(
                 ofifo_rd ? fifo_front[psum_bw*lane +: psum_bw] : sfp_lane;
         end
     endgenerate
-    course_sfu u_sfu_add (
+    sfu u_sfu_add (
         .relu(1'b0), .source(add_source), .destination(add_destination), .result(add_result)
     );
-    course_sfu u_sfu_relu (
+    sfu u_sfu_relu (
         .relu(1'b1), .source(relu_source), .destination(256'b0), .result(relu_result)
     );
     assign sfp_out = sfp;
