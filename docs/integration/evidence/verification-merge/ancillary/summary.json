@@ -1,0 +1,281 @@
+{
+  "scope": "ROM generation and input/import preflight only; no simulator or synthesis",
+  "passed": true,
+  "commands": [
+    {
+      "name": "alpha3_good",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part6_Alpha\\Alpha3_AX7020_OnBoard\\scripts\\gen_mem.py",
+        "--out",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\verification-merge-checks\\ancillary\\alpha3\\good"
+      ],
+      "working_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\verification-merge-checks\\ancillary",
+      "returncode": 0,
+      "log": "alpha3_good.log"
+    },
+    {
+      "name": "alpha3_corrupt",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part6_Alpha\\Alpha3_AX7020_OnBoard\\scripts\\gen_mem.py",
+        "--out",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\verification-merge-checks\\ancillary\\alpha3\\corrupt",
+        "--corrupt"
+      ],
+      "working_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\verification-merge-checks\\ancillary",
+      "returncode": 0,
+      "log": "alpha3_corrupt.log"
+    },
+    {
+      "name": "design_team_baseline",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\run_design.py",
+        "--design",
+        "team_baseline",
+        "--check-only"
+      ],
+      "working_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\verification-merge-checks\\ancillary",
+      "returncode": 0,
+      "log": "design_team_baseline.log"
+    },
+    {
+      "name": "design_output_stationary",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\run_design.py",
+        "--design",
+        "output_stationary",
+        "--check-only"
+      ],
+      "working_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\verification-merge-checks\\ancillary",
+      "returncode": 0,
+      "log": "design_output_stationary.log"
+    },
+    {
+      "name": "design_multicore",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\run_design.py",
+        "--design",
+        "multicore",
+        "--check-only"
+      ],
+      "working_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\verification-merge-checks\\ancillary",
+      "returncode": 0,
+      "log": "design_multicore.log"
+    },
+    {
+      "name": "design_differential",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\run_design.py",
+        "--design",
+        "differential",
+        "--check-only"
+      ],
+      "working_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\verification-merge-checks\\ancillary",
+      "returncode": 0,
+      "log": "design_differential.log"
+    },
+    {
+      "name": "alpha2_quartus_preflight",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part6_Alpha\\Alpha2_PipelinedArray\\scripts\\prepare_quartus_alpha2.py",
+        "--check-only"
+      ],
+      "working_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\verification-merge-checks\\ancillary",
+      "returncode": 0,
+      "log": "alpha2_quartus_preflight.log"
+    },
+    {
+      "name": "part2_help_import_smoke",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\run_checks.py",
+        "--help"
+      ],
+      "working_directory": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\verification-merge-checks\\ancillary",
+      "returncode": 0,
+      "log": "part2_help_import_smoke.log"
+    }
+  ],
+  "source_sha256_before": {
+    "Part3_Verification/run_design.py": "baf2349cc00e7b5a793692584c4c4f775117924e5db3bad3532fe12fd7cf079e",
+    "Part2_RTL/run_checks.py": "3f6a3d83f48a9d5a0dd94bb9f8aef1fd129181cf293ef4326ddc6764e28ddbc0",
+    "Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/gen_mem.py": "672b7bda065f1c4d9230b350b8e874eabeff68619db041187ebe6b2c9e1a5cd8",
+    "Part6_Alpha/Alpha2_PipelinedArray/scripts/prepare_quartus_alpha2.py": "aef879c52667c22c9ecfc8090ba942f851fbda87ff619b95e59b958ec4ca6169"
+  },
+  "alpha3_roms": {
+    "passed": true,
+    "samples": [
+      "sample-00000",
+      "sample-00001",
+      "sample-00002"
+    ],
+    "dimensions": {
+      "xin": {
+        "words": 384,
+        "width": 32
+      },
+      "aad": {
+        "words": 768,
+        "width": 11
+      },
+      "fin": {
+        "words": 64,
+        "width": 128
+      },
+      "acc": {
+        "words": 64,
+        "width": 128
+      },
+      "kij": {
+        "words": 1024,
+        "width": 128
+      }
+    },
+    "all_rom_words_match_migrated_sources": true,
+    "manifest_input_hashes_match": true,
+    "manifest_output_hashes_match": true,
+    "observed_corrupt_differences": {
+      "fin": [
+        {
+          "index": 5,
+          "xor": 1
+        }
+      ],
+      "kij": [
+        {
+          "index": 100,
+          "xor": 1
+        }
+      ]
+    }
+  },
+  "team_designs": {
+    "team_baseline": {
+      "design": "team_baseline",
+      "source": {
+        "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+        "branch": "alpha-nlp",
+        "commit": "4379cbc773dbb2e77a6c6953107ad4361f6263aa",
+        "snapshot": "Team_Repo/onboard"
+      },
+      "files_verified": 182,
+      "filelists": {
+        "core.f": {
+          "sources": 13,
+          "modules": 13,
+          "top": "core"
+        },
+        "corelet.f": {
+          "sources": 9,
+          "modules": 9,
+          "top": "corelet"
+        }
+      },
+      "passed": true
+    },
+    "output_stationary": {
+      "design": "output_stationary",
+      "source": {
+        "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+        "branch": "output_stationary",
+        "commit": "246b858d1b335b7dd265fcf6f9a9ce4a49414663",
+        "snapshot": "Team_Repo/output_stationary"
+      },
+      "files_verified": 194,
+      "filelists": {
+        "core.f": {
+          "sources": 16,
+          "modules": 16,
+          "top": "core"
+        },
+        "corelet.f": {
+          "sources": 12,
+          "modules": 12,
+          "top": "corelet"
+        }
+      },
+      "passed": true
+    },
+    "multicore": {
+      "design": "multicore",
+      "source": {
+        "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+        "branch": "alpha-scalable-multicore",
+        "commit": "68d3ad6aa78e2198ff92455ca0bfdd6a51f987a6",
+        "snapshot": "Team_Repo/multicore"
+      },
+      "files_verified": 191,
+      "filelists": {
+        "core.f": {
+          "sources": 13,
+          "modules": 13,
+          "top": "core"
+        },
+        "corelet.f": {
+          "sources": 9,
+          "modules": 9,
+          "top": "corelet"
+        },
+        "scalable_core.f": {
+          "sources": 12,
+          "modules": 12,
+          "top": "scalable_core"
+        }
+      },
+      "passed": true
+    },
+    "differential": {
+      "design": "differential",
+      "source": {
+        "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+        "branch": "part2-differential",
+        "commit": "e426b92339a62ee21fc5d0ba260b87be7fb4e248",
+        "snapshot": "Team_Repo/differential"
+      },
+      "files_verified": 190,
+      "filelists": {
+        "core.f": {
+          "sources": 13,
+          "modules": 13,
+          "top": "core"
+        },
+        "corelet.f": {
+          "sources": 9,
+          "modules": 9,
+          "top": "corelet"
+        }
+      },
+      "passed": true
+    }
+  },
+  "alpha2_quartus_preflight": {
+    "passed": true,
+    "rtl_files": 6,
+    "virtual_bits": 453,
+    "toggle20_bits": 195
+  },
+  "part2_help_import_smoke": {
+    "passed": true
+  },
+  "source_sha256_after": {
+    "Part3_Verification/run_design.py": "baf2349cc00e7b5a793692584c4c4f775117924e5db3bad3532fe12fd7cf079e",
+    "Part2_RTL/run_checks.py": "3f6a3d83f48a9d5a0dd94bb9f8aef1fd129181cf293ef4326ddc6764e28ddbc0",
+    "Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/gen_mem.py": "672b7bda065f1c4d9230b350b8e874eabeff68619db041187ebe6b2c9e1a5cd8",
+    "Part6_Alpha/Alpha2_PipelinedArray/scripts/prepare_quartus_alpha2.py": "aef879c52667c22c9ecfc8090ba942f851fbda87ff619b95e59b958ec4ca6169"
+  },
+  "sources_stable": true
+}

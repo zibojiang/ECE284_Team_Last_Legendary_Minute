@@ -1,12 +1,12 @@
 # Alpha2 design note: pipelined (streaming) weight-stationary array
 
 Date: 2026-11-03/04 (ieng6). Branch `part6-alpha2-pipelined` (created locally as `part6/alpha2-pipelined`; renamed before the push because GitHub already has a branch named `part6`). Baseline = frozen Part2–5 deliverable
-(`Part2_RTL/rtl`, `Part3_TB/core_tb.v`), which is not modified. Results and commands are in
+(`Part2_RTL/rtl`, `Part3_Verification/core_tb.v`), which is not modified. Results and commands are in
 [README.md](README.md) and [ALPHA2_REPORT.md](../../docs/part6/alpha2/ALPHA2_REPORT.md).
 
 ## 1. Why the baseline spends 23 cycles per activation vector
 
-Measured with Icarus Verilog 10.2 on the unchanged baseline (`Part3_TB/core_tb.v` + `Part2_RTL`), using the
+Measured with Icarus Verilog 10.2 on the unchanged baseline (`Part3_Verification/core_tb.v` + `Part2_RTL`), using the
 read-only [stage profiler](tb/stage_profiler.v) and a cycle trace of kij 0 / nij 0. Stages 1–5 take **7951
 cycles** (identical for all three samples):
 
@@ -118,7 +118,7 @@ vector of the new kij can share an instruction with the 8th load as `l0_wr` only
 
 ## 5. Testbench schedule (`tb/core_tb_pipelined.v`)
 
-Derived from `Part3_TB/core_tb.v`; only the kij loop (kernel loading and stages 3/4/5) is replaced. File
+Derived from `Part3_Verification/core_tb.v`; only the kij loop (kernel loading and stages 3/4/5) is replaced. File
 handling, memory map (activations xmem 0..35, kernel xmem 1024..1031, raw psum `kij*36+nij`, accumulated
 512+, ReLU 768+), stage 6/7, read-back, checks and the `CORE_TB_PASS`/`CORE_TB_FAIL` markers are unchanged.
 Plain Verilog-2001. Every cycle the TB composes one instruction from two threads:

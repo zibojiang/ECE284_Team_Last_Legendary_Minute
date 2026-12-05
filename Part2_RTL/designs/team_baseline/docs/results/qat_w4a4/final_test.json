@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-10-30T22:01:13-07:00",
+  "checkpoint": "artifacts/runs/qat_w4a4/best.pt",
+  "checkpoint_sha256": "306e9d952b36503f23810e0760e843706d177d87db22bfab8d66bf78e5834367",
+  "device": "cuda",
+  "model_dtype": "float32",
+  "split": "test",
+  "synthetic": false,
+  "architecture": {
+    "name": "vgg16",
+    "num_classes": 10
+  },
+  "metrics": {
+    "loss": 0.539866857624054,
+    "accuracy": 91.57,
+    "correct": 9157,
+    "samples": 10000,
+    "full_dataset": true
+  },
+  "acceptance": {
+    "eligible_full_real_test_w4a4_squeezed_model": true,
+    "required_accuracy_percent_strictly_greater_than": 90.0,
+    "accuracy_pass": true,
+    "layer_recovery_verified": false,
+    "note": "Part 1 also requires a separate integer-recovery pre-hook comparison below 1e-5."
+  }
+}

@@ -1,0 +1,41 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 100C Model Setup 'corelet_clk'
+Slack : 3.894
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Hold 'corelet_clk'
+Slack : 0.237
+TNS   : 0.000
+
+Type  : Slow 1200mV 100C Model Minimum Pulse Width 'corelet_clk'
+Slack : 9.726
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Setup 'corelet_clk'
+Slack : 5.290
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Hold 'corelet_clk'
+Slack : 0.242
+TNS   : 0.000
+
+Type  : Slow 1200mV -40C Model Minimum Pulse Width 'corelet_clk'
+Slack : 9.714
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Setup 'corelet_clk'
+Slack : 9.927
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Hold 'corelet_clk'
+Slack : 0.075
+TNS   : 0.000
+
+Type  : Fast 1200mV -40C Model Minimum Pulse Width 'corelet_clk'
+Slack : 9.413
+TNS   : 0.000
+
+------------------------------------------------------------

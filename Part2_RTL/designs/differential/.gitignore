@@ -1,0 +1,8 @@
+/work/
+/artifacts/sim/
+/artifacts/fpga/
+/artifacts/runs/
+__pycache__/
+*.pyc
+*.vvp
+*.vcd

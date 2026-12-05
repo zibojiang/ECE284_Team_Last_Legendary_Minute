@@ -1,0 +1,1 @@
+PASS mac_array_tb: 3x5, 82 vectors, 410 signed results, cycle/valid/busy checks

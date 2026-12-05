@@ -1,3 +1,39 @@
+# 2026-12-04 · 简历项目目录整合
+
+项目名称确定为 **Versatile and Scalable Systolic Array Accelerator**。本次修改和整合位于个人项目 `F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute`；团队项目 `F:\projects\zynq_research\ece284-final-project` 仅作为只读来源。
+
+已将 `Part1_VGGnet` 改名为 `Part1_Models` 并纳入 BERT-tiny；团队 WS、OS、多核和差分源码位于 `Part2_RTL/designs/`，团队 FPGA 工程位于 `Part4_FPGA/team/`。新版入口见 [目录说明](README_STRUCTURE.md)、[整合记录](docs/integration/REORGANIZATION.md) 和 [本次验证](docs/integration/VALIDATION.md)。
+
+原 `Part3_TB` 与 `Part4_Verification` 已合并为 `Part3_Verification`，相关 Python 导入、filelist、下游 Alpha2/Alpha3 入口和文档路径一并更新。个人仓库当前直接在 `main` 上维护，本次修改尚未提交或推送。合并后的运行检查见 [验证目录合并记录](docs/integration/VERIFICATION_MERGE.md)。
+
+下面是按日期保留的历史记录，其中“尚未整合”“只在 Team_Repo”以及旧路径描述均按当时状态理解。归档性能数字不因本次目录变更而成为新测量。
+
+# 2026-12-02 更新 · 并入团队新增的工作
+
+本仓库以我自己完成的实现（Part1–Part7）为基础。2026-12-02 把团队在组内仓库（GitHub 的 CreamPumpkinCat/ece284-final-project）新增、本仓库原来没有的工作并入。Part1–Part6 原有的源码、向量和归档结果没有改动。
+
+并入的工作及其位置：
+
+- 课程新版说明（根目录 ECE 284 Project Description.docx，2026-11-22）的 Part 2 差分处理 → [Part8_Differential](Part8_Differential/README.md)：硬件 Y0 与期望完全一致，课程帧上 Y1–Y3 对 8-bit 参考零误差；四帧 8 遍降为 5 遍，调度周期 118,896 → 75,402；Quartus 65.88 MHz、190.80 mW、6,593 LE。
+- +alpha output-stationary → [Alpha4](Part6_Alpha/Alpha4_OutputStationary/README.md)：69.96 MHz、192.36 mW、7,559 LE；AX7020 上 50/100 MHz 通过。
+- +alpha 多核 → [Alpha5](Part6_Alpha/Alpha5_ScalableMulticore/README.md)：1/2/4 核 62.09 / 58.99 / 55.01 MHz；2 核在 AX7020 上 50/100 MHz 通过。
+- +alpha BERT-tiny 映射 → [Alpha6](Part6_Alpha/Alpha6_BertTiny_NLP/README.md)：RTL 不改，W4A4 BERT-tiny 的全部 22 个矩阵乘法在阵列上执行；SST-2 82.45%、AG News 93.03%；10 个真实句子 921,280 个结果在 RTL 仿真中零不匹配。
+- 团队设计的 Quartus 运行和上板结果 → 汇总在 [Part5](Part4_FPGA/README.md) 和 [Alpha3](Part6_Alpha/Alpha3_AX7020_OnBoard/README.md) 的说明里。
+
+这些工作的源码与证据以快照形式放在 [Team_Repo](Team_Repo/README.md)：组内仓库五个分支各一份，共 2,146 个文件，逐文件与组内提交核对一致。Alpha4、Alpha5、Alpha6 和 Part8 四个目录只放说明。
+
+这四项是团队在团队基线 RTL（psum 32 bit；67.91 MHz、184.76 mW、6,200 LE）上完成的，没有移植到本仓库的 Part2_RTL，对比基准是团队基线，不是下面 Part5 的 98.16 MHz。团队基线也在快照里，但只是这些设计依赖的底座，本项目的基线仍是 Part1–Part5。
+
+本机复跑（Icarus 10.1）：团队基线、output-stationary、多核和差分的仿真步骤均通过，差分两个方法的日志与团队提交的日志逐行相同；BERT-tiny 映射的 67 个单元测试通过 66 个，剩下一个是依赖组内仓库 git 状态的来源检查。Quartus、上板、训练和 10 个句子的完整 RTL 仿真没有复跑，数字来自快照内归档的报告。命令、结果和运行限制见 [Team_Repo/README](Team_Repo/README.md#本机复跑记录2026-12-02)。
+
+根目录的进度报告（ECE284 Progress Report_Last Legendary Minute.docx）以本仓库的结果为基础：Part 1 各行是我这套实现的数字，Part 2 各行和 Alpha 4、5、6 是团队新增工作的结果。团队海报（根目录的 Final v10 PDF）用的是团队基线的数字和另一套 alpha 编号，对应关系见 [Part6 的说明](Part6_Alpha/README.md)。
+
+2026-12-03 补充：[Part7 的报告草稿](Part7_Presentation_Report/README.md)已按上述内容更新，包括 LaTeX 源码、Overleaf 压缩包和 PDF，共 4 页。报告同样以本仓库的结果为基础，团队新增的部分在文中标为 design B。Word 草稿仍是 2026-11-04 的版本。
+
+以下 2026-11-08 及更早的记录保持原样。
+
+---
+
 # 当前工程状态 · 2026-11-08 GitHub / ieng6 同步
 
 Git 同步范围包括当前源码、测试工具、必要的 Part1 整数导出与 Part4 向量、HW7 来源记录、根目录需求文档、选定验收证据及 Part7 报告草稿。数据集、模型权重、编译缓存、工作目录和本地参考资料集合保留在 Git 之外。[同步与复现指南](docs/IENG6_WORKFLOW.md)区分 Windows/XSim 验证和 ieng6/Quartus 流程。
@@ -16,7 +52,7 @@ Git 同步范围包括当前源码、测试工具、必要的 Part1 整数导出
 - [最终 Part2 验收](Part2_RTL/results/run-20261108T072434Z-a7ce1e/summary.json)：当前 core/corelet Verilog-2001 编译展开通过；SRAM 263 项；PE 3584、当前 core 768、SFU 24、16-bit wrap/ReLU 24 个标量结果匹配；源码和输入快照稳定。
 - 课程模板 22 个用例在 XSim 与 Icarus 各跑一遍，全部符合预期；核验三张 Part1 导出及两种命名、正常结果和预期失败。
 - [Alpha2 新回归](Part6_Alpha/Alpha2_PipelinedArray/results/verify-20261108T071620Z-0985c6/summary.md)：70 例全部符合预期，包含基线、流水化、padding-skip、兼容调度及错误注入。
-- [当前提交目录验收](Part4_Verification/evidence/submission-20261108T072411Z-f375c6/summary.json)通过；[源码包](Part4_Verification/evidence/submission-20261108T072411Z-f375c6/hardware-source.zip)包含 9 个 RTL、core_tb、数据及相对 filelist，不含 EDA 缓存。上述两项从原 work 逐字节归档；work/ 本身可重建且不入 Git。
+- [当前提交目录验收](Part3_Verification/evidence/submission-20261108T072411Z-f375c6/summary.json)通过；[源码包](Part3_Verification/evidence/submission-20261108T072411Z-f375c6/hardware-source.zip)包含 9 个 RTL、core_tb、数据及相对 filelist，不含 EDA 缓存。上述两项从原 work 逐字节归档；work/ 本身可重建且不入 Git。
 - Part5 输入预检通过。本次没有重新运行 Quartus、训练或实板下载；历史面积/频率/功耗和实板记录仍对应各自冻结源码。最终材料入口见 [Part7](Part7_Presentation_Report/README.md)。
 
 以下保留历史记录，按日期和源码快照解读。
@@ -29,13 +65,13 @@ Git 同步范围包括当前源码、测试工具、必要的 Part1 整数导出
 
 ## 2026-11-03（Part5）
 
-**2026-11-03（分支 `part5/ieng6-2026-11-03`，未push）：Part5完成。** ieng6 Quartus Prime 19.1.0 Build 670 Lite，EP4CGX150DF31I7AD，top=`corelet`，map/fit/asm/sta/pow 全部 successful、0 errors。最慢timing model **Slow 1200mV 100C：Fmax 98.16 MHz**（Slow 1200mV -40C 108.61 MHz；Fast model 无Fmax面板），20 ns约束下 setup/hold worst slack 9.813/0.166 ns。20%输入toggle（195位逐位赋值，reset 0）：**total thermal 163.87 mW**（core dynamic 34.96 / core static 118.87 / I/O 10.04 mW），confidence Low（vectorless）。资源 4,743 LE、2,259 reg、0 memory bits、0 multiplier。补充：切断virtual-pin路径后reg-to-reg Fmax 113.61 MHz（Slow 100C）。RTL未修改。同日在ieng6用Icarus Verilog 10.2按课程流程复跑Part3/4：6正例PASS、3负例FAIL。[结果](Part5_FPGA/results/run-20261104T041133Z-41eec2/summary.md) · [Part5报告](docs/part5/2026-11-03/PART5_REPORT.md)。
+**2026-11-03（分支 `part5/ieng6-2026-11-03`，未push）：Part5完成。** ieng6 Quartus Prime 19.1.0 Build 670 Lite，EP4CGX150DF31I7AD，top=`corelet`，map/fit/asm/sta/pow 全部 successful、0 errors。最慢timing model **Slow 1200mV 100C：Fmax 98.16 MHz**（Slow 1200mV -40C 108.61 MHz；Fast model 无Fmax面板），20 ns约束下 setup/hold worst slack 9.813/0.166 ns。20%输入toggle（195位逐位赋值，reset 0）：**total thermal 163.87 mW**（core dynamic 34.96 / core static 118.87 / I/O 10.04 mW），confidence Low（vectorless）。资源 4,743 LE、2,259 reg、0 memory bits、0 multiplier。补充：切断virtual-pin路径后reg-to-reg Fmax 113.61 MHz（Slow 100C）。RTL未修改。同日在ieng6用Icarus Verilog 10.2按课程流程复跑Part3/4：6正例PASS、3负例FAIL。[结果](Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md) · [Part5报告](docs/part5/2026-11-03/PART5_REPORT.md)。
 
 注意：原 `Part5_FPGA/config`、`scripts/prepare_course_quartus.py` 与29项单元测试套件不在git中（仅存在于Windows工作副本），本次在ieng6依据RTL重新编写；合并前请对照Windows上的未跟踪文件。
 
 ## 2026-11-02（夜间）
 
-**2026-11-02夜间（分支 `overnight/2026-11-02`，未push）：Part3/Part4课程模板适配完成。** 新 `core`/`corelet` 采用课程 `core_tb.v` 的 `inst[33:0]` 接口（另加1位 `inst_relu`），[Part3_TB/core_tb.v](Part3_TB/core_tb.v) 为填完全部占位的模板TB，七阶段（含SFU累加写回、ReLU写回）。[模板格式向量](Part4_Verification/vectors/course-template-best/) 3张图×两种命名零mismatch，错误psum/weight与截断psum均FAIL；提交目录式相对 `filelist` 从 `sim/` 运行通过。原命令总线设计更名为 `cmd_core`/`cmd_corelet`，其回归（run_checks、Part3 run.py）仍通过。Part1复测 test 91.79%、validation 91.96%、恢复误差3.15e-7。详情：[夜间报告](docs/overnight/2026-11-02/MORNING_REPORT.md) · [审计](docs/overnight/2026-11-02/AUDIT.md) · [设计说明](docs/overnight/2026-11-02/PART3_DESIGN.md)。
+**2026-11-02夜间（分支 `overnight/2026-11-02`，未push）：Part3/Part4课程模板适配完成。** 新 `core`/`corelet` 采用课程 `core_tb.v` 的 `inst[33:0]` 接口（另加1位 `inst_relu`），[Part3_TB/core_tb.v](Part3_Verification/core_tb.v) 为填完全部占位的模板TB，七阶段（含SFU累加写回、ReLU写回）。[模板格式向量](Part3_Verification/vectors/course-template-best/) 3张图×两种命名零mismatch，错误psum/weight与截断psum均FAIL；提交目录式相对 `filelist` 从 `sim/` 运行通过。原命令总线设计更名为 `cmd_core`/`cmd_corelet`，其回归（run_checks、Part3 run.py）仍通过。Part1复测 test 91.79%、validation 91.96%、恢复误差3.15e-7。详情：[夜间报告](docs/overnight/2026-11-02/MORNING_REPORT.md) · [审计](docs/overnight/2026-11-02/AUDIT.md) · [设计说明](docs/overnight/2026-11-02/PART3_DESIGN.md)。
 
 未完成：Part5端口列表同步+Quartus（3项Part5预检单元测试因此失败）；iverilog未安装、未实测。
 
@@ -47,7 +83,7 @@ Git 同步范围包括当前源码、测试工具、必要的 Part1 整数导出
 
 Part1当前：固定best178（SHA `cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160`）实际复现validation4598/5000=91.96%、test9179/10000=91.79%；28/28量化器真实W4A4，8→8/后置BN移除通过。固定32图CPU/GPU原生FP32最大恢复误差7.82e-7/1.14e-6，严格1e-5通过。**Part1软件验收通过；当前权重已在本次Part2回归完成三图完整层RTL比对。** 下一项是Part3课程模板接口适配。
 
-[Part1复现入口](Part1_VGGnet/ECE284_Part1.ipynb) · [Part1运行入口](Part1_VGGnet/README.md)。当前团队HEAD为19a3b12、分支part6且已有dirty状态；本轮不切分支、不回滚旧差异，未提交。其余Part未在本轮重审；下方10-14“无Quartus结果”等文字仅是旧迁移快照，不覆盖后来个人已验收的冻结FPGA结果。
+[Part1复现入口](Part1_Models/ECE284_Part1.ipynb) · [Part1运行入口](Part1_Models/README.md)。当前团队HEAD为19a3b12、分支part6且已有dirty状态；本轮不切分支、不回滚旧差异，未提交。其余Part未在本轮重审；下方10-14“无Quartus结果”等文字仅是旧迁移快照，不覆盖后来个人已验收的冻结FPGA结果。
 
 ## 以下为2026-10-14迁移历史原文
 
@@ -71,12 +107,12 @@ Part1当前：固定best178（SHA `cff2ffd760d19baa81150bf85ad7c92f4207938f6af36
 
 ## 本轮可复查的结果
 
-[本轮执行摘要](Part4_Verification/evidence/migration-20261014/execution-summary.json) 将实际工具命令、输入hash、完整结果和小型原始日志关联起来。`work/`中的数据库、波形和缓存不进版本；证据归档约2.91MB，包含真实trace、正向性能events、编译/elaborate/仿真控制台，不依赖旧compiled文件。
+[本轮执行摘要](Part3_Verification/evidence/migration-20261014/execution-summary.json) 将实际工具命令、输入hash、完整结果和小型原始日志关联起来。`work/`中的数据库、波形和缓存不进版本；证据归档约2.91MB，包含真实trace、正向性能events、编译/elaborate/仿真控制台，不依赖旧compiled文件。
 
-- [团队完整层回归](Part4_Verification/evidence/migration-20261014/team-vgg-summary.json)：baseline及padding-skip各3张真实图、1×1/2×3/3×2合成形状和7类错误探针。预期错误为坏golden、缺失、截断、非法字符、额外记录、X、Z；即使XSim native exit为0，runner也按错误标记拒绝。
-- [数值边界回归](Part4_Verification/evidence/migration-20261014/numeric-summary.json)：signed/unsigned编码及SFU溢出/ReLU覆盖，外加注入mismatch、截断、X/Z四种失败检查。
-- [独立位置回归](Part4_Verification/evidence/migration-20261014/portable-vgg-summary.json)：37个必要输入文件复制到目录含空格的新位置；无`.git`、checkpoint、数据集或旧EDA数据库，从另一个cwd且清空PYTHONPATH运行，新编译后3张真图两模式通过。这里没有重复跑合成形状和负向探针。
-- 独立位置首跑暴露XSim的绝对DATA参数空格解析错误，已保留[失败原始记录](Part4_Verification/evidence/migration-20261014/portable-space-failure-summary.json)。最小修复只把4种刺激按原字节及hash暂存至run内相对路径，之后团队完整回归和独立位置回归重新通过；RTL、TB、golden、算法及计时边界未改。
+- [团队完整层回归](Part3_Verification/evidence/migration-20261014/team-vgg-summary.json)：baseline及padding-skip各3张真实图、1×1/2×3/3×2合成形状和7类错误探针。预期错误为坏golden、缺失、截断、非法字符、额外记录、X、Z；即使XSim native exit为0，runner也按错误标记拒绝。
+- [数值边界回归](Part3_Verification/evidence/migration-20261014/numeric-summary.json)：signed/unsigned编码及SFU溢出/ReLU覆盖，外加注入mismatch、截断、X/Z四种失败检查。
+- [独立位置回归](Part3_Verification/evidence/migration-20261014/portable-vgg-summary.json)：37个必要输入文件复制到目录含空格的新位置；无`.git`、checkpoint、数据集或旧EDA数据库，从另一个cwd且清空PYTHONPATH运行，新编译后3张真图两模式通过。这里没有重复跑合成形状和负向探针。
+- 独立位置首跑暴露XSim的绝对DATA参数空格解析错误，已保留[失败原始记录](Part3_Verification/evidence/migration-20261014/portable-space-failure-summary.json)。最小修复只把4种刺激按原字节及hash暂存至run内相对路径，之后团队完整回归和独立位置回归重新通过；RTL、TB、golden、算法及计时边界未改。
 
 本轮统一周期从首条权重写入被接受，到最后输出读回完成（含首尾），包含raw验证读回和TB命令间隙；不含最初5拍reset/startup。因此TB总计6611/4939，统计窗口为6606/4934，降低约25.31%。访问量统计32bit L1和256bit psum SRAM全部读写，降低约26.15%。不能将这些周期换算为已实现Fmax、功耗或实板延迟。合成1×1为1116→812拍，2×3及3×2为2946→1958拍。
 
@@ -98,7 +134,7 @@ Set-Location 'F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute'
 & 'F:\Anaconda\python.exe' -B -m Part5_FPGA.scripts.prepare_course_quartus
 ```
 
-最后一条仅准备/核查Quartus输入，**不会启动综合**。正常输出为本地输入PASS、`LOCAL_TOOL_NOT_FOUND`、`NOT_RUN`；这与FPGA课程完成状态不同。训练/恢复、外部数据和模型准备见 [Part1说明](Part1_VGGnet/README.md)，本轮未执行其中训练命令。
+最后一条仅准备/核查Quartus输入，**不会启动综合**。正常输出为本地输入PASS、`LOCAL_TOOL_NOT_FOUND`、`NOT_RUN`；这与FPGA课程完成状态不同。训练/恢复、外部数据和模型准备见 [Part1说明](Part1_Models/README.md)，本轮未执行其中训练命令。
 
 ## 来源、依赖和下一次PR
 

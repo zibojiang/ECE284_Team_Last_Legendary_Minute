@@ -1,0 +1,18 @@
+{
+  "comment": "E2: W4A4 QAT, group linear only; starts from E1 and distils its logits.",
+  "task": "sst2",
+  "groups": "linear",
+  "ffn_act": "relu",
+  "init": "alpha/nlp/work/runs/sst2_e1_fp32_relu/best.pt",
+  "teacher": "alpha/nlp/work/runs/sst2_e1_fp32_relu/best.pt",
+  "ce_weight": 1.0,
+  "kd_logit": 1.0,
+  "kd_temp": 1.0,
+  "epochs": 6,
+  "batch_size": 32,
+  "lr": 1e-4,
+  "step_lr": 1e-3,
+  "dropout": 0.0,
+  "seed": 0,
+  "out": "alpha/nlp/work/runs/sst2_e2_w4a4_linear"
+}

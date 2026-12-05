@@ -1,10 +1,28 @@
 # Part6 · 优化与实板扩展
 
-基线为 Part2 的课程接口 core/corelet：8×8 weight-stationary W4A4 阵列、L0、OFIFO、SFU 与 HW7 SRAM。各扩展复用当前 Part2 模块和 Part4 golden，独立 filelist 指定改变的模块。
+2026-12-04：本目录保留课程 +alpha 编号。Alpha4 实际代码见 [Part2 OS](../Part2_RTL/designs/output_stationary/README.md)，Alpha5 见 [Part2 多核](../Part2_RTL/designs/multicore/README.md)，Alpha6 见 [Part1 BERT](../Part1_Models/bert_tiny/README.md)。团队 FPGA 工程见 [Part5 team](../Part4_FPGA/team/README.md)。
+
+基线为 Part2 的课程接口 core/corelet：8×8 weight-stationary W4A4 阵列、L0、OFIFO、SFU 与 HW7 SRAM。各扩展复用当前 Part2 模块和 Part3_Verification 的 golden，独立 filelist 指定改变的模块。
 
 - [Alpha1 PaddingSkip](Alpha1_PaddingSkip/README.md)：跳过 padding 零贡献。旧命令接口配置已退役，当前由 Alpha2 testbench 的 +skip=2 执行和验证。
 - [Alpha2 PipelinedArray](Alpha2_PipelinedArray/README.md)：行输入错位、逐列输出对齐、连续发射和并行排空 OFIFO，保留课程接口。完整 runner 比较基线、流式版本、skip 模式和兼容调度，并检测坏输入与 RTL 变异。
 - [Alpha3 AX7020 OnBoard](Alpha3_AX7020_OnBoard/README.md)：板级 sequencer 重放课程 TB，通过 ROM、比较器和 VIO 完成三图自检。目录和历史实板证据已在本仓库中。
+
+- [Alpha4 OutputStationary](Alpha4_OutputStationary/README.md)（团队新增）：output-stationary 版 core，部分和留在 PE 中，weight 经 IFIFO 从北边进入。真实训练层 128 个输出全部一致；Quartus 69.96 MHz、192.36 mW、7,559 LE；AX7020 上 50/100 MHz 通过。
+- [Alpha5 ScalableMulticore](Alpha5_ScalableMulticore/README.md)（团队新增）：`scalable_core` 用带标签的 tile 接口并行驱动多个完整 core。2 核在仿真和 AX7020 上通过；1/2/4 核 Quartus 为 62.09 / 58.99 / 55.01 MHz。
+
+- [Alpha6 BertTiny NLP](Alpha6_BertTiny_NLP/README.md)（团队新增）：RTL 不改，只换控制调度，让阵列执行 W4A4 BERT-tiny 的全部 22 个矩阵乘法。SST-2 82.45%、AG News 93.03%；10 个真实句子 921,280 个结果在 RTL 仿真中零不匹配。
+
+Alpha4、Alpha5 和 Alpha6 是团队在团队基线 RTL 上完成的，当前代码已按上述功能目录整合，原始代码和证据仍在 [Team_Repo](../Team_Repo/README.md) 留档，本目录保留课程说明。它们不复用上面三项所引用的 Part2 模块，频率、功耗要与团队基线的 67.91 MHz / 184.76 mW 比较，周期数也不能与 Alpha1、Alpha2 直接比较。Alpha4、Alpha5 和团队基线的上板结果汇总在 [Alpha3 的说明](Alpha3_AX7020_OnBoard/README.md#team-designs-on-the-same-board-2026-11-30-and-2026-12-01)里。
+
+团队海报（根目录的 Final v10 PDF）用的是另一套编号，对应关系如下。Alpha1 和 Alpha2 不在海报上。
+
+| 海报上的编号 | 本目录 |
+|---|---|
+| Alpha 1 Scalable multicore RTL、Alpha 2 Tiled-layer verification | Alpha5 |
+| Alpha 3 Output Stationary Dataflow | Alpha4 |
+| Alpha 4 BERT-tiny on the array | Alpha6 |
+| Alpha 5 FPGA On-Board Validation | Alpha3 说明里的团队设计一节 |
 
 ## 当前验证入口
 

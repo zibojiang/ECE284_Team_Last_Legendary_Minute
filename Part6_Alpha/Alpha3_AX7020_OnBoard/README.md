@@ -3,7 +3,7 @@
 The unmodified Part2 `core` (corelet + HW7 SRAM models, filelist
 [Part2_RTL/filelists/core.f](../../Part2_RTL/filelists/core.f)) runs on the
 AX7020 (XC7Z020-2CLG400I). A hardware sequencer replays the Part3 template TB
-([core_tb.v](../../Part3_TB/core_tb.v)) one TB step per clock, and ROMs built
+([core_tb.v](../../Part3_Verification/core_tb.v)) one TB step per clock, and ROMs built
 from the Part4 vectors supply the stimulus and golden data. Compare logic counts
 the same checks as the TB. LEDs show PASS/FAIL/DONE, and VIO over JTAG reports
 the counts. Only PL is used. The board is programmed over JTAG (volatile); flash,
@@ -46,6 +46,22 @@ tiles (14 RAMB36 + 5 RAMB18, 11.8 %), 0 DSP. Of these, the core uses 2607 LUT,
 2053 FF and 10 RAMB36, and VIO + dbg_hub use about 1080 LUT. The
 `report_power` vectorless estimate is 0.278 W total (0.169 W dynamic) at 100 MHz
 and 0.247 W at 50 MHz. Board power was not measured (TBD).
+
+## Team designs on the same board (2026-11-30 and 2026-12-01)
+
+The same harness (a sequencer that replays the testbench, ROMs, compare logic and VIO) was
+ported to the team repository and run for the team's designs. Their RTL differs from the Part2
+core above. Sources, scripts and evidence are in the
+[team snapshot](../../Team_Repo/onboard/alpha/ax7020/README.md).
+
+| Design | Result on the AX7020 | Setup WNS at 50 / 100 MHz |
+|---|---|---|
+| Team baseline core (weight-stationary) | PASS at 50 and 100 MHz: 7 generated cases and the real trained VGG16 layer, 2976 checks and 3430 cycles each, 0 mismatches | 8.657 / 1.716 ns |
+| [Output-stationary core](../Alpha4_OutputStationary/README.md) | PASS at 50 and 100 MHz in both schedules: 7 generated cases and the real trained layer | 8.629 / 1.670 ns |
+| [2-core scalable design](../Alpha5_ScalableMulticore/README.md) | PASS at 50 and 100 MHz: all 4 testbench cases, including the real trained layer split over 2 cores | 7.261 / 0.701 ns |
+
+In every build the corrupt-ROM control fails exactly as predicted. The differential design is
+course Part 2 and was not run on the board.
 
 ## Board facts used (ALINX user manual V2.2 and tutorial XDCs)
 

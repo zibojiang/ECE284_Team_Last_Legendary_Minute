@@ -1,0 +1,18 @@
+{
+  "comment": "A2: W4A4 QAT on AG News, all groups (linear + attention + head); starts from the A1 teacher (FP32 ReLU, lr 2e-4) and distils its logits; same recipe as SST-2 E4.",
+  "task": "ag_news",
+  "groups": "linear,attention,head",
+  "ffn_act": "relu",
+  "init": "Part1_Models/bert_tiny/work/runs/ag_news_a1_fp32_relu_lr2e-4/best.pt",
+  "teacher": "Part1_Models/bert_tiny/work/runs/ag_news_a1_fp32_relu_lr2e-4/best.pt",
+  "ce_weight": 1.0,
+  "kd_logit": 1.0,
+  "kd_temp": 1.0,
+  "epochs": 4,
+  "batch_size": 32,
+  "lr": 1e-4,
+  "step_lr": 1e-3,
+  "dropout": 0.0,
+  "seed": 0,
+  "out": "Part1_Models/bert_tiny/work/runs/ag_news_a2_w4a4_all"
+}

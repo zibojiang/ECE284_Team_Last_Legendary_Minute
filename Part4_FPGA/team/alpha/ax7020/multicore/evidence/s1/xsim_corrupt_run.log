@@ -1,0 +1,23 @@
+COMMAND: F:\Vivado\Vivado\2018.3\bin\xsim.bat mc_sim -R -f F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/s1/xsim_corrupt/xsim_opts.txt
+
+****** xsim v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/mc_sim/xsim_script.tcl
+# xsim {mc_sim} -testplusarg NCASES=4 -testplusarg TRACE=F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/s1/xsim_corrupt/board_trace_ -autoloadwcfg -runall
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+run -all
+AX_SIM_RESULT run=1 case=0 slot_ok=1 done=1 busy=0 pass=0 fail=1 mismatches=1 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=8b1e8800 first_cycle=4453
+AX_SIM_RESULT run=2 case=1 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=00000000 first_cycle=0
+AX_SIM_RESULT run=3 case=2 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=00000000 first_cycle=0
+AX_SIM_RESULT run=4 case=3 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=5696 cycles=4939 err_ticks=0 responses=1000 proto=0 commands=4656 first_fail=00000000 first_cycle=0
+AX_SIM_RESULT run=5 case=0 slot_ok=1 done=1 busy=0 pass=0 fail=1 mismatches=1 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=8b1e8800 first_cycle=4453
+AX_SIM_END runs=5
+$finish called at time : 351575 ns : File "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/sim/tb_mc_selftest.v" Line 96
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 02:03:35 2026...
+
+EXIT_CODE: 0

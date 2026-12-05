@@ -1,0 +1,45 @@
+map	Warning (10230): Verilog HDL assignment warning at mac_tile.v(32): truncated value with size 32 to match size of target (3) File: /home/linux/ieng6/students/325/zij019/ece284/ece284-final-project/artifacts/fpga/run-20261122T223701Z-ae4aa5/rtl/mac_tile.v Line: 32
+map	Warning (10230): Verilog HDL assignment warning at mac_tile.v(32): truncated value with size 32 to match size of target (3) File: /home/linux/ieng6/students/325/zij019/ece284/ece284-final-project/artifacts/fpga/run-20261122T223701Z-ae4aa5/rtl/mac_tile.v Line: 32
+map	Warning (10230): Verilog HDL assignment warning at mac_tile.v(32): truncated value with size 32 to match size of target (3) File: /home/linux/ieng6/students/325/zij019/ece284/ece284-final-project/artifacts/fpga/run-20261122T223701Z-ae4aa5/rtl/mac_tile.v Line: 32
+map	Warning (10230): Verilog HDL assignment warning at mac_tile.v(32): truncated value with size 32 to match size of target (3) File: /home/linux/ieng6/students/325/zij019/ece284/ece284-final-project/artifacts/fpga/run-20261122T223701Z-ae4aa5/rtl/mac_tile.v Line: 32
+map	Warning (10230): Verilog HDL assignment warning at mac_tile.v(32): truncated value with size 32 to match size of target (3) File: /home/linux/ieng6/students/325/zij019/ece284/ece284-final-project/artifacts/fpga/run-20261122T223701Z-ae4aa5/rtl/mac_tile.v Line: 32
+map	Warning (10230): Verilog HDL assignment warning at mac_tile.v(32): truncated value with size 32 to match size of target (3) File: /home/linux/ieng6/students/325/zij019/ece284/ece284-final-project/artifacts/fpga/run-20261122T223701Z-ae4aa5/rtl/mac_tile.v Line: 32
+map	Warning (10230): Verilog HDL assignment warning at mac_tile.v(32): truncated value with size 32 to match size of target (3) File: /home/linux/ieng6/students/325/zij019/ece284/ece284-final-project/artifacts/fpga/run-20261122T223701Z-ae4aa5/rtl/mac_tile.v Line: 32
+map	Warning (10230): Verilog HDL assignment warning at mac_tile.v(32): truncated value with size 32 to match size of target (3) File: /home/linux/ieng6/students/325/zij019/ece284/ece284-final-project/artifacts/fpga/run-20261122T223701Z-ae4aa5/rtl/mac_tile.v Line: 32
+map	Warning (276020): Inferred RAM node "ofifo:output_buffer|fifo_sync:g_lane[0].lane_fifo|storage_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+map	Warning (276020): Inferred RAM node "ofifo:output_buffer|fifo_sync:g_lane[1].lane_fifo|storage_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+map	Warning (276020): Inferred RAM node "ofifo:output_buffer|fifo_sync:g_lane[2].lane_fifo|storage_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+map	Warning (276020): Inferred RAM node "ofifo:output_buffer|fifo_sync:g_lane[3].lane_fifo|storage_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+map	Warning (276020): Inferred RAM node "ofifo:output_buffer|fifo_sync:g_lane[4].lane_fifo|storage_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+map	Warning (276020): Inferred RAM node "ofifo:output_buffer|fifo_sync:g_lane[5].lane_fifo|storage_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+map	Warning (276020): Inferred RAM node "ofifo:output_buffer|fifo_sync:g_lane[6].lane_fifo|storage_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+map	Warning (276020): Inferred RAM node "ofifo:output_buffer|fifo_sync:g_lane[7].lane_fifo|storage_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+map	Warning (276020): Inferred RAM node "l0:input_buffer|fifo_sync:vector_fifo|storage_rtl_0" from synchronous design logic.  Pass-through logic has been added to match the read-during-write behavior of the original design.
+fit	Warning (292013): Feature LogicLock is only available with a valid subscription license. You can purchase a software subscription to gain full access to this feature.
+fit	Warning (15714): Some pins have incomplete I/O assignments. Refer to the I/O Assignment Warnings report for details
+fit	Critical Warning (169085): No exact pin location assignment(s) for 1 pins of 1 total pins. For the list of pins please refer to the I/O Assignment Warnings table in the fitter report.
+fit	Warning (169177): 1 pins must meet Intel FPGA requirements for 3.3-, 3.0-, and 2.5-V interfaces. For more information, refer to AN 447: Interfacing Cyclone IV GX Devices with 3.3/3.0/2.5-V LVTTL/LVCMOS I/O Systems.
+pow	Warning (215007): Toggle Rate Percentage assignments on certain nodes are ignored because a clock domain could not be identified for these nodes
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[7]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[8]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[9]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[10]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[11]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[12]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[13]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[14]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[15]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[16]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[17]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[20]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[21]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[22]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[23]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[24]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[25]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[26]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[27]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[28]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[29]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[30]" is ignored
+pow	Warning (215044): No board thermal model was selected.  Analyzing without board thermal modeling.

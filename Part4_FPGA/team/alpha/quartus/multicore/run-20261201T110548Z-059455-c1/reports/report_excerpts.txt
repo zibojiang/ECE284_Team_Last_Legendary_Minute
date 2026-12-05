@@ -1,0 +1,450 @@
+===== course_corelet.flow.rpt : Flow Summary
++----------------------------------------------------------------------------------+
+; Flow Summary                                                                     ;
++------------------------------------+---------------------------------------------+
+; Flow Status                        ; Successful - Tue Dec  1 11:04:43 2026       ;
+; Quartus Prime Version              ; 19.1.0 Build 670 09/22/2019 SJ Lite Edition ;
+; Revision Name                      ; course_corelet                              ;
+; Top-level Entity Name              ; mc_quartus_top                              ;
+; Family                             ; Cyclone IV GX                               ;
+; Device                             ; EP4CGX150DF31I7AD                           ;
+; Timing Models                      ; Final                                       ;
+; Total logic elements               ; 6,845 / 149,760 ( 5 % )                     ;
+;     Total combinational functions  ; 6,695 / 149,760 ( 4 % )                     ;
+;     Dedicated logic registers      ; 3,417 / 149,760 ( 2 % )                     ;
+; Total registers                    ; 3417                                        ;
+; Total pins                         ; 1 / 508 ( < 1 % )                           ;
+; Total virtual pins                 ; 634                                         ;
+; Total memory bits                  ; 608,256 / 6,635,520 ( 9 % )                 ;
+; Embedded Multiplier 9-bit elements ; 0 / 720 ( 0 % )                             ;
+; Total GXB Receiver Channel PCS     ; 0 / 8 ( 0 % )                               ;
+; Total GXB Receiver Channel PMA     ; 0 / 8 ( 0 % )                               ;
+; Total GXB Transmitter Channel PCS  ; 0 / 8 ( 0 % )                               ;
+; Total GXB Transmitter Channel PMA  ; 0 / 8 ( 0 % )                               ;
+; Total PLLs                         ; 0 / 8 ( 0 % )                               ;
++------------------------------------+---------------------------------------------+
+
+===== course_corelet.flow.rpt : Flow Settings
++-----------------------------------------+
+; Flow Settings                           ;
++-------------------+---------------------+
+; Option            ; Setting             ;
++-------------------+---------------------+
+; Start date & time ; 12/01/2026 11:02:26 ;
+; Main task         ; Compilation         ;
+; Revision Name     ; course_corelet      ;
++-------------------+---------------------+
+
+===== course_corelet.flow.rpt : Flow Non-Default Global Settings
++-----------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                ;
++------------------------------------+--------------------------------+----------------+-------------+------------+
+; Assignment Name                    ; Value                          ; Default Value  ; Entity Name ; Section Id ;
++------------------------------------+--------------------------------+----------------+-------------+------------+
+; COMPILER_SIGNATURE_ID              ; 92711200375690.179615174632517 ; --             ; --          ; --         ;
+; FLOW_ENABLE_POWER_ANALYZER         ; On                             ; Off            ; --          ; --         ;
+; NUM_PARALLEL_PROCESSORS            ; 4                              ; --             ; --          ; --         ;
+; POWER_DEFAULT_INPUT_IO_TOGGLE_RATE ; 20%                            ; 12.5%          ; --          ; --         ;
+; POWER_REPORT_SIGNAL_ACTIVITY       ; On                             ; Off            ; --          ; --         ;
+; PROJECT_OUTPUT_DIRECTORY           ; output_files                   ; --             ; --          ; --         ;
+; TOP_LEVEL_ENTITY                   ; mc_quartus_top                 ; course_corelet ; --          ; --         ;
++------------------------------------+--------------------------------+----------------+-------------+------------+
+
+===== course_corelet.map.rpt : Analysis & Synthesis Summary
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Tue Dec  1 11:03:06 2026       ;
+; Quartus Prime Version              ; 19.1.0 Build 670 09/22/2019 SJ Lite Edition ;
+; Revision Name                      ; course_corelet                              ;
+; Top-level Entity Name              ; mc_quartus_top                              ;
+; Family                             ; Cyclone IV GX                               ;
+; Total logic elements               ; 7,355                                       ;
+;     Total combinational functions  ; 6,695                                       ;
+;     Dedicated logic registers      ; 3,417                                       ;
+; Total registers                    ; 3417                                        ;
+; Total pins                         ; 1                                           ;
+; Total virtual pins                 ; 634                                         ;
+; Total memory bits                  ; 608,256                                     ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total GXB Receiver Channel PCS     ; 0                                           ;
+; Total GXB Receiver Channel PMA     ; 0                                           ;
+; Total GXB Transmitter Channel PCS  ; 0                                           ;
+; Total GXB Transmitter Channel PMA  ; 0                                           ;
+; Total PLLs                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+===== course_corelet.map.rpt : Analysis & Synthesis Resource Usage Summary
++---------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary ;
++--------------------------+------------------+
+; Resource                 ; Usage            ;
++--------------------------+------------------+
+; Virtual pins             ; 634              ;
+; I/O pins                 ; 1                ;
+; Total memory bits        ; 608256           ;
+;                          ;                  ;
+; DSP block 9-bit elements ; 0                ;
+;                          ;                  ;
+; Maximum fan-out node     ; clk~input        ;
+; Maximum fan-out          ; 3993             ;
+; Total fan-out            ; 40049            ;
+; Average fan-out          ; 3.54             ;
++--------------------------+------------------+
+
+===== course_corelet.fit.rpt : Fitter Summary
++----------------------------------------------------------------------------------+
+; Fitter Summary                                                                   ;
++------------------------------------+---------------------------------------------+
+; Fitter Status                      ; Successful - Tue Dec  1 11:04:12 2026       ;
+; Quartus Prime Version              ; 19.1.0 Build 670 09/22/2019 SJ Lite Edition ;
+; Revision Name                      ; course_corelet                              ;
+; Top-level Entity Name              ; mc_quartus_top                              ;
+; Family                             ; Cyclone IV GX                               ;
+; Device                             ; EP4CGX150DF31I7AD                           ;
+; Timing Models                      ; Final                                       ;
+; Total logic elements               ; 6,845 / 149,760 ( 5 % )                     ;
+;     Total combinational functions  ; 6,695 / 149,760 ( 4 % )                     ;
+;     Dedicated logic registers      ; 3,417 / 149,760 ( 2 % )                     ;
+; Total registers                    ; 3417                                        ;
+; Total pins                         ; 1 / 508 ( < 1 % )                           ;
+; Total virtual pins                 ; 634                                         ;
+; Total memory bits                  ; 608,256 / 6,635,520 ( 9 % )                 ;
+; Embedded Multiplier 9-bit elements ; 0 / 720 ( 0 % )                             ;
+; Total GXB Receiver Channel PCS     ; 0 / 8 ( 0 % )                               ;
+; Total GXB Receiver Channel PMA     ; 0 / 8 ( 0 % )                               ;
+; Total GXB Transmitter Channel PCS  ; 0 / 8 ( 0 % )                               ;
+; Total GXB Transmitter Channel PMA  ; 0 / 8 ( 0 % )                               ;
+; Total PLLs                         ; 0 / 8 ( 0 % )                               ;
++------------------------------------+---------------------------------------------+
+
+===== course_corelet.fit.rpt : Fitter Resource Usage Summary
++----------------------------------------------------------------------------+
+; Fitter Resource Usage Summary                                              ;
++---------------------------------------------+------------------------------+
+; Resource                                    ; Usage                        ;
++---------------------------------------------+------------------------------+
+; Total logic elements                        ; 6,845 / 149,760 ( 5 % )      ;
+;     -- Combinational with no register       ; 3428                         ;
+;     -- Register only                        ; 150                          ;
+;     -- Combinational with a register        ; 3267                         ;
+;                                             ;                              ;
+; Logic element usage by number of LUT inputs ;                              ;
+;     -- 4 input functions                    ; 2300                         ;
+;     -- 3 input functions                    ; 2630                         ;
+;     -- <=2 input functions                  ; 1765                         ;
+;     -- Register only                        ; 150                          ;
+;                                             ;                              ;
+; Logic elements by mode                      ;                              ;
+;     -- normal mode                          ; 4561                         ;
+;     -- arithmetic mode                      ; 2134                         ;
+;                                             ;                              ;
+; Total registers*                            ; 3,417 / 152,165 ( 2 % )      ;
+;     -- Dedicated logic registers            ; 3,417 / 149,760 ( 2 % )      ;
+;     -- I/O registers                        ; 0 / 2,405 ( 0 % )            ;
+;                                             ;                              ;
+; Total LABs:  partially or completely used   ; 608 / 9,360 ( 6 % )          ;
+; Virtual pins                                ; 634                          ;
+; I/O pins                                    ; 1 / 508 ( < 1 % )            ;
+;     -- Clock pins                           ; 1 / 10 ( 10 % )              ;
+;     -- Dedicated input pins                 ; 0 / 25 ( 0 % )               ;
+;                                             ;                              ;
+; M9Ks                                        ; 81 / 720 ( 11 % )            ;
+; Total block memory bits                     ; 608,256 / 6,635,520 ( 9 % )  ;
+; Total block memory implementation bits      ; 746,496 / 6,635,520 ( 11 % ) ;
+; Embedded Multiplier 9-bit elements          ; 0 / 720 ( 0 % )              ;
+; PLLs                                        ; 0 / 8 ( 0 % )                ;
+; Global signals                              ; 1                            ;
+;     -- Global clocks                        ; 1 / 30 ( 3 % )               ;
+; JTAGs                                       ; 0 / 1 ( 0 % )                ;
+; CRC blocks                                  ; 0 / 1 ( 0 % )                ;
+; ASMI blocks                                 ; 0 / 1 ( 0 % )                ;
+; Oscillator blocks                           ; 0 / 1 ( 0 % )                ;
+; GXB Receiver channel PCSs                   ; 0 / 8 ( 0 % )                ;
+; GXB Receiver channel PMAs                   ; 0 / 8 ( 0 % )                ;
+; GXB Transmitter channel PCSs                ; 0 / 8 ( 0 % )                ;
+; GXB Transmitter channel PMAs                ; 0 / 8 ( 0 % )                ;
+; Impedance control blocks                    ; 0 / 3 ( 0 % )                ;
+; Average interconnect usage (total/H/V)      ; 2.4% / 2.2% / 2.7%           ;
+; Peak interconnect usage (total/H/V)         ; 35.9% / 33.9% / 38.8%        ;
+; Maximum fan-out                             ; 3579                         ;
+; Highest non-global fan-out                  ; 2231                         ;
+; Total fan-out                               ; 33259                        ;
+; Average fan-out                             ; 3.03                         ;
++---------------------------------------------+------------------------------+
+*  Register count does not include registers inside RAM blocks or DSP blocks.
+
+===== course_corelet.sta.rpt : Slow 1200mV 100C Model Fmax Summary
++--------------------------------------------------+
+; Slow 1200mV 100C Model Fmax Summary              ;
++-----------+-----------------+-------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name  ; Note ;
++-----------+-----------------+-------------+------+
+; 62.09 MHz ; 62.09 MHz       ; corelet_clk ;      ;
++-----------+-----------------+-------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+===== course_corelet.sta.rpt : Slow 1200mV 100C Model Setup Summary
++--------------------------------------+
+; Slow 1200mV 100C Model Setup Summary ;
++-------------+-------+----------------+
+; Clock       ; Slack ; End Point TNS  ;
++-------------+-------+----------------+
+; corelet_clk ; 3.894 ; 0.000          ;
++-------------+-------+----------------+
+
+===== course_corelet.sta.rpt : Slow 1200mV 100C Model Hold Summary
++-------------------------------------+
+; Slow 1200mV 100C Model Hold Summary ;
++-------------+-------+---------------+
+; Clock       ; Slack ; End Point TNS ;
++-------------+-------+---------------+
+; corelet_clk ; 0.237 ; 0.000         ;
++-------------+-------+---------------+
+
+===== course_corelet.sta.rpt : Slow 1200mV 100C Model Minimum Pulse Width Summary
++----------------------------------------------------+
+; Slow 1200mV 100C Model Minimum Pulse Width Summary ;
++-------------+-------+------------------------------+
+; Clock       ; Slack ; End Point TNS                ;
++-------------+-------+------------------------------+
+; corelet_clk ; 9.726 ; 0.000                        ;
++-------------+-------+------------------------------+
+
+===== course_corelet.sta.rpt : Slow 1200mV -40C Model Fmax Summary
++--------------------------------------------------+
+; Slow 1200mV -40C Model Fmax Summary              ;
++-----------+-----------------+-------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name  ; Note ;
++-----------+-----------------+-------------+------+
+; 67.98 MHz ; 67.98 MHz       ; corelet_clk ;      ;
++-----------+-----------------+-------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+===== course_corelet.sta.rpt : Slow 1200mV -40C Model Setup Summary
++--------------------------------------+
+; Slow 1200mV -40C Model Setup Summary ;
++-------------+-------+----------------+
+; Clock       ; Slack ; End Point TNS  ;
++-------------+-------+----------------+
+; corelet_clk ; 5.290 ; 0.000          ;
++-------------+-------+----------------+
+
+===== course_corelet.sta.rpt : Slow 1200mV -40C Model Hold Summary
++-------------------------------------+
+; Slow 1200mV -40C Model Hold Summary ;
++-------------+-------+---------------+
+; Clock       ; Slack ; End Point TNS ;
++-------------+-------+---------------+
+; corelet_clk ; 0.242 ; 0.000         ;
++-------------+-------+---------------+
+
+===== course_corelet.sta.rpt : Slow 1200mV -40C Model Minimum Pulse Width Summary
++----------------------------------------------------+
+; Slow 1200mV -40C Model Minimum Pulse Width Summary ;
++-------------+-------+------------------------------+
+; Clock       ; Slack ; End Point TNS                ;
++-------------+-------+------------------------------+
+; corelet_clk ; 9.714 ; 0.000                        ;
++-------------+-------+------------------------------+
+
+===== course_corelet.sta.rpt : Fast 1200mV -40C Model Setup Summary
++--------------------------------------+
+; Fast 1200mV -40C Model Setup Summary ;
++-------------+-------+----------------+
+; Clock       ; Slack ; End Point TNS  ;
++-------------+-------+----------------+
+; corelet_clk ; 9.927 ; 0.000          ;
++-------------+-------+----------------+
+
+===== course_corelet.sta.rpt : Fast 1200mV -40C Model Hold Summary
++-------------------------------------+
+; Fast 1200mV -40C Model Hold Summary ;
++-------------+-------+---------------+
+; Clock       ; Slack ; End Point TNS ;
++-------------+-------+---------------+
+; corelet_clk ; 0.075 ; 0.000         ;
++-------------+-------+---------------+
+
+===== course_corelet.sta.rpt : Fast 1200mV -40C Model Minimum Pulse Width Summary
++----------------------------------------------------+
+; Fast 1200mV -40C Model Minimum Pulse Width Summary ;
++-------------+-------+------------------------------+
+; Clock       ; Slack ; End Point TNS                ;
++-------------+-------+------------------------------+
+; corelet_clk ; 9.413 ; 0.000                        ;
++-------------+-------+------------------------------+
+
+===== course_corelet.sta.rpt : Clocks
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                           ;
++-------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name  ; Type ; Period ; Frequency ; Rise  ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++-------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; corelet_clk ; Base ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++-------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+===== course_corelet.sta.rpt : Multicorner Timing Analysis Summary
++-----------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                         ;
++------------------+-------+-------+----------+---------+---------------------+
+; Clock            ; Setup ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-------+-------+----------+---------+---------------------+
+; Worst-case Slack ; 3.894 ; 0.075 ; N/A      ; N/A     ; 9.413               ;
+;  corelet_clk     ; 3.894 ; 0.075 ; N/A      ; N/A     ; 9.413               ;
+; Design-wide TNS  ; 0.0   ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  corelet_clk     ; 0.000 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+-------+-------+----------+---------+---------------------+
+
+===== course_corelet.sta.rpt : Unconstrained Paths Summary
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 0     ; 0    ;
+; Unconstrained Input Port Paths  ; 0     ; 0    ;
+; Unconstrained Output Ports      ; 0     ; 0    ;
+; Unconstrained Output Port Paths ; 0     ; 0    ;
++---------------------------------+-------+------+
+
+===== course_corelet.pow.rpt : Power Analyzer Summary
++-------------------------------------------------------------------------------------------+
+; Power Analyzer Summary                                                                    ;
++----------------------------------------+--------------------------------------------------+
+; Power Analyzer Status                  ; Successful - Tue Dec  1 11:04:43 2026            ;
+; Quartus Prime Version                  ; 19.1.0 Build 670 09/22/2019 SJ Lite Edition      ;
+; Revision Name                          ; course_corelet                                   ;
+; Top-level Entity Name                  ; mc_quartus_top                                   ;
+; Family                                 ; Cyclone IV GX                                    ;
+; Device                                 ; EP4CGX150DF31I7AD                                ;
+; Power Models                           ; Final                                            ;
+; Total Thermal Power Dissipation        ; 235.34 mW                                        ;
+; Core Dynamic Thermal Power Dissipation ; 106.13 mW                                        ;
+; Core Static Thermal Power Dissipation  ; 119.17 mW                                        ;
+; I/O Thermal Power Dissipation          ; 10.04 mW                                         ;
+; Power Estimation Confidence            ; Low: user provided insufficient toggle rate data ;
++----------------------------------------+--------------------------------------------------+
+
+===== course_corelet.pow.rpt : Power Analyzer Settings
++--------------------------------------------------------------------------------------------+
+; Power Analyzer Settings                                                                    ;
++------------------------------------------------------------------+---------+---------------+
+; Option                                                           ; Setting ; Default Value ;
++------------------------------------------------------------------+---------+---------------+
+; Maximum processors allowed for parallel compilation              ; 4       ;               ;
+; Use smart compilation                                            ; Off     ; Off           ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On      ; On            ;
+; Enable compact report table                                      ; Off     ; Off           ;
+; Default Power Input I/O Toggle Rate                              ; 20.0%   ; 12.5%         ;
+; Power Analyzer Report Signal Activity                            ; On      ; Off           ;
+; Default Power Toggle Rate                                        ; 12.5%   ; 12.5%         ;
+; Use vectorless estimation                                        ; On      ; On            ;
+; Use Input Files                                                  ; Off     ; Off           ;
+; Filter Glitches in VCD File Reader                               ; On      ; On            ;
+; Power Analyzer Report Power Dissipation                          ; Off     ; Off           ;
+; Device Power Characteristics                                     ; TYPICAL ; TYPICAL       ;
+; Automatically Compute Junction Temperature                       ; On      ; On            ;
+; Specified Junction Temperature                                   ; 25      ; 25            ;
+; Ambient Temperature                                              ; 25      ; 25            ;
+; Use Custom Cooling Solution                                      ; Off     ; Off           ;
+; Board Temperature                                                ; 25      ; 25            ;
++------------------------------------------------------------------+---------+---------------+
+
+===== course_corelet.pow.rpt : Operating Conditions Used
++-------------------------------------------------------------------------+
+; Operating Conditions Used                                               ;
++---------------------------------------------+---------------------------+
+; Setting                                     ; Value                     ;
++---------------------------------------------+---------------------------+
+; Device power characteristics                ; Typical                   ;
+;                                             ;                           ;
+; Voltages                                    ;                           ;
+;     VCCINT                                  ; 1.20 V                    ;
+;     VCCA                                    ; 2.50 V                    ;
+;     VCCD_PLL                                ; 1.20 V                    ;
+;     VCC_CLKIN                               ; 2.50 V                    ;
+;     VCCA_GXB                                ; 0.00 V                    ;
+;     VCCH_GXB                                ; 2.50 V                    ;
+;     VCCL_GXB                                ; 0.00 V                    ;
+;     2.5 V I/O Standard                      ; 2.5 V                     ;
+;                                             ;                           ;
+; Auto computed junction temperature          ; 26.2 degrees Celsius      ;
+;     Ambient temperature                     ; 25.0 degrees Celsius      ;
+;     Junction-to-Case thermal resistance     ; 3.10 degrees Celsius/Watt ;
+;     Case-to-Heat Sink thermal resistance    ; 0.10 degrees Celsius/Watt ;
+;     Heat Sink-to-Ambient thermal resistance ; 2.10 degrees Celsius/Watt ;
+;                                             ;                           ;
+; Board model used                            ; None                      ;
++---------------------------------------------+---------------------------+
+
+===== course_corelet.pow.rpt : Thermal Power Dissipation by Block Type
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Thermal Power Dissipation by Block Type                                                                                                                                                                            ;
++---------------------+-----------------------------------+-----------------------------+--------------------------------+-------------------------------+-----------------------------------------------------------+
+; Block Type          ; Total Thermal Power by Block Type ; Block Thermal Dynamic Power ; Block Thermal Static Power (1) ; Routing Thermal Dynamic Power ; Block Average Toggle Rate (millions of transitions / sec) ;
++---------------------+-----------------------------------+-----------------------------+--------------------------------+-------------------------------+-----------------------------------------------------------+
+; M9K                 ; 40.99 mW                          ; 39.93 mW                    ; --                             ; 1.06 mW                       ;    5.803                                                  ;
+; Combinational cell  ; 26.89 mW                          ; 7.99 mW                     ; --                             ; 18.91 mW                      ;    6.252                                                  ;
+; Clock control block ; 16.20 mW                          ; 0.00 mW                     ; --                             ; 16.20 mW                      ;  100.000                                                  ;
+; Register cell       ; 22.05 mW                          ; 15.99 mW                    ; --                             ; 6.06 mW                       ;    6.250                                                  ;
+; I/O                 ; 2.50 mW                           ; 0.14 mW                     ; 2.35 mW                        ; 0.00 mW                       ;   16.667                                                  ;
++---------------------+-----------------------------------+-----------------------------+--------------------------------+-------------------------------+-----------------------------------------------------------+
+(1) The "Block Thermal Static Power" for all block types except Pins and the Voltage Regulator, if one exists, is part of the "Core Static Thermal Power Dissipation" value found on the PowerPlay Power Analyzer-->Summary report panel. The "Core Static Thermal Power Dissipation" also contains the thermal static power dissipated by the routing.
+
+===== course_corelet.pow.rpt : Core Dynamic Thermal Power Dissipation by Clock Domain
++-----------------------------------------------------------------+
+; Core Dynamic Thermal Power Dissipation by Clock Domain          ;
++--------------+-----------------------+--------------------------+
+; Clock Domain ; Clock Frequency (MHz) ; Total Core Dynamic Power ;
++--------------+-----------------------+--------------------------+
+; clk          ; 50.00                 ; 106.13                   ;
++--------------+-----------------------+--------------------------+
+
+===== course_corelet.pow.rpt : Current Drawn from Voltage Supplies Summary
++------------------------------------------------------------------------------------------------------------------------------------+
+; Current Drawn from Voltage Supplies Summary                                                                                        ;
++----------------+-------------------------+---------------------------+--------------------------+----------------------------------+
+; Voltage Supply ; Total Current Drawn (1) ; Dynamic Current Drawn (1) ; Static Current Drawn (1) ; Minimum Power Supply Current (2) ;
++----------------+-------------------------+---------------------------+--------------------------+----------------------------------+
+; VCCINT         ; 113.85 mA               ; 88.46 mA                  ; 25.39 mA                 ; 113.85 mA                        ;
+; VCCIO          ; 3.04 mA                 ; 0.00 mA                   ; 3.04 mA                  ; 3.04 mA                          ;
+; VCCA           ; 33.81 mA                ; 0.00 mA                   ; 33.81 mA                 ; 33.81 mA                         ;
+; VCCD_PLL       ; 5.39 mA                 ; 0.00 mA                   ; 5.39 mA                  ; 5.39 mA                          ;
+; VCC_CLKIN      ; 0.00 mA                 ; 0.00 mA                   ; 0.00 mA                  ; 0.00 mA                          ;
+; VCCA_GXB       ; 0.00 mA                 ; 0.00 mA                   ; 0.00 mA                  ; 0.00 mA                          ;
+; VCCH_GXB       ; 0.00 mA                 ; 0.00 mA                   ; 0.00 mA                  ; 0.00 mA                          ;
+; VCCL_GXB       ; 0.00 mA                 ; 0.00 mA                   ; 0.00 mA                  ; 0.00 mA                          ;
++----------------+-------------------------+---------------------------+--------------------------+----------------------------------+
+(1) Currents reported in columns "Total Current Drawn", "Dynamic Current Drawn", and "Static Current Drawn" are sufficient for user operation of the device.  
+(2) Currents reported in column "Minimum Power Supply Current" are sufficient for power-up, configuration, and user operation of the device.
+
+===== course_corelet.pow.rpt : Confidence Metric Details
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Confidence Metric Details                                                                                                                          ;
++----------------------------------------------------------------------------------------+---------------+-----------+---------------+---------------+
+; Data Source                                                                            ; Total         ; Pin       ; Registered    ; Combinational ;
++----------------------------------------------------------------------------------------+---------------+-----------+---------------+---------------+
+; Simulation (from file)                                                                 ;               ;           ;               ;               ;
+;     -- Number of signals with Toggle Rate from Simulation                              ; 0 (0.0%)      ; 0 (0.0%)  ; 0 (0.0%)      ; 0 (0.0%)      ;
+;     -- Number of signals with Static Probability from Simulation                       ; 0 (0.0%)      ; 0 (0.0%)  ; 0 (0.0%)      ; 0 (0.0%)      ;
+;                                                                                        ;               ;           ;               ;               ;
+; Node, entity or clock assignment                                                       ;               ;           ;               ;               ;
+;     -- Number of signals with Toggle Rate from Node, entity or clock assignment        ; 99 (0.8%)     ; 1 (16.7%) ; 0 (0.0%)      ; 98 (1.0%)     ;
+;     -- Number of signals with Zero toggle rate, from Node, entity or clock assignment  ; 1 (0.0%)      ; 0 (0.0%)  ; 0 (0.0%)      ; 1 (0.0%)      ;
+;     -- Number of signals with Static Probability from Node, entity or clock assignment ; 99 (0.8%)     ; 1 (16.7%) ; 0 (0.0%)      ; 98 (1.0%)     ;
+;                                                                                        ;               ;           ;               ;               ;
+; Vectorless estimation                                                                  ;               ;           ;               ;               ;
+;     -- Number of signals with Toggle Rate from Vectorless estimation                   ; 12962 (99.2%) ; 2 (33.3%) ; 3417 (100.0%) ; 9543 (99.0%)  ;
+;     -- Number of signals with Zero toggle rate, from Vectorless estimation             ; 7 (0.1%)      ; 2 (33.3%) ; 0 (0.0%)      ; 5 (0.1%)      ;
+;     -- Number of signals with Static Probability from Vectorless estimation            ; 12962 (99.2%) ; 2 (33.3%) ; 3417 (100.0%) ; 9543 (99.0%)  ;
+;                                                                                        ;               ;           ;               ;               ;
+; Default assignment                                                                     ;               ;           ;               ;               ;
+;     -- Number of signals with Toggle Rate from Default assignment                      ; 0 (0.0%)      ; 0 (0.0%)  ; 0 (0.0%)      ; 0 (0.0%)      ;
+;     -- Number of signals with Static Probability from Default assignment               ; 3 (0.0%)      ; 3 (50.0%) ; 0 (0.0%)      ; 0 (0.0%)      ;
+;                                                                                        ;               ;           ;               ;               ;
+; Assumed 0                                                                              ;               ;           ;               ;               ;
+;     -- Number of signals with Toggle Rate assumed 0                                    ; 3 (0.0%)      ; 3 (50.0%) ; 0 (0.0%)      ; 0 (0.0%)      ;
++----------------------------------------------------------------------------------------+---------------+-----------+---------------+---------------+

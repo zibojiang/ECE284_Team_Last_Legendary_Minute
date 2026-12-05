@@ -1,0 +1,18 @@
+{
+  "comment": "A3: W4A4 QAT on AG News, groups linear + attention (pooler and classifier stay FP32); otherwise identical to A2.",
+  "task": "ag_news",
+  "groups": "linear,attention",
+  "ffn_act": "relu",
+  "init": "Part1_Models/bert_tiny/work/runs/ag_news_a1_fp32_relu_lr2e-4/best.pt",
+  "teacher": "Part1_Models/bert_tiny/work/runs/ag_news_a1_fp32_relu_lr2e-4/best.pt",
+  "ce_weight": 1.0,
+  "kd_logit": 1.0,
+  "kd_temp": 1.0,
+  "epochs": 4,
+  "batch_size": 32,
+  "lr": 1e-4,
+  "step_lr": 1e-3,
+  "dropout": 0.0,
+  "seed": 0,
+  "out": "Part1_Models/bert_tiny/work/runs/ag_news_a3_w4a4_linear_attention"
+}

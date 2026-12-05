@@ -8,16 +8,16 @@
 
 | 项目 | 数值 | 来源 |
 | --- | --- | --- |
-| 工具 / 器件 | Quartus Prime **19.1.0 Build 670 SJ Lite**；Cyclone IV GX **EP4CGX150DF31I7AD**；top = `corelet` | [flow.rpt](../../../Part5_FPGA/results/run-20261104T041133Z-41eec2/reports/course_corelet.flow.rpt) |
-| 流程 | Analysis & Synthesis / Fitter / Assembler / Timing Analyzer / Power Analyzer 全部 successful，**0 errors** | 同上；[compile.log](../../../Part5_FPGA/results/run-20261104T041133Z-41eec2/reports/compile.log) |
-| **slow corner Fmax** | **98.16 MHz**（Slow 1200mV 100C Model，Restricted Fmax 98.16 MHz） | [sta.summary / excerpts](../../../Part5_FPGA/results/run-20261104T041133Z-41eec2/reports/report_excerpts.txt) |
+| 工具 / 器件 | Quartus Prime **19.1.0 Build 670 SJ Lite**；Cyclone IV GX **EP4CGX150DF31I7AD**；top = `corelet` | [flow.rpt](../../../Part4_FPGA/results/run-20261104T041133Z-41eec2/reports/course_corelet.flow.rpt) |
+| 流程 | Analysis & Synthesis / Fitter / Assembler / Timing Analyzer / Power Analyzer 全部 successful，**0 errors** | 同上；[compile.log](../../../Part4_FPGA/results/run-20261104T041133Z-41eec2/reports/compile.log) |
+| **slow corner Fmax** | **98.16 MHz**（Slow 1200mV 100C Model，Restricted Fmax 98.16 MHz） | [sta.summary / excerpts](../../../Part4_FPGA/results/run-20261104T041133Z-41eec2/reports/report_excerpts.txt) |
 | 其他model | Slow 1200mV -40C：108.61 MHz；Fast 1200mV -40C：Quartus不出Fmax面板（setup slack 13.448 ns） | 同上 |
 | 20 ns约束下 worst slack | setup 9.813 ns（Slow 100C）/ hold 0.166 ns（Fast -40C），TNS全为0；unconstrained paths全为0 | Multicorner Timing Analysis Summary |
-| **功耗（20%输入活动率）** | **Total thermal 163.87 mW** = core dynamic 34.96 mW + core static 118.87 mW + I/O 10.04 mW | [pow.summary](../../../Part5_FPGA/results/run-20261104T041133Z-41eec2/reports/course_corelet.pow.summary) |
+| **功耗（20%输入活动率）** | **Total thermal 163.87 mW** = core dynamic 34.96 mW + core static 118.87 mW + I/O 10.04 mW | [pow.summary](../../../Part4_FPGA/results/run-20261104T041133Z-41eec2/reports/course_corelet.pow.summary) |
 | 功耗置信度 | Low: user provided insufficient toggle rate data（vectorless估计，无仿真activity文件） | Power Analyzer Summary |
-| 资源 | 4,743 / 149,760 LE（3%），combinational 4,517，registers 2,259，memory bits 0，Embedded Multiplier 9-bit 0，PLL 0，pins 1（clk）+ 453 virtual pins | [fit.summary](../../../Part5_FPGA/results/run-20261104T041133Z-41eec2/reports/course_corelet.fit.summary) |
+| 资源 | 4,743 / 149,760 LE（3%），combinational 4,517，registers 2,259，memory bits 0，Embedded Multiplier 9-bit 0，PLL 0，pins 1（clk）+ 453 virtual pins | [fit.summary](../../../Part4_FPGA/results/run-20261104T041133Z-41eec2/reports/course_corelet.fit.summary) |
 
-汇总：[summary.md](../../../Part5_FPGA/results/run-20261104T041133Z-41eec2/summary.md) · [summary.json](../../../Part5_FPGA/results/run-20261104T041133Z-41eec2/summary.json)
+汇总：[summary.md](../../../Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md) · [summary.json](../../../Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.json)
 
 ## 1. Step 0：真实评分环境（ieng6, Icarus Verilog 10.2）sanity check
 
@@ -110,7 +110,7 @@ Python：ieng6的 `/usr/bin/python3` 是3.6.8，仓库脚本需要≥3.7（`from
 这是 register → corelet输出端口（virtual pin，2 ns output delay）路径，skew来自时钟树延迟，而外部端口按理想时钟建模。
 也就是说，官方Fmax包含了corelet边界上的I/O预算假设。
 
-补充视图（同一数据库，切断全部virtual-pin路径，[reg2reg](../../../Part5_FPGA/results/run-20261104T041133Z-41eec2/reports/reg2reg/)）：
+补充视图（同一数据库，切断全部virtual-pin路径，[reg2reg](../../../Part4_FPGA/results/run-20261104T041133Z-41eec2/reports/reg2reg/)）：
 reg-to-reg Fmax 为 113.61 MHz（Slow 100C）、130.06 MHz（Slow -40C）、237.93 MHz（Fast -40C）。
 最差路径是PE内MAC链：`rows[4].cols[4].pe|act_out[1] → rows[4].cols[5].pe|psum_out[8]`。
 

@@ -1,0 +1,155 @@
+STAGE 1: case=random_7 activation/weight L1 loading
+STAGES 2-5: case=random_7 tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGE 6: case=random_7 SFU accumulation and PMEM writeback
+STAGE 7: case=random_7 SFU ReLU and PMEM writeback
+PASS: course case=random_7 schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176
+STAGE 1: case=random_23 activation/weight L1 loading
+STAGES 2-5: case=random_23 tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGE 6: case=random_23 SFU accumulation and PMEM writeback
+STAGE 7: case=random_23 SFU ReLU and PMEM writeback
+PASS: course case=random_23 schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176
+STAGE 1: case=random_284 activation/weight L1 loading
+STAGES 2-5: case=random_284 tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGE 6: case=random_284 SFU accumulation and PMEM writeback
+STAGE 7: case=random_284 SFU ReLU and PMEM writeback
+PASS: course case=random_284 schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176
+STAGE 1: case=extrema activation/weight L1 loading
+STAGES 2-5: case=extrema tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGE 6: case=extrema SFU accumulation and PMEM writeback
+STAGE 7: case=extrema SFU ReLU and PMEM writeback
+PASS: course case=extrema schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176
+STAGE 1: case=negative activation/weight L1 loading
+STAGES 2-5: case=negative tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=negative tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGE 6: case=negative SFU accumulation and PMEM writeback
+STAGE 7: case=negative SFU ReLU and PMEM writeback
+PASS: course case=negative schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176
+STAGE 1: case=zero activation/weight L1 loading
+STAGES 2-5: case=zero tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=zero tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGE 6: case=zero SFU accumulation and PMEM writeback
+STAGE 7: case=zero SFU ReLU and PMEM writeback
+PASS: course case=zero schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176
+STAGE 1: case=impulse activation/weight L1 loading
+STAGES 2-5: case=impulse tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified
+STAGE 6: case=impulse SFU accumulation and PMEM writeback
+STAGE 7: case=impulse SFU ReLU and PMEM writeback
+PASS: course case=impulse schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176
+PASS: course core_tb schedule=tap_wise cases=7 checked_lanes=10752 mismatches=0 cycles=16240 check_cycles=3696

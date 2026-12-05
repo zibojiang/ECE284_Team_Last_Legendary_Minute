@@ -1,0 +1,201 @@
+{
+  "created_at": "2026-11-25T20:53:42-08:00",
+  "scope": "Original Part 4 golden replay through two parallel RTL cores.",
+  "language": "Verilog-2005",
+  "passed": true,
+  "steps": [
+    {
+      "name": "compile_1_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=1",
+        "-o",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable_part4_golden/scalable_1.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.049,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_2_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=2",
+        "-o",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable_part4_golden/scalable_2.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.078,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_3_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=3",
+        "-o",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable_part4_golden/scalable_3.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.084,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_4_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=4",
+        "-o",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable_part4_golden/scalable_4.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.102,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_functional",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core_tb",
+        "-Pscalable_core_tb.TILES=2",
+        "-o",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable_part4_golden/scalable_core_tb.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f",
+        "hardware/tb/scalable_core_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.058,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_part4_golden",
+      "command": [
+        "vvp",
+        "-N",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable_part4_golden/scalable_core_tb.vvp",
+        "+VECTOR_DIR=/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable_part4_golden/part4_golden"
+      ],
+      "returncode": 0,
+      "seconds": 1.092,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS scalable_core_tb: cores=2 tiles=2 waves=1 commands=4656 cycles=4939 overlap_taps=9 responses=1000 partial_lanes=5184 raw_lanes=256 relu_lanes=256"
+    }
+  ],
+  "iverilog_version": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "input_shape_nchw": [
+    1,
+    8,
+    4,
+    4
+  ],
+  "weight_shape_oihw": [
+    8,
+    8,
+    3,
+    3
+  ],
+  "output_shape_nchw": [
+    1,
+    8,
+    4,
+    4
+  ],
+  "tile_tags_in_output_order": [
+    33,
+    66
+  ],
+  "functional": {
+    "part4_golden": {
+      "golden_directory": "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/vectors/part4_trained_validation_0000",
+      "source_sha256": {
+        "input.txt": "72d487a7ae7a6fbd7a3d10f2f9adacc72ec1a1149b170e8c497082ac17eeb7fa",
+        "weight.txt": "72afd5addb1795e3307a187205a07467a560de94ab5b80294e19b62243ee530c",
+        "psum_raw.txt": "75325d8bda29da02796fdcb81ae6932cf51e362236a7d538d1d584238ac6499f",
+        "psum.txt": "68ba95d8a3d758a7eaed0f85230e0e3728cbeccebe97ae68c94fbfe378165c5d"
+      },
+      "trained_output_channels": 8,
+      "active_output_lanes_per_core": 4,
+      "output_channel_ranges_by_tile": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "cores": 2,
+      "tiles": 2,
+      "waves": 1,
+      "commands": 4656,
+      "cycles": 4939,
+      "overlap_taps": 9,
+      "responses": 1000,
+      "partial_lanes": 5184,
+      "raw_lanes": 256,
+      "relu_lanes": 256,
+      "raw_comparison": {
+        "elements": 128,
+        "mismatches": 0,
+        "maximum_absolute_integer_error": 0,
+        "byte_identical": true,
+        "expected_sha256": "75325d8bda29da02796fdcb81ae6932cf51e362236a7d538d1d584238ac6499f",
+        "actual_sha256": "75325d8bda29da02796fdcb81ae6932cf51e362236a7d538d1d584238ac6499f"
+      },
+      "relu_comparison": {
+        "elements": 128,
+        "mismatches": 0,
+        "maximum_absolute_integer_error": 0,
+        "byte_identical": true,
+        "expected_sha256": "68ba95d8a3d758a7eaed0f85230e0e3728cbeccebe97ae68c94fbfe378165c5d",
+        "actual_sha256": "68ba95d8a3d758a7eaed0f85230e0e3728cbeccebe97ae68c94fbfe378165c5d"
+      },
+      "passed": true
+    }
+  }
+}

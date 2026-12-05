@@ -1,0 +1,4 @@
+COMMAND: C:\Users\Admin\AppData\Local\Programs\Python\Python312\python.exe -B -I F:\projects\zynq_research\ece284-final-project\alpha\ax7020\output_stationary\scripts\gen_mem.py --vector-dir F:\projects\zynq_research\ece284-final-project\alpha\ax7020\output_stationary\work\t100\vectors --out F:\projects\zynq_research\ece284-final-project\alpha\ax7020\output_stationary\work\t100\mem
+AX_GEN_MEM_OK cases=8 corrupt=0 out=F:\projects\zynq_research\ece284-final-project\alpha\ax7020\output_stationary\work\t100\mem
+
+EXIT_CODE: 0

@@ -21,15 +21,15 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from Part4_Verification.model.course_integer import (
+from Part3_Verification.model.course_integer import (
     direct_conv2d, kernel_words, relu_tensor, spatial_words, write_hex_words,
 )
 
 EXPECTED_CHECKPOINT_SHA = "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160"
-CHECKPOINT = ROOT / "Part1_VGGnet/artifacts/runs/vgg16_qat_w4a4_20261031_011045/best.pt"
+CHECKPOINT = ROOT / "Part1_Models/artifacts/runs/vgg16_qat_w4a4_20261031_011045/best.pt"
 # Folder was renamed from notebook_runs/20261031T181043Z_a20b237b (same bytes; manifest/input/weight
 # SHA256 equal those recorded by Part2_RTL/results/run-20261101T010213Z-0a8af2).
-DEFAULT_SOURCE = ROOT / "Part1_VGGnet/artifacts/notebook_runs/20261031"
+DEFAULT_SOURCE = ROOT / "Part1_Models/artifacts/notebook_runs/20261031"
 NATIVE_FILES = {
     "input.txt", "weight.txt", "psum.txt", "psum_raw.txt", "kernel_psum.txt",
     "target_input.npy", "next_input.npy", "psum_recovered.npy",
@@ -222,7 +222,7 @@ def prepare(source_dir: str | Path, output_dir: str | Path) -> dict:
         "checkpoint": {"path": str(CHECKPOINT), "sha256": EXPECTED_CHECKPOINT_SHA},
         "fixed_validation_positions": [0, 1, 2],
         "converter_sha256": digest(Path(__file__)),
-        "integer_oracle_sha256": digest(ROOT / "Part4_Verification/model/course_integer.py"),
+        "integer_oracle_sha256": digest(ROOT / "Part3_Verification/model/course_integer.py"),
         "source_files_unchanged": True, "protected_source_files": len(snapshots),
         "packed_format": {
             "input": "Spatial y,x order; input channel 0 is the least-significant 4-bit lane",

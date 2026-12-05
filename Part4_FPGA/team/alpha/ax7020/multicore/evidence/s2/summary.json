@@ -1,0 +1,572 @@
+{
+  "tag": "s2",
+  "cases": [
+    "random",
+    "edge",
+    "trained_plus_synthetic",
+    "part4_golden"
+  ],
+  "source": {
+    "rtl": {
+      "branch": "alpha-scalable-multicore",
+      "commit": "3df6c1d2d747ccb54ef23be9a58b16e76e7f4ee3",
+      "paths": [
+        "hardware/rtl",
+        "hardware/filelists/scalable_core.f",
+        "hardware/tb/generate_vectors.py",
+        "hardware/tb/prepare_trained_vectors.py",
+        "hardware/tb/vectors",
+        "artifacts/vectors/part4_trained_validation_0000"
+      ]
+    },
+    "testbench": {
+      "branch": "multicore-testbench",
+      "commit": "0dd7d0ae9afbb2518b2aaa52862e56470b185d67",
+      "paths": [
+        "hardware/tb/scalable_core_tb.v",
+        "hardware/tb/scalable_vectors.py",
+        "docs/results/scalable_alpha_validation.json",
+        "docs/results/scalable_part4_golden_validation.json"
+      ]
+    },
+    "dir": "alpha/ax7020/multicore/work/s2/src",
+    "sha256": {
+      "hardware/rtl/core.v": "66caaa8ada0d57f0be1f18bb35a9d63b82319e8605ff5630378940da33cdedf5",
+      "hardware/rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+      "hardware/rtl/pe/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+      "hardware/rtl/pe/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+      "hardware/rtl/array/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+      "hardware/rtl/buffers/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+      "hardware/rtl/buffers/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+      "hardware/rtl/buffers/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+      "hardware/rtl/sfu/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f",
+      "hardware/rtl/memory/sram_32b_w2048.v": "4bb9dcfcd969c5e909ea8039a82321c616df879356eb929ec8b0a72ee67c371a",
+      "hardware/rtl/memory/sram_128b_w2048.v": "0f2f1236e91a2cd816f429421f8d00f485e53f0eb740e65179eb033bc4da2cf9",
+      "hardware/rtl/scalable_core.v": "cece0fed9336445a0c9c7915a4b8633d5914aba4351580f259a91d371714d21b",
+      "hardware/tb/scalable_core_tb.v": "082baf16f0cb6da40737c7b25a15facf4fab3064287f918e0320a80b31b43f9a"
+    }
+  },
+  "own_sources_sha256": {
+    "alpha/ax7020/multicore/rtl/mc_selftest.v": "9fe38bcdf05c42ee07c66d4cc19efc839561e5aa2f18313ad5bfd3dc6412d31d",
+    "alpha/ax7020/multicore/sim/tb_mc_selftest.v": "2edee2c8a0935728d567e1ad4b96cc41102c0047243fa17885105945e841b606",
+    "alpha/ax7020/multicore/sim/mc_tb_trace.v": "ddc36fe64acbb696251aebcb3bc882c9852254ce260c4e958f14e97a57d5e076"
+  },
+  "runs": {
+    "iverilog_base": {
+      "rows": [
+        {
+          "run": "1",
+          "case": "0",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "2",
+          "case": "1",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "3",
+          "case": "2",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "4",
+          "case": "3",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "5696",
+          "cycles": "4939",
+          "err_ticks": "0",
+          "responses": "1000",
+          "proto": "0",
+          "commands": "4656",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "5",
+          "case": "0",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        }
+      ],
+      "trace_equal": {
+        "random": true,
+        "edge": true,
+        "trained_plus_synthetic": true,
+        "part4_golden": true
+      },
+      "errors": [],
+      "ok": true
+    },
+    "xsim_base": {
+      "rows": [
+        {
+          "run": "1",
+          "case": "0",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "2",
+          "case": "1",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "3",
+          "case": "2",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "4",
+          "case": "3",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "5696",
+          "cycles": "4939",
+          "err_ticks": "0",
+          "responses": "1000",
+          "proto": "0",
+          "commands": "4656",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "5",
+          "case": "0",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        }
+      ],
+      "trace_equal": {
+        "random": true,
+        "edge": true,
+        "trained_plus_synthetic": true,
+        "part4_golden": true
+      },
+      "errors": [],
+      "ok": true
+    },
+    "iverilog_corrupt": {
+      "rows": [
+        {
+          "run": "1",
+          "case": "0",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "0",
+          "fail": "1",
+          "mismatches": "1",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "8b1e8800",
+          "first_cycle": "4453"
+        },
+        {
+          "run": "2",
+          "case": "1",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "3",
+          "case": "2",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "4",
+          "case": "3",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "5696",
+          "cycles": "4939",
+          "err_ticks": "0",
+          "responses": "1000",
+          "proto": "0",
+          "commands": "4656",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "5",
+          "case": "0",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "0",
+          "fail": "1",
+          "mismatches": "1",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "8b1e8800",
+          "first_cycle": "4453"
+        }
+      ],
+      "trace_equal": {
+        "random": true,
+        "edge": true,
+        "trained_plus_synthetic": true,
+        "part4_golden": true
+      },
+      "errors": [],
+      "ok": true
+    },
+    "xsim_corrupt": {
+      "rows": [
+        {
+          "run": "1",
+          "case": "0",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "0",
+          "fail": "1",
+          "mismatches": "1",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "8b1e8800",
+          "first_cycle": "4453"
+        },
+        {
+          "run": "2",
+          "case": "1",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "3",
+          "case": "2",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "4",
+          "case": "3",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "1",
+          "fail": "0",
+          "mismatches": "0",
+          "checks": "5696",
+          "cycles": "4939",
+          "err_ticks": "0",
+          "responses": "1000",
+          "proto": "0",
+          "commands": "4656",
+          "first_fail": "00000000",
+          "first_cycle": "0"
+        },
+        {
+          "run": "5",
+          "case": "0",
+          "slot_ok": "1",
+          "done": "1",
+          "busy": "0",
+          "pass": "0",
+          "fail": "1",
+          "mismatches": "1",
+          "checks": "8544",
+          "cycles": "7544",
+          "err_ticks": "0",
+          "responses": "1500",
+          "proto": "0",
+          "commands": "6984",
+          "first_fail": "8b1e8800",
+          "first_cycle": "4453"
+        }
+      ],
+      "trace_equal": {
+        "random": true,
+        "edge": true,
+        "trained_plus_synthetic": true,
+        "part4_golden": true
+      },
+      "errors": [],
+      "ok": true
+    }
+  },
+  "reference": {
+    "random": {
+      "exit": 0,
+      "pass_line_found": true,
+      "expected_prefix": "PASS scalable_core_tb: cores=2 tiles=3 waves=2 commands=6984 cycles=7544",
+      "trace_lines": 7544,
+      "trace_sha256": "40fdcf7ed3f56c0f43a7e8474284a347efc6839af87b5103f971576006a2c978"
+    },
+    "edge": {
+      "exit": 0,
+      "pass_line_found": true,
+      "expected_prefix": "PASS scalable_core_tb: cores=2 tiles=3 waves=2 commands=6984 cycles=7544",
+      "trace_lines": 7544,
+      "trace_sha256": "3553a14e3bf134b886872dae443dd23c1b9ebaff06b1256135f8d63f9f229253"
+    },
+    "trained_plus_synthetic": {
+      "exit": 0,
+      "pass_line_found": true,
+      "expected_prefix": "PASS scalable_core_tb: cores=2 tiles=3 waves=2 commands=6984 cycles=7544",
+      "trace_lines": 7544,
+      "trace_sha256": "34642d78cb4ee15a292788ae5f34cd264e4b8f1de625f6f9baf8f52276bc7c30"
+    },
+    "part4_golden": {
+      "exit": 0,
+      "pass_line_found": true,
+      "expected_prefix": "PASS scalable_core_tb: cores=2 tiles=2 waves=1 commands=4656 cycles=4939",
+      "trace_lines": 4939,
+      "trace_sha256": "217efc5a46cbfe8bd55535642654a6e5d16fd70c6672d076d9b91aa70f6ee016"
+    }
+  },
+  "program": {
+    "words": 7545,
+    "w1_end": 4939,
+    "wait_edges": 15,
+    "expected": {
+      "3": {
+        "cycles": 7544,
+        "commands": 6984,
+        "responses": 1500,
+        "checks": 8544
+      },
+      "2": {
+        "cycles": 4939,
+        "commands": 4656,
+        "responses": 1000,
+        "checks": 5696
+      }
+    }
+  },
+  "corrupt": {
+    "slot": 0,
+    "file": "raw.hex",
+    "tile": 0,
+    "pixel": 5,
+    "lane": 3,
+    "bit": 0,
+    "gold_address": 977,
+    "golden_index": 977,
+    "expected_mismatches": 1,
+    "expected_first_fail": 2334033920,
+    "expected_first_cycle": 4453
+  },
+  "iverilog_version": "Icarus Verilog version 10.1 (stable) (v10_1_1)",
+  "rtl_fix": {
+    "hardware/rtl/memory/sram_32b_w2048.v": {
+      "original_sha256": "4bb9dcfcd969c5e909ea8039a82321c616df879356eb929ec8b0a72ee67c371a",
+      "patched": "alpha/ax7020/multicore/work/s2/rtl_fix/sram_32b_w2048.v",
+      "patched_sha256": "0bb8e33c45b74fa7238fee2f642fed3367a26a26c80aa67f72c8653ef9746454",
+      "ports_patched": 6
+    },
+    "hardware/rtl/memory/sram_128b_w2048.v": {
+      "original_sha256": "0f2f1236e91a2cd816f429421f8d00f485e53f0eb740e65179eb033bc4da2cf9",
+      "patched": "alpha/ax7020/multicore/work/s2/rtl_fix/sram_128b_w2048.v",
+      "patched_sha256": "52aa4d71d19f4aef451de82a3d98b7326499eb18cf3c542af4dcaeb893dfadb3",
+      "ports_patched": 6
+    },
+    "hardware/rtl/scalable_core.v": {
+      "original_sha256": "cece0fed9336445a0c9c7915a4b8633d5914aba4351580f259a91d371714d21b",
+      "patched": "alpha/ax7020/multicore/work/s2/rtl_fix/scalable_core.v",
+      "patched_sha256": "ab82c8cc45602a908a4aa2cd9f3d4c056e8087cd3d828ae15f23a049e88cc6db",
+      "replacements": 3,
+      "purpose": "register the release-triggered core reset (removes DRC LUTLP-1 loop)"
+    }
+  },
+  "board_rtl_testbench": {
+    "random": {
+      "exit": 0,
+      "pass_line_found": true,
+      "trace_equal_to_original_rtl": true
+    },
+    "edge": {
+      "exit": 0,
+      "pass_line_found": true,
+      "trace_equal_to_original_rtl": true
+    },
+    "trained_plus_synthetic": {
+      "exit": 0,
+      "pass_line_found": true,
+      "trace_equal_to_original_rtl": true
+    },
+    "part4_golden": {
+      "exit": 0,
+      "pass_line_found": true,
+      "trace_equal_to_original_rtl": true
+    }
+  },
+  "errors": [],
+  "ok": true
+}

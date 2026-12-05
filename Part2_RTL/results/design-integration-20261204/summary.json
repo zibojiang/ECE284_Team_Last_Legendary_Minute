@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-04",
+  "timezone": "America/Los_Angeles",
+  "scope": "Integration verification; generated fixtures and differential preparation/control only. No checkpoint, full-frame, Quartus, or board rerun.",
+  "designs": {
+    "team_baseline": {
+      "passed": true,
+      "step_count": 14,
+      "results": "team_baseline/results.json",
+      "run_id": "run-20261205T031759.213037Z",
+      "rtl_unchanged_since_run": true
+    },
+    "output_stationary": {
+      "passed": true,
+      "step_count": 23,
+      "results": "output_stationary/results.json",
+      "run_id": "run-20261205T031931.648530Z",
+      "rtl_unchanged_since_run": true
+    },
+    "multicore": {
+      "passed": true,
+      "step_count": 6,
+      "results": "multicore/results.json",
+      "run_id": "run-20261205T031819.141797Z",
+      "rtl_unchanged_since_run": true
+    },
+    "differential": {
+      "passed": true,
+      "step_count": 4,
+      "results": "differential/results.json",
+      "run_id": "run-20261205T031819.956278Z",
+      "rtl_unchanged_since_run": true,
+      "full_frame_simulation": "not_run"
+    }
+  },
+  "preflight_negative_checks": [
+    "altered RTL rejected",
+    "duplicate filelist source rejected",
+    "out-of-tree filelist source rejected",
+    "CRLF/LF equivalent pinned text accepted"
+  ],
+  "optional_part4_followup": "After the RTL regressions, optional checkpoint-mode text hash/comparison code was adapted for CRLF/LF. See text-and-source-checks.json. Generated-fixture regression branches and all RTL/TB files were unchanged; checkpoint mode was not run.",
+  "simulator_retry": {
+    "initial": "output_stationary-first-attempt/results.json",
+    "reason": "Icarus 10.1 vvp array.cc assertion in core_control; the identical compiled control test passed on immediate standalone retry. A fresh sequential full regression then passed all 23 steps. No RTL workaround or skipped test.",
+    "initial_passed": false,
+    "full_retry_passed": true
+  }
+}

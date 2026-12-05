@@ -1,0 +1,8 @@
+provided: frame 1 saturated 0/2048 (0.00%), golden max error 0
+provided: frame 2 saturated 0/2048 (0.00%), golden max error 0
+provided: frame 3 saturated 0/2048 (0.00%), golden max error 0
+saturating: frame 1 saturated 0/2048 (0.00%), golden max error 0
+saturating: frame 2 saturated 1223/2048 (59.72%), golden max error 772
+saturating: frame 3 saturated 1925/2048 (93.99%), golden max error 12290
+PASS: nibble shift-and-add equals the 8-bit convolution for all 4 frames of 2 cases
+Prepared differential vectors in F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part2_RTL\work\designs\differential\run-20261205T031819.956278Z\vectors

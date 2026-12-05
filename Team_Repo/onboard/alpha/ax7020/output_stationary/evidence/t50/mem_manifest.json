@@ -1,0 +1,180 @@
+{
+  "cases": [
+    {
+      "slot": 0,
+      "name": "random_7",
+      "source_sha256": {
+        "activation_tile0.txt": "fead0c4dd311848de58d18f6a1d6c70fe8810899bdfdd2af8aa0f35df8b5b992",
+        "activation_tile1.txt": "7ad665d0eb2c08170b63c8047f8ee12734a0d3e1359c69b4c81fa2eb6555ace3",
+        "kernel_psum.txt": "c5677d4160ed39fb4abd7f2eaac5f33c349f6d952cd85c6929cc39325e02b802",
+        "acc_addr.txt": "55f2b0b2c9a68bfa6827b3687bee45b24b405ab5a737c48cc948f50c72113782",
+        "out.txt": "ad1188524cc82a7ab8f032600d5db9a72937ab2ca5cf4747d1f11f53ead1e2a0",
+        "relu.txt": "3026814a61781771d6237567589441eca7692a9d193fe3388912adc64b9ea9c2",
+        "weight_itile0_otile0_kij0.txt": "fa776f412b654e20900c1cd969d5250bfd28cce7f18801f1418b953fc325ce8a",
+        "weight_itile0_otile0_kij1.txt": "0eee2e048e9d9c70c1265092e028de7e0f81c5724a7e0f8658239f8fc2c953e2",
+        "weight_itile0_otile0_kij2.txt": "2aac7369293635e49085ec448a329c417f6764979e3abe5a24a32ef7e5510ec3",
+        "weight_itile0_otile0_kij3.txt": "d08e4f4a696cddb41b7b48c78fcfd04dde9fdc13bf617d7e23903f042ee48aaf",
+        "weight_itile0_otile0_kij4.txt": "ee8070a1742412533d92f80f863354a90e39c1561695f968be083319bc55583e",
+        "weight_itile0_otile0_kij5.txt": "6645096240ef2c1d40e031f44d9b3d11568730865a19ccefa27b9e4b7625c61c",
+        "weight_itile0_otile0_kij6.txt": "043f9f0b378fd1593f746118e31b6fc68d116a1cba6aecd56925d0c0029001ca",
+        "weight_itile0_otile0_kij7.txt": "6d2a8b71a26264d1c181fb8cfefe3364c834fbf1932d5fbae19d8f2142ed3b38",
+        "weight_itile0_otile0_kij8.txt": "659e5f521006234b694e2a97eea4657cadab1eb7c053b128de6ff51b3aebfe68"
+      }
+    },
+    {
+      "slot": 1,
+      "name": "random_23",
+      "source_sha256": {
+        "activation_tile0.txt": "ffa2e8ef16de0ee30290037b152e70c245caba7532ee62d2df625512f5611a69",
+        "activation_tile1.txt": "65e693349fce13681abbca9beadbcbcb57082bcac6923d7a3747c9f546a94f5a",
+        "kernel_psum.txt": "2bbf77c294878887602517fb2a9167ee9f233a2eea1e013c569db16b9e3f6a50",
+        "acc_addr.txt": "55f2b0b2c9a68bfa6827b3687bee45b24b405ab5a737c48cc948f50c72113782",
+        "out.txt": "0b79cf7560393866737493c029d88b4faca3ebf8bb08da8035b5df83932ef2ac",
+        "relu.txt": "c13d06cacf4da7339ef9930029766a8068e9a25e1e031f6233cdcb7dc9ef1bd9",
+        "weight_itile0_otile0_kij0.txt": "cedb8c4b59e6f052afb917c642ef9fcea05460ecf777aeec6453703f29b9c8c9",
+        "weight_itile0_otile0_kij1.txt": "3e332c7a7c6286d65b00357219e13d1e9cc78eaf8e06bc2d52d2ec9e13e10b3a",
+        "weight_itile0_otile0_kij2.txt": "add9355d05f1c2f507a8bc593a97b3df37cacf07050f86abb810ab74d0efe26f",
+        "weight_itile0_otile0_kij3.txt": "34abec919bf8be5209695350284196288e1cce9320292fdaa342f22e90e6aad9",
+        "weight_itile0_otile0_kij4.txt": "27433ec7a01528a8d92d208afb7052a919eac68acb298ddcf8aa7545fc446370",
+        "weight_itile0_otile0_kij5.txt": "2ab50569b65a44557438d4f5035e73b0aa95b691a854e0c89beeaf54466b146d",
+        "weight_itile0_otile0_kij6.txt": "ce621ef5fec6265d6d4b127d1758543999bd5b1c30619fdb53d41919a2fde630",
+        "weight_itile0_otile0_kij7.txt": "3f605e901726245284617fae479f11028fb39c20040e663649c70b1b1cfffaeb",
+        "weight_itile0_otile0_kij8.txt": "26d477bb6700fa61a430fb9d1a8fa9c7e4e4587ca521e8560800a7f5364cb3a1"
+      }
+    },
+    {
+      "slot": 2,
+      "name": "random_284",
+      "source_sha256": {
+        "activation_tile0.txt": "66814cdc78e160be1524409048e6109b9b419986aaef4f4f0854e0486b496b80",
+        "activation_tile1.txt": "c710c6de067b5c31af610136c3fe7dba7a86937154290436fdde6c2f1e62409c",
+        "kernel_psum.txt": "2aca99852a0ac5dc7e5eebf41aea4ec23d8337134bf50dc3d9bbaabe74e91375",
+        "acc_addr.txt": "55f2b0b2c9a68bfa6827b3687bee45b24b405ab5a737c48cc948f50c72113782",
+        "out.txt": "600e5394d2e4c202807693785ef2054e844ea8857166a4cea18430ec0a47f707",
+        "relu.txt": "fa1008535f173954afb6b28cdb54f7dbcdc1654a5b9643064d12cd722c9253f0",
+        "weight_itile0_otile0_kij0.txt": "bf7aefed0e856ee603fb2e83d4743dc099cdd8df130be98e04998125946d45fc",
+        "weight_itile0_otile0_kij1.txt": "b1f49318d7a4c403b0a5717745ed731a84fdab2fea74c44c04ed30f32601665e",
+        "weight_itile0_otile0_kij2.txt": "e056476050e68cd0cb07dc9f4826b2f5bb24ebb1c0032a94b12c5c0cceb45c67",
+        "weight_itile0_otile0_kij3.txt": "df902c474897ebe2e5510044d8e6d0c0021e3176fe1160effa3bceec85f29a32",
+        "weight_itile0_otile0_kij4.txt": "d4d5c3af77d4fbba98555e6bd1dae908d6714d527e44c36c65a7ee86ffdd527b",
+        "weight_itile0_otile0_kij5.txt": "5e1bf3c3e189f9fbfc0fab4ca607608dcf5568244722264b9a55178a58cd5a84",
+        "weight_itile0_otile0_kij6.txt": "39bae2e6e92c3c0de9f4bb89d5e2bff2ae7eb26ca0c87e296d6ef748b6b92906",
+        "weight_itile0_otile0_kij7.txt": "ccdee893bdfd48dfb969c6e510b7c843933fd8f77d2923e67d9b26f65fd58a54",
+        "weight_itile0_otile0_kij8.txt": "57b1fafdce9cebf567efc221a14689a2e421a87094d847732cd7f7e4bdfc39fc"
+      }
+    },
+    {
+      "slot": 3,
+      "name": "extrema",
+      "source_sha256": {
+        "activation_tile0.txt": "653fa3b3921a6d0b2954ecc2023b5957b5efd293cabc435acba1367e6286d244",
+        "activation_tile1.txt": "abc6d76042293a724e4eb0ba27f518d877e33f1b5457f817098b8ec84faeff82",
+        "kernel_psum.txt": "1a89a19cb05184e2694bdebf6b4bdd1f6e5c69008e8281ebfdcaef5ada9907d2",
+        "acc_addr.txt": "55f2b0b2c9a68bfa6827b3687bee45b24b405ab5a737c48cc948f50c72113782",
+        "out.txt": "674e33773887b4ada2337ecab953d9e570ea38c730a9e00d1a0bd7eb33e5f667",
+        "relu.txt": "1f45b9c568e59449dddde59a22cec086a199865c8e3552f85824a4dfa806e564",
+        "weight_itile0_otile0_kij0.txt": "131f1193eac64140a417ac62bb4245baceab5f8f463c98cd9c8f0ecffc50884c",
+        "weight_itile0_otile0_kij1.txt": "131f1193eac64140a417ac62bb4245baceab5f8f463c98cd9c8f0ecffc50884c",
+        "weight_itile0_otile0_kij2.txt": "131f1193eac64140a417ac62bb4245baceab5f8f463c98cd9c8f0ecffc50884c",
+        "weight_itile0_otile0_kij3.txt": "131f1193eac64140a417ac62bb4245baceab5f8f463c98cd9c8f0ecffc50884c",
+        "weight_itile0_otile0_kij4.txt": "131f1193eac64140a417ac62bb4245baceab5f8f463c98cd9c8f0ecffc50884c",
+        "weight_itile0_otile0_kij5.txt": "131f1193eac64140a417ac62bb4245baceab5f8f463c98cd9c8f0ecffc50884c",
+        "weight_itile0_otile0_kij6.txt": "131f1193eac64140a417ac62bb4245baceab5f8f463c98cd9c8f0ecffc50884c",
+        "weight_itile0_otile0_kij7.txt": "131f1193eac64140a417ac62bb4245baceab5f8f463c98cd9c8f0ecffc50884c",
+        "weight_itile0_otile0_kij8.txt": "131f1193eac64140a417ac62bb4245baceab5f8f463c98cd9c8f0ecffc50884c"
+      }
+    },
+    {
+      "slot": 4,
+      "name": "negative",
+      "source_sha256": {
+        "activation_tile0.txt": "653fa3b3921a6d0b2954ecc2023b5957b5efd293cabc435acba1367e6286d244",
+        "activation_tile1.txt": "abc6d76042293a724e4eb0ba27f518d877e33f1b5457f817098b8ec84faeff82",
+        "kernel_psum.txt": "65eb9014a5c28b3bbce1fe925f792dc119d99574735ca91728c157ac95fe4d4e",
+        "acc_addr.txt": "55f2b0b2c9a68bfa6827b3687bee45b24b405ab5a737c48cc948f50c72113782",
+        "out.txt": "ed18bb8eae9420eb00634e4731403158922a902154bf032c77f2b9ffddcc456b",
+        "relu.txt": "3c8f589639a43c54904c25b4bad468f82a9f00a344bf14374a88c0ed869cfa2e",
+        "weight_itile0_otile0_kij0.txt": "374f1138b2343312c11a5c84296c08c3b4a54ff5a5d62432521de84d00ff4f1a",
+        "weight_itile0_otile0_kij1.txt": "374f1138b2343312c11a5c84296c08c3b4a54ff5a5d62432521de84d00ff4f1a",
+        "weight_itile0_otile0_kij2.txt": "374f1138b2343312c11a5c84296c08c3b4a54ff5a5d62432521de84d00ff4f1a",
+        "weight_itile0_otile0_kij3.txt": "374f1138b2343312c11a5c84296c08c3b4a54ff5a5d62432521de84d00ff4f1a",
+        "weight_itile0_otile0_kij4.txt": "374f1138b2343312c11a5c84296c08c3b4a54ff5a5d62432521de84d00ff4f1a",
+        "weight_itile0_otile0_kij5.txt": "374f1138b2343312c11a5c84296c08c3b4a54ff5a5d62432521de84d00ff4f1a",
+        "weight_itile0_otile0_kij6.txt": "374f1138b2343312c11a5c84296c08c3b4a54ff5a5d62432521de84d00ff4f1a",
+        "weight_itile0_otile0_kij7.txt": "374f1138b2343312c11a5c84296c08c3b4a54ff5a5d62432521de84d00ff4f1a",
+        "weight_itile0_otile0_kij8.txt": "374f1138b2343312c11a5c84296c08c3b4a54ff5a5d62432521de84d00ff4f1a"
+      }
+    },
+    {
+      "slot": 5,
+      "name": "zero",
+      "source_sha256": {
+        "activation_tile0.txt": "ad779295d13a091e090321a0e4523f0f405c152a0af60de958a8c1db50129822",
+        "activation_tile1.txt": "ad779295d13a091e090321a0e4523f0f405c152a0af60de958a8c1db50129822",
+        "kernel_psum.txt": "2eb11459e5b413c4690e667d87508098136717a1fad79ac96722935048fc2569",
+        "acc_addr.txt": "55f2b0b2c9a68bfa6827b3687bee45b24b405ab5a737c48cc948f50c72113782",
+        "out.txt": "3c8f589639a43c54904c25b4bad468f82a9f00a344bf14374a88c0ed869cfa2e",
+        "relu.txt": "3c8f589639a43c54904c25b4bad468f82a9f00a344bf14374a88c0ed869cfa2e",
+        "weight_itile0_otile0_kij0.txt": "e4ebded4aa286f58aa7ca01847b28d73b0e568dc35db65241a0441127a5c53f5",
+        "weight_itile0_otile0_kij1.txt": "4744a8305147440e98b439773fdb053da6125b1f48ac4da97ea3f0f04a9fe019",
+        "weight_itile0_otile0_kij2.txt": "2ba06ec8d6cb303ec8ae0f82eeb6c654c732763a3b5d28c86709fd2bb49c589d",
+        "weight_itile0_otile0_kij3.txt": "4744a8305147440e98b439773fdb053da6125b1f48ac4da97ea3f0f04a9fe019",
+        "weight_itile0_otile0_kij4.txt": "2ba06ec8d6cb303ec8ae0f82eeb6c654c732763a3b5d28c86709fd2bb49c589d",
+        "weight_itile0_otile0_kij5.txt": "ccb900d8e3d807bf39b181ce3514c282fcdda643e339f5c45303994611f86108",
+        "weight_itile0_otile0_kij6.txt": "2ba06ec8d6cb303ec8ae0f82eeb6c654c732763a3b5d28c86709fd2bb49c589d",
+        "weight_itile0_otile0_kij7.txt": "ccb900d8e3d807bf39b181ce3514c282fcdda643e339f5c45303994611f86108",
+        "weight_itile0_otile0_kij8.txt": "ed71fa860750e5bea5e9c89f908bb1cb9b88277091688ef199fbc9451bc98d43"
+      }
+    },
+    {
+      "slot": 6,
+      "name": "impulse",
+      "source_sha256": {
+        "activation_tile0.txt": "cbbbee01091847f5e98f3c09cf9cf14abc5fa310dc0ec35aa2c546fc0d636023",
+        "activation_tile1.txt": "b68fffd049b5c3304af6a1326e5abde30a8e26c18ffe4a4b50d48986dfd06789",
+        "kernel_psum.txt": "446917ab2a624bf83c2de3995a48908b1b5c56967ed79cf43fa3c80fad6997a7",
+        "acc_addr.txt": "55f2b0b2c9a68bfa6827b3687bee45b24b405ab5a737c48cc948f50c72113782",
+        "out.txt": "3cce535e13164774075593ae5b183e989ccd477406a9a51395ecabe6bd88f3cc",
+        "relu.txt": "13782cce73b4dcec55d77680ec76b30757a6b9f39192ab43fbb37ed0dad9d46a",
+        "weight_itile0_otile0_kij0.txt": "100fbb4a76b024365b7a40bc5788eaff52ad270c788587a29019ef5d9c8f4bae",
+        "weight_itile0_otile0_kij1.txt": "d80d3e9c4f0d85031a110b8e533f4a5980d1f0d10fd309729801f3154f5d5243",
+        "weight_itile0_otile0_kij2.txt": "ce02b627ecf28c0e6818213a7008b44471a1d0730b7a61eec886c6fb6e3063bf",
+        "weight_itile0_otile0_kij3.txt": "1b59959f5a3fff822e973687a3e20b3213ba5bf44b1a4e673431f5ad4a46583b",
+        "weight_itile0_otile0_kij4.txt": "2623e1a8dd6fb28bd69813dbbf8392bf76f08f6cc1a155c69f2fcf1b88253592",
+        "weight_itile0_otile0_kij5.txt": "878912f95432206f1b49cfc2f84782857a0eaa324a186ce00c61ebeb241a2e05",
+        "weight_itile0_otile0_kij6.txt": "ae42b00600fb8ae4324e12271937a8ae63fe4c6bd6e5e65fc8db04ff08ac42dd",
+        "weight_itile0_otile0_kij7.txt": "fc0de684cc22b371ddc30f140aa2d57412aa60876669f148f85314ec7bdb2289",
+        "weight_itile0_otile0_kij8.txt": "1d178c1890a6977d123655b8a8b8efdbf3b2debec7cff199f6ce5bf24882a7d1"
+      }
+    },
+    {
+      "slot": 7,
+      "name": "trained_validation_0000",
+      "source_sha256": {
+        "activation_tile0.txt": "67aadca5343c5abb56f37126f66141d024e01199ca8d98298b8d735737fa3c41",
+        "activation_tile1.txt": "1748491c5409416caecc95c684451bbcf914468355b30ff44c039fb4e05f4e96",
+        "kernel_psum.txt": "0cdf6358b4cbbf106ba95ad77134361a15a7b16ef8d768e8c8a4f669b98757ef",
+        "acc_addr.txt": "55f2b0b2c9a68bfa6827b3687bee45b24b405ab5a737c48cc948f50c72113782",
+        "out.txt": "e840fb19d31d6c27ad71ec1c1c4bcb2dbd2c739327a7fb24cca04d6209116dc3",
+        "relu.txt": "7c8f3cc6a01ea78669ef78153030ee0fc2d52ed89be72f8b924b8689af1c32d9",
+        "weight_itile0_otile0_kij0.txt": "39055031c4e217354388ef5a4af37e454ec14585255825d6e396747096dcc06f",
+        "weight_itile0_otile0_kij1.txt": "3df0ee73678806222651d81327576d65ce4b02e2dc454846c01bc8a57c21f293",
+        "weight_itile0_otile0_kij2.txt": "c9cc79583282000c808a8aaa84376b69b59916ee7c23f75633757a8ef749a5ea",
+        "weight_itile0_otile0_kij3.txt": "60e20c8e3daf8aadbc8654f1272871a127bb3ec6360e938ed563d9548409f877",
+        "weight_itile0_otile0_kij4.txt": "8af9941ecc33a88dfcecde9ebbe32ff4260d8ff80146fe8d8ef2227759912331",
+        "weight_itile0_otile0_kij5.txt": "710cf15adecfb70303181cf3ac1c15ab26a4c00d950c030027aaa859c14c111f",
+        "weight_itile0_otile0_kij6.txt": "d2f75352797bfc819beddf6f817a5bfc597d17dc53096bdacfce78df0aa0b567",
+        "weight_itile0_otile0_kij7.txt": "cdc50a6acda0e787ea85b9cd524afa063671f59ed6d1cf5315d1b64b7b882093",
+        "weight_itile0_otile0_kij8.txt": "10a392c3b331f3d7a7f1c5fcd81b005cd782c956d75ce820a792d18bd5b58567"
+      }
+    }
+  ],
+  "slots_mask": 255,
+  "corrupt": null,
+  "mem_sha256": {
+    "xin.mem": "73c4090daf0f94e6e0745b721076a3e59b63d11414ed00732525a1edeb7d535f",
+    "aad.mem": "1537b0e52ad3a21767f78767c21d2617e52357d73264f5b1add2df9795630533",
+    "gold.mem": "633104e4a74dad617721e195bfe5ca113aad3aa7218a442d8e4a92063d8aea83",
+    "slots.mem": "39b91b42dd694d226a663bed065ac3e26b6ef04066a5d42870e8cb75be245d21"
+  }
+}

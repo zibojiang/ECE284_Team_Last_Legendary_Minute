@@ -1,0 +1,6 @@
+Assertion failed!
+
+Program: F:\iverilog\bin\vvp.exe
+File: ../../verilog-10.1.1/vvp/array.cc, Line 790
+
+Expression: !array_find(label)

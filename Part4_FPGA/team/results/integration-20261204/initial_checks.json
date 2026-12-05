@@ -1,0 +1,176 @@
+[
+  {
+    "command": [
+      "fpga/scripts/prepare_course_quartus.py",
+      "--design",
+      "team_baseline",
+      "--check-only"
+    ],
+    "exit": 0,
+    "stdout": "PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=8 virtual=845 toggle20=326 inactive=1\nPREPARE_RTL_CLOSURE mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v corelet.v\nPREPARE_RTL_EXCLUDED Part2_RTL/designs/team_baseline/hardware/rtl/command_corelet.v (not instantiated by corelet)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "fpga/scripts/prepare_course_quartus.py",
+      "--design",
+      "output_stationary",
+      "--check-only"
+    ],
+    "exit": 0,
+    "stdout": "PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=9 virtual=848 toggle20=327 inactive=1\nPREPARE_RTL_CLOSURE mac.v os_mac_tile.v os_mac_array.v fifo_sync.v l0.v ififo.v ofifo.v sfu.v corelet.v\nPREPARE_RTL_EXCLUDED Part2_RTL/designs/output_stationary/hardware/rtl/pe/mac_tile.v Part2_RTL/designs/output_stationary/hardware/rtl/array/mac_array.v Part2_RTL/designs/output_stationary/hardware/rtl/command_corelet.v (not instantiated by corelet)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "fpga/scripts/prepare_course_quartus.py",
+      "--design",
+      "differential",
+      "--check-only"
+    ],
+    "exit": 0,
+    "stdout": "PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=8 virtual=848 toggle20=329 inactive=1\nPREPARE_RTL_CLOSURE mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v corelet.v\nPREPARE_RTL_EXCLUDED Part2_RTL/designs/differential/hardware/rtl/command_corelet.v (not instantiated by corelet)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/quartus/multicore/scripts/prepare_mc_quartus.py",
+      "--cores",
+      "1",
+      "--check-only"
+    ],
+    "exit": 0,
+    "stdout": "PREPARE_INPUTS_OK top=mc_quartus_top cores=1 part=EP4CGX150DF31I7AD rtl=13 virtual=634 toggle20=97 inactive=1\nPREPARE_RTL_CLOSURE core.v corelet.v mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v sram_32b_w2048.v sram_128b_w2048.v scalable_core.v mc_quartus_top.v\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/quartus/multicore/scripts/prepare_mc_quartus.py",
+      "--cores",
+      "2",
+      "--check-only"
+    ],
+    "exit": 0,
+    "stdout": "PREPARE_INPUTS_OK top=mc_quartus_top cores=2 part=EP4CGX150DF31I7AD rtl=13 virtual=638 toggle20=97 inactive=1\nPREPARE_RTL_CLOSURE core.v corelet.v mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v sram_32b_w2048.v sram_128b_w2048.v scalable_core.v mc_quartus_top.v\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/quartus/multicore/scripts/prepare_mc_quartus.py",
+      "--cores",
+      "4",
+      "--check-only"
+    ],
+    "exit": 0,
+    "stdout": "PREPARE_INPUTS_OK top=mc_quartus_top cores=4 part=EP4CGX150DF31I7AD rtl=13 virtual=648 toggle20=97 inactive=1\nPREPARE_RTL_CLOSURE core.v corelet.v mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v sram_32b_w2048.v sram_128b_w2048.v scalable_core.v mc_quartus_top.v\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/baseline/scripts/run_sim.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: run_sim.py [-h] [--sims SIMS] [--iverilog-bin IVERILOG_BIN]\n                  [--vivado-bin VIVADO_BIN] [--tag TAG] [--trained]\n\nSimulate the AX7020 board self-test before any build.\n\n1. Reference trace: compile hardware/tb/core_tb.v (unchanged) together with\n   sim/ax_tb_trace.v as a second top level (iverilog -s core_tb -s ax_tb_trace),\n   run the case list and record reset, inst_q, D_xmem_q, acc_clear_q,\n   sfu_relu_q and pmem_write_sel_q for every tick. The run must also print the\n   regression line \"PASS: course core_tb cases=N checked_lanes=N*2976\n   mismatches=0 cycles=N*3430\".\n2. For each ROM variant (base, corrupt) and simulator (iverilog, XSim):\n   compile the core closure + rtl/ax_seq.v + rtl/ax_selftest.v +\n   sim/tb_ax_selftest.v and run N+1 self-test runs (automatic case 0, cases\n   1..N-1, then case 0 again). Require every result row to match\n   common.expected_row (base: every case PASS with 2976 checks and 3430\n   cycles; corrupt: the corrupted slot FAILs with the predicted mismatch count\n   and first_fail, every other slot PASSes) and the board trace of runs 1..N to\n   equal the core_tb.v trace byte for byte.\nExit 0 only if everything matches. Logs and summary.json go to evidence/<tag>/,\ntraces and ROM images stay in work/<tag>/.\n\noptions:\n  -h, --help            show this help message and exit\n  --sims SIMS\n  --iverilog-bin IVERILOG_BIN\n  --vivado-bin VIVADO_BIN\n  --tag TAG\n  --trained             add the real trained Part 4 case as slot 7 (see\n                        prep_trained.py)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/baseline/scripts/run_build.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: run_build.py [-h] [--clk-div CLK_DIV] [--variant {base,corrupt}]\n                    [--mode {synth,full}] [--vivado-bin VIVADO_BIN] --tag TAG\n                    [--trained]\n\nBuild the AX7020 core self-test bitstream with Vivado 2018.3 (batch, non-project).\n\nGenerates the ROM images (base or corrupt), writes the source list (core\ninstantiation closure + rtl/ax_*.v + board top), runs build.tcl, copies the\nreports to evidence/<tag>/ and writes summary.json. Exit 0 only when the\nrequested mode finished, every $readmemb file was read, and (full mode) setup\nand hold timing are met and the bitstream + .ltx exist. Bitstreams, checkpoints\nand ROM images stay in the git-ignored work/<tag>/.\n\noptions:\n  -h, --help            show this help message and exit\n  --clk-div CLK_DIV     MMCM divide of the 1000 MHz VCO: 20=50 MHz, 10=100 MHz\n  --variant {base,corrupt}\n  --mode {synth,full}\n  --vivado-bin VIVADO_BIN\n  --tag TAG             short build tag (work path limit)\n  --trained             add the real trained Part 4 case as slot 7 (see\n                        prep_trained.py)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/baseline/scripts/run_hw.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: run_hw.py [-h] --build-tag BUILD_TAG [--cable CABLE] [--cases CASES]\n                 [--vivado-bin VIVADO_BIN] --tag TAG\n\nProgram the AX7020 over JTAG (volatile) with a baseline build and read the\nself-test through VIO: the automatic case-0 run after configuration, then each\nrequested case (default 1..6, then 0 again, the same order as run_sim.py).\n\nEvery row must match common.expected_row for the build's ROM images (base: all\nPASS with 2976 checks and 3430 cycles; corrupt: the corrupted slot FAILs with the\npredicted mismatch count and first_fail), and BUILD_ID must match the build.\nLogs and summary.json go to evidence/<tag>/; Vivado's own log stays in work/<tag>/.\nOnly the PL is configured; flash, eMMC and SD are never written.\n\noptions:\n  -h, --help            show this help message and exit\n  --build-tag BUILD_TAG\n                        evidence/<build-tag>/summary.json of a full build\n  --cable CABLE         hw_target glob (AX7020 on-board Digilent JTAG)\n  --cases CASES         slots started through VIO after the automatic run\n                        (default: 1..N-1, then 0)\n  --vivado-bin VIVADO_BIN\n  --tag TAG             short tag for evidence/<tag>/ and work/<tag>/\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/baseline/scripts/gen_mem.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: gen_mem.py [-h] [--vector-dir VECTOR_DIR] [--cases CASES]\n                  [--extra-case EXTRA_CASE] --out OUT [--corrupt]\n\nBuild the $readmemb ROM images of the AX7020 core self-test from course vectors.\n\nEach case occupies one slot s (0..7) in every ROM:\n  xin.mem   1024 x 32  : s*128 + [0..35] activation_tile0.txt,\n                         [36 + 8*kij + t] weight_itile0_otile0_kij<kij>.txt\n  aad.mem   2048 x 11  : s*256 + [0..143] acc_addr.txt\n  gold.mem  4096 x 256 : s*512 + [0..323] kernel_psum.txt, [324..339] out.txt,\n                         [340..355] relu.txt\n  slots.mem    8 x 1   : word s is 1 when slot s holds a case\nUnused words are zero (xin word 127 of slot 0 is the D_xmem value after reset).\n\nEvery course file must begin with the three header tokens ECE284, WIDTH_<n>,\nDATA, followed by exactly the expected number of <n>-bit binary words,\nwhitespace separated, as hardware/tb/core_tb.v reads them.\n\nCases: the names in --cases (default hardware/tb/vectors/cases.txt), in order,\nfrom --vector-dir, then each --extra-case directory (a case directory that\ncontains course/) in the next free slot.\n\n--corrupt writes the negative-test variant: exactly one golden bit is flipped\n(CORRUPT below). The manifest records which comparisons use that word and the\nresulting expected mismatch count and first_fail value.\n\noptions:\n  -h, --help            show this help message and exit\n  --vector-dir VECTOR_DIR\n  --cases CASES         case list (default <vector-dir>/cases.txt)\n  --extra-case EXTRA_CASE\n  --out OUT\n  --corrupt\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/output_stationary/scripts/run_sim.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: run_sim.py [-h] [--sims SIMS] [--iverilog-bin IVERILOG_BIN]\n                  [--vivado-bin VIVADO_BIN] --tag TAG [--trained]\n\nSimulate the output-stationary AX7020 board self-test before any build.\n\n1. Extract the pinned commit of branch output_stationary to work/<tag>/src/.\n2. Reference traces: compile the branch's hardware/tb/core_tb.v (unchanged)\n   with sim/os_tb_trace.v as a second top level and run every case in place\n   and tap-wise (+TAPWISE). Each run must print the branch's regression line,\n   e.g. \"PASS: course core_tb schedule=in_place cases=N checked_lanes=N*256\n   mismatches=0 cycles=N*1056 check_cycles=N*96\".\n3. For each ROM variant (base, corrupt) and simulator (iverilog, XSim): compile\n   the core closure + rtl/os_seq.v + rtl/os_selftest.v + sim/tb_os_selftest.v\n   and run the 2N+1 self-test runs of os_common.run_order. Every result row\n   must match os_common.expected_row, and the board traces of the in-place and\n   tap-wise runs must equal the core_tb.v traces byte for byte.\nThe board sources use patched SRAM copies (explicit `wire` ports, see\n../../baseline/scripts/common.py); the core_tb.v reference uses the branch's\nfiles unchanged. Exit 0 only if everything matches. Logs and summary.json go\nto evidence/<tag>/, traces, sources and ROM images stay in work/<tag>/.\n\noptions:\n  -h, --help            show this help message and exit\n  --sims SIMS\n  --iverilog-bin IVERILOG_BIN\n  --vivado-bin VIVADO_BIN\n  --tag TAG\n  --trained             add the real trained Part 4 case as slot 7\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/output_stationary/scripts/run_build.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: run_build.py [-h] [--clk-div CLK_DIV] [--variant {base,corrupt}]\n                    [--mode {synth,full}] [--vivado-bin VIVADO_BIN] --tag TAG\n                    [--trained]\n\nBuild the output-stationary AX7020 self-test bitstream with Vivado 2018.3.\n\nExtracts the pinned commit of branch output_stationary to work/<tag>/src/,\ngenerates the ROM images (base or corrupt; --trained adds the real trained Part 4\ncase as slot 7), patches the SRAM copies, writes the source list (core closure\n+ rtl/os_*.v + board top), runs build.tcl, copies the reports to\nevidence/<tag>/ and writes summary.json. Exit 0 only when the requested mode\nfinished, every $readmemb file was read, and (full mode) setup and hold timing\nare met and the bitstream + .ltx exist. Bitstreams, checkpoints, sources and\nROM images stay in the git-ignored work/<tag>/.\n\noptions:\n  -h, --help            show this help message and exit\n  --clk-div CLK_DIV     MMCM divide of the 1000 MHz VCO: 20=50 MHz, 10=100 MHz\n  --variant {base,corrupt}\n  --mode {synth,full}\n  --vivado-bin VIVADO_BIN\n  --tag TAG             short build tag (work path limit)\n  --trained             add the real trained Part 4 case as slot 7\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/output_stationary/scripts/run_hw.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: run_hw.py [-h] --build-tag BUILD_TAG [--cable CABLE]\n                 [--vivado-bin VIVADO_BIN] --tag TAG\n\nProgram the AX7020 over JTAG (volatile) with an output-stationary build and\nread the self-test through VIO, in the order of os_common.run_order: the\nautomatic in-place case-0 run, cases 1..N-1 in place, cases 0..N-1 tap-wise,\nthen case 0 in place again.\n\nEvery row must match os_common.expected_row for the build's ROM images (base:\nall PASS with the schedule's core_tb.v checks and cycles; corrupt: the corrupted\nslot FAILs with the predicted mismatch count and first_fail), and BUILD_ID\nmust match the build. Logs and summary.json go to evidence/<tag>/; Vivado's\nown log stays in work/<tag>/. Only the PL is configured.\n\noptions:\n  -h, --help            show this help message and exit\n  --build-tag BUILD_TAG\n                        evidence/<build-tag>/summary.json of a full build\n  --cable CABLE         hw_target glob (AX7020 on-board Digilent JTAG)\n  --vivado-bin VIVADO_BIN\n  --tag TAG             short tag for evidence/<tag>/ and work/<tag>/\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/output_stationary/scripts/gen_mem.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: gen_mem.py [-h] --vector-dir VECTOR_DIR --out OUT [--corrupt]\n\nBuild the $readmemb ROM images of the output-stationary AX7020 self-test.\n\nEach case occupies one slot s (0..7) in every ROM (see rtl/os_selftest.v):\n  xin.mem   2048 x 32  : s*256 + [0..71] activation_tile0.txt, [72..143]\n                         activation_tile1.txt, [144 + 8*kij + t] weight_itile0_otile0_kij<kij>.txt\n  aad.mem   2048 x 11  : s*256 + [0..143] acc_addr.txt\n  gold.mem  2048 x 256 : s*256 + [0..143] kernel_psum.txt, [144..159] out.txt,\n                         [160..175] relu.txt\n  slots.mem    8 x 1   : word s is 1 when slot s holds a case\nUnused words are zero (xin word 255 of slot 0 is the D_xmem value after reset).\n\nCases: the names in <vector-dir>/cases.txt, in order. The vector folder must use\nthe output-stationary course format of branch output_stationary (two activation\ntiles of 72 tokens, kernel_psum.txt with 16 words per kernel position).\n\n--corrupt flips exactly one golden bit (CORRUPT below). The manifest records,\nper schedule, the predicted mismatch count and first_fail value.\n\noptions:\n  -h, --help            show this help message and exit\n  --vector-dir VECTOR_DIR\n  --out OUT\n  --corrupt\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/multicore/scripts/run_sim.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: run_sim.py [-h] [--sims SIMS] [--iverilog-bin IVERILOG_BIN]\n                  [--vivado-bin VIVADO_BIN] --tag TAG\n\nSimulate the multicore AX7020 board self-test before any build.\n\n1. Extract scalable_core (alpha-scalable-multicore) and the testbench\n   (multicore-testbench) at their pinned commits into work/<tag>/src/, and\n   generate the ROM images (gen_mem.py, which also creates the testbench fixtures).\n2. Reference traces: compile the branch's hardware/tb/scalable_core_tb.v\n   (unchanged) with sim/mc_tb_trace.v as a second top level, with TILES = 3 and\n   TILES = 2, and run every case on its fixtures. Each run must print the\n   testbench's PASS line with the expected commands, cycles and responses.\n3. For each ROM variant (base, corrupt) and simulator (iverilog, XSim): compile\n   the RTL + rtl/mc_selftest.v + sim/tb_mc_selftest.v and run the self-test for\n   every case (os order of mc_common.run_order). Every result row must match\n   mc_common.expected_row, and each case's board trace must equal its\n   testbench trace byte for byte.\nThe board sources use patched SRAM copies (explicit `wire` ports) and the\nboard fix of scalable_core.v (mc_common.SCALABLE_FIX: the release-triggered\ncore reset is registered); the reference uses the branch files unchanged. The\nbranch's testbench is also run on the board RTL and must pass with a trace equal\nto its trace on the original RTL. Logs and summary.json go to\nevidence/<tag>/; traces, sources and ROM images stay in work/<tag>/.\n\noptions:\n  -h, --help            show this help message and exit\n  --sims SIMS\n  --iverilog-bin IVERILOG_BIN\n  --vivado-bin VIVADO_BIN\n  --tag TAG\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/multicore/scripts/run_build.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: run_build.py [-h] [--clk-div CLK_DIV] [--variant {base,corrupt}]\n                    [--mode {synth,full}] [--vivado-bin VIVADO_BIN] --tag TAG\n\nBuild the multicore AX7020 self-test bitstream with Vivado 2018.3.\n\nExtracts scalable_core (alpha-scalable-multicore) and the testbench\n(multicore-testbench) at their pinned commits to work/<tag>/src/, generates the\nROM images (base or corrupt; all four testbench cases, including the real trained\nlayer), applies the board RTL fixes (SRAM `wire` ports, scalable_core loop fix;\nsee mc_common.py), writes the source list (RTL + rtl/mc_selftest.v\n+ board top), runs build.tcl, copies the reports to\nevidence/<tag>/ and writes summary.json. Exit 0 only when the requested mode\nfinished, every $readmemb file was read, and (full mode) setup and hold timing\nare met and the bitstream + .ltx exist. Bitstreams, checkpoints, sources and\nROM images stay in the git-ignored work/<tag>/.\n\noptions:\n  -h, --help            show this help message and exit\n  --clk-div CLK_DIV     MMCM divide of the 1000 MHz VCO: 20=50 MHz, 10=100 MHz\n  --variant {base,corrupt}\n  --mode {synth,full}\n  --vivado-bin VIVADO_BIN\n  --tag TAG             short build tag (work path limit)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/multicore/scripts/run_hw.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: run_hw.py [-h] --build-tag BUILD_TAG [--cable CABLE] [--cases CASES]\n                 [--vivado-bin VIVADO_BIN] --tag TAG\n\nProgram the AX7020 over JTAG (volatile) with a multicore build and read the\nself-test through VIO: the automatic case-0 run after configuration, then cases\n1..N-1 and case 0 again (mc_common.run_order, the same order as run_sim.py).\n\nEvery row must match mc_common.expected_row for the build's ROM images (base: all\nPASS with the testbench's cycles, commands, responses and lane checks; corrupt:\nthe corrupted slot FAILs with the predicted mismatch, first_fail and\nfirst_cycle), and BUILD_ID must match the build.\nLogs and summary.json go to evidence/<tag>/; Vivado's own log stays in work/<tag>/.\nOnly the PL is configured; flash, eMMC and SD are never written.\n\noptions:\n  -h, --help            show this help message and exit\n  --build-tag BUILD_TAG\n                        evidence/<build-tag>/summary.json of a full build\n  --cable CABLE         hw_target glob (AX7020 on-board Digilent JTAG)\n  --cases CASES         slots started through VIO after the automatic run\n                        (default: 1..N-1, then 0)\n  --vivado-bin VIVADO_BIN\n  --tag TAG             short tag for evidence/<tag>/ and work/<tag>/\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "alpha/ax7020/multicore/scripts/gen_mem.py",
+      "--help"
+    ],
+    "exit": 0,
+    "stdout": "usage: gen_mem.py [-h] --src SRC --out OUT [--corrupt]\n\nBuild the ROM images of the multicore AX7020 self-test (see rtl/mc_selftest.v).\n\nThe case fixtures are generated with the testbench branch's own\nhardware/tb/scalable_vectors.py from the extracted source tree (--src), for the\ncases in mc_common.CASES, into <out>/vectors/<case>/. Their expected results\n(psum_raw.txt, psum.txt, hashed with LF line endings) must equal the SHA-256\nvalues recorded by that branch's validation runs.\n\n  ucode.mem  8192 x 58  : the testbench schedule (scripts/mc_program.py)\n  data.mem   1024 x 32  : c*256 + [0..35] input.hex, [36..251] weight.hex\n  acc.mem    1024 x 11  : c*256 + [0..143] acc_addr.hex\n  gold.mem   4272 x 256 : c*1068 + [0..971] tap.hex, [972..1019] raw.hex, [1020..1067] relu.hex\n  slots.mem     8 x 2   : word c = {slot valid, 3 tiles}\n\n--corrupt flips one bit of raw.hex (tile 0, pixel 5, lane 3, bit 0) of slot 0,\nwhich the testbench compares once (the accumulator writeback readback).\n\noptions:\n  -h, --help  show this help message and exit\n  --src SRC   extracted source tree (mc_common.extract_source)\n  --out OUT\n  --corrupt\n",
+    "stderr": ""
+  }
+]

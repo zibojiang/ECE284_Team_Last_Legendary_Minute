@@ -1,0 +1,160 @@
+{
+  "tag": "hw100",
+  "build_tag": "f100",
+  "variant": "base",
+  "build_id": "C1000064",
+  "core_clock_mhz": 100,
+  "bit_sha256": "4a52e8a2997ac2fad33bad35bb63f3e72eb4260f72c3c7ccc5118213e1e910ed",
+  "cable_pattern": "*210512180081*",
+  "cases": [
+    1,
+    2,
+    3,
+    0
+  ],
+  "case_names": [
+    "random",
+    "edge",
+    "trained_plus_synthetic",
+    "part4_golden"
+  ],
+  "source": {
+    "rtl": {
+      "branch": "alpha-scalable-multicore",
+      "commit": "3df6c1d2d747ccb54ef23be9a58b16e76e7f4ee3",
+      "paths": [
+        "hardware/rtl",
+        "hardware/filelists/scalable_core.f",
+        "hardware/tb/generate_vectors.py",
+        "hardware/tb/prepare_trained_vectors.py",
+        "hardware/tb/vectors",
+        "artifacts/vectors/part4_trained_validation_0000"
+      ]
+    },
+    "testbench": {
+      "branch": "multicore-testbench",
+      "commit": "0dd7d0ae9afbb2518b2aaa52862e56470b185d67",
+      "paths": [
+        "hardware/tb/scalable_core_tb.v",
+        "hardware/tb/scalable_vectors.py",
+        "docs/results/scalable_alpha_validation.json",
+        "docs/results/scalable_part4_golden_validation.json"
+      ]
+    },
+    "dir": "alpha/ax7020/multicore/work/f100/src",
+    "sha256": {
+      "hardware/rtl/core.v": "66caaa8ada0d57f0be1f18bb35a9d63b82319e8605ff5630378940da33cdedf5",
+      "hardware/rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+      "hardware/rtl/pe/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+      "hardware/rtl/pe/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+      "hardware/rtl/array/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+      "hardware/rtl/buffers/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+      "hardware/rtl/buffers/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+      "hardware/rtl/buffers/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+      "hardware/rtl/sfu/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f",
+      "hardware/rtl/memory/sram_32b_w2048.v": "4bb9dcfcd969c5e909ea8039a82321c616df879356eb929ec8b0a72ee67c371a",
+      "hardware/rtl/memory/sram_128b_w2048.v": "0f2f1236e91a2cd816f429421f8d00f485e53f0eb740e65179eb033bc4da2cf9",
+      "hardware/rtl/scalable_core.v": "cece0fed9336445a0c9c7915a4b8633d5914aba4351580f259a91d371714d21b",
+      "hardware/tb/scalable_core_tb.v": "082baf16f0cb6da40737c7b25a15facf4fab3064287f918e0320a80b31b43f9a"
+    }
+  },
+  "rows": [
+    {
+      "run": "1",
+      "case": "0",
+      "slot_ok": "1",
+      "done": "1",
+      "busy": "0",
+      "pass": "1",
+      "fail": "0",
+      "mismatches": "0",
+      "checks": "8544",
+      "cycles": "7544",
+      "err_ticks": "0",
+      "responses": "1500",
+      "proto": "0",
+      "commands": "6984",
+      "first_fail": "00000000",
+      "first_cycle": "0",
+      "build_id": "C1000064"
+    },
+    {
+      "run": "2",
+      "case": "1",
+      "slot_ok": "1",
+      "done": "1",
+      "busy": "0",
+      "pass": "1",
+      "fail": "0",
+      "mismatches": "0",
+      "checks": "8544",
+      "cycles": "7544",
+      "err_ticks": "0",
+      "responses": "1500",
+      "proto": "0",
+      "commands": "6984",
+      "first_fail": "00000000",
+      "first_cycle": "0",
+      "build_id": "C1000064"
+    },
+    {
+      "run": "3",
+      "case": "2",
+      "slot_ok": "1",
+      "done": "1",
+      "busy": "0",
+      "pass": "1",
+      "fail": "0",
+      "mismatches": "0",
+      "checks": "8544",
+      "cycles": "7544",
+      "err_ticks": "0",
+      "responses": "1500",
+      "proto": "0",
+      "commands": "6984",
+      "first_fail": "00000000",
+      "first_cycle": "0",
+      "build_id": "C1000064"
+    },
+    {
+      "run": "4",
+      "case": "3",
+      "slot_ok": "1",
+      "done": "1",
+      "busy": "0",
+      "pass": "1",
+      "fail": "0",
+      "mismatches": "0",
+      "checks": "5696",
+      "cycles": "4939",
+      "err_ticks": "0",
+      "responses": "1000",
+      "proto": "0",
+      "commands": "4656",
+      "first_fail": "00000000",
+      "first_cycle": "0",
+      "build_id": "C1000064"
+    },
+    {
+      "run": "5",
+      "case": "0",
+      "slot_ok": "1",
+      "done": "1",
+      "busy": "0",
+      "pass": "1",
+      "fail": "0",
+      "mismatches": "0",
+      "checks": "8544",
+      "cycles": "7544",
+      "err_ticks": "0",
+      "responses": "1500",
+      "proto": "0",
+      "commands": "6984",
+      "first_fail": "00000000",
+      "first_cycle": "0",
+      "build_id": "C1000064"
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

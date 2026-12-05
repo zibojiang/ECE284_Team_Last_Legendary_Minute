@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-30T22:02:30-07:00",
+  "checkpoint": {
+    "path": "artifacts/runs/qat_w4a4/best.pt",
+    "sha256": "306e9d952b36503f23810e0760e843706d177d87db22bfab8d66bf78e5834367"
+  },
+  "configuration_source": "configs/qat_w4a4.json",
+  "checkpoint_config": {
+    "experiment": "vgg16_qat_w4a4",
+    "seed": 284,
+    "model": {
+      "name": "vgg16",
+      "num_classes": 10
+    },
+    "data": {
+      "root": "data",
+      "validation_size": 5000,
+      "split_seed": 284,
+      "num_workers": 0,
+      "augment": true
+    },
+    "training": {
+      "epochs": 200,
+      "batch_size": 128,
+      "lr": 0.04,
+      "momentum": 0.9,
+      "weight_decay": 0.0001,
+      "warmup_epochs": 5,
+      "min_lr": 1e-05,
+      "gradient_clip_norm": 5.0,
+      "observer_batches": 16,
+      "freeze_bn_epoch": 180
+    }
+  },
+  "architecture": {
+    "name": "vgg16",
+    "num_classes": 10
+  },
+  "target_layer": "features.27",
+  "next_layer_pre_hook": "features.30",
+  "sample": {
+    "kind": "CIFAR-10",
+    "split": "validation",
+    "index": 0,
+    "label": 3,
+    "data_root": "data",
+    "normalization": {
+      "mean": [
+        0.491,
+        0.482,
+        0.447
+      ],
+      "std": [
+        0.247,
+        0.243,
+        0.262
+      ]
+    },
+    "purpose": "Layer numerical verification, not classification-accuracy measurement."
+  },
+  "convolution": {
+    "input_shape": [
+      1,
+      8,
+      4,
+      4
+    ],
+    "weight_shape": [
+      8,
+      8,
+      3,
+      3
+    ],
+    "output_shape": [
+      1,
+      8,
+      4,
+      4
+    ],
+    "kernel_size": [
+      3,
+      3
+    ],
+    "stride": [
+      1,
+      1
+    ],
+    "padding": [
+      1,
+      1
+    ],
+    "dilation": [
+      1,
+      1
+    ],
+    "groups": 1,
+    "bias": false
+  },
+  "quantization": {
+    "activation": {
+      "bits": 4,
+      "signed": false,
+      "range": [
+        0,
+        15
+      ],
+      "zero_point": 0,
+      "scale": 0.28296810388565063
+    },
+    "weight": {
+      "bits": 4,
+      "signed": true,
+      "range": [
+        -7,
+        7
+      ],
+      "zero_point": 0,
+      "scale": 0.03742634505033493
+    }
+  },
+  "accumulator": {
+    "reference_dtype": "int64",
+    "hardware_width_bits": 32,
+    "signed": true,
+    "terms_per_output": 72,
+    "full_code_range_absolute_bound": 7560,
+    "observed_code_absolute_bound": 5544,
+    "minimum_conservative_signed_width_bits": 14,
+    "int32_bound_verified": true,
+    "overflow_rule": "No overflow is permitted; full-range bound fits signed int32."
+  },
+  "text_format": {
+    "encoding": "UTF-8",
+    "number_format": "signed decimal, one integer per line",
+    "flattening": "C order: last dimension varies fastest",
+    "input_layout": "NCHW",
+    "weight_layout": "OIHW",
+    "output_layout": "NCHW",
+    "kernel_psum_layout": "KH,KW,N,O,OH,OW",
+    "psum_semantics": "psum.txt is the final integer result after accumulation and ReLU; psum_raw.txt precedes ReLU.",
+    "compatibility": "Project interchange format; adapt to the course HW7/testbench format when available."
+  },
+  "verification": {
+    "device": "cpu",
+    "model_dtype": "float32",
+    "recovery_dtype": "float64",
+    "hook_boundary": "Cloned next-convolution input before its internal activation quantizer.",
+    "recovery": "ReLU(integer convolution) * activation_scale * weight_scale",
+    "maximum_absolute_error": 2.394651303916362e-07,
+    "tolerance": 1e-05,
+    "comparison": "maximum_absolute_error < tolerance",
+    "passed": true,
+    "float32_replay": {
+      "device": "cpu",
+      "model_dtype": "float32",
+      "recovery_dtype": "float64",
+      "maximum_absolute_error": 2.394651303916362e-07,
+      "passed_tolerance": true,
+      "activation_codes_match_export": true,
+      "weight_codes_match_export": true,
+      "note": "The primary comparison already uses the CPU float32 checkpoint model."
+    },
+    "fp32_numerical_gate_passed": true,
+    "fp32_numerical_gate_criterion": "Primary comparison passes, CPU float32 hook error is below tolerance, and both activation and weight integer codes match the exported vectors.",
+    "mode": "float32_numerical_verification",
+    "accuracy_claim": "None; the numerical gate does not establish Part 1 accuracy or overall completion."
+  },
+  "files": {
+    "input.txt": {
+      "shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "elements": 128,
+      "sha256": "72d487a7ae7a6fbd7a3d10f2f9adacc72ec1a1149b170e8c497082ac17eeb7fa"
+    },
+    "weight.txt": {
+      "shape": [
+        8,
+        8,
+        3,
+        3
+      ],
+      "elements": 576,
+      "sha256": "72afd5addb1795e3307a187205a07467a560de94ab5b80294e19b62243ee530c"
+    },
+    "psum.txt": {
+      "shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "elements": 128,
+      "sha256": "68ba95d8a3d758a7eaed0f85230e0e3728cbeccebe97ae68c94fbfe378165c5d"
+    },
+    "psum_raw.txt": {
+      "shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "elements": 128,
+      "sha256": "75325d8bda29da02796fdcb81ae6932cf51e362236a7d538d1d584238ac6499f"
+    },
+    "kernel_psum.txt": {
+      "shape": [
+        3,
+        3,
+        1,
+        8,
+        4,
+        4
+      ],
+      "elements": 1152,
+      "sha256": "e202f70e458397be930812a656d2815f82737675a3f83971e732583b88a09d79"
+    },
+    "target_input.npy": {
+      "shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "d1994282a45d27f1b03f27cbe34ce028e6d06432b7f1975ec27614c88c5ca811"
+    },
+    "next_input.npy": {
+      "shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "03a241af0297af5bb4ce82844c39ac4391f6d5244246e71ed9a8dc1ce5b8aa5d"
+    },
+    "psum_recovered.npy": {
+      "shape": [
+        1,
+        8,
+        4,
+        4
+      ],
+      "dtype": "float64",
+      "sha256": "b1b53facec3224313d80719863b9f3fb5e875d99b1ba46b9b3fa3138271a70d3"
+    }
+  }
+}

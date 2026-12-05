@@ -1,0 +1,193 @@
+{
+  "cases": [
+    {
+      "slot": 0,
+      "name": "random_7",
+      "dir": "alpha/ax7020/baseline/work/sim7/vectors/random_7",
+      "source_sha256": {
+        "activation_tile0.txt": "2bb0157f5fb7094b747ed82e86855b91cfc9bc6990a34376b5f42fe93627b6e4",
+        "kernel_psum.txt": "8c1af42a4889d5a06e9601bfd6a529704bd1cce7ca85278787b90f01e5855c7f",
+        "acc_addr.txt": "69fe9f8d013a861778a5920d814bad98545acac4ac52f4c56a7cce8d9a34b0a3",
+        "out.txt": "93d555abf550ee7912cff8ba8062c786c9522adfce02da43a1d1faf42b74ef3c",
+        "relu.txt": "a5b5bdee3ed4ce6f6cd0f0073edb196e8290b290bb36505da447b1cf601a822b",
+        "weight_itile0_otile0_kij0.txt": "32cd4a245b706fd05410746a34e93aa28648ff0cc51a492e547848bd83f2eeda",
+        "weight_itile0_otile0_kij1.txt": "cbc48e904011353ac3a6ff85acf78d49d37f74aab58b24c6e36f01856252b5be",
+        "weight_itile0_otile0_kij2.txt": "ff378362cda7bfcfd1c3db086488a912de94e829031758d408ca329cef77ce10",
+        "weight_itile0_otile0_kij3.txt": "e57ed8bf55f4308341e1be744ae9a0114fc47d5a5826d7bedd2a6687e4cabb0e",
+        "weight_itile0_otile0_kij4.txt": "7abcff4b48f82b028062a458e1dc67ef34a7f51271a9b879d9d6cceaf4c9fd51",
+        "weight_itile0_otile0_kij5.txt": "113c7cdc9976f6e6aeab0fad19dc452298b40c0e0390a4b58fa30e428f463049",
+        "weight_itile0_otile0_kij6.txt": "4d4b3632acb6b09d58b9eec3d018bff91637278baef7453ad04ccc614b1356c2",
+        "weight_itile0_otile0_kij7.txt": "3a72cdeb5fd6421c9d5993d8d628238289e108be91974cd0efc8b85071bba03c",
+        "weight_itile0_otile0_kij8.txt": "324287a8f3fc5fe6f992a8357dc9fa17b444672c02e21f02ce11b151e92cc720"
+      }
+    },
+    {
+      "slot": 1,
+      "name": "random_23",
+      "dir": "alpha/ax7020/baseline/work/sim7/vectors/random_23",
+      "source_sha256": {
+        "activation_tile0.txt": "a91b53460295031b7d7efb31b75c2d11b20944cae32fbb8a7f0a88d72c2d154b",
+        "kernel_psum.txt": "d16c8694f2ac71c01e99f1e059f6abe723cf789c6dd969a8f3e3652b3dea1d2c",
+        "acc_addr.txt": "69fe9f8d013a861778a5920d814bad98545acac4ac52f4c56a7cce8d9a34b0a3",
+        "out.txt": "d423b070933f6d5b4bcd16c46466dfe0393d46b104d3e762077e557f4d618e00",
+        "relu.txt": "fe8662fd19d1bdc6151da1a523d8f71dd66a6e0cfae91acfde6e103aa31bd7fa",
+        "weight_itile0_otile0_kij0.txt": "ddcd7efaca50c8acf85e7a097dc8549d9565b0a98370c6b0063f18f4597ea083",
+        "weight_itile0_otile0_kij1.txt": "e4e51d84afc3e5699da657e609a2f8865fb86a72927e64a44ab5e1a92e9cc14d",
+        "weight_itile0_otile0_kij2.txt": "005ae3773d96cbb847972697fc2c0fa84c024acd51c8b18b5d3c0e70df06319e",
+        "weight_itile0_otile0_kij3.txt": "5f9a118773a084aa9497b0a199db9f7fc9c1b2535c86b48f5882df549b4583ee",
+        "weight_itile0_otile0_kij4.txt": "e0e25b6d557e9aab7f52e6e9a8c192f9c2113649587916d5685ba22bca67d674",
+        "weight_itile0_otile0_kij5.txt": "559c65f7089aad85ec22196af82a945519bd53ead4f7f46776d985c23687e5e1",
+        "weight_itile0_otile0_kij6.txt": "4467321e70dd3b99d0ee02058be371d8c6c9ff9dfe37546d515c617d8f628343",
+        "weight_itile0_otile0_kij7.txt": "9de056770845434ecbbe5ddb43732949a549ccae6083fa553bb3efa69086d71a",
+        "weight_itile0_otile0_kij8.txt": "9e14cf48ae85ebed79d0be01bdfa5d9e78478ea31854177ead7a7d32a478d894"
+      }
+    },
+    {
+      "slot": 2,
+      "name": "random_284",
+      "dir": "alpha/ax7020/baseline/work/sim7/vectors/random_284",
+      "source_sha256": {
+        "activation_tile0.txt": "9146cdf396c93fb8f985e598291d964b8b92c8d7dc38afb2f817f938c6b52746",
+        "kernel_psum.txt": "31b3f7a336a616b161e7d7060af2f902aef61aa59f9358d14b7a87a2599fbff8",
+        "acc_addr.txt": "69fe9f8d013a861778a5920d814bad98545acac4ac52f4c56a7cce8d9a34b0a3",
+        "out.txt": "4913f9412025b36e0bab967e44426122761e343042da6ad48957b8ec2165cd5a",
+        "relu.txt": "85229cff51fbcf1a0c25136c070a8965502477c7ecc85e954132d33b7d61e3b1",
+        "weight_itile0_otile0_kij0.txt": "0ead455e68b85e359864f5bc28c671a1b2729b8fcf898eef2933300fd5517489",
+        "weight_itile0_otile0_kij1.txt": "2c2d6533c0219f2c25c45887509e0287f1486395fdbd199a87e53db0a62a0998",
+        "weight_itile0_otile0_kij2.txt": "e985c8fafb1902fd2ec27f55c5851a9c40fae72182bfc6fdeac04a0e79ee13ac",
+        "weight_itile0_otile0_kij3.txt": "4463a83d2ce251c914867a42b09653d7a821e622f4545047e6d7cf64b811cbfd",
+        "weight_itile0_otile0_kij4.txt": "88e84aa7a9fc94ea0be322a564a1bfff2791ad339a26868bf1e4fef5f0e7c455",
+        "weight_itile0_otile0_kij5.txt": "dfccbb7c53860156662f21cf9b40ef30454c98d13502255b7adebe176cb294c4",
+        "weight_itile0_otile0_kij6.txt": "2197a28ef14df7fd0731503fd62a8316fcbe3b78423f2126a0b6f83189508897",
+        "weight_itile0_otile0_kij7.txt": "5c0eb2a2c72130aeacb96cd77d19dab8c3a19d7d9581f29e0c256e30a4c6278d",
+        "weight_itile0_otile0_kij8.txt": "7579076b1b8b1336636e4100039917c94ac0f68e8efb96c6fa18efbb59f85c17"
+      }
+    },
+    {
+      "slot": 3,
+      "name": "extrema",
+      "dir": "alpha/ax7020/baseline/work/sim7/vectors/extrema",
+      "source_sha256": {
+        "activation_tile0.txt": "c902c13351b55cf2c76096eb5a1b4550fcfbb692d524df86caf5b1e7ead35e56",
+        "kernel_psum.txt": "7d0a75c7f1b8f79d64c38e8f2efd331a03875a379144046a31a6a552c5153252",
+        "acc_addr.txt": "69fe9f8d013a861778a5920d814bad98545acac4ac52f4c56a7cce8d9a34b0a3",
+        "out.txt": "c08d664f057cd3373967799bd2733eba60c7bd9afa67418d60e6fb74f2684fad",
+        "relu.txt": "271c59e8a2920452cfcd0999e46e86d3b8da1daa48a397daf3814fd787f1013c",
+        "weight_itile0_otile0_kij0.txt": "4f1f3fe4fcac05565db59cf81a361847da5b0fcb7f31bbc6ecf23c1047e3620e",
+        "weight_itile0_otile0_kij1.txt": "4f1f3fe4fcac05565db59cf81a361847da5b0fcb7f31bbc6ecf23c1047e3620e",
+        "weight_itile0_otile0_kij2.txt": "4f1f3fe4fcac05565db59cf81a361847da5b0fcb7f31bbc6ecf23c1047e3620e",
+        "weight_itile0_otile0_kij3.txt": "4f1f3fe4fcac05565db59cf81a361847da5b0fcb7f31bbc6ecf23c1047e3620e",
+        "weight_itile0_otile0_kij4.txt": "4f1f3fe4fcac05565db59cf81a361847da5b0fcb7f31bbc6ecf23c1047e3620e",
+        "weight_itile0_otile0_kij5.txt": "4f1f3fe4fcac05565db59cf81a361847da5b0fcb7f31bbc6ecf23c1047e3620e",
+        "weight_itile0_otile0_kij6.txt": "4f1f3fe4fcac05565db59cf81a361847da5b0fcb7f31bbc6ecf23c1047e3620e",
+        "weight_itile0_otile0_kij7.txt": "4f1f3fe4fcac05565db59cf81a361847da5b0fcb7f31bbc6ecf23c1047e3620e",
+        "weight_itile0_otile0_kij8.txt": "4f1f3fe4fcac05565db59cf81a361847da5b0fcb7f31bbc6ecf23c1047e3620e"
+      }
+    },
+    {
+      "slot": 4,
+      "name": "negative",
+      "dir": "alpha/ax7020/baseline/work/sim7/vectors/negative",
+      "source_sha256": {
+        "activation_tile0.txt": "c902c13351b55cf2c76096eb5a1b4550fcfbb692d524df86caf5b1e7ead35e56",
+        "kernel_psum.txt": "3d31847bfc3e3623a6f28e3bbf7f2f081d49cf89c864866637f362a27bafbb0a",
+        "acc_addr.txt": "69fe9f8d013a861778a5920d814bad98545acac4ac52f4c56a7cce8d9a34b0a3",
+        "out.txt": "d8c663c9c03ccf81bebb288cdb499556acd5ba3db8e4848be44e64be88006a64",
+        "relu.txt": "d3630ac1d3b854d8a8062063691a7c8aa66ac733313128266cca8a6bf952d646",
+        "weight_itile0_otile0_kij0.txt": "9ce84522469c1336a4d28b3a2206c73bd5c7c57b9fcd5a1108a62670e3723e10",
+        "weight_itile0_otile0_kij1.txt": "9ce84522469c1336a4d28b3a2206c73bd5c7c57b9fcd5a1108a62670e3723e10",
+        "weight_itile0_otile0_kij2.txt": "9ce84522469c1336a4d28b3a2206c73bd5c7c57b9fcd5a1108a62670e3723e10",
+        "weight_itile0_otile0_kij3.txt": "9ce84522469c1336a4d28b3a2206c73bd5c7c57b9fcd5a1108a62670e3723e10",
+        "weight_itile0_otile0_kij4.txt": "9ce84522469c1336a4d28b3a2206c73bd5c7c57b9fcd5a1108a62670e3723e10",
+        "weight_itile0_otile0_kij5.txt": "9ce84522469c1336a4d28b3a2206c73bd5c7c57b9fcd5a1108a62670e3723e10",
+        "weight_itile0_otile0_kij6.txt": "9ce84522469c1336a4d28b3a2206c73bd5c7c57b9fcd5a1108a62670e3723e10",
+        "weight_itile0_otile0_kij7.txt": "9ce84522469c1336a4d28b3a2206c73bd5c7c57b9fcd5a1108a62670e3723e10",
+        "weight_itile0_otile0_kij8.txt": "9ce84522469c1336a4d28b3a2206c73bd5c7c57b9fcd5a1108a62670e3723e10"
+      }
+    },
+    {
+      "slot": 5,
+      "name": "zero",
+      "dir": "alpha/ax7020/baseline/work/sim7/vectors/zero",
+      "source_sha256": {
+        "activation_tile0.txt": "307232715f6461ce3745b6f4d1924ebd09484f606e4b8720a37001b810f6f12c",
+        "kernel_psum.txt": "df86464157c538c037a8c5d60ca672764ba8bb6611fefb61e178b3b1c72b8ce6",
+        "acc_addr.txt": "69fe9f8d013a861778a5920d814bad98545acac4ac52f4c56a7cce8d9a34b0a3",
+        "out.txt": "d3630ac1d3b854d8a8062063691a7c8aa66ac733313128266cca8a6bf952d646",
+        "relu.txt": "d3630ac1d3b854d8a8062063691a7c8aa66ac733313128266cca8a6bf952d646",
+        "weight_itile0_otile0_kij0.txt": "d780eb4164cbb6b73e794622fc36d10429dac437ef71680de346fd502d5113e8",
+        "weight_itile0_otile0_kij1.txt": "204e1384edf2b532e4110ab2df18b8ec9d002fd69b420fab85422df96a193262",
+        "weight_itile0_otile0_kij2.txt": "54e1e117ca8aacd77eaa146ec0e744a6c848fe1966b039a8183e95c3c031e39c",
+        "weight_itile0_otile0_kij3.txt": "204e1384edf2b532e4110ab2df18b8ec9d002fd69b420fab85422df96a193262",
+        "weight_itile0_otile0_kij4.txt": "54e1e117ca8aacd77eaa146ec0e744a6c848fe1966b039a8183e95c3c031e39c",
+        "weight_itile0_otile0_kij5.txt": "4d09e1f0b2a301915c81d19d7f2f1393a6712e96e1aaf5028c3385e516347bdc",
+        "weight_itile0_otile0_kij6.txt": "54e1e117ca8aacd77eaa146ec0e744a6c848fe1966b039a8183e95c3c031e39c",
+        "weight_itile0_otile0_kij7.txt": "4d09e1f0b2a301915c81d19d7f2f1393a6712e96e1aaf5028c3385e516347bdc",
+        "weight_itile0_otile0_kij8.txt": "c95db300a2aeb472360d99481b69ee0b374bfb8a09bd63021b3d61dc66c4a227"
+      }
+    },
+    {
+      "slot": 6,
+      "name": "impulse",
+      "dir": "alpha/ax7020/baseline/work/sim7/vectors/impulse",
+      "source_sha256": {
+        "activation_tile0.txt": "fe400f9c12d27c47fa4e3a764f9acd0bb1ccb8c6c6f996f03699f3972dac56bc",
+        "kernel_psum.txt": "6b8acc303c4e9666f72d3e4c0c87d419f900455e40190791640cbc0e308e15e8",
+        "acc_addr.txt": "69fe9f8d013a861778a5920d814bad98545acac4ac52f4c56a7cce8d9a34b0a3",
+        "out.txt": "50d56b2047f4d6c545aab65c3a268e2d8861e575d251fdf7b8772bf413c13342",
+        "relu.txt": "5afbf1ec38ae4247b625b2b2fd3d463140590455816d3b535d57f5ecaf3b8d6c",
+        "weight_itile0_otile0_kij0.txt": "b91303007818c77d7baa13a004ce90a26ea34c50de85558aeca4ab4750d2f2d0",
+        "weight_itile0_otile0_kij1.txt": "c902ba923122368e0391a000bd61ad1a7a44c8e4c97073a95e728c4a467884fc",
+        "weight_itile0_otile0_kij2.txt": "b43465251a0136468e546e9150816aac505c1ce095bd038dfbc7e40f433603fd",
+        "weight_itile0_otile0_kij3.txt": "dd1f99d5fc80d8da2c92fff2fca4753e9a8f2714f8b31c161a47275add137861",
+        "weight_itile0_otile0_kij4.txt": "0a00fe3c70ab9ba98412fd84c5a3a6a34e3b35b080a2c1fce43ec496ed3158b0",
+        "weight_itile0_otile0_kij5.txt": "968bcd6e5c906459ed414a5186a6fd13dc1859b487cded689cc42fdfaf754df8",
+        "weight_itile0_otile0_kij6.txt": "751cd02f9d50dc17697729a57092fd8da50762f9bfac3bafaf3c17a82ad65c2d",
+        "weight_itile0_otile0_kij7.txt": "4b2fd344e80448f23d1a7870991e1bb22067f3ef20653ec5245dd80b91a0d099",
+        "weight_itile0_otile0_kij8.txt": "fdb23fbf32031774415dec4d4e52b451a7e970be6463c64823703988e7712c3c"
+      }
+    },
+    {
+      "slot": 7,
+      "name": "trained_validation_0000",
+      "dir": "alpha/ax7020/baseline/work/sim7/vectors/trained_validation_0000",
+      "source_sha256": {
+        "activation_tile0.txt": "91117f7cc13d0c6abd6d6a91f84546f380a6c490bbfcb60dbb20d1a186ffe76b",
+        "kernel_psum.txt": "989bbd40f2b15e476358a7bef781fe72863bcfca5604704cf567170b7a2776c9",
+        "acc_addr.txt": "87bcea2853b903ab7bb209f56d23f45a43b239ee160a05a586be02c71839cb4b",
+        "out.txt": "e840fb19d31d6c27ad71ec1c1c4bcb2dbd2c739327a7fb24cca04d6209116dc3",
+        "relu.txt": "7c8f3cc6a01ea78669ef78153030ee0fc2d52ed89be72f8b924b8689af1c32d9",
+        "weight_itile0_otile0_kij0.txt": "bb01ae1fa316f2988dd49d84d5846187e5f3c25062298a9cb09e9b446141a33f",
+        "weight_itile0_otile0_kij1.txt": "f8bba153721d4afa9f2fc2cb312b220fb675cdef79cdca97124e4bf4af89825d",
+        "weight_itile0_otile0_kij2.txt": "aaa57a84424c0732e8d314164aa8014d27489919d023fc081a6b5e902eef9bf5",
+        "weight_itile0_otile0_kij3.txt": "a441d13eaf951dcdb5a9032080e9376daa13c8d6ea1d17a142013fa71eb62829",
+        "weight_itile0_otile0_kij4.txt": "2cf8f21b8280abba642a60f4771f2ef5fc1ce3ffcc5d949fec7051159065bcf4",
+        "weight_itile0_otile0_kij5.txt": "baed7000da4dbd3ac6f02a65c6f7ad80075c30c58f8ded2b1a7579b68a80ca83",
+        "weight_itile0_otile0_kij6.txt": "7d5c8d1193106defe6b54ea8d5f8596c7c09c577018551e3725c1c1eb78951a9",
+        "weight_itile0_otile0_kij7.txt": "cb8ee98994f24f3e4cd5836fd1e15313a3fe30e953f79a1c96a745b9af7da894",
+        "weight_itile0_otile0_kij8.txt": "422987670eac4aa4a32f712f0a4bb9064ce2dd68fc6b67d5afbc74b117a1cad6"
+      }
+    }
+  ],
+  "slots_mask": 255,
+  "corrupt": {
+    "slot": 0,
+    "file": "out.txt",
+    "word": 5,
+    "lane": 3,
+    "bit": 0,
+    "gold_address": 329,
+    "compared_by": [
+      "SFU accumulation",
+      "accumulator -> PMEM"
+    ],
+    "expected_mismatches": 2,
+    "expected_first_fail": 2417331106
+  },
+  "mem_sha256": {
+    "xin.mem": "e4318efaac791676b9ec64edd1715f3886b4888fcca28d2edc6eed1ca054e89c",
+    "aad.mem": "9eb6e8b40d37d6c93b925722810cb9979c9bbaaa3ace0e60fc4e8128fc6006cd",
+    "gold.mem": "0a481abbfe543ecbae550c95cd54c2db6634c74d5a6c14cf45593a48c3235b7b",
+    "slots.mem": "39b91b42dd694d226a663bed065ac3e26b6ef04066a5d42870e8cb75be245d21"
+  }
+}

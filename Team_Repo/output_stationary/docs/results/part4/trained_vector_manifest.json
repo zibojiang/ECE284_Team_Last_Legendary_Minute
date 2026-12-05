@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "format": "course binary files: three one-token header lines, then packed binary words",
+  "dataflow": "output stationary; array rows are output pixels, columns are output channels",
+  "activation": "unsigned 4-bit, [0, 15]",
+  "weight": "signed 4-bit, [-7, 7]",
+  "psum": "signed 32-bit, two's complement",
+  "shape": {
+    "input": [
+      8,
+      4,
+      4
+    ],
+    "weight": [
+      8,
+      8,
+      3,
+      3
+    ],
+    "output": [
+      8,
+      4,
+      4
+    ]
+  },
+  "padding": 1,
+  "stride": 1,
+  "provenance": {
+    "source": "real trained Part 1 checkpoint export; no synthetic tensors",
+    "export_directory": "artifacts/vectors/part4_trained_validation_0000",
+    "export_manifest_sha256": "c66d6c591b0f63538dbc69a6b1b74c7eaeb93c133e9b3746b70f0acfca005f4c",
+    "checkpoint": "artifacts/runs/qat_w4a4/best.pt",
+    "checkpoint_sha256": "306e9d952b36503f23810e0760e843706d177d87db22bfab8d66bf78e5834367",
+    "evaluation": "artifacts/runs/qat_w4a4/final_test.json",
+    "evaluation_sha256": "5e9a2c5ade3d90535ed64602546ec47a5aac70d8d2300643de8b3b4ec17ce7a8",
+    "test_accuracy_percent": 91.57,
+    "test_samples": 10000,
+    "sample": {
+      "kind": "CIFAR-10",
+      "split": "validation",
+      "index": 0,
+      "label": 3,
+      "data_root": "data",
+      "normalization": {
+        "mean": [
+          0.491,
+          0.482,
+          0.447
+        ],
+        "std": [
+          0.247,
+          0.243,
+          0.262
+        ]
+      },
+      "purpose": "Layer numerical verification, not classification-accuracy measurement."
+    },
+    "target_layer": "features.27",
+    "exported_artifact_hashes_verified": 8,
+    "source_text_format": {
+      "encoding": "UTF-8",
+      "number_format": "signed decimal, one integer per line",
+      "flattening": "C order: last dimension varies fastest",
+      "input_layout": "NCHW",
+      "weight_layout": "OIHW",
+      "output_layout": "NCHW",
+      "kernel_psum_layout": "KH,KW,N,O,OH,OW",
+      "psum_semantics": "psum.txt is the final integer result after accumulation and ReLU; psum_raw.txt precedes ReLU.",
+      "compatibility": "Project interchange format; adapt to the course HW7/testbench format when available."
+    },
+    "recovery_gate": {
+      "device": "cpu",
+      "model_dtype": "float32",
+      "recovery_dtype": "float64",
+      "hook_boundary": "Cloned next-convolution input before its internal activation quantizer.",
+      "recovery": "ReLU(integer convolution) * activation_scale * weight_scale",
+      "maximum_absolute_error": 2.394651303916362e-07,
+      "tolerance": 1e-05,
+      "comparison": "maximum_absolute_error < tolerance",
+      "passed": true,
+      "float32_replay": {
+        "device": "cpu",
+        "model_dtype": "float32",
+        "recovery_dtype": "float64",
+        "maximum_absolute_error": 2.394651303916362e-07,
+        "passed_tolerance": true,
+        "activation_codes_match_export": true,
+        "weight_codes_match_export": true,
+        "note": "The primary comparison already uses the CPU float32 checkpoint model."
+      },
+      "fp32_numerical_gate_passed": true,
+      "fp32_numerical_gate_criterion": "Primary comparison passes, CPU float32 hook error is below tolerance, and both activation and weight integer codes match the exported vectors.",
+      "mode": "float32_numerical_verification",
+      "accuracy_claim": "None; the numerical gate does not establish Part 1 accuracy or overall completion."
+    },
+    "source_decimal_counts": {
+      "input.txt": 128,
+      "weight.txt": 576,
+      "psum_raw.txt": 128,
+      "psum.txt": 128,
+      "kernel_psum.txt": 1152
+    },
+    "source_decimal_sha256": {
+      "input.txt": "72d487a7ae7a6fbd7a3d10f2f9adacc72ec1a1149b170e8c497082ac17eeb7fa",
+      "weight.txt": "72afd5addb1795e3307a187205a07467a560de94ab5b80294e19b62243ee530c",
+      "psum_raw.txt": "75325d8bda29da02796fdcb81ae6932cf51e362236a7d538d1d584238ac6499f",
+      "psum.txt": "68ba95d8a3d758a7eaed0f85230e0e3728cbeccebe97ae68c94fbfe378165c5d",
+      "kernel_psum.txt": "e202f70e458397be930812a656d2815f82737675a3f83971e732583b88a09d79"
+    },
+    "independent_scalar_convolution_matches_export": true,
+    "independent_kernel_partials_match_export": true
+  },
+  "ordering": {
+    "source_input": "NCHW C order: input[c*16+y*4+x]",
+    "source_weight": "OIHW C order: weight[((c*8+r)*3+ky)*3+kx]",
+    "source_output": "NCHW C order: psum[c*16+y*4+x]",
+    "activation_tile<t>.txt": "72 tokens, 8*tap+input channel; output pixel 8*t+r at bits [4*r+:4]",
+    "weight_itile0_otile0_kij<tap>.txt": "tap=3*ky+kx; input channels 0..7; output channel c at bits [4*c+:4]",
+    "kernel_psum.txt": "tap*16+y*4+x; output channel c at bits [32*c+:32]",
+    "acc_addr.txt": "pixel=y*4+x then tap=3*ky+kx; PMEM address=16*tap+pixel",
+    "out.txt": "16 pixels y*4+x; eight signed channel lanes before ReLU",
+    "relu.txt": "16 pixels y*4+x; eight channel lanes after ReLU",
+    "hardware_output": "convert packed pixel words back to NCHW before comparing decimal psum.txt"
+  },
+  "cases": {
+    "trained_validation_0000": {
+      "raw_min": -128,
+      "raw_max": 257,
+      "positive_outputs": 69,
+      "negative_outputs": 49,
+      "zero_outputs": 10,
+      "files": {
+        "course/activation_tile0.txt": {
+          "words": 72,
+          "width_bits": 32,
+          "sha256": "67aadca5343c5abb56f37126f66141d024e01199ca8d98298b8d735737fa3c41"
+        },
+        "course/activation_tile1.txt": {
+          "words": 72,
+          "width_bits": 32,
+          "sha256": "1748491c5409416caecc95c684451bbcf914468355b30ff44c039fb4e05f4e96"
+        },
+        "course/weight_itile0_otile0_kij0.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "39055031c4e217354388ef5a4af37e454ec14585255825d6e396747096dcc06f"
+        },
+        "course/weight_itile0_otile0_kij1.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "3df0ee73678806222651d81327576d65ce4b02e2dc454846c01bc8a57c21f293"
+        },
+        "course/weight_itile0_otile0_kij2.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "c9cc79583282000c808a8aaa84376b69b59916ee7c23f75633757a8ef749a5ea"
+        },
+        "course/weight_itile0_otile0_kij3.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "60e20c8e3daf8aadbc8654f1272871a127bb3ec6360e938ed563d9548409f877"
+        },
+        "course/weight_itile0_otile0_kij4.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "8af9941ecc33a88dfcecde9ebbe32ff4260d8ff80146fe8d8ef2227759912331"
+        },
+        "course/weight_itile0_otile0_kij5.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "710cf15adecfb70303181cf3ac1c15ab26a4c00d950c030027aaa859c14c111f"
+        },
+        "course/weight_itile0_otile0_kij6.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "d2f75352797bfc819beddf6f817a5bfc597d17dc53096bdacfce78df0aa0b567"
+        },
+        "course/weight_itile0_otile0_kij7.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "cdc50a6acda0e787ea85b9cd524afa063671f59ed6d1cf5315d1b64b7b882093"
+        },
+        "course/weight_itile0_otile0_kij8.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "10a392c3b331f3d7a7f1c5fcd81b005cd782c956d75ce820a792d18bd5b58567"
+        },
+        "course/kernel_psum.txt": {
+          "words": 144,
+          "width_bits": 256,
+          "sha256": "0cdf6358b4cbbf106ba95ad77134361a15a7b16ef8d768e8c8a4f669b98757ef"
+        },
+        "course/acc_addr.txt": {
+          "words": 144,
+          "width_bits": 11,
+          "sha256": "55f2b0b2c9a68bfa6827b3687bee45b24b405ab5a737c48cc948f50c72113782"
+        },
+        "course/out.txt": {
+          "words": 16,
+          "width_bits": 256,
+          "sha256": "e840fb19d31d6c27ad71ec1c1c4bcb2dbd2c739327a7fb24cca04d6209116dc3"
+        },
+        "course/relu.txt": {
+          "words": 16,
+          "width_bits": 256,
+          "sha256": "7c8f3cc6a01ea78669ef78153030ee0fc2d52ed89be72f8b924b8689af1c32d9"
+        },
+        "input.txt": {
+          "elements": 128,
+          "format": "signed decimal, one integer per line",
+          "sha256": "72d487a7ae7a6fbd7a3d10f2f9adacc72ec1a1149b170e8c497082ac17eeb7fa"
+        },
+        "weight.txt": {
+          "elements": 576,
+          "format": "signed decimal, one integer per line",
+          "sha256": "72afd5addb1795e3307a187205a07467a560de94ab5b80294e19b62243ee530c"
+        },
+        "psum_raw.txt": {
+          "elements": 128,
+          "format": "signed decimal, one integer per line",
+          "sha256": "75325d8bda29da02796fdcb81ae6932cf51e362236a7d538d1d584238ac6499f"
+        },
+        "psum.txt": {
+          "elements": 128,
+          "format": "signed decimal, one integer per line",
+          "sha256": "68ba95d8a3d758a7eaed0f85230e0e3728cbeccebe97ae68c94fbfe378165c5d"
+        },
+        "kernel_psum.txt": {
+          "elements": 1152,
+          "format": "signed decimal, one integer per line",
+          "sha256": "e202f70e458397be930812a656d2815f82737675a3f83971e732583b88a09d79"
+        },
+        "export_manifest.json": {
+          "sha256": "c66d6c591b0f63538dbc69a6b1b74c7eaeb93c133e9b3746b70f0acfca005f4c"
+        },
+        "final_test.json": {
+          "sha256": "5e9a2c5ade3d90535ed64602546ec47a5aac70d8d2300643de8b3b4ec17ce7a8"
+        }
+      }
+    }
+  }
+}

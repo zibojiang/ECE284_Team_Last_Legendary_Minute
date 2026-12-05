@@ -1,0 +1,537 @@
+{
+  "schema": "model-integration-v1",
+  "source": {
+    "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+    "branch": "alpha-nlp",
+    "commit": "4379cbc773dbb2e77a6c6953107ad4361f6263aa",
+    "snapshot": "Team_Repo/onboard"
+  },
+  "integration": "Paths and RTL provenance checks adapted for Part1_Models/bert_tiny; results and figures retain original source bytes.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_path": "alpha/nlp/README.md",
+      "source_git_blob": "95a325f7c5dc86331d1e8adf0529c0772c3d367b",
+      "source_sha256": "4a51ea0fc6318684637d8d08849cf569e5567bc2574b26219797452381efe1f1",
+      "integrated_sha256": "a45eff50272f07f5908903de9dc39f3861313d089869415bc0f79fd17cdf0acb",
+      "adapted": true
+    },
+    {
+      "path": "configs/ag_news_a1_fp32_relu_lr1e-4.json",
+      "source_path": "alpha/nlp/configs/ag_news_a1_fp32_relu_lr1e-4.json",
+      "source_git_blob": "be3cc6d288f2a0eea267fac10a8de95f2bd5536e",
+      "source_sha256": "18c76bc4e5196235a8c27f0556f9e79179e8a7e85d8337584056f60738fb574c",
+      "integrated_sha256": "83d6afe3e2d4132055262e8598c48eb6a9cc18138833141dde99f5fc385ccfe4",
+      "adapted": true
+    },
+    {
+      "path": "configs/ag_news_a1_fp32_relu_lr2e-4.json",
+      "source_path": "alpha/nlp/configs/ag_news_a1_fp32_relu_lr2e-4.json",
+      "source_git_blob": "b63545dd9e3d26620d3e35c03531eb0fc0d169f7",
+      "source_sha256": "73177c04a8cff23d5f993d6b4cc83af7716abfcf47f82e3c512b74b22794b47d",
+      "integrated_sha256": "42d0f231e96b22059f5778e4c9a647fcaec0fa9e24944b540bd34bda723bdaf2",
+      "adapted": true
+    },
+    {
+      "path": "configs/ag_news_a1_fp32_relu_lr5e-5.json",
+      "source_path": "alpha/nlp/configs/ag_news_a1_fp32_relu_lr5e-5.json",
+      "source_git_blob": "7ae45c0f792a980bc80632b31f16749614c4a052",
+      "source_sha256": "f19c2cddbfac519093acfcb1856ab184f518c9b557c0bd2c940a2f184126f39a",
+      "integrated_sha256": "d1c6344c3586c5235928d516afaf19f397f33c76d980729ccd932caec3bbeac9",
+      "adapted": true
+    },
+    {
+      "path": "configs/ag_news_a2_w4a4_all.json",
+      "source_path": "alpha/nlp/configs/ag_news_a2_w4a4_all.json",
+      "source_git_blob": "b2d57eff4540c50b5cf410afcb7d8b1260827e72",
+      "source_sha256": "7752114d0b354283620ebdd0b2ff3fecbcfca2509a8184ccacc174bc18e68805",
+      "integrated_sha256": "7cf438b3c0ff8fca6b76607b7c55933f5487ed788ae21ceb67fccbb6b6557457",
+      "adapted": true
+    },
+    {
+      "path": "configs/ag_news_a3_w4a4_linear_attention.json",
+      "source_path": "alpha/nlp/configs/ag_news_a3_w4a4_linear_attention.json",
+      "source_git_blob": "3e8b29cc5470dd9c11dc040bb30e16926d0512d9",
+      "source_sha256": "b7bc09d0284756774057b88140d6ad115d1ed72b94361056c6a1bf6a0981166e",
+      "integrated_sha256": "e83fefd961102bb32348906314e3b9c96ceb5be3d37f8413511e0892f97812c5",
+      "adapted": true
+    },
+    {
+      "path": "configs/sst2_e0_fp32_gelu.json",
+      "source_path": "alpha/nlp/configs/sst2_e0_fp32_gelu.json",
+      "source_git_blob": "b052f68a688d6f88a26f3592a3efddba13e7eedb",
+      "source_sha256": "527cf8b7788cbd7b2f1db37edf6205117eb02a48de0166ce1e8b86f772e763ce",
+      "integrated_sha256": "971d8f751609a118fd95533bf444546bd8fe23ef2b04ef38801b5718e66e664d",
+      "adapted": true
+    },
+    {
+      "path": "configs/sst2_e1_fp32_relu.json",
+      "source_path": "alpha/nlp/configs/sst2_e1_fp32_relu.json",
+      "source_git_blob": "9aba3279559fe880812dd0c5825f72f5778760f0",
+      "source_sha256": "a11a6c35bcf0d256e5b65b5f0d75fe4358a2d884b890e7cf433cd529a50786aa",
+      "integrated_sha256": "408c2252b937157fb890aa964a154ccb779ef5f30e9ede16dda17d1faab6b25a",
+      "adapted": true
+    },
+    {
+      "path": "configs/sst2_e2_w4a4_linear.json",
+      "source_path": "alpha/nlp/configs/sst2_e2_w4a4_linear.json",
+      "source_git_blob": "718955b83a74ea49ee3dae38f9c2c7d47448a734",
+      "source_sha256": "1ac461781cb16b27389c8f2d47db17bf05878cb849767f2764add4653a1ee99a",
+      "integrated_sha256": "113488a0cad505f041efc4519e4657e3a0a113a2aa706370d61501a1628cdac2",
+      "adapted": true
+    },
+    {
+      "path": "configs/sst2_e3_w4a4_linear_attention.json",
+      "source_path": "alpha/nlp/configs/sst2_e3_w4a4_linear_attention.json",
+      "source_git_blob": "0b015750be296869861ecc7804947e360c2bf0cd",
+      "source_sha256": "4ea7b708121ceab4225ae0835dcaddb6f83756807d7c0e2f7ac5f1e033d5fa15",
+      "integrated_sha256": "1a3ce36255bc2f81b3ac71bba79e6c375918f5b8b2f13fcddb6ee2c2f66d377e",
+      "adapted": true
+    },
+    {
+      "path": "configs/sst2_e4_w4a4_all.json",
+      "source_path": "alpha/nlp/configs/sst2_e4_w4a4_all.json",
+      "source_git_blob": "7f04ccc3359514d521dede1edfd456a8f27ec37e",
+      "source_sha256": "d9f1e7a605e8d787b5170785505b5f7feb9c7780889f72fd99ae260db706a6d2",
+      "integrated_sha256": "3a6ac65a90ac2a59ec1c2869d91a01211c56f1ea7cde8c6ed7932d5d04ff49c9",
+      "adapted": true
+    },
+    {
+      "path": "figures/accuracy.png",
+      "source_path": "alpha/nlp/figures/accuracy.png",
+      "source_git_blob": "c65cd0487b62b470e1383e1026fd5d66ac87802c",
+      "source_sha256": "77d38716f04d2eb0b85f6b963559d03acecf731560805f8b1db42b46fc8462a7",
+      "integrated_sha256": "77d38716f04d2eb0b85f6b963559d03acecf731560805f8b1db42b46fc8462a7",
+      "adapted": false
+    },
+    {
+      "path": "figures/cycle_breakdown.png",
+      "source_path": "alpha/nlp/figures/cycle_breakdown.png",
+      "source_git_blob": "035c519e3b51cbe9be471aeb396781d550a7c616",
+      "source_sha256": "ad6f1d20359411a444e14434661dc294ad43cc95937f2dc959c27678ed7f15db",
+      "integrated_sha256": "ad6f1d20359411a444e14434661dc294ad43cc95937f2dc959c27678ed7f15db",
+      "adapted": false
+    },
+    {
+      "path": "figures/latency_vs_tokens.png",
+      "source_path": "alpha/nlp/figures/latency_vs_tokens.png",
+      "source_git_blob": "b47293938cabb3bcb9ee7f8e8a621c6eb94ce049",
+      "source_sha256": "1ed3b920c0d08e49894a1ca8feb27197ac314b03847dd4688a8b6376f9623efa",
+      "integrated_sha256": "1ed3b920c0d08e49894a1ca8feb27197ac314b03847dd4688a8b6376f9623efa",
+      "adapted": false
+    },
+    {
+      "path": "nlpmap/__init__.py",
+      "source_path": "alpha/nlp/nlpmap/__init__.py",
+      "source_git_blob": "634b0f8cf5a6829fed55a9847201ce988a0f44e8",
+      "source_sha256": "b1fcf95efb1d19f2c88b8de9fd60db4e0723bb0fbc10a959cb6d921b6677e255",
+      "integrated_sha256": "b1fcf95efb1d19f2c88b8de9fd60db4e0723bb0fbc10a959cb6d921b6677e255",
+      "adapted": false
+    },
+    {
+      "path": "nlpmap/coremodel.py",
+      "source_path": "alpha/nlp/nlpmap/coremodel.py",
+      "source_git_blob": "bafccf8b03f7c7e0f918b3e44b94465e57c260a9",
+      "source_sha256": "a6939bc01b9467bb45eb52f085384790009ac40d99286f59e6d3408a59ba6998",
+      "integrated_sha256": "a6939bc01b9467bb45eb52f085384790009ac40d99286f59e6d3408a59ba6998",
+      "adapted": false
+    },
+    {
+      "path": "nlpmap/data.py",
+      "source_path": "alpha/nlp/nlpmap/data.py",
+      "source_git_blob": "9bd1b07995838734f7e1fc8c80c10b863acc3370",
+      "source_sha256": "02bbc3f252162d3d6e15205e3f584ee823143c404e2a020b5989a9a2ce56ae76",
+      "integrated_sha256": "02bbc3f252162d3d6e15205e3f584ee823143c404e2a020b5989a9a2ce56ae76",
+      "adapted": false
+    },
+    {
+      "path": "nlpmap/export.py",
+      "source_path": "alpha/nlp/nlpmap/export.py",
+      "source_git_blob": "18068d2b50f1f09aec8727c70606ec71adb5bdc2",
+      "source_sha256": "5b2e20c6d7e07a36734b906b4b15dad3785e4c89639632a6ff861a31756c2f84",
+      "integrated_sha256": "c0abb6b7527d696550a9c5eb4a5dc6ce6b6b0917b79fc5991d58e427936d93b5",
+      "adapted": true
+    },
+    {
+      "path": "nlpmap/hwio.py",
+      "source_path": "alpha/nlp/nlpmap/hwio.py",
+      "source_git_blob": "e6b9f865e6ba338cc9e7ec1b66dbac5336273c6a",
+      "source_sha256": "fcf63d6c03eebbbd4ecfc22e1924dd74feda56b3182628869ea9732312440d5a",
+      "integrated_sha256": "c00de3edae14d0ec079944275479b2773b0d309de0c836ba936ec5dd2b7fe082",
+      "adapted": true
+    },
+    {
+      "path": "nlpmap/model.py",
+      "source_path": "alpha/nlp/nlpmap/model.py",
+      "source_git_blob": "4b0969ffa49a207558ca4d90b23f83411149536f",
+      "source_sha256": "0bda6faadca09414fc7992b9480080a9c8483286662c902d0840bddb63143ce8",
+      "integrated_sha256": "0bda6faadca09414fc7992b9480080a9c8483286662c902d0840bddb63143ce8",
+      "adapted": false
+    },
+    {
+      "path": "nlpmap/part5.py",
+      "source_path": "alpha/nlp/nlpmap/part5.py",
+      "source_git_blob": "d0dc7313631cbffd3fb66c399e87bc00e85eee4c",
+      "source_sha256": "c6a0e8ba18afb2d2e3f5429c2dc110985b88a5142672cf5f0eac8a506baae71b",
+      "integrated_sha256": "f79214aafb8f662dbe1b3f8de0aed3b0f75618e72df2693a21114bdb18a7a761",
+      "adapted": true
+    },
+    {
+      "path": "nlpmap/primitive.py",
+      "source_path": "alpha/nlp/nlpmap/primitive.py",
+      "source_git_blob": "207946f8bd27e9484bab19588f4d0dff8c49a43f",
+      "source_sha256": "af78acd11191d74a2b17563f936a1b8258f20ee35bcf490f3b3ebe3c08c3b459",
+      "integrated_sha256": "4c72d44050837df12ae2f2984a041cf353ade634d484898f6faf92149cf5bd6a",
+      "adapted": true
+    },
+    {
+      "path": "nlpmap/quant.py",
+      "source_path": "alpha/nlp/nlpmap/quant.py",
+      "source_git_blob": "576f31fff300a426185c1398423b2f12879022b5",
+      "source_sha256": "8229e5520249925acd9c2e2a617e3ed1028332c9b09fb9e2b8497c7f137fb3a4",
+      "integrated_sha256": "8229e5520249925acd9c2e2a617e3ed1028332c9b09fb9e2b8497c7f137fb3a4",
+      "adapted": false
+    },
+    {
+      "path": "nlpmap/rtlsim.py",
+      "source_path": "alpha/nlp/nlpmap/rtlsim.py",
+      "source_git_blob": "8740ed6ba9546f9ab079ea1891ebffc759570190",
+      "source_sha256": "26a5bbf4a5eaf52070ce6ec55dd726f9de3def74df5f22e832a0592c249adf9f",
+      "integrated_sha256": "5087c38bc2a767d364cda5082e0e54bae7122425de920b11cd97aa875da29cf3",
+      "adapted": true
+    },
+    {
+      "path": "nlpmap/schedule.py",
+      "source_path": "alpha/nlp/nlpmap/schedule.py",
+      "source_git_blob": "155f8200d2c6e1a9923f69e020f47d0194a60d7e",
+      "source_sha256": "82d4d3c69168194edafd68752c2b34935f04fd8d243663fc34346f836a2bee32",
+      "integrated_sha256": "82d4d3c69168194edafd68752c2b34935f04fd8d243663fc34346f836a2bee32",
+      "adapted": false
+    },
+    {
+      "path": "nlpmap/train_lib.py",
+      "source_path": "alpha/nlp/nlpmap/train_lib.py",
+      "source_git_blob": "e293e12a380abd54165731efa5e3173dbe2dab06",
+      "source_sha256": "b4138fa0646a17f6823deaa77976dc2ff92b043a819bf306eb9716fadd39bce1",
+      "integrated_sha256": "b4138fa0646a17f6823deaa77976dc2ff92b043a819bf306eb9716fadd39bce1",
+      "adapted": false
+    },
+    {
+      "path": "results/accuracy_summary.json",
+      "source_path": "alpha/nlp/results/accuracy_summary.json",
+      "source_git_blob": "576f66909a38a65ff03f14561179846dec2603d6",
+      "source_sha256": "b7d0730ee694cae70066e014c7740f4d421947d14a056ce3f7e37f578a16f0c1",
+      "integrated_sha256": "b7d0730ee694cae70066e014c7740f4d421947d14a056ce3f7e37f578a16f0c1",
+      "adapted": false
+    },
+    {
+      "path": "results/accuracy_tables.md",
+      "source_path": "alpha/nlp/results/accuracy_tables.md",
+      "source_git_blob": "adb5ba3f03b622a54061cb455de82a716c65b1f5",
+      "source_sha256": "961aa1798472fd92e9ac50a2bbd11cf32ad0f09c56efb9426445c5bebeb9556f",
+      "integrated_sha256": "961aa1798472fd92e9ac50a2bbd11cf32ad0f09c56efb9426445c5bebeb9556f",
+      "adapted": false
+    },
+    {
+      "path": "results/ag_news_a2_eval.json",
+      "source_path": "alpha/nlp/results/ag_news_a2_eval.json",
+      "source_git_blob": "c2cb5c3c2ab48ef46272e401193dd8c207d155c3",
+      "source_sha256": "d577e95bc33b8b9ef93a9bf123a09e7c8d9229d6ba9039a58209513f7348ab54",
+      "integrated_sha256": "d577e95bc33b8b9ef93a9bf123a09e7c8d9229d6ba9039a58209513f7348ab54",
+      "adapted": false
+    },
+    {
+      "path": "results/ag_news_a2_magnitudes.json",
+      "source_path": "alpha/nlp/results/ag_news_a2_magnitudes.json",
+      "source_git_blob": "3b6226ce39aea584c8fc1978cd00860dd93cdb18",
+      "source_sha256": "e9aea45e186a8252dd0738010c09b9d579bfa1288ad92126c4d931081e2f2a7f",
+      "integrated_sha256": "e9aea45e186a8252dd0738010c09b9d579bfa1288ad92126c4d931081e2f2a7f",
+      "adapted": false
+    },
+    {
+      "path": "results/ag_news_duplicates.json",
+      "source_path": "alpha/nlp/results/ag_news_duplicates.json",
+      "source_git_blob": "d7c5e1eb68f8837d5103489b7d1d0941f82d8fa4",
+      "source_sha256": "e3dfc3276bd6903a5625b9edd7f390378829648f3c56848303820351828141eb",
+      "integrated_sha256": "e3dfc3276bd6903a5625b9edd7f390378829648f3c56848303820351828141eb",
+      "adapted": false
+    },
+    {
+      "path": "results/ag_news_final.json",
+      "source_path": "alpha/nlp/results/ag_news_final.json",
+      "source_git_blob": "00be2932a1203892e559fe138a10614eef523576",
+      "source_sha256": "43763a499452148b467f46157fb30fbf2ccf14a5138e362cdc33d8b25f9ab8b2",
+      "integrated_sha256": "43763a499452148b467f46157fb30fbf2ccf14a5138e362cdc33d8b25f9ab8b2",
+      "adapted": false
+    },
+    {
+      "path": "results/dataset_cycles_ag_news.json",
+      "source_path": "alpha/nlp/results/dataset_cycles_ag_news.json",
+      "source_git_blob": "0c61bd2fcc6d8b1c453f7ea99aea408c57e7997a",
+      "source_sha256": "56dd58125f0f92fad521bd9f30bb0765fc36d5685f9deeb614d884ba0b768386",
+      "integrated_sha256": "56dd58125f0f92fad521bd9f30bb0765fc36d5685f9deeb614d884ba0b768386",
+      "adapted": false
+    },
+    {
+      "path": "results/dataset_cycles_sst2.json",
+      "source_path": "alpha/nlp/results/dataset_cycles_sst2.json",
+      "source_git_blob": "4f9beff5baadc2f360697fc85b6729f7ff960340",
+      "source_sha256": "4f96741651a1e36ac55ca45f5d0dcbbe3c0825fd1a37ed0e5356ae323ce70c4d",
+      "integrated_sha256": "4f96741651a1e36ac55ca45f5d0dcbbe3c0825fd1a37ed0e5356ae323ce70c4d",
+      "adapted": false
+    },
+    {
+      "path": "results/export_ag_news.json",
+      "source_path": "alpha/nlp/results/export_ag_news.json",
+      "source_git_blob": "6692785df8d307b073ef2804d815e10c86152a7e",
+      "source_sha256": "7ad2ce359918399e7f23593fec29002921a22867b65c407d2471759d8f2bb678",
+      "integrated_sha256": "7ad2ce359918399e7f23593fec29002921a22867b65c407d2471759d8f2bb678",
+      "adapted": false
+    },
+    {
+      "path": "results/export_sst2.json",
+      "source_path": "alpha/nlp/results/export_sst2.json",
+      "source_git_blob": "508b86d63e07f3c886c218034635b62843b629d0",
+      "source_sha256": "4761a506241e63ec79d85be2f493d2b79dc033d76eb198ecc56281f7390d6a02",
+      "integrated_sha256": "4761a506241e63ec79d85be2f493d2b79dc033d76eb198ecc56281f7390d6a02",
+      "adapted": false
+    },
+    {
+      "path": "results/hw_summary.json",
+      "source_path": "alpha/nlp/results/hw_summary.json",
+      "source_git_blob": "39a23acb0ca93a6860b40f14795b02998d97733f",
+      "source_sha256": "62bd12ba21ed68539613198a059cddb56234081c91eb6acc6ecb5662a3855244",
+      "integrated_sha256": "62bd12ba21ed68539613198a059cddb56234081c91eb6acc6ecb5662a3855244",
+      "adapted": false
+    },
+    {
+      "path": "results/hw_tables.md",
+      "source_path": "alpha/nlp/results/hw_tables.md",
+      "source_git_blob": "7f56121d50c3fa218fda229dde9908a8d9ea5c0a",
+      "source_sha256": "2be38070499186b900a1177156aab33af0129e01c38cb759e2a18d339d6132e6",
+      "integrated_sha256": "2be38070499186b900a1177156aab33af0129e01c38cb759e2a18d339d6132e6",
+      "adapted": false
+    },
+    {
+      "path": "results/mac_coverage.json",
+      "source_path": "alpha/nlp/results/mac_coverage.json",
+      "source_git_blob": "57bd109308ffaeb333761de19073423a754acf25",
+      "source_sha256": "4409f52df2b287415b246e14f4ead7766cb7233b57e21a631ec9cc4d93ab1a8b",
+      "integrated_sha256": "4409f52df2b287415b246e14f4ead7766cb7233b57e21a631ec9cc4d93ab1a8b",
+      "adapted": false
+    },
+    {
+      "path": "results/model_vs_rtl.json",
+      "source_path": "alpha/nlp/results/model_vs_rtl.json",
+      "source_git_blob": "d2548f57c38f80157d6c3b412040045671f2acb1",
+      "source_sha256": "6515804771f20d2d1288cb63015f417ae6cfb997fed8ea41dac46bf97436ce06",
+      "integrated_sha256": "6515804771f20d2d1288cb63015f417ae6cfb997fed8ea41dac46bf97436ce06",
+      "adapted": false
+    },
+    {
+      "path": "results/replay_ag_news.json",
+      "source_path": "alpha/nlp/results/replay_ag_news.json",
+      "source_git_blob": "2d11ad7324c3f8a609667008b829a713a676affe",
+      "source_sha256": "dc4164db1c289da651125a0d5b6b97929a08cc1e092ec3b13f3a967ed804a409",
+      "integrated_sha256": "dc4164db1c289da651125a0d5b6b97929a08cc1e092ec3b13f3a967ed804a409",
+      "adapted": false
+    },
+    {
+      "path": "results/replay_sst2.json",
+      "source_path": "alpha/nlp/results/replay_sst2.json",
+      "source_git_blob": "5c589ead17b21b42f9021f87ab77c9ab90a9ab1d",
+      "source_sha256": "42eb9d47c3baa13c76e563c86fb88500e4ff5f2df9d824c26c2864cc583c7b73",
+      "integrated_sha256": "42eb9d47c3baa13c76e563c86fb88500e4ff5f2df9d824c26c2864cc583c7b73",
+      "adapted": false
+    },
+    {
+      "path": "results/rtl_real.json",
+      "source_path": "alpha/nlp/results/rtl_real.json",
+      "source_git_blob": "e19e35cd4038044f4dc4ca66cba5e0367c761fde",
+      "source_sha256": "f9d7e8f3f1e4a99d8d1653d12b6fc3c742f9e9365debf9a3943ec2d6c3c9aa75",
+      "integrated_sha256": "f9d7e8f3f1e4a99d8d1653d12b6fc3c742f9e9365debf9a3943ec2d6c3c9aa75",
+      "adapted": false
+    },
+    {
+      "path": "results/sst2_e4_eval.json",
+      "source_path": "alpha/nlp/results/sst2_e4_eval.json",
+      "source_git_blob": "6b5d8ef9eb0c4058717c5608e52d690b9d6e77c1",
+      "source_sha256": "c3f0dc7a465828c9712a3408c0f8ed816fad10cebe44797c156b18cdeff77460",
+      "integrated_sha256": "c3f0dc7a465828c9712a3408c0f8ed816fad10cebe44797c156b18cdeff77460",
+      "adapted": false
+    },
+    {
+      "path": "results/sst2_final.json",
+      "source_path": "alpha/nlp/results/sst2_final.json",
+      "source_git_blob": "bc9204b7e7d837e0a87d0bb39fcf903fb44e728b",
+      "source_sha256": "c3899ba280ab628f66ed2d626816324c91714648e5976b0a717a0fc566ef2503",
+      "integrated_sha256": "c3899ba280ab628f66ed2d626816324c91714648e5976b0a717a0fc566ef2503",
+      "adapted": false
+    },
+    {
+      "path": "scripts/check_duplicates.py",
+      "source_path": "alpha/nlp/scripts/check_duplicates.py",
+      "source_git_blob": "500edc7e00a957bc6df59caa766a4bda8001c4b9",
+      "source_sha256": "e73fed58c34efcfc80e0d87454081603903e4d4114b44f80cb9dabcb269bb155",
+      "integrated_sha256": "5421631b61fe5284ffff3ca07420bb950a175924f10ef84edbab088675030d16",
+      "adapted": true
+    },
+    {
+      "path": "scripts/collect_results.py",
+      "source_path": "alpha/nlp/scripts/collect_results.py",
+      "source_git_blob": "7ac036558fd0813de16fb37019b70e94003d95af",
+      "source_sha256": "4ac18c70b5b30c175d74a9c17bdad2bf7b7c6a2b9acbe90d6e82110d83d91a94",
+      "integrated_sha256": "f4a7aa1c56b8d47ae88a31e0b2a39d304ab487593f5b678a209ac65ab657e2b7",
+      "adapted": true
+    },
+    {
+      "path": "scripts/crosscheck_model_rtl.py",
+      "source_path": "alpha/nlp/scripts/crosscheck_model_rtl.py",
+      "source_git_blob": "d4d03ba7da6733e73cab8ae78480dd12720624f7",
+      "source_sha256": "f8746ada806ef2b14c76242f5eb28fd2ada6a1e5ee2652b2f61bac1ddbf898c7",
+      "integrated_sha256": "f166efd14bbd662fda10f2f96ccfadf9466e835f10c405a224a4d433a229210c",
+      "adapted": true
+    },
+    {
+      "path": "scripts/dataset_cycles.py",
+      "source_path": "alpha/nlp/scripts/dataset_cycles.py",
+      "source_git_blob": "e9f9d5295eed6e2ff4674f43bd276d60de0d7834",
+      "source_sha256": "e3ea937b52984264a7458fb202fc9c9330c09cd64e0291fc44cf654e5be384ad",
+      "integrated_sha256": "5862b5c0b5594c3fa309942420dd5e809fdd7a3023f908b0dd389baf2195d1ba",
+      "adapted": true
+    },
+    {
+      "path": "scripts/evaluate.py",
+      "source_path": "alpha/nlp/scripts/evaluate.py",
+      "source_git_blob": "9f2c9e5ddc80b28b5bd3d5134fe459410fa7448f",
+      "source_sha256": "d939095fa1081fd925e6ddcc656aa76146b331a2071aa1122bbc15f5090ced8c",
+      "integrated_sha256": "3b704ec02574b0269b8bbb8fe695293357fbada6331632dd476dca9320a79366",
+      "adapted": true
+    },
+    {
+      "path": "scripts/export_cases.py",
+      "source_path": "alpha/nlp/scripts/export_cases.py",
+      "source_git_blob": "70039831a26e3674107af2213ef641373d5111c2",
+      "source_sha256": "dede523431f5ee3b4453a5bcb30715e41a1fdbb14620127d2866ba4fe12ccdaf",
+      "integrated_sha256": "3fe2ebb2e975065ff205a7106e8e2ee2142ddf2c828fa936a632a8be337160f5",
+      "adapted": true
+    },
+    {
+      "path": "scripts/hw_report.py",
+      "source_path": "alpha/nlp/scripts/hw_report.py",
+      "source_git_blob": "95a262b4cf73fcf346f36dd89b378575d3d391a5",
+      "source_sha256": "3d6ca561b118b74e290d84a1a3d3624893e6a9838e2e9361cf004002cd1fdee0",
+      "integrated_sha256": "360658e26b3549eb39bcaafde3d51f205410aed48251f42b339fab1cf50dc72b",
+      "adapted": true
+    },
+    {
+      "path": "scripts/mac_accounting.py",
+      "source_path": "alpha/nlp/scripts/mac_accounting.py",
+      "source_git_blob": "0de7c8ea88866347af5b50aa4ca315aebe473d6e",
+      "source_sha256": "9353ff8d3c55bab526d2ea3fcf7d2e8b0026fb806420b4ff8e629a163e17deef",
+      "integrated_sha256": "2e5546709d6d76158d3a93697e00cc080d5a1e52d9249496ec8df4531c0e3394",
+      "adapted": true
+    },
+    {
+      "path": "scripts/make_figures.py",
+      "source_path": "alpha/nlp/scripts/make_figures.py",
+      "source_git_blob": "c3987bc653aeb9fa4de7c01d229e5c5cddbbf82b",
+      "source_sha256": "95a9b7510760bfed54c03bb469aff10d617b152c7e48a5a442846efe6c3bb5ee",
+      "integrated_sha256": "850cbbf0358aeca6c6404747c54f0e703619d0e1e18575e512bd2226c54bb742",
+      "adapted": true
+    },
+    {
+      "path": "scripts/replay_from_rtl.py",
+      "source_path": "alpha/nlp/scripts/replay_from_rtl.py",
+      "source_git_blob": "f65d907a7712c67386676be0bc098aebf2e0412c",
+      "source_sha256": "7bccf962331aee424b7678b32144e185c38631c36cb9880725cc4984b63d0c8a",
+      "integrated_sha256": "24f859fdaa9c94aa1471225035898ff757da5811667bb67ca01e3367123bc992",
+      "adapted": true
+    },
+    {
+      "path": "scripts/run_rtl.py",
+      "source_path": "alpha/nlp/scripts/run_rtl.py",
+      "source_git_blob": "ac8fe4e79653c7472da6087f8b1b80c9f0122e48",
+      "source_sha256": "0f1e44e587351a2ed51a018ea639aa8de73631a603f33d724548f3167bb14ca5",
+      "integrated_sha256": "01d4de2841537e1afe90995882c191574d44a0e73e7c3a4aec32dfb4b745f677",
+      "adapted": true
+    },
+    {
+      "path": "scripts/train.py",
+      "source_path": "alpha/nlp/scripts/train.py",
+      "source_git_blob": "9d16f0acb6014f3a90dc6b9c1680b31fe0bee115",
+      "source_sha256": "bbff5efd3e745302c31b8ad279d7adb2b149375650c4e6ebce91077a7fc5bf78",
+      "integrated_sha256": "ada821a39aab746bb5be7c194870f9e1c9029e2cb965d8b3ccb6d7acc37b04e7",
+      "adapted": true
+    },
+    {
+      "path": "tb/nlp_matmul_tb.v",
+      "source_path": "alpha/nlp/tb/nlp_matmul_tb.v",
+      "source_git_blob": "5e09f3dc21ad5100b18509744bd390a562b6f5e3",
+      "source_sha256": "3b4bc0e503e70710663a8d369fb4e5caf538121ed5f80ef6b49d0441a0794f76",
+      "integrated_sha256": "3b4bc0e503e70710663a8d369fb4e5caf538121ed5f80ef6b49d0441a0794f76",
+      "adapted": false
+    },
+    {
+      "path": "tests/test_export.py",
+      "source_path": "alpha/nlp/tests/test_export.py",
+      "source_git_blob": "082b3daf85a4c4f7c7fb784031079ee62fe46553",
+      "source_sha256": "0748a36dbb3f5f47c1964957fea0dad805a15f83d0f227ccf2ca3a3394fabedd",
+      "integrated_sha256": "0748a36dbb3f5f47c1964957fea0dad805a15f83d0f227ccf2ca3a3394fabedd",
+      "adapted": false
+    },
+    {
+      "path": "tests/test_model.py",
+      "source_path": "alpha/nlp/tests/test_model.py",
+      "source_git_blob": "74e7c14c931cfd479bdf3918bece56c108fabb2f",
+      "source_sha256": "22b28c943d7ed1516a3bb6b472fd0898e5d1d62e2f99a4eb2d91085aea608c57",
+      "integrated_sha256": "22b28c943d7ed1516a3bb6b472fd0898e5d1d62e2f99a4eb2d91085aea608c57",
+      "adapted": false
+    },
+    {
+      "path": "tests/test_primitive.py",
+      "source_path": "alpha/nlp/tests/test_primitive.py",
+      "source_git_blob": "e1f94d2a9c9d34a2d01e76e068fec2b0e852029b",
+      "source_sha256": "ccf393a8d965d7cb21024c6fea803907bd040791322e7a399af61a6d023619f3",
+      "integrated_sha256": "ccf393a8d965d7cb21024c6fea803907bd040791322e7a399af61a6d023619f3",
+      "adapted": false
+    },
+    {
+      "path": "tests/test_quant.py",
+      "source_path": "alpha/nlp/tests/test_quant.py",
+      "source_git_blob": "c855db1d9fc46c33d04ae5262c48ba46b8b6188d",
+      "source_sha256": "a4944e2cf666789fc57c6554d88566a3daf0bae48a8ffe2ac7739e95c454da3c",
+      "integrated_sha256": "a4944e2cf666789fc57c6554d88566a3daf0bae48a8ffe2ac7739e95c454da3c",
+      "adapted": false
+    },
+    {
+      "path": "tests/test_rtl.py",
+      "source_path": "alpha/nlp/tests/test_rtl.py",
+      "source_git_blob": "2e982c3cfeb574e50b1b801ca23da4855a1b7723",
+      "source_sha256": "d720ba608fb67390cebd74d5d556e38e5c8af59543bd9140940c0b85c3b248f9",
+      "integrated_sha256": "5b7fb89af27fd335e45806a98336244047ca8c86c643e28794a4c7e0fc6a12ea",
+      "adapted": true
+    },
+    {
+      "path": "tests/test_schedule.py",
+      "source_path": "alpha/nlp/tests/test_schedule.py",
+      "source_git_blob": "69868de4d0d5f77a64d7c87fe9d2483ed24498aa",
+      "source_sha256": "0de5d15dc661254f247dd0eca27ed2eff190ac4b77937a442372bab0e2f07695",
+      "integrated_sha256": "0de5d15dc661254f247dd0eca27ed2eff190ac4b77937a442372bab0e2f07695",
+      "adapted": false
+    }
+  ],
+  "adaptations": {
+    "rtl": "Part2_RTL/designs/team_baseline/hardware/rtl; pinned Git blob validation via design provenance.json",
+    "paths": "Current code/config paths use Part1_Models/bert_tiny. Legacy checkpoint metadata is resolved by nlpmap/paths.py without rewriting historical results.",
+    "model": "Quantized BERT-tiny arithmetic, training, and mapping algorithms retained. Host runs embedding, LayerNorm, softmax and rescaling.",
+    "historical_evidence": "results/ and figures/ copied byte-for-byte; reported metrics are imported evidence, not a new training or full-sentence RTL run."
+  },
+  "added_files": [
+    {
+      "path": "nlpmap/paths.py",
+      "sha256": "424b67ccb4badd674671dbe616dc0f26b0ec864ec47e4b8bce90114361fcb55d",
+      "purpose": "Resolve preserved source-repository checkpoint references to the integrated workspace."
+    }
+  ]
+}

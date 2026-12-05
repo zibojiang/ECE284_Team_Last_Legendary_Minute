@@ -1,0 +1,90 @@
+COMMAND: F:\Vivado\Vivado\2018.3\bin\vivado.bat -mode batch -notrace -nojournal -log F:\projects\zynq_research\ece284-final-project\alpha\ax7020\multicore\work\hw50\vivado_hw.log -source F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/scripts/hw_run.tcl -tclargs F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/f50/vivado/mc_board_top.bit F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/f50/vivado/mc_board_top.ltx F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/hw50/hw_result.txt *210512180081* 1 2 3 0
+
+****** Vivado v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/scripts/hw_run.tcl -notrace
+AX_HW_TOOL 2018.3
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2018.3
+  **** Build date : Dec  7 2018-00:40:27
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+
+AX_HW_TARGETS localhost:3121/xilinx_tcf/Digilent/210512180081
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+AX_HW_DEVICES arm_dap_0 xc7z020_1
+AX_HW_PROGRAM bit=F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/f50/vivado/mc_board_top.bit
+INFO: [Labtools 27-3164] End of startup status: HIGH
+INFO: [Labtools 27-2302] Device xc7z020 (JTAG device index = 1) is programmed with a design that has 1 VIO core(s).
+INFO: [Labtools 27-1889] Uploading output probe values for VIO core [hw_vio_1]
+AX_HW_DONE_PIN 1
+AX_HW_PROBE name=<const0> type=vio_input port=9 bits=29
+AX_HW_PROBE name=<const0>_1 type=vio_input port=9 bits=0
+AX_HW_PROBE name=<const0>_10 type=vio_input port=9 bits=12
+AX_HW_PROBE name=<const0>_11 type=vio_input port=9 bits=13
+AX_HW_PROBE name=<const0>_12 type=vio_input port=9 bits=14
+AX_HW_PROBE name=<const0>_13 type=vio_input port=9 bits=15
+AX_HW_PROBE name=<const0>_14 type=vio_input port=9 bits=16
+AX_HW_PROBE name=<const0>_15 type=vio_input port=9 bits=17
+AX_HW_PROBE name=<const0>_16 type=vio_input port=9 bits=18
+AX_HW_PROBE name=<const0>_17 type=vio_input port=9 bits=19
+AX_HW_PROBE name=<const0>_18 type=vio_input port=9 bits=20
+AX_HW_PROBE name=<const0>_19 type=vio_input port=9 bits=21
+AX_HW_PROBE name=<const0>_2 type=vio_input port=9 bits=2
+AX_HW_PROBE name=<const0>_20 type=vio_input port=9 bits=22
+AX_HW_PROBE name=<const0>_21 type=vio_input port=9 bits=23
+AX_HW_PROBE name=<const0>_22 type=vio_input port=9 bits=25
+AX_HW_PROBE name=<const0>_23 type=vio_input port=9 bits=26
+AX_HW_PROBE name=<const0>_24 type=vio_input port=9 bits=27
+AX_HW_PROBE name=<const0>_25 type=vio_input port=9 bits=28
+AX_HW_PROBE name=<const0>_3 type=vio_input port=9 bits=3
+AX_HW_PROBE name=<const0>_4 type=vio_input port=9 bits=6
+AX_HW_PROBE name=<const0>_5 type=vio_input port=9 bits=7
+AX_HW_PROBE name=<const0>_6 type=vio_input port=9 bits=8
+AX_HW_PROBE name=<const0>_7 type=vio_input port=9 bits=9
+AX_HW_PROBE name=<const0>_8 type=vio_input port=9 bits=10
+AX_HW_PROBE name=<const0>_9 type=vio_input port=9 bits=11
+AX_HW_PROBE name=<const1> type=vio_input port=9 bits=31
+AX_HW_PROBE name=<const1>_1 type=vio_input port=9 bits=1
+AX_HW_PROBE name=<const1>_2 type=vio_input port=9 bits=4
+AX_HW_PROBE name=<const1>_3 type=vio_input port=9 bits=5
+AX_HW_PROBE name=<const1>_4 type=vio_input port=9 bits=24
+AX_HW_PROBE name=<const1>_5 type=vio_input port=9 bits=30
+AX_HW_PROBE name=checks type=vio_input port=2 bits=0
+AX_HW_PROBE name=commands type=vio_input port=10 bits=0
+AX_HW_PROBE name=cycles type=vio_input port=3 bits=0
+AX_HW_PROBE name=err_ticks type=vio_input port=4 bits=0
+AX_HW_PROBE name=first_cycle type=vio_input port=11 bits=0
+AX_HW_PROBE name=first_fail type=vio_input port=8 bits=0
+AX_HW_PROBE name=mismatches type=vio_input port=1 bits=0
+AX_HW_PROBE name=proto type=vio_input port=6 bits=0
+AX_HW_PROBE name=responses type=vio_input port=5 bits=0
+AX_HW_PROBE name=runs type=vio_input port=7 bits=0
+AX_HW_PROBE name=status type=vio_input port=0 bits=0
+AX_HW_PROBE name=vio_case type=vio_output port=1 bits=0
+AX_HW_PROBE name=vio_start type=vio_output port=0 bits=0
+AX_HW_RESULT run=1 case=0 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=00000000 first_cycle=0 build_id=C1000032
+AX_HW_RESULT run=2 case=1 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=00000000 first_cycle=0 build_id=C1000032
+AX_HW_RESULT run=3 case=2 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=00000000 first_cycle=0 build_id=C1000032
+AX_HW_RESULT run=4 case=3 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=5696 cycles=4939 err_ticks=0 responses=1000 proto=0 commands=4656 first_fail=00000000 first_cycle=0 build_id=C1000032
+AX_HW_RESULT run=5 case=0 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=00000000 first_cycle=0 build_id=C1000032
+INFO: [Labtoolstcl 44-464] Closing hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+****** Webtalk v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/hw50/.Xil/Vivado-49932-ZiboJiang/webtalk/labtool_webtalk.tcl -notrace
+webtalk_transmit: Time (s): cpu = 00:00:00 ; elapsed = 00:00:05 . Memory (MB): peak = 83.613 ; gain = 1.141
+INFO: [Common 17-206] Exiting Webtalk at Tue Dec  1 02:33:06 2026...
+close_hw: Time (s): cpu = 00:00:00 ; elapsed = 00:00:07 . Memory (MB): peak = 1252.969 ; gain = 11.547
+AX_HW_SCRIPT_DONE
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  1 02:33:06 2026...
+
+EXIT_CODE: 0

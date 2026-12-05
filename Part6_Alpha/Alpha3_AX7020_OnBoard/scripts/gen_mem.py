@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_VECTORS = ROOT / "Part4_Verification/vectors/course-template-best"
+DEFAULT_VECTORS = ROOT / "Part3_Verification/vectors/course-template-best"
 SAMPLES = ("sample-00000", "sample-00001", "sample-00002")
 CORRUPT = ({"rom": "fin", "sample": 0, "index": 5, "bit": 0},
            {"rom": "kij", "sample": 0, "index": 100, "bit": 0})

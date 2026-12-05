@@ -1,0 +1,13 @@
+STAGE A: case=provided L1 loading of weights
+FRAME 0: case=provided two nibble passes per kernel position
+FRAME 1: case=provided two nibble passes per kernel position
+FRAME 2: case=provided two nibble passes per kernel position
+FRAME 3: case=provided two nibble passes per kernel position
+PASS: differential case=provided method=conventional passes=8 kernel_loads=36 tokens=18432 load_tokens=288 cycles=128880 check_cycles=9984 load_cycles=2698 array_cycles=43920 accumulate_cycles=68160 combine_cycles=4104 other_cycles=14 xmem_writes=2664 xmem_reads=18720 pmem_writes=19456 pmem_reads=18432 checked_lanes=26624 mismatches=0
+STAGE A: case=saturating L1 loading of weights
+FRAME 0: case=saturating two nibble passes per kernel position
+FRAME 1: case=saturating two nibble passes per kernel position
+FRAME 2: case=saturating two nibble passes per kernel position
+FRAME 3: case=saturating two nibble passes per kernel position
+PASS: differential case=saturating method=conventional passes=8 kernel_loads=36 tokens=18432 load_tokens=288 cycles=128880 check_cycles=9984 load_cycles=2698 array_cycles=43920 accumulate_cycles=68160 combine_cycles=4104 other_cycles=14 xmem_writes=2664 xmem_reads=18720 pmem_writes=19456 pmem_reads=18432 checked_lanes=26624 mismatches=0
+PASS: differential_tb method=conventional cases=2 checked_lanes=53248 mismatches=0 cycles=257760 check_cycles=19968

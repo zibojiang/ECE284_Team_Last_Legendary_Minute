@@ -2,6 +2,8 @@
 % Overleaf: upload this folder (main.tex + figures/) and compile with pdfLaTeX.
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \usepackage[letterpaper,margin=0.72in,columnsep=0.25in]{geometry}
+% OT1 is already the pdfLaTeX default; stating it lets XeTeX-based engines (Tectonic) pick the same Times fonts.
+\usepackage[OT1]{fontenc}
 \usepackage{times}
 \usepackage{textcomp}
 \usepackage{amsmath,amssymb}
@@ -19,11 +21,10 @@
 \setlength{\parskip}{0pt}
 \setlength{\textfloatsep}{8pt}
 \setlength{\floatsep}{6pt}
-\newcommand{\tbd}[1]{\textcolor{red}{[TBD: #1]}}
 
-\title{\vspace{-0.6in}\Large\bfseries VGG16 on an $8\times8$ Weight-Stationary Systolic Array:\\
-4-bit QAT, RTL, Verification and Cyclone IV GX Mapping}
-\author{Team Last Legendary Minute --- Zibo Jiang, \tbd{teammate names}\\
+\title{\vspace{-0.6in}\Large\bfseries VGG16 on an $8\times8$ Systolic Array: 4-bit QAT, RTL, Verification,\\
+FPGA Mapping, Differential Video Frames and +Alpha}
+\author{Team Last Legendary Minute --- Zibo Jiang, Chandler Chen, Ian Lu, Wenlan Wu, Demin Wu\\
 \small ECE 284 (Low-Power VLSI Implementation for Machine Learning), UC San Diego, Fall 2026}
 \date{\vspace{-0.3in}}
 
@@ -32,25 +33,27 @@
 \begin{@twocolumnfalse} %PANDOC-STRIP
 \maketitle
 \begin{abstract}
-We trained a 4-bit (W4A4) VGG16 on CIFAR-10 to 91.79\% test accuracy with one convolution squeezed to 8 input and 8 output channels, mapped that layer onto an $8\times8$ weight-stationary (WS) systolic array, and drove it with the course \texttt{core\_tb.v} template through all seven stages. The RTL output matches the integer golden model and the PyTorch next-layer input with zero mismatches, is cross-checked on two simulators (including Icarus Verilog 10.2, the grading flow) and is shown to be non-vacuous by mutation testing. On the Cyclone IV GX EP4CGX150DF31I7AD, the corelet reaches 98.16\,MHz at the slow corner and 163.87\,mW at a 20\% input toggle rate. Cycle profiling shows that 69.6\% of the layer time is spent waiting for the non-pipelined array, which motivates our +alpha work.
+We trained a 4-bit (W4A4) VGG16 on CIFAR-10 to 91.79\% test accuracy with one convolution squeezed to 8 input and 8 output channels, mapped that layer onto an $8\times8$ weight-stationary (WS) systolic array, and drove it with the course \texttt{core\_tb.v} template through all seven stages. The RTL output matches the integer golden model and the PyTorch next-layer input with zero mismatches on two simulators, and mutation testing shows that the check is not vacuous. On the Cyclone IV GX EP4CGX150DF31I7AD, the corelet reaches 98.16\,MHz at the slow corner and 163.87\,mW at a 20\% input toggle rate. For Part~2, four 8-bit video frames are processed differentially in 5 array passes instead of 8, bit-exact on the provided frames and with 36.6\% fewer cycles. Six +alpha items follow: padding skip, a pipelined array that cuts a layer from 8,256 to 921 cycles, runs on a Zynq board, an output-stationary core, a scalable multi-core wrapper, and a BERT-tiny text classifier executed on the unmodified array.
 \end{abstract}
 \vspace{0.12in} %PANDOC-STRIP
 \end{@twocolumnfalse} %PANDOC-STRIP
 ] %PANDOC-STRIP
 
 \section{Overview}
-Fig.~\ref{fig:arch} shows the hierarchy. The testbench is the controller: every cycle it drives the course instruction bus \texttt{inst[33:0]} (bit-identical to the template) plus one extra bit \texttt{inst\_relu}. \texttt{core.v} contains \texttt{corelet.v} and two HW7 SRAM wrappers; \texttt{corelet.v} contains everything except SRAM and is the module mapped on the FPGA. Table~\ref{tab:summary} summarizes the results of all parts.
+Fig.~\ref{fig:arch} shows the hierarchy. The testbench is the controller: every cycle it drives the course instruction bus \texttt{inst[33:0]} (bit-identical to the template) plus one extra bit \texttt{inst\_relu}. \texttt{core.v} contains \texttt{corelet.v} and the HW7 SRAM wrappers; \texttt{corelet.v} contains everything except SRAM and is the module mapped on the FPGA. Table~\ref{tab:summary} summarizes the results.
+
+\textbf{Two baselines.} The team built Steps~2--5 twice. Sections~\ref{sec:qat}--\ref{sec:fpga} and Alphas~1--3 describe design~A (16-bit psum lanes, register-based L0 and OFIFO). Part~2 and Alphas~4--6 were developed by teammates on design~B, which has the same course hierarchy and 34-bit instruction bus but 32-bit psums and FIFO-based buffers. With the same Quartus flow, B reaches 67.91\,MHz, 184.76\,mW and 6,200 logic elements, and its model has 91.57\% test accuracy. Results obtained on B are compared with B.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig1_arch.png}
-\caption{Accelerator hierarchy and data paths. No IFIFO is used: weights enter west-to-east through L0.}
+\caption{Accelerator hierarchy and data paths of design~A. No IFIFO is used: weights enter west-to-east through L0.}
 \label{fig:arch}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Summary of results (all values measured in this project).}
+\caption{Summary of results (all values measured in this project; B marks results on design~B).}
 \label{tab:summary}
 \footnotesize
 \begin{tabular}{@{}p{0.50\columnwidth}p{0.45\columnwidth}@{}}
@@ -61,24 +64,29 @@ Test accuracy (W4A4 VGG16, CIFAR-10) & 91.79\% (9,179/10,000) \\
 Max \texttt{psum\_recovered} error (3 images) & $5.7\times10^{-7}$ (limit $10^{-5}$) \\
 RTL vs.\ \texttt{psum.txt} & 0 mismatches, 3 images \\
 Mutation testing & 7/7 RTL mutants detected \\
-Cycles per layer, stages 1--7 (baseline) & 8,256 \\
+Cycles per layer, stages 1--7 & 8,256 \\
 Fmax, Slow 1200\,mV 100\,\textdegree{}C & 98.16 MHz \\
 Power, 20\% input toggle & 163.87 mW (34.96 dynamic) \\
 Logic (corelet) & 4,743 LEs, 2,259 registers \\
-Alpha 1: padding skip & $-25.3\%$ cycles (sim.) \\
+Part 2: differential, 4 frames (B) & 5 vs.\ 8 passes, $-36.6\%$ cycles \\
+Alpha 1: padding skip & 921 $\to$ 653 cycles \\
 Alpha 2: pipelined array & 921 cycles ($8.96\times$), 99.03 MHz \\
-Alpha 3: AX7020 on-board run & \tbd{PASS, cycles} \\
+Alpha 3: AX7020 on-board runs & PASS at 50 and 100 MHz \\
+Alpha 4: output-stationary core (B) & 69.96 MHz, $-81.8\%$ psum writes \\
+Alpha 5: multi-core, 1/2/4 cores (B) & 62.09 / 58.99 / 55.01 MHz \\
+Alpha 6: BERT-tiny on the array (B) & 22/22 products, 0 mismatches \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Part 1: VGG16 with Quantization-Aware Training}
+\section{Part 1, Step 1: Quantization-Aware Training}
+\label{sec:qat}
 \textbf{What we did.} We used the CIFAR-10 VGG16 (13 convolutions, each followed by BatchNorm and ReLU, plus one linear classifier) and fake-quantized the input and weight of every convolution and of the classifier to 4 bits (28 quantizers). Each quantizer is a per-tensor learned-step quantizer (LSQ~\cite{lsq}):
 \begin{equation}
 q=\mathrm{clamp}\big(\mathrm{round}(x/s),\,Q_N,\,Q_P\big),\qquad \hat{x}=s\,q,
 \label{eq:quant}
 \end{equation}
-with a straight-through estimator for rounding and the step gradient scaled by $1/\sqrt{N\,Q_P}$. Weights are symmetric, $[Q_N,Q_P]=[-7,7]$; post-ReLU activations are unsigned, $[0,15]$; only the first layer's normalized RGB input is signed, $[-8,7]$. Zero points are 0 and there is no bias in the convolutions. To obtain the $8\to8$ layer we reduced \texttt{features.24} to 8 output channels, so \texttt{features.27} is an $8\to8$, $3\times3$, stride-1, padding-1 convolution, and we replaced its BatchNorm by an identity (conv$\to$ReLU), as required. Following the hint, this layer sits after three max-pools, so its output is only $4\times4$ (36 padded input pixels), which keeps simulation short. Training used 45k/5k train/validation images, SGD (momentum 0.9, batch 128, weight decay $10^{-4}$), learning rate 0.04 with 5 warm-up epochs and cosine decay to $10^{-5}$ over 200 epochs, and frozen BatchNorm statistics after epoch 180. The checkpoint was selected on validation accuracy only.
+with a straight-through estimator for rounding. Weights are symmetric, $[Q_N,Q_P]=[-7,7]$; post-ReLU activations are unsigned, $[0,15]$; only the first layer's normalized RGB input is signed. Zero points are 0 and the convolutions have no bias. To obtain the $8\to8$ layer we reduced \texttt{features.24} to 8 output channels, so \texttt{features.27} is an $8\to8$, $3\times3$, stride-1, padding-1 convolution, and we replaced its BatchNorm by an identity (conv$\to$ReLU), as required. Following the hint, this layer sits after three max-pools, so its output is only $4\times4$ (36 padded input pixels), which keeps simulation short. Training used 45k/5k train/validation images and SGD with cosine decay over 200 epochs; the checkpoint was selected on validation accuracy only.
 
 To validate the integer mapping we captured the real input of the next layer with a forward pre-hook on \texttt{features.30} and compared it with the result recomputed from integer codes:
 \begin{equation}
@@ -87,7 +95,7 @@ To validate the integer mapping we captured the real input of the next layer wit
 \end{equation}
 where $s_a=0.279166$ and $s_w=0.0387735$ are the learned steps of \texttt{features.27}.
 
-\textbf{Results.} The best validation accuracy was 91.96\% (epoch 178, Fig.~\ref{fig:train}); the selected checkpoint gives \textbf{91.79\%} on the full 10,000-image test set. The maximum absolute error of Eq.~(\ref{eq:recover}) against the pre-hook data is $3.15\times10^{-7}$, $5.68\times10^{-7}$ and $2.14\times10^{-7}$ for validation images 0/1/2, and stays below $1.2\times10^{-6}$ on 32 images on both CPU and GPU, well under the $10^{-5}$ (text) and $10^{-3}$ (measure of success) limits.
+\textbf{Results.} The best validation accuracy was 91.96\% (epoch 178, Fig.~\ref{fig:train}); the selected checkpoint gives \textbf{91.79\%} on the full 10,000-image test set. The maximum absolute error of Eq.~(\ref{eq:recover}) against the pre-hook data is $3.15\times10^{-7}$, $5.68\times10^{-7}$ and $2.14\times10^{-7}$ for validation images 0/1/2, and stays below $1.2\times10^{-6}$ on 32 images on both CPU and GPU, well under the $10^{-5}$ limit.
 
 \begin{figure}[t]
 \centering
@@ -96,42 +104,24 @@ where $s_a=0.279166$ and $s_w=0.0387735$ are the learned steps of \texttt{featur
 \label{fig:train}
 \end{figure}
 
-\textbf{Inference.} 4-bit LSQ keeps the network above 90\% even with an 8-channel bottleneck in the fourth block. The residual error is at FP32 rounding level, which means the integer dot product in Eq.~(\ref{eq:recover}) is \emph{exactly} what the network computes; the scale $s_as_w$ is a single per-layer constant that hardware never needs to apply. Training accuracy approaches 100\% while validation saturates near 92\%, so further gains would come from regularization rather than longer training.
+\textbf{Inference.} 4-bit LSQ keeps the network above 90\% even with an 8-channel bottleneck in the fourth block. The residual error is at FP32 rounding level, so the integer dot product in Eq.~(\ref{eq:recover}) is \emph{exactly} what the network computes; the scale $s_as_w$ is one per-layer constant that hardware never needs to apply.
 
-\section{Part 2: RTL Core}
+\section{Step 2: RTL Core}
 \textbf{What we did.} The PE multiplies a 4-bit activation (zero-extended, unsigned) by a 4-bit signed weight and adds the product to a 32-bit partial sum. In the $8\times8$ array, weights are preloaded west-to-east from L0 (8 \texttt{load} shifts per kernel offset), activations move east and partial sums move south. Row $r$ of an activation word is input channel $r$, and column $c$ of the output is output channel $c$. The 2-entry OFIFO buffers array outputs; the SFU either accumulates a word read from the psum SRAM into its register or applies ReLU. \texttt{core.v} adds the xmem (one $2048\times32$\,b HW7 bank, activations at address 0, weights at 1024) and the pmem ($2048\times128$\,b, four HW7 banks). Inside \texttt{corelet}, the L0-side bits (\texttt{l0\_wr}, \texttt{load}, \texttt{execute}) pass one decode register so that one instruction can both read the SRAM and write L0, aligned with the HW7 read latency. Psums are stored as 16-bit lanes, which is lossless for this layer:
 \begin{equation}
 |p| \le C\,K^2\,\max|q_a|\,\max|q_w| = 8\cdot9\cdot15\cdot8=8640<2^{15}.
 \label{eq:bound}
 \end{equation}
 
-\textbf{Results.} The complete core (corelet, both SRAMs and the TB) compiles with zero errors and zero warnings in Icarus Verilog 10.2 (the course grading version, run on ieng6) and in Vivado XSim 2018.3; the corelet also elaborates on its own, without SRAM. The largest $|p|$ measured on the three images is 302, consistent with Eq.~(\ref{eq:bound}).
+\textbf{Results.} The complete core (corelet, SRAMs and the TB) compiles with zero errors and zero warnings in Icarus Verilog 10.2 (the course grading version, run on ieng6) and in Vivado XSim 2018.3; the corelet also elaborates on its own, without SRAM. The largest $|p|$ measured on the three images is 302, consistent with Eq.~(\ref{eq:bound}).
 
-\textbf{Inference.} The extra decode stage makes the instruction timing simple for the TB (one instruction per transfer). Its cost is that the array processes one activation vector at a time: a new \texttt{execute} is accepted only after the previous vector has drained through all rows and columns (about 17 cycles), which turns out to dominate run time (Section~\ref{sec:tb}).
+\textbf{Inference.} The decode stage makes the instruction timing simple for the TB (one instruction per transfer). Its cost is that the array processes one activation vector at a time: a new \texttt{execute} is accepted only after the previous vector has drained through all rows and columns, which turns out to dominate run time (Section~\ref{sec:tb}).
 
-\section{Part 3: Testbench (Controller)}
+\section{Step 3: Testbench (Controller)}
 \label{sec:tb}
-\textbf{What we did.} The 2026 template is not yet released, so \texttt{core\_tb.v} is the 2025 course template with the professor's header kept and every placeholder completed. It touches only the core ports (no hierarchical references) and runs all seven stages using the memory map in Table~\ref{tab:map}: (1) activations and the 8 weight words of each kernel offset are written to xmem; (2) weights go to L0 and are shifted into the PEs; (3) each activation word is loaded into L0; (4) \texttt{execute}; (5) the OFIFO is popped into pmem; (6) the SFU accumulates the 9 kernel offsets of each output pixel and the sum is stored back; (7) the SFU applies ReLU and the result is stored back. The TB waits on \texttt{ofifo\_valid} instead of assuming a fixed latency, counts every mismatch, X/Z value or file error, and ends with \texttt{CORE\_TB\_PASS} or \texttt{CORE\_TB\_FAIL}.
+\textbf{What we did.} \texttt{core\_tb.v} is the course template (the 2026 release is identical to the 2025 file) with the professor's header kept and every placeholder completed. It touches only the core ports and runs all seven stages: (1) activations and the 8 weight words of each kernel offset are written to xmem; (2) weights go to L0 and are shifted into the PEs; (3) each activation word is loaded into L0; (4) \texttt{execute}; (5) the OFIFO is popped into pmem; (6) the SFU accumulates the 9 kernel offsets of each output pixel and the sum is stored back; (7) the SFU applies ReLU and the result is stored back. The TB waits on \texttt{ofifo\_valid} instead of assuming a fixed latency, counts every mismatch, X/Z value or file error, and ends with \texttt{CORE\_TB\_PASS} or \texttt{CORE\_TB\_FAIL}.
 
-\begin{table}[t]
-\centering
-\caption{Memory map used by the testbench.}
-\label{tab:map}
-\footnotesize
-\begin{tabular}{@{}p{0.13\columnwidth}p{0.23\columnwidth}p{0.52\columnwidth}@{}}
-\toprule
-Memory & Address & Content \\
-\midrule
-xmem & 0--35 & padded $6\times6$ activations \\
-xmem & 1024--1031 & 8 weight words, current kij \\
-pmem & 0--323 & raw psum, $36\,k_{ij}+n_{ij}$ \\
-pmem & 512--527 & accumulated psum (stage 6) \\
-pmem & 768--783 & ReLU output (stage 7) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Results.} Signal probes confirm every stage on all three images: 36 activation and 72 weight writes to xmem; 72 L0 weight writes and 72 kernel shifts; 324 L0 activation loads, 324 executions and 324 OFIFO-to-pmem transfers; 144 accumulations with 16 store-backs; 16 ReLU operations with 16 store-backs and no negative value left. Stages 1--7 take 8,256 cycles per layer (8,385 including the final read-back check; Fig.~\ref{fig:cycles}).
+\textbf{Results.} Signal probes confirm every stage on all three images: 36 activation and 72 weight writes to xmem; 72 kernel shifts; 324 L0 activation loads, executions and OFIFO-to-pmem transfers; 144 accumulations and 16 ReLU operations, each with 16 store-backs. Stages 1--7 take 8,256 cycles per layer (8,385 including the final read-back check; Fig.~\ref{fig:cycles}).
 
 \begin{figure}[t]
 \centering
@@ -142,10 +132,10 @@ pmem & 768--783 & ReLU output (stage 7) \\
 
 \textbf{Inference.} Stages 3--5 take 88.9\% of the cycles, and 5,832 cycles (69.6\%) are spent only waiting for the array to return a result (18 cycles per activation vector). Accumulation and ReLU are cheap. This profile, measured by the TB itself, identifies array pipelining as the most valuable optimization.
 
-\section{Part 4: Verification}
-\textbf{What we did.} A generator exports \texttt{input.txt} (36 words of 32\,b), \texttt{weight.txt} (72 words, 8 per kernel offset) and \texttt{psum.txt} (16 words of 128\,b, after ReLU) for the squeezed layer of three CIFAR-10 validation images, from the trained checkpoint, plus the 2025 file names and the accumulation-address file. Row/column 0 is in the least significant bits. An independent integer golden model recomputes all values, and we cross-check them against the PyTorch tensors of Part~1.
+\section{Step 4: Verification}
+\textbf{What we did.} A generator exports \texttt{input.txt} (36 words of 32\,b), \texttt{weight.txt} (72 words, 8 per kernel offset) and \texttt{psum.txt} (16 words of 128\,b, after ReLU) for the squeezed layer of three CIFAR-10 validation images, from the trained checkpoint. An independent integer golden model recomputes all values, and we cross-check them against the PyTorch tensors of Step~1.
 
-\textbf{Results.} All three images pass with \textbf{zero mismatches}: 64 checked words per image by default and 420 with intermediate checking, which also checks all 324 raw psums. The independent golden model and the PyTorch tensors agree with \texttt{psum.txt} exactly. Table~\ref{tab:verif} lists the robustness tests; the seven RTL mutants were a flipped weight bit in one PE, swapped output columns, one kernel offset dropped from accumulation, ReLU disabled, store-back data zeroed, activations treated as signed, and a stuck OFIFO read pointer.
+\textbf{Results.} All three images pass with \textbf{zero mismatches}: 64 checked words per image by default and 420 with intermediate checking, which also checks all 324 raw psums. Table~\ref{tab:verif} lists the robustness tests; the seven RTL mutants were a flipped weight bit in one PE, swapped output columns, one kernel offset dropped from accumulation, ReLU disabled, store-back data zeroed, activations treated as signed, and a stuck OFIFO read pointer.
 
 \begin{table}[t]
 \centering
@@ -167,10 +157,11 @@ iverilog 10.2 on ieng6, course flow & 6 PASS, 3 FAIL as expected \\
 \end{tabular}
 \end{table}
 
-\textbf{Inference.} Each corruption was first confirmed to change the expected result, and each mutant was caught, so a PASS is meaningful rather than vacuous. Identical results on two simulators indicate no race conditions in the negedge-drive/posedge-sample protocol. The remaining risk is format only: the 2026 file conventions (whether \texttt{psum.txt} is post-ReLU, the bit order, and whether the extra \texttt{inst\_relu} bit is allowed) must be confirmed against the 2026 template.
+\textbf{Inference.} Each corruption was first confirmed to change the expected result, and each mutant was caught, so a PASS is meaningful rather than vacuous. Identical results on two simulators indicate no race conditions in the negedge-drive/posedge-sample protocol. The remaining risk is convention only: whether the graders expect \texttt{psum.txt} after ReLU and accept the extra \texttt{inst\_relu} bit.
 
-\section{Part 5: FPGA Mapping}
-\textbf{What we did.} We compiled \texttt{corelet} (not \texttt{core}) for EP4CGX150DF31I7AD with Quartus Prime 19.1 Lite. Only \texttt{clk} is a physical pin; the other 453 ports are virtual pins with a 2\,ns I/O budget under a 20\,ns (50\,MHz) clock constraint. For power, all 195 data and instruction input bits were assigned a 20\% toggle rate and static probability 0.5 (167 remain after synthesis), \texttt{reset} was held inactive, and internal activity was propagated vectorlessly.
+\section{Step 5: FPGA Mapping}
+\label{sec:fpga}
+\textbf{What we did.} We compiled \texttt{corelet} (not \texttt{core}) for EP4CGX150DF31I7AD with Quartus Prime 19.1 Lite. Only \texttt{clk} is a physical pin; the other 453 ports are virtual pins with a 2\,ns I/O budget under a 20\,ns (50\,MHz) clock constraint. For power, all 195 data and instruction input bits were assigned a 20\% toggle rate and static probability 0.5, \texttt{reset} was held inactive, and internal activity was propagated vectorlessly.
 
 \begin{table}[t]
 \centering
@@ -193,14 +184,14 @@ Memory bits / 9-bit multipliers & 0 / 0 \\
 \end{tabular}
 \end{table}
 
-\textbf{Results.} The flow completes with 0 errors and no unconstrained paths (Table~\ref{tab:fpga}). The only critical warning is the missing location of \texttt{clk}, which is expected for a corelet-only fit. The official critical path runs from the OFIFO read pointer to the virtual output \texttt{pmem\_d}, so the reported 98.16\,MHz includes the I/O budget; with the virtual-pin paths cut, the limit is a PE multiply-accumulate (113.61\,MHz). Power confidence is low because the analysis is vectorless.
+\textbf{Results.} The flow completes with 0 errors and no unconstrained paths (Table~\ref{tab:fpga}). The official critical path runs from the OFIFO read pointer to the virtual output \texttt{pmem\_d}, so the reported 98.16\,MHz includes the I/O budget; with the virtual-pin paths cut, the limit is a PE multiply-accumulate (113.61\,MHz). Power confidence is low because the analysis is vectorless.
 
-\textbf{Inference.} The design uses only 3\% of the device, and 73\% of the power is device static power, which would be similar for any small design on this FPGA. The design's own dynamic power is 35\,mW. Quartus builds the $4\times4$-bit products in LUTs rather than in the 9-bit multipliers. At the 50\,MHz analysis clock, stages 1--7 take $8256\times20$\,ns = 165.1\,$\mu$s, so the derived energy is $E=P\,N_{cyc}/f\approx27.1\,\mu$J ($5.8\,\mu$J dynamic). These derived numbers are the baseline for evaluating Alpha~2.
+\textbf{Inference.} The design uses only 3\% of the device, and 73\% of the power is device static power, which would be similar for any small design on this FPGA; its own dynamic power is 35\,mW. At the 50\,MHz analysis clock, stages 1--7 take $8256\times20$\,ns = 165.1\,$\mu$s, so the derived energy is $E=P\,N_{cyc}/f\approx27.1\,\mu$J. These derived numbers are the baseline for evaluating Alpha~2.
 
-\section{Part 6: +Alpha}
-\textbf{Alpha 1 --- padding skip (simulation).} With zero padding, zero points of 0 and no bias, any array pass on a padding pixel and any accumulation of its result contribute exactly zero. The TB therefore skips these load, execute, store and accumulate commands without changing the RTL. On our earlier command-bus implementation of the same layer, this reduced the cycles from 6,606 to 4,934 per image ($-25.3\%$) and the SRAM traffic from 22,212 to 16,404 bytes ($-26.2\%$), with identical outputs. Its benefit grows with the share of padded pixels, so it is largest for small feature maps like this $4\times4$ layer. \tbd{port to the template core and re-measure.}
+\section{Step 6: +Alpha}
+\textbf{Alpha 1 --- padding skip.} With zero padding, zero points of 0 and no bias, an array pass on a padding pixel and the accumulation of its result contribute exactly zero. The TB skips these load, execute, store and accumulate commands; the RTL is unchanged. On the pipelined schedule of Alpha~2, the layer drops from 921 to 653 cycles ($-29.1\%$) with identical outputs. The gain grows with the share of padded pixels, so it is largest for small feature maps such as this $4\times4$ layer.
 
-\textbf{Alpha 2 --- pipelined (streaming) array.} Fig.~\ref{fig:cycles} shows that the baseline waits for the array most of the time: each activation vector costs 23 cycles, 19 of them idle, so MAC utilization in stages 1--5 is only 4.1\%. Alpha~2 keeps the same 64 PEs, core ports and instruction encoding but streams one vector per cycle: row $r$ receives the vector $r$ cycles late, the OFIFO deskews column $c$ with $7-c$ register stages, and the OFIFO is drained into the psum SRAM while execution continues. The next kernel is written to L0 while the current one drains. The baseline RTL is untouched; only \texttt{corelet.v} was copied and modified, plus two new modules. The first Quartus run reached 82.56\,MHz, limited by the OFIFO read multiplexer; turning the OFIFO into a shift FIFO restored timing.
+\textbf{Alpha 2 --- pipelined (streaming) array.} Fig.~\ref{fig:cycles} shows that the baseline waits for the array most of the time: each activation vector costs 23 cycles, 19 of them idle, so MAC utilization in stages 1--5 is only 4.1\%. Alpha~2 keeps the same 64 PEs, core ports and instruction encoding but streams one vector per cycle: row $r$ receives the vector $r$ cycles late, the OFIFO deskews column $c$ with $7-c$ register stages, and the OFIFO is drained into the psum SRAM while execution continues. Only \texttt{corelet.v} was copied and modified, plus two new modules. The first Quartus run reached 82.56\,MHz, limited by the OFIFO read multiplexer; turning the OFIFO into a shift FIFO restored timing.
 
 \begin{table}[t]
 \centering
@@ -224,14 +215,71 @@ MAC utilization, S1--S5 & 4.1\% & 52.6\% & 25.5\% \\
 \end{tabular}
 \end{table}
 
-\textbf{Results.} Stages 1--5 drop from 7,951 to 616 cycles and the layer from 8,256 to \textbf{921 cycles ($8.96\times$)}, bit-exact on all three images (Table~\ref{tab:alpha2}); with padding skip added, 653 cycles ($12.6\times$). Fmax is unchanged (99.03 vs.\ 98.16\,MHz) for +11\% logic elements, +24\% registers and +2.8\% estimated power. Seventy Icarus Verilog 10.2 cases pass as expected, including 7 corrupted-data cases and 8 RTL or schedule mutations that all FAIL, and the baseline flow still passes unchanged.
+\textbf{Results.} The layer drops from 8,256 to \textbf{921 cycles ($8.96\times$)}, bit-exact on all three images (Table~\ref{tab:alpha2}). Fmax is unchanged for +11\% logic elements, +24\% registers and +2.8\% estimated power. Seventy Icarus Verilog cases pass as expected, including 7 corrupted-data cases and 8 RTL or schedule mutations that all FAIL.
 
-\textbf{Inference.} The speedup comes from removing idle cycles, not from extra hardware, so it costs little area and no frequency. The energy gain (derived) is dominated by shorter run time over a static-power floor; the vectorless estimate does not see the roughly $13\times$ higher PE activity, so the true dynamic power of Alpha~2 is higher than reported. Stages 6--7 (unoptimized) are now a third of the layer, and double-buffered weights are the next step.
+\textbf{Inference.} The speedup comes from removing idle cycles, not from extra hardware, so it costs little area and no frequency. The derived energy gain is dominated by shorter run time over a static-power floor; the vectorless estimate does not see the higher PE activity, so the true dynamic power of Alpha~2 is higher than reported. Stages 6--7, which are not optimized, are now a third of the layer.
 
-\textbf{Alpha 3 --- real-board run on an ALINX AX7020 (Zynq XC7Z020).} \tbd{self-checking PL design, JTAG + VIO read-back, PASS on 3 images, measured cycles, Vivado utilization/timing/power, board photo.}
+\textbf{Alpha 3 --- runs on a real board (ALINX AX7020, Zynq XC7Z020, PL only).} A hardware sequencer replays the template TB one step per clock. ROMs built from the Step~4 vectors supply stimulus and golden data, on-chip compare logic performs the TB's 420 checks (64 without intermediate checks), and the counts are read over JTAG through a VIO. At 50 and 100\,MHz (post-route setup slack +10.513 and +1.468\,ns), all three images pass with zero mismatches, and the cycle counts read from the board (9,681 and 8,385) equal the simulation. A build with two golden bits flipped fails with exactly the predicted 5 and 4 mismatches. The design uses 4,053 LUTs and 4,213 flip-flops including the self-test logic; Vivado estimates 0.278\,W at 100\,MHz, and board power was not measured. The same harness was ported to design~B: its WS core, the output-stationary core and the 2-core design also pass at 50 and 100\,MHz on the trained layer (Table~\ref{tab:board}), each with a failing corrupt-ROM control. Passing at 100\,MHz on a second FPGA family, with the comparison done in hardware, shows that the results do not depend on simulator timing.
+
+\begin{table}[t]
+\centering
+\caption{Runs on the AX7020 with the trained layer; every design passes at 50 and 100\,MHz with zero mismatches. Slack is the post-route setup slack at 100\,MHz.}
+\label{tab:board}
+\footnotesize
+\begin{tabular}{@{}p{0.43\columnwidth}p{0.13\columnwidth}p{0.13\columnwidth}p{0.16\columnwidth}@{}}
+\toprule
+Design & Checks & Cycles & Slack (ns) \\
+\midrule
+Design A core & 420 & 9,681 & +1.468 \\
+Design B core (WS) & 2,976 & 3,430 & +1.716 \\
+Output stationary, in place & 256 & 1,056 & +1.670 \\
+Output stationary, tap-wise & 1,536 & 2,320 & +1.670 \\
+Multi-core, 2 cores & 5,696 & 4,939 & +0.701 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Alpha 4 --- output-stationary core (B).} Each PE keeps the 32-bit sum of one output pixel and one output channel. Activations enter from the west through L0 and weights from the north through a new IFIFO; after the 72 tokens of a tile, eight shifts unload it. Both of its schedules match all 128 raw and 128 ReLU values of the trained layer. Accumulating in place takes 960 schedule cycles and 32 psum-SRAM writes, against 1,792 cycles and 176 writes for the tap-wise schedule ($-46.4\%$ and $-81.8\%$).
+
+\textbf{Alpha 5 --- scalable multi-core (B).} \texttt{scalable\_core} instantiates $N$ unmodified cores behind a tagged tile interface: a round-robin allocator assigns each output-channel tile to a free core, commands are routed by tile tag, and read data returns with its tag so that the outputs can be reordered. A 24-channel layer split into three tiles runs on two cores in 7,544 cycles with 8,544 checked lanes and zero mismatches, and the trained layer split over two cores matches all outputs. A combinational loop in the release logic passed simulation but blocked bitstream generation; registering the release-triggered reset removed it.
+
+\textbf{Alpha 6 --- BERT-tiny on the unmodified array (B).} A new control schedule, with no RTL change, maps every matrix product of a W4A4 BERT-tiny text classifier onto the array. An input tile of eight features plays the role of a kernel tap and a token that of a pixel; signed activations are offset by 8 with the correction folded into a constant; attention loads the key and value codes of the sentence as weights. Softmax and LayerNorm stay on the host. Accuracy is 82.45\% on SST-2 (83.03\% in FP32) and 93.03\% on AG News (92.87\%). RTL simulation of 10 real sentences (220 products, 921,280 values) shows zero mismatches, and the logits recomputed from the RTL outputs equal the integer model. An average SST-2 sentence takes 483k cycles, or 7.1\,ms at 67.91\,MHz.
+
+\begin{table}[t]
+\centering
+\caption{Quartus results of the designs built on B, with the same flow and device: slow-corner Fmax in MHz, total power in mW, logic elements. Multi-core runs include the SRAMs.}
+\label{tab:teamb}
+\footnotesize
+\begin{tabular}{@{}p{0.36\columnwidth}p{0.16\columnwidth}p{0.16\columnwidth}p{0.16\columnwidth}@{}}
+\toprule
+Design & Fmax & Power & LEs \\
+\midrule
+Baseline B (WS) & 67.91 & 184.76 & 6,200 \\
+Differential (Part 2) & 65.88 & 190.80 & 6,593 \\
+Output stationary & 69.96 & 192.36 & 7,559 \\
+Multi-core, 1 core & 62.09 & 235.34 & 6,845 \\
+Multi-core, 2 cores & 58.99 & 332.95 & 13,862 \\
+Multi-core, 4 cores & 55.01 & 544.15 & 28,348 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Inference.} Alphas~4--6 reuse the same 64 MACs in three ways (Table~\ref{tab:teamb}). Local accumulation trades psum-SRAM traffic for PE registers (+22\% logic elements) at a similar frequency. Replication scales area and dynamic power almost linearly, while Fmax falls by 3--4\,MHz per doubling because the tile lookup grows with $N$. The NLP schedule shows that the instruction bus is general enough for dense and attention products; its cost is long programs, since every large matrix is tiled through an $8\times8$ array.
+
+\section{Part 2: Differential Video Frames}
+\textbf{What we did (on design~B).} Four consecutive 8-bit frames $X_0..X_3$ of shape $[8,16,16]$ are processed with the trained layer $W$. The reference output is computed on the array in two nibble passes,
+\begin{equation}
+Y_0=16\,(W\ast X_0^{hi})+(W\ast X_0^{lo}),\qquad Y_i=Y_0+W\ast\Delta X_i,
+\label{eq:diff}
+\end{equation}
+combined by a shift-and-add in the SFU and stored in a dedicated psum bank. Each later frame needs one pass on $\Delta X_i=\mathrm{clamp}(X_i-X_0,-8,7)$ and one SFU addition. To keep $W$ in the PEs, the kernel position is the outer loop: each of the nine weight sets is loaded once, and all five planes pass before the next load. The RTL adds a signed/unsigned activation mode bit per PE, two SFU selects and the $Y_0$ bank; $\Delta X_i$ is computed by the testbench, which emulates the host.
+
+\textbf{Results.} The hardware $Y_0$ equals the expected file exactly (2,048 values), and $Y_1..Y_3$ equal their reconstructed files. On the provided frames no difference saturates (0 of 6,144), so the error against the full 8-bit reference is zero. Four frames need 5 passes instead of 8 and 9 weight loads instead of 36; schedule cycles drop from 118,896 to 75,402 ($-36.6\%$). The extended corelet reaches 65.88\,MHz and 190.80\,mW (Table~\ref{tab:teamb}).
+
+\textbf{Inference.} The saving follows the pass count, because array work and kernel accumulation both scale with the number of planes, while the combine step costs the same in both methods. Accuracy depends only on how much of the frame-to-frame change fits in 4 bits: in a synthetic case with 59.7\% and 94.0\% of the differences clamped, the SQNR falls to 27.2 and 2.6\,dB. Kernel accumulation through the psum SRAM takes 57\% of the cycles and is the first target for optimization.
 
 \section{Conclusion}
-Parts~1--5 meet every measure of success: 91.79\% W4A4 accuracy with an $8\to8$ layer and a recovery error below $10^{-6}$; a complete core that compiles cleanly; a template-based TB that runs all seven stages; zero verification errors with mutation-tested, cross-simulator evidence; and 98.16\,MHz / 163.87\,mW on the target FPGA. Guided by the TB's own cycle profile, the pipelined array (Alpha~2) cuts the layer from 8,256 to 921 cycles at the same frequency.
+Part~1 meets every measure of success: 91.79\% W4A4 accuracy with an $8\to8$ layer and a recovery error below $10^{-6}$; a complete core that compiles cleanly; a template-based TB that runs all seven stages; zero verification errors with mutation-tested, cross-simulator evidence; and 98.16\,MHz / 163.87\,mW on the target FPGA. Part~2 reproduces the provided frames exactly with 5 passes instead of 8. Guided by the TB's own cycle profile, the pipelined array cuts the layer from 8,256 to 921 cycles at the same frequency, and the remaining alphas show the array on a real board, with output-stationary accumulation, replicated across cores, and running a transformer.
 
 \begin{thebibliography}{9}\small
 \bibitem{lsq} S. K. Esser \emph{et al.}, ``Learned step size quantization,'' in \emph{Proc. ICLR}, 2020.

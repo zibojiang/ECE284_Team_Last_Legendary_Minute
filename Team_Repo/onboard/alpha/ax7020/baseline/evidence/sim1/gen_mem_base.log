@@ -1,0 +1,4 @@
+COMMAND: F:\Anaconda\python.exe -B -I F:\projects\zynq_research\ece284-final-project\alpha\alpha1_ax7020\scripts\gen_mem.py --out F:\projects\zynq_research\ece284-final-project\alpha\alpha1_ax7020\work\sim1\mem\base
+GEN_MEM_OK out=F:\projects\zynq_research\ece284-final-project\alpha\alpha1_ax7020\work\sim1\mem\base cases=7 corrupt=0
+
+EXIT_CODE: 0

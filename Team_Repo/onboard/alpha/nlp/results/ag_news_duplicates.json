@@ -1,0 +1,17 @@
+{
+ "max_length": 64,
+ "train_examples": 115000,
+ "train_unique_sequences": 114756,
+ "val": {
+  "examples": 5000,
+  "token_identical_to_a_training_example": 25,
+  "of_these_with_the_same_label": 23,
+  "at_the_64_token_limit": 832
+ },
+ "test": {
+  "examples": 7600,
+  "token_identical_to_a_training_example": 25,
+  "of_these_with_the_same_label": 25,
+  "at_the_64_token_limit": 1246
+ }
+}

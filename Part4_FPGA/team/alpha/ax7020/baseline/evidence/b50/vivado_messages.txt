@@ -1,0 +1,187 @@
+WARNING: [Synth 8-3848] Net sl_iport0 in module/entity vio_ax does not have driver. [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:83]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_rst
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Read
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[15]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[14]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[13]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[12]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[11]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[10]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[9]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[8]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[7]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[6]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[5]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[4]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Bus_Data_in[3]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one__parameterized0 has unconnected port Internal_cnt_rst
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_rst
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Read
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[15]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[14]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[13]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[12]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[11]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[10]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[9]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[8]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[7]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[6]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[5]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[4]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[3]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[2]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Bus_Data_in[1]
+WARNING: [Synth 8-3331] design vio_v3_0_19_probe_out_one has unconnected port Internal_cnt_rst
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in10[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in11[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in12[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in13[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in14[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in15[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in16[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in17[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in18[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in19[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in20[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in21[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in22[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in23[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in24[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in25[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in26[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in27[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in28[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in29[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in30[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in31[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in32[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in33[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in34[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in35[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in36[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in37[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in38[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in39[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in40[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in41[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in42[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in43[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in44[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in45[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in46[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in47[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in48[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in49[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in50[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in51[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in52[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in53[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in54[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in55[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in56[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in57[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in58[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in59[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in60[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in61[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in62[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in63[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in64[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in65[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in66[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in67[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in68[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in69[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in70[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in71[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in72[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in73[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in74[0]
+WARNING: [Synth 8-3331] design vio_v3_0_19_vio has unconnected port probe_in75[0]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[36] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[35] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[34] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[33] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[32] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[31] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[30] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[29] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[28] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[27] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[26] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[25] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[24] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[23] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[22] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[21] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[20] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[19] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[18] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[17] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[16] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[15] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[14] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[13] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[12] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[11] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[10] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[9] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[8] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[7] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[6] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[5] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[4] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[3] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[2] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[1] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[0] to constant 0 [f:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/b50/vivado/ip/vio_ax/synth/vio_ax.v:873]
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[36] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[35] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[34] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[33] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[32] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[31] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[30] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[29] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[28] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[27] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[26] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[25] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[24] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[23] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[22] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[21] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[20] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[19] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[18] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[17] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[16] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[15] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[14] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[13] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[12] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[11] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[10] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[9] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[8] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[7] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[6] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[5] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[4] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[3] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[2] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[1] to constant 0
+WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[0] to constant 0
+WARNING: [Netlist 29-101] Netlist 'vio_ax' is not ideal for floorplanning, since the cellview 'vio_v3_0_19_probe_in_one' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'CLK' when default_nettype is none [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:9]
+ERROR: [Synth 8-2442] non-net port CLK cannot be of mode input [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:9]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'WEN' when default_nettype is none [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:10]
+ERROR: [Synth 8-2442] non-net port WEN cannot be of mode input [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:10]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'CEN' when default_nettype is none [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:11]
+ERROR: [Synth 8-2442] non-net port CEN cannot be of mode input [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:11]
+ERROR: [Synth 8-2158] illegal operand for operator ! [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:23]
+ERROR: [Synth 8-2158] illegal operand for operator && [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:23]
+ERROR: [Synth 8-2158] illegal operand for operator ! [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:25]
+ERROR: [Synth 8-2158] illegal operand for operator ! [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:25]
+AX_BUILD_ERROR ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details

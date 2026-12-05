@@ -1,0 +1,8 @@
+{
+  "scope": "Raw-byte preservation of moved vectors and archived evidence",
+  "old_package": "Part4_Verification",
+  "new_package": "Part3_Verification",
+  "files_checked": 309,
+  "mismatches": [],
+  "status": "PASS"
+}

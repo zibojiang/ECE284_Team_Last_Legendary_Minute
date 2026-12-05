@@ -1,0 +1,9 @@
+PASS: protocol, FIFO capacity/order/reuse, reset and SRAM preservation
+PASS: convolution case=random_7, 1152 tap + 128 raw + 128 ReLU lanes
+PASS: convolution case=random_23, 1152 tap + 128 raw + 128 ReLU lanes
+PASS: convolution case=random_284, 1152 tap + 128 raw + 128 ReLU lanes
+PASS: convolution case=extrema, 1152 tap + 128 raw + 128 ReLU lanes
+PASS: convolution case=negative, 1152 tap + 128 raw + 128 ReLU lanes
+PASS: convolution case=zero, 1152 tap + 128 raw + 128 ReLU lanes
+PASS: convolution case=impulse, 1152 tap + 128 raw + 128 ReLU lanes
+PASS: command_core_tb cases=7 checked_lanes=10400 commands=8562 expected_errors=10

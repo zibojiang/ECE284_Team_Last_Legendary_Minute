@@ -37,7 +37,7 @@ Quartus: [results/quartus/run-20261104T202839Z-ad9d09](results/quartus/run-20261
 | [rtl/corelet.v](rtl/corelet.v) | Copy of `Part2_RTL/rtl/corelet.v`, same ports; streaming array + stream OFIFO; `ofifo_valid = count > inst[6]` |
 | [rtl/ws_array_stream.v](rtl/ws_array_stream.v) | Input skew + the unchanged `ws_pe` ×64 (step=1) |
 | [rtl/ofifo_stream.v](rtl/ofifo_stream.v) | Per-column deskew + 4-entry shift FIFO (registered head) |
-| [tb/core_tb_pipelined.v](tb/core_tb_pipelined.v) | `Part3_TB/core_tb.v` with only the kij loop replaced by the pipelined schedule; optional `+skip=1/2`. Derived from the course template: same distribution limit as `Part3_TB/core_tb.v` (private repository / private submission only) |
+| [tb/core_tb_pipelined.v](tb/core_tb_pipelined.v) | `Part3_Verification/core_tb.v` with only the kij loop replaced by the pipelined schedule; optional `+skip=1/2`. Derived from the course template: same distribution limit as `Part3_Verification/core_tb.v` (private repository / private submission only) |
 | [tb/stage_profiler.v](tb/stage_profiler.v) | Read-only cycle profiler compiled as a second top (works with both TBs) |
 | [filelists/core.f](filelists/core.f), [filelists/corelet.f](filelists/corelet.f) | Simulation / Quartus source lists; unchanged modules come from `Part2_RTL/rtl` by relative path |
 | [scripts/run_alpha2.py](scripts/run_alpha2.py) | Full regression + profiling (course flow, default iverilog flags) |
@@ -60,7 +60,7 @@ uses the course flow in a fresh `sim/` + `datafiles/` folder: `/usr/bin/iverilog
 `vvp compiled [+check_intermediate] [+skip=N]`. A single manual Alpha2 run:
 
 ```bash
-mkdir -p /tmp/a2/sim /tmp/a2/datafiles && cp Part4_Verification/vectors/course-template-best/sample-00000/v2026/* /tmp/a2/datafiles/
+mkdir -p /tmp/a2/sim /tmp/a2/datafiles && cp Part3_Verification/vectors/course-template-best/sample-00000/v2026/* /tmp/a2/datafiles/
 (grep -v '^#' Part6_Alpha/Alpha2_PipelinedArray/filelists/core.f | sed "s#^#$PWD/#"; echo $PWD/Part6_Alpha/Alpha2_PipelinedArray/tb/core_tb_pipelined.v) > /tmp/a2/sim/filelist
 cd /tmp/a2/sim && /usr/bin/iverilog -o compiled -c filelist && vvp compiled +check_intermediate
 ```
@@ -78,8 +78,8 @@ CORE_TB_PASS errors=0 checks=420 activation=input.txt weight=weight.txt expected
 $PY -B Part6_Alpha/Alpha2_PipelinedArray/scripts/prepare_quartus_alpha2.py      # -> work/quartus/run-<id>/
 cd Part6_Alpha/Alpha2_PipelinedArray/work/quartus/run-<id>
 nohup /software/quartus-lite/quartus/bin/quartus_sh -t compile.tcl > compile.log 2>&1
-cp ../../../../../Part5_FPGA/config/reg2reg_sta.tcl . && /software/quartus-lite/quartus/bin/quartus_sta -t reg2reg_sta.tcl > reg2reg.log 2>&1
-cd - && $PY -B -m Part5_FPGA.scripts.summarize_quartus Part6_Alpha/Alpha2_PipelinedArray/work/quartus/run-<id> --out-root Part6_Alpha/Alpha2_PipelinedArray/results/quartus
+cp ../../../../../Part4_FPGA/config/reg2reg_sta.tcl . && /software/quartus-lite/quartus/bin/quartus_sta -t reg2reg_sta.tcl > reg2reg.log 2>&1
+cd - && $PY -B -m Part4_FPGA.scripts.summarize_quartus Part6_Alpha/Alpha2_PipelinedArray/work/quartus/run-<id> --out-root Part6_Alpha/Alpha2_PipelinedArray/results/quartus
 ```
 
 ## Limits

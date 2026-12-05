@@ -1,0 +1,34 @@
+COMMAND: F:\Vivado\Vivado\2018.3\bin\xvlog.bat F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/ax_mem_dir_base.vh F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/core.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/corelet.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/pe/mac.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/pe/os_mac_tile.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/array/os_mac_array.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/buffers/fifo_sync.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/buffers/l0.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/buffers/ififo.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/buffers/ofifo.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/sfu/sfu.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/rtl_fix/sram_32b_w2048.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/rtl_fix/sram_128b_w2048.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/rtl/os_seq.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/rtl/os_selftest.v F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/sim/tb_os_selftest.v
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/ax_mem_dir_base.vh" into library work
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/core.v" into library work
+INFO: [VRFC 10-311] analyzing module core
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/corelet.v" into library work
+INFO: [VRFC 10-311] analyzing module corelet
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/pe/mac.v" into library work
+INFO: [VRFC 10-311] analyzing module mac
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/pe/os_mac_tile.v" into library work
+INFO: [VRFC 10-311] analyzing module os_mac_tile
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/array/os_mac_array.v" into library work
+INFO: [VRFC 10-311] analyzing module os_mac_array
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/buffers/fifo_sync.v" into library work
+INFO: [VRFC 10-311] analyzing module fifo_sync
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/buffers/l0.v" into library work
+INFO: [VRFC 10-311] analyzing module l0
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/buffers/ififo.v" into library work
+INFO: [VRFC 10-311] analyzing module ififo
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/buffers/ofifo.v" into library work
+INFO: [VRFC 10-311] analyzing module ofifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/src/hardware/rtl/sfu/sfu.v" into library work
+INFO: [VRFC 10-311] analyzing module sfu
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/rtl_fix/sram_32b_w2048.v" into library work
+INFO: [VRFC 10-311] analyzing module sram_32b_w2048
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/s8/rtl_fix/sram_128b_w2048.v" into library work
+INFO: [VRFC 10-311] analyzing module sram_128b_w2048
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/rtl/os_seq.v" into library work
+INFO: [VRFC 10-311] analyzing module os_seq
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/rtl/os_selftest.v" into library work
+INFO: [VRFC 10-311] analyzing module os_selftest
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/sim/tb_os_selftest.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_os_selftest
+
+EXIT_CODE: 0

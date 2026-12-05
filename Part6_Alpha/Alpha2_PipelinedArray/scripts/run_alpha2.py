@@ -5,9 +5,9 @@ Usage (repository root, Python >= 3.7; on ieng6 use /software/Python/python-3.11
 
 Every simulation follows the course flow: a fresh sim/ + datafiles/ folder per case, `iverilog -o compiled
 -c filelist` (no other flags) and `vvp compiled [+plusargs]` from sim/. Designs:
-  baseline : Part2_RTL/filelists/core.f + Part3_TB/core_tb.v               (frozen course deliverable)
+  baseline : Part2_RTL/filelists/core.f + Part3_Verification/core_tb.v               (frozen course deliverable)
   alpha2   : Alpha2 filelists/core.f   + tb/core_tb_pipelined.v           (streaming array + pipelined TB)
-  compat   : Alpha2 filelists/core.f   + Part3_TB/core_tb.v               (Alpha2 RTL under the unchanged TB)
+  compat   : Alpha2 filelists/core.f   + Part3_Verification/core_tb.v               (Alpha2 RTL under the unchanged TB)
 Profile builds add tb/stage_profiler.v as a second top-level module (read-only hierarchical probes).
 
 Checks: positive cases must print CORE_TB_PASS errors=0; negative data cases, RTL mutations and a schedule
@@ -29,11 +29,11 @@ import uuid
 
 HERE = Path(__file__).resolve().parents[1]          # Part6_Alpha/Alpha2_PipelinedArray
 ROOT = HERE.parents[1]                              # repository root
-VEC = ROOT / "Part4_Verification/vectors/course-template-best"
+VEC = ROOT / "Part3_Verification/vectors/course-template-best"
 SAMPLES = ["sample-00000", "sample-00001", "sample-00002"]
 BASE_F = ROOT / "Part2_RTL/filelists/core.f"
 ALPHA_F = HERE / "filelists/core.f"
-BASE_TB = ROOT / "Part3_TB/core_tb.v"
+BASE_TB = ROOT / "Part3_Verification/core_tb.v"
 ALPHA_TB = HERE / "tb/core_tb_pipelined.v"
 PROFILER = HERE / "tb/stage_profiler.v"
 DESIGNS = {
@@ -305,8 +305,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     vvp = a.vvp or str(Path(a.iverilog).with_name("vvp"))
     run_id = dt.datetime.now(dt.timezone.utc).strftime("verify-%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:6]
-    out = a.work_root / run_id
-    res_dir = a.results_root / run_id
+    out = a.work_root.resolve() / run_id
+    res_dir = a.results_root.resolve() / run_id
     (res_dir / "logs").mkdir(parents=True)
     out.mkdir(parents=True)
     ver = subprocess.run([a.iverilog, "-V"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

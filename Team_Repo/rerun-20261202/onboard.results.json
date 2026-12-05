@@ -1,0 +1,267 @@
+{
+  "created_at": "2026-12-02T00:48:56-08:00",
+  "scope": "Course-template seven-stage generated-vector regression; no trained-model/FPGA acceptance.",
+  "language": "Verilog-2005",
+  "passed": false,
+  "steps": [
+    {
+      "name": "generate_vectors",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "hardware/tb/generate_vectors.py",
+        "--output-dir",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\generated_vectors"
+      ],
+      "returncode": 0,
+      "seconds": 0.406,
+      "passed": true,
+      "warnings": 0,
+      "output": "Generated random_7: raw range [-1062, 551]\nGenerated random_23: raw range [-383, 623]\nGenerated random_284: raw range [-713, 771]\nGenerated extrema: raw range [-7560, 7560]\nGenerated negative: raw range [-3915, -1740]\nGenerated zero: raw range [0, 0]\nGenerated impulse: raw range [-137, 126]"
+    },
+    {
+      "name": "compile_corelet",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "corelet",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\corelet.vvp",
+        "-f",
+        "hardware/filelists/corelet.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.188,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_array_8x8",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\array_8x8.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.172,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_array_8x8",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\array_8x8.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 4.422,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS mac_array_tb: 8x8, 82 vectors, 656 signed results, cycle/valid/busy checks"
+    },
+    {
+      "name": "compile_array_3x5",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-Pmac_array_tb.ROWS=3",
+        "-Pmac_array_tb.COLS=5",
+        "-s",
+        "mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\array_3x5.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.14,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_array_3x5",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\array_3x5.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.125,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS mac_array_tb: 3x5, 82 vectors, 410 signed results, cycle/valid/busy checks"
+    },
+    {
+      "name": "compile_array_1x1",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-Pmac_array_tb.ROWS=1",
+        "-Pmac_array_tb.COLS=1",
+        "-Pmac_array_tb.COL_W=1",
+        "-s",
+        "mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\array_1x1.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.141,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_array_1x1",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\array_1x1.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.031,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS mac_array_tb: 1x1, 82 vectors, 82 signed results, cycle/valid/busy checks"
+    },
+    {
+      "name": "compile_buffers_sfu",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "buffers_sfu_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\buffers_sfu.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/buffers_sfu_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.141,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_buffers_sfu",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\buffers_sfu.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.172,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS buffers_sfu_tb: 10606 checks, 250 FIFO + 250 OFIFO + 200 SFU random cycles"
+    },
+    {
+      "name": "compile_command_core",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "command_core_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\command_core.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/command_core_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.203,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_command_core",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\command_core.vvp",
+        "+VECTOR_DIR=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\generated_vectors"
+      ],
+      "returncode": 0,
+      "seconds": 40.422,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS: protocol, FIFO capacity/order/reuse, reset and SRAM preservation\nPASS: convolution case=random_7, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=random_23, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=random_284, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=extrema, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=negative, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=zero, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=impulse, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: command_core_tb cases=7 checked_lanes=10400 commands=8562 expected_errors=10"
+    },
+    {
+      "name": "compile_core",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "core_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\core.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/core_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.203,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_core",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\core.vvp",
+        "+VECTOR_DIR=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2\\generated_vectors",
+        "+OUTPUT_DIR=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\onboard\\artifacts\\sim\\part2"
+      ],
+      "returncode": 0,
+      "seconds": 40.093,
+      "passed": true,
+      "warnings": 0,
+      "output": "STAGE 1: case=random_7 activation/weight L1 loading\nSTAGES 2-5: case=random_7 kernel=0 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 kernel=1 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 kernel=2 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 kernel=3 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 kernel=4 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 kernel=5 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 kernel=6 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 kernel=7 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 kernel=8 weights/L0/execute/OFIFO verified\nSTAGE 6: case=random_7 SFU accumulation and PMEM writeback\nSTAGE 7: case=random_7 SFU ReLU and PMEM writeback\nPASS: course case=random_7 checked_lanes=2976 mismatches=0 final_outputs=128\nSTAGE 1: case=random_23 activation/weight L1 loading\nSTAGES 2-5: case=random_23 kernel=0 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 kernel=1 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 kernel=2 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 kernel=3 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 kernel=4 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 kernel=5 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 kernel=6 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 kernel=7 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 kernel=8 weights/L0/execute/OFIFO verified\nSTAGE 6: case=random_23 SFU accumulation and PMEM writeback\nSTAGE 7: case=random_23 SFU ReLU and PMEM writeback\nPASS: course case=random_23 checked_lanes=2976 mismatches=0 final_outputs=128\nSTAGE 1: case=random_284 activation/weight L1 loading\nSTAGES 2-5: case=random_284 kernel=0 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 kernel=1 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 kernel=2 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 kernel=3 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 kernel=4 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 kernel=5 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 kernel=6 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 kernel=7 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 kernel=8 weights/L0/execute/OFIFO verified\nSTAGE 6: case=random_284 SFU accumulation and PMEM writeback\nSTAGE 7: case=random_284 SFU ReLU and PMEM writeback\nPASS: course case=random_284 checked_lanes=2976 mismatches=0 final_outputs=128\nSTAGE 1: case=extrema activation/weight L1 loading\nSTAGES 2-5: case=extrema kernel=0 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema kernel=1 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema kernel=2 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema kernel=3 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema kernel=4 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema kernel=5 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema kernel=6 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema kernel=7 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema kernel=8 weights/L0/execute/OFIFO verified\nSTAGE 6: case=extrema SFU accumulation and PMEM writeback\nSTAGE 7: case=extrema SFU ReLU and PMEM writeback\nPASS: course case=extrema checked_lanes=2976 mismatches=0 final_outputs=128\nSTAGE 1: case=negative activation/weight L1 loading\nSTAGES 2-5: case=negative kernel=0 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative kernel=1 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative kernel=2 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative kernel=3 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative kernel=4 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative kernel=5 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative kernel=6 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative kernel=7 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative kernel=8 weights/L0/execute/OFIFO verified\nSTAGE 6: case=negative SFU accumulation and PMEM writeback\nSTAGE 7: case=negative SFU ReLU and PMEM writeback\nPASS: course case=negative checked_lanes=2976 mismatches=0 final_outputs=128\nSTAGE 1: case=zero activation/weight L1 loading\nSTAGES 2-5: case=zero kernel=0 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero kernel=1 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero kernel=2 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero kernel=3 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero kernel=4 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero kernel=5 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero kernel=6 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero kernel=7 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero kernel=8 weights/L0/execute/OFIFO verified\nSTAGE 6: case=zero SFU accumulation and PMEM writeback\nSTAGE 7: case=zero SFU ReLU and PMEM writeback\nPASS: course case=zero checked_lanes=2976 mismatches=0 final_outputs=128\nSTAGE 1: case=impulse activation/weight L1 loading\nSTAGES 2-5: case=impulse kernel=0 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse kernel=1 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse kernel=2 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse kernel=3 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse kernel=4 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse kernel=5 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse kernel=6 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse kernel=7 weights/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse kernel=8 weights/L0/execute/OFIFO verified\nSTAGE 6: case=impulse SFU accumulation and PMEM writeback\nSTAGE 7: case=impulse SFU ReLU and PMEM writeback\nPASS: course case=impulse checked_lanes=2976 mismatches=0 final_outputs=128\nPASS: course core_tb cases=7 checked_lanes=20832 mismatches=0 cycles=24010"
+    }
+  ],
+  "iverilog_version": "Icarus Verilog version 10.1 (stable) (v10_1_1)",
+  "vector_reproducibility": {
+    "passed": true,
+    "files": 135
+  },
+  "error": "[Errno 2] No such file or directory: 'F:\\\\projects\\\\zynq_research\\\\ECE284_Team_Last_Legendary_Minute\\\\Team_Repo\\\\onboard\\\\references\\\\ece284fa25\\\\project\\\\core_tb.v'"
+}

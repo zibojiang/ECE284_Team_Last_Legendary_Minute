@@ -1,0 +1,1060 @@
+{
+ "run_id": "verify-20261205T035113Z-357bc5",
+ "iverilog": "Icarus Verilog version 10.1 (stable) (v10_1_1)",
+ "iverilog_path": "F:\\iverilog\\bin\\iverilog.exe",
+ "vvp_path": "F:\\iverilog\\bin\\vvp.exe",
+ "flow": "iverilog -o compiled -c filelist ; vvp compiled [+plusargs] (from sim/, default flags)",
+ "created_utc": "2026-12-05T03:51:13.958747+00:00",
+ "cases": [
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 8385,
+    "stages1to5": 7951,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_baseline_0_v2026_ta",
+   "build": "baseline",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 1050,
+    "stages1to5": 616,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_alpha2_0_v2026_ta",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 420,
+   "cycles": {
+    "total": 9681,
+    "stages1to5": 7951,
+    "raw_check": 1297,
+    "stage6": 224,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_baseline_0_v2026_inter",
+   "build": "baseline",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [
+    "+check_intermediate"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 420,
+   "cycles": {
+    "total": 2346,
+    "stages1to5": 616,
+    "raw_check": 1297,
+    "stage6": 224,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_alpha2_0_v2026_inter",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [
+    "+check_intermediate"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 8385,
+    "stages1to5": 7951,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_baseline_0_v2025_ta",
+   "build": "baseline",
+   "sample": "sample-00000",
+   "naming": "v2025",
+   "plusargs": [],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 1050,
+    "stages1to5": 616,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_alpha2_0_v2025_ta",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2025",
+   "plusargs": [],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 420,
+   "cycles": {
+    "total": 9681,
+    "stages1to5": 7951,
+    "raw_check": 1297,
+    "stage6": 224,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_baseline_0_v2025_inter",
+   "build": "baseline",
+   "sample": "sample-00000",
+   "naming": "v2025",
+   "plusargs": [
+    "+check_intermediate"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 420,
+   "cycles": {
+    "total": 2346,
+    "stages1to5": 616,
+    "raw_check": 1297,
+    "stage6": 224,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_alpha2_0_v2025_inter",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2025",
+   "plusargs": [
+    "+check_intermediate"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 240,
+   "cycles": {
+    "total": 1446,
+    "stages1to5": 436,
+    "raw_check": 577,
+    "stage6": 224,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_alpha2_skip1_0_v2026_inter",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [
+    "+check_intermediate",
+    "+skip=1"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 870,
+    "stages1to5": 436,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_alpha2_skip1_0_v2025_ta",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2025",
+   "plusargs": [
+    "+skip=1"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 196,
+   "cycles": {
+    "total": 1182,
+    "stages1to5": 392,
+    "raw_check": 401,
+    "stage6": 180,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_alpha2_skip2_0_v2026_inter",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [
+    "+check_intermediate",
+    "+skip=2"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 782,
+    "stages1to5": 392,
+    "raw_check": 0,
+    "stage6": 181,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_alpha2_skip2_0_v2025_ta",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2025",
+   "plusargs": [
+    "+skip=2"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 420,
+   "cycles": {
+    "total": 9033,
+    "stages1to5": 7303,
+    "raw_check": 1297,
+    "stage6": 224,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "pos_compat_0_v2026_inter",
+   "build": "compat",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [
+    "+check_intermediate"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "FAIL",
+   "errors": 4,
+   "checks": 64,
+   "reason": null,
+   "cycles": {
+    "total": 1050,
+    "stages1to5": 616,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 4,
+   "overflow_lines": 0,
+   "name": "neg_bad_psum_line8_lsb",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [],
+   "expect": "FAIL",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "FAIL",
+   "errors": 20,
+   "checks": 64,
+   "reason": null,
+   "cycles": {
+    "total": 1050,
+    "stages1to5": 616,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 20,
+   "overflow_lines": 0,
+   "name": "neg_bad_weight_line41_bit31",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [],
+   "expect": "FAIL",
+   "ok": true,
+   "note": "independent golden: corruption changes 5 of 128 final output values",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "FAIL",
+   "errors": 4,
+   "checks": 64,
+   "reason": null,
+   "cycles": {
+    "total": 1050,
+    "stages1to5": 616,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 4,
+   "overflow_lines": 0,
+   "name": "neg_bad_weight_kij8_line1_bit31_v2025",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2025",
+   "plusargs": [],
+   "expect": "FAIL",
+   "ok": true,
+   "note": "independent golden: corruption changes 1 of 128 final output values",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "FAIL",
+   "errors": 36,
+   "checks": 64,
+   "reason": null,
+   "cycles": {
+    "total": 1050,
+    "stages1to5": 616,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 36,
+   "overflow_lines": 0,
+   "name": "neg_bad_activation_line15_bit31",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [],
+   "expect": "FAIL",
+   "ok": true,
+   "note": "independent golden: corruption changes 43 of 128 final output values",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "FAIL",
+   "errors": 5,
+   "checks": 64,
+   "reason": null,
+   "cycles": {
+    "total": 1050,
+    "stages1to5": 616,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 4,
+   "overflow_lines": 0,
+   "name": "neg_truncated_psum",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [],
+   "expect": "FAIL",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "FAIL",
+   "errors": 1,
+   "checks": 420,
+   "reason": null,
+   "cycles": {
+    "total": 2346,
+    "stages1to5": 616,
+    "raw_check": 1297,
+    "stage6": 224,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 1,
+   "overflow_lines": 0,
+   "name": "neg_bad_psum_kij_line100_inter",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [
+    "+check_intermediate"
+   ],
+   "expect": "FAIL",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "FAIL",
+   "errors": 36,
+   "checks": 64,
+   "reason": null,
+   "cycles": {
+    "total": 782,
+    "stages1to5": 392,
+    "raw_check": 0,
+    "stage6": 181,
+    "stage7": 80,
+    "readback": 129
+   },
+   "mismatch_lines": 36,
+   "overflow_lines": 0,
+   "name": "neg_skip2_bad_activation_line15_bit31",
+   "build": "alpha2",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [
+    "+skip=2"
+   ],
+   "expect": "FAIL",
+   "ok": true,
+   "note": "independent golden: corruption changes 43 of 128 final output values",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 8385,
+    "stages1to5": 7951,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "PROFILE_S15": {
+    "cycles": 7951,
+    "reset": 110,
+    "s1_l1_write": 108,
+    "s2_kernel": 144,
+    "s34_act_exec": 648,
+    "s5_ofifo_to_psum": 323,
+    "wait_array": 6156,
+    "idle": 462
+   },
+   "PROFILE_OPS": {
+    "xmem_write_act": 36,
+    "xmem_write_weight": 72,
+    "l0_write_weight": 72,
+    "load": 72,
+    "l0_write_act": 324,
+    "execute": 324,
+    "ofifo_pop": 324,
+    "pmem_store": 32,
+    "overlap_cycles": 0,
+    "first_exec_cycle": 103,
+    "last_pop_cycle": 7952
+   },
+   "PROFILE_MAC": {
+    "mac_stages1to5": 20736,
+    "mac_total": 20736,
+    "pe_count": 64
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "perf_baseline_0",
+   "build": "baseline_prof",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 1050,
+    "stages1to5": 616,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "PROFILE_S15": {
+    "cycles": 616,
+    "reset": 11,
+    "s1_l1_write": 44,
+    "s2_kernel": 63,
+    "s34_act_exec": 333,
+    "s5_ofifo_to_psum": 161,
+    "wait_array": 0,
+    "idle": 4
+   },
+   "PROFILE_OPS": {
+    "xmem_write_act": 36,
+    "xmem_write_weight": 72,
+    "l0_write_weight": 72,
+    "load": 72,
+    "l0_write_act": 324,
+    "execute": 324,
+    "ofifo_pop": 324,
+    "pmem_store": 32,
+    "overlap_cycles": 307,
+    "first_exec_cycle": 76,
+    "last_pop_cycle": 617
+   },
+   "PROFILE_MAC": {
+    "mac_stages1to5": 20736,
+    "mac_total": 20736,
+    "pe_count": 64
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "perf_alpha2_0",
+   "build": "alpha2_prof",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 870,
+    "stages1to5": 436,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "PROFILE_S15": {
+    "cycles": 436,
+    "reset": 11,
+    "s1_l1_write": 60,
+    "s2_kernel": 63,
+    "s34_act_exec": 153,
+    "s5_ofifo_to_psum": 143,
+    "wait_array": 2,
+    "idle": 4
+   },
+   "PROFILE_OPS": {
+    "xmem_write_act": 36,
+    "xmem_write_weight": 72,
+    "l0_write_weight": 72,
+    "load": 72,
+    "l0_write_act": 144,
+    "execute": 144,
+    "ofifo_pop": 144,
+    "pmem_store": 32,
+    "overlap_cycles": 129,
+    "first_exec_cycle": 76,
+    "last_pop_cycle": 437
+   },
+   "PROFILE_MAC": {
+    "mac_stages1to5": 9216,
+    "mac_total": 9216,
+    "pe_count": 64
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "perf_alpha2_skip1_0",
+   "build": "alpha2_prof",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [
+    "+skip=1"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 782,
+    "stages1to5": 392,
+    "raw_check": 0,
+    "stage6": 181,
+    "stage7": 80,
+    "readback": 129
+   },
+   "PROFILE_S15": {
+    "cycles": 392,
+    "reset": 11,
+    "s1_l1_write": 94,
+    "s2_kernel": 66,
+    "s34_act_exec": 109,
+    "s5_ofifo_to_psum": 99,
+    "wait_array": 9,
+    "idle": 4
+   },
+   "PROFILE_OPS": {
+    "xmem_write_act": 36,
+    "xmem_write_weight": 72,
+    "l0_write_weight": 72,
+    "load": 72,
+    "l0_write_act": 100,
+    "execute": 100,
+    "ofifo_pop": 100,
+    "pmem_store": 32,
+    "overlap_cycles": 92,
+    "first_exec_cycle": 76,
+    "last_pop_cycle": 393
+   },
+   "PROFILE_MAC": {
+    "mac_stages1to5": 6400,
+    "mac_total": 6400,
+    "pe_count": 64
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "perf_alpha2_skip2_0",
+   "build": "alpha2_prof",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [
+    "+skip=2"
+   ],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  },
+  {
+   "verdict": "PASS",
+   "errors": 0,
+   "checks": 64,
+   "cycles": {
+    "total": 7737,
+    "stages1to5": 7303,
+    "raw_check": 0,
+    "stage6": 225,
+    "stage7": 80,
+    "readback": 129
+   },
+   "PROFILE_S15": {
+    "cycles": 7303,
+    "reset": 110,
+    "s1_l1_write": 108,
+    "s2_kernel": 144,
+    "s34_act_exec": 648,
+    "s5_ofifo_to_psum": 323,
+    "wait_array": 5508,
+    "idle": 462
+   },
+   "PROFILE_OPS": {
+    "xmem_write_act": 36,
+    "xmem_write_weight": 72,
+    "l0_write_weight": 72,
+    "load": 72,
+    "l0_write_act": 324,
+    "execute": 324,
+    "ofifo_pop": 324,
+    "pmem_store": 32,
+    "overlap_cycles": 0,
+    "first_exec_cycle": 103,
+    "last_pop_cycle": 7304
+   },
+   "PROFILE_MAC": {
+    "mac_stages1to5": 20736,
+    "mac_total": 20736,
+    "pe_count": 64
+   },
+   "mismatch_lines": 0,
+   "overflow_lines": 0,
+   "name": "perf_compat_0",
+   "build": "compat_prof",
+   "sample": "sample-00000",
+   "naming": "v2026",
+   "plusargs": [],
+   "expect": "PASS",
+   "ok": true,
+   "note": "",
+   "vvp_rc": 0
+  }
+ ],
+ "builds": {
+  "baseline": {
+   "ok": true,
+   "compile_output_lines": 0
+  },
+  "baseline_prof": {
+   "ok": true,
+   "compile_output_lines": 0
+  },
+  "alpha2": {
+   "ok": true,
+   "compile_output_lines": 0
+  },
+  "alpha2_prof": {
+   "ok": true,
+   "compile_output_lines": 0
+  },
+  "compat": {
+   "ok": true,
+   "compile_output_lines": 0
+  },
+  "compat_prof": {
+   "ok": true,
+   "compile_output_lines": 0
+  }
+ },
+ "golden_selfcheck": {
+  "sample-00000": {
+   "raw_324": true,
+   "acc_16": true,
+   "relu_16": true,
+   "v2025_same_data": true
+  },
+  "sample-00001": {
+   "raw_324": true,
+   "acc_16": true,
+   "relu_16": true,
+   "v2025_same_data": true
+  },
+  "sample-00002": {
+   "raw_324": true,
+   "acc_16": true,
+   "relu_16": true,
+   "v2025_same_data": true
+  }
+ },
+ "sources": {
+  "Part2_RTL\\rtl\\core.v": "43644fb6d957acd5bc16a7406868edc626ef634881163de92b2cb9f15e6219bd",
+  "Part2_RTL\\rtl\\corelet.v": "03d366b5e542033c9b4f48793a0a62a5612a48873adfb676fa27522fe824bbce",
+  "Part2_RTL\\rtl\\l0.v": "1f7aca45eaedc56c7f96d9c08d4caf40aa37a48cb154be6bf91ea542aeb56587",
+  "Part2_RTL\\rtl\\ofifo.v": "9b99101450a835124a4ecceaf8e91a7854b92b37df46599b6f6a77fd748494db",
+  "Part2_RTL\\rtl\\sfu.v": "2ef548aff5781bacfcab0210295bf18d3b2008bb64befb97289bac25d524cb97",
+  "Part2_RTL\\rtl\\sram.v": "ab38b5135d5c641bdf06878c4720e697bfb2e538e1568aaf9daff21ee6402da5",
+  "Part2_RTL\\rtl\\sram_32b_w2048.v": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+  "Part2_RTL\\rtl\\ws_array.v": "511ed868dcab5a1991c15e614f2e6e0325193b74442c278d2450d6b34c375694",
+  "Part2_RTL\\rtl\\ws_pe.v": "4d711b33ff69d441bd54160855405c5ddd1b466484d41e7db7719671ad248ab9",
+  "Part3_Verification\\core_tb.v": "11a15ca2f592bfb7a81fd16712bb14f2cfb73edc0f9c486a9396ca30975cbe47",
+  "Part6_Alpha\\Alpha2_PipelinedArray\\rtl\\corelet.v": "57b9e42ba29f9db1dac593f92ff044847283f380f024e86f7f5fea451efae5ca",
+  "Part6_Alpha\\Alpha2_PipelinedArray\\rtl\\ofifo_stream.v": "7d3b21f4d8f1e3c5a8919850bb88df57dc478e91bdbc38db2ccaf5c0b99b0ceb",
+  "Part6_Alpha\\Alpha2_PipelinedArray\\rtl\\ws_array_stream.v": "9cb7e34596e88d367d6a112bd01457f855b471508b2f6a9a55c50babf9fe14f5",
+  "Part6_Alpha\\Alpha2_PipelinedArray\\tb\\core_tb_pipelined.v": "6af2be792ed386ac6ac30323975588455e034cc7034786402b1a0272a65c2c26",
+  "Part6_Alpha\\Alpha2_PipelinedArray\\tb\\stage_profiler.v": "3d5aff1f38926c6ca8336a987cc677f3dba17eef58297ba1a16877b160f9a1c6"
+ },
+ "git": {
+  "head": "c364fe893585db359588a32dd99376e0502e8a50",
+  "dirty": true
+ },
+ "perf": {
+  "baseline": [
+   {
+    "sample": "sample-00000",
+    "cycles": {
+     "total": 8385,
+     "stages1to5": 7951,
+     "raw_check": 0,
+     "stage6": 225,
+     "stage7": 80,
+     "readback": 129
+    },
+    "PROFILE_S15": {
+     "cycles": 7951,
+     "reset": 110,
+     "s1_l1_write": 108,
+     "s2_kernel": 144,
+     "s34_act_exec": 648,
+     "s5_ofifo_to_psum": 323,
+     "wait_array": 6156,
+     "idle": 462
+    },
+    "PROFILE_OPS": {
+     "xmem_write_act": 36,
+     "xmem_write_weight": 72,
+     "l0_write_weight": 72,
+     "load": 72,
+     "l0_write_act": 324,
+     "execute": 324,
+     "ofifo_pop": 324,
+     "pmem_store": 32,
+     "overlap_cycles": 0,
+     "first_exec_cycle": 103,
+     "last_pop_cycle": 7952
+    },
+    "PROFILE_MAC": {
+     "mac_stages1to5": 20736,
+     "mac_total": 20736,
+     "pe_count": 64
+    }
+   }
+  ],
+  "alpha2": [
+   {
+    "sample": "sample-00000",
+    "cycles": {
+     "total": 1050,
+     "stages1to5": 616,
+     "raw_check": 0,
+     "stage6": 225,
+     "stage7": 80,
+     "readback": 129
+    },
+    "PROFILE_S15": {
+     "cycles": 616,
+     "reset": 11,
+     "s1_l1_write": 44,
+     "s2_kernel": 63,
+     "s34_act_exec": 333,
+     "s5_ofifo_to_psum": 161,
+     "wait_array": 0,
+     "idle": 4
+    },
+    "PROFILE_OPS": {
+     "xmem_write_act": 36,
+     "xmem_write_weight": 72,
+     "l0_write_weight": 72,
+     "load": 72,
+     "l0_write_act": 324,
+     "execute": 324,
+     "ofifo_pop": 324,
+     "pmem_store": 32,
+     "overlap_cycles": 307,
+     "first_exec_cycle": 76,
+     "last_pop_cycle": 617
+    },
+    "PROFILE_MAC": {
+     "mac_stages1to5": 20736,
+     "mac_total": 20736,
+     "pe_count": 64
+    }
+   }
+  ],
+  "alpha2_skip1": [
+   {
+    "sample": "sample-00000",
+    "cycles": {
+     "total": 870,
+     "stages1to5": 436,
+     "raw_check": 0,
+     "stage6": 225,
+     "stage7": 80,
+     "readback": 129
+    },
+    "PROFILE_S15": {
+     "cycles": 436,
+     "reset": 11,
+     "s1_l1_write": 60,
+     "s2_kernel": 63,
+     "s34_act_exec": 153,
+     "s5_ofifo_to_psum": 143,
+     "wait_array": 2,
+     "idle": 4
+    },
+    "PROFILE_OPS": {
+     "xmem_write_act": 36,
+     "xmem_write_weight": 72,
+     "l0_write_weight": 72,
+     "load": 72,
+     "l0_write_act": 144,
+     "execute": 144,
+     "ofifo_pop": 144,
+     "pmem_store": 32,
+     "overlap_cycles": 129,
+     "first_exec_cycle": 76,
+     "last_pop_cycle": 437
+    },
+    "PROFILE_MAC": {
+     "mac_stages1to5": 9216,
+     "mac_total": 9216,
+     "pe_count": 64
+    }
+   }
+  ],
+  "alpha2_skip2": [
+   {
+    "sample": "sample-00000",
+    "cycles": {
+     "total": 782,
+     "stages1to5": 392,
+     "raw_check": 0,
+     "stage6": 181,
+     "stage7": 80,
+     "readback": 129
+    },
+    "PROFILE_S15": {
+     "cycles": 392,
+     "reset": 11,
+     "s1_l1_write": 94,
+     "s2_kernel": 66,
+     "s34_act_exec": 109,
+     "s5_ofifo_to_psum": 99,
+     "wait_array": 9,
+     "idle": 4
+    },
+    "PROFILE_OPS": {
+     "xmem_write_act": 36,
+     "xmem_write_weight": 72,
+     "l0_write_weight": 72,
+     "load": 72,
+     "l0_write_act": 100,
+     "execute": 100,
+     "ofifo_pop": 100,
+     "pmem_store": 32,
+     "overlap_cycles": 92,
+     "first_exec_cycle": 76,
+     "last_pop_cycle": 393
+    },
+    "PROFILE_MAC": {
+     "mac_stages1to5": 6400,
+     "mac_total": 6400,
+     "pe_count": 64
+    }
+   }
+  ],
+  "compat": [
+   {
+    "sample": "sample-00000",
+    "cycles": {
+     "total": 7737,
+     "stages1to5": 7303,
+     "raw_check": 0,
+     "stage6": 225,
+     "stage7": 80,
+     "readback": 129
+    },
+    "PROFILE_S15": {
+     "cycles": 7303,
+     "reset": 110,
+     "s1_l1_write": 108,
+     "s2_kernel": 144,
+     "s34_act_exec": 648,
+     "s5_ofifo_to_psum": 323,
+     "wait_array": 5508,
+     "idle": 462
+    },
+    "PROFILE_OPS": {
+     "xmem_write_act": 36,
+     "xmem_write_weight": 72,
+     "l0_write_weight": 72,
+     "load": 72,
+     "l0_write_act": 324,
+     "execute": 324,
+     "ofifo_pop": 324,
+     "pmem_store": 32,
+     "overlap_cycles": 0,
+     "first_exec_cycle": 103,
+     "last_pop_cycle": 7304
+    },
+    "PROFILE_MAC": {
+     "mac_stages1to5": 20736,
+     "mac_total": 20736,
+     "pe_count": 64
+    }
+   }
+  ]
+ },
+ "result": "ALL_EXPECTED"
+}

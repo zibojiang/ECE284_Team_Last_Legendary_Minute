@@ -1,6 +1,6 @@
 """Part6 Alpha2: build a Quartus package for the Alpha2 corelet with the UNCHANGED Part5 flow.
 
-Reuses Part5_FPGA/scripts/prepare_course_quartus.py (same compile.tcl, corelet.sdc, device
+Reuses Part4_FPGA/scripts/prepare_course_quartus.py (same compile.tcl, corelet.sdc, device
 EP4CGX150DF31I7AD, 20 ns clock, virtual pins, per-bit 20% input toggle rate, <= 4 threads); the only
 difference is the RTL source list: Part6_Alpha/Alpha2_PipelinedArray/filelists/corelet.f. The top is still
 `corelet` with the same ports, so ports.tcl / the SDC port lists come out identical to Part5's.
@@ -9,9 +9,9 @@ difference is the RTL source list: Part6_Alpha/Alpha2_PipelinedArray/filelists/c
     -> Part6_Alpha/Alpha2_PipelinedArray/work/quartus/run-<utc>-<id>/   (git-ignored)
 Then, inside the package (one compile at a time on the shared server):
     nohup /software/quartus-lite/quartus/bin/quartus_sh -t compile.tcl > compile.log 2>&1
-    cp ../../../../../Part5_FPGA/config/reg2reg_sta.tcl . && /software/quartus-lite/quartus/bin/quartus_sta -t reg2reg_sta.tcl > reg2reg.log 2>&1
+    cp ../../../../../Part4_FPGA/config/reg2reg_sta.tcl . && /software/quartus-lite/quartus/bin/quartus_sta -t reg2reg_sta.tcl > reg2reg.log 2>&1
 and summarize with the Part5 summarizer:
-    python -B -m Part5_FPGA.scripts.summarize_quartus <package> --out-root Part6_Alpha/Alpha2_PipelinedArray/results/quartus
+    python -B -m Part4_FPGA.scripts.summarize_quartus <package> --out-root Part6_Alpha/Alpha2_PipelinedArray/results/quartus
 """
 import argparse
 import datetime as dt
@@ -22,7 +22,7 @@ import uuid
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
-from Part5_FPGA.scripts import prepare_course_quartus as p5  # noqa: E402
+from Part4_FPGA.scripts import prepare_course_quartus as p5  # noqa: E402
 
 FILELIST = HERE / "filelists/corelet.f"
 

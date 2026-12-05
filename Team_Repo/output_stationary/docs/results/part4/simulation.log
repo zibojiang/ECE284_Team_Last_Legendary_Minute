@@ -1,0 +1,8 @@
+VCD info: dumpfile /home/chandler/ece284/ece284-final-project/artifacts/sim/part4/part4_core_tb.vcd opened for output.
+STAGE 1: case=trained_validation_0000 activation/weight L1 loading
+STAGES 2-5: case=trained_validation_0000 tile=0 IFIFO/L0/execute for 9 kernels, OFIFO verified
+STAGES 2-5: case=trained_validation_0000 tile=1 IFIFO/L0/execute for 9 kernels, OFIFO verified
+STAGE 6: case=trained_validation_0000 accumulation completed inside the PEs; SFU accumulator not used
+STAGE 7: case=trained_validation_0000 SFU ReLU and PMEM writeback
+PASS: course case=trained_validation_0000 schedule=in_place checked_lanes=256 mismatches=0 final_outputs=128 cycles=1056 check_cycles=96 tokens=144 shifts=16 xmem_writes=216 xmem_reads=288 pmem_writes=32
+PASS: course core_tb schedule=in_place cases=1 checked_lanes=256 mismatches=0 cycles=1056 check_cycles=96

@@ -1,0 +1,4 @@
+COMMAND: C:\Users\Admin\AppData\Local\Programs\Python\Python312\python.exe -B -I F:\projects\zynq_research\ece284-final-project\alpha\ax7020\multicore\scripts\gen_mem.py --src F:\projects\zynq_research\ece284-final-project\alpha\ax7020\multicore\work\fc50\src --out F:\projects\zynq_research\ece284-final-project\alpha\ax7020\multicore\work\fc50\mem --corrupt
+AX_GEN_MEM_OK cases=4 corrupt=1 words=7545 out=F:\projects\zynq_research\ece284-final-project\alpha\ax7020\multicore\work\fc50\mem
+
+EXIT_CODE: 0

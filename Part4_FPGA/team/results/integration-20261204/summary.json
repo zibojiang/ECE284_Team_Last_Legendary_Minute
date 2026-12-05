@@ -1,0 +1,114 @@
+{
+  "local_date": "2026-12-04",
+  "scope": "Relocated FPGA source resolution, input packaging, ROM generation and Icarus elaboration; no full simulation or implementation rerun.",
+  "passed": true,
+  "cli_help_checks": 12,
+  "quartus_input_configurations": [
+    "team_baseline corelet",
+    "output_stationary corelet",
+    "differential corelet",
+    "multicore 1 core with board patches",
+    "multicore 2 cores with board patches",
+    "multicore 4 cores with board patches"
+  ],
+  "corelet_prechecks": [
+    {
+      "design": "team_baseline",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\fpga\\scripts\\prepare_course_quartus.py",
+        "--design",
+        "team_baseline",
+        "--check-only"
+      ],
+      "exit": 0,
+      "stdout": "PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=8 virtual=845 toggle20=326 inactive=1\nPREPARE_RTL_CLOSURE mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v corelet.v\nPREPARE_RTL_EXCLUDED Part2_RTL/designs/team_baseline/hardware/rtl/command_corelet.v (not instantiated by corelet)\n",
+      "stderr": ""
+    },
+    {
+      "design": "output_stationary",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\fpga\\scripts\\prepare_course_quartus.py",
+        "--design",
+        "output_stationary",
+        "--check-only"
+      ],
+      "exit": 0,
+      "stdout": "PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=9 virtual=848 toggle20=327 inactive=1\nPREPARE_RTL_CLOSURE mac.v os_mac_tile.v os_mac_array.v fifo_sync.v l0.v ififo.v ofifo.v sfu.v corelet.v\nPREPARE_RTL_EXCLUDED Part2_RTL/designs/output_stationary/hardware/rtl/pe/mac_tile.v Part2_RTL/designs/output_stationary/hardware/rtl/array/mac_array.v Part2_RTL/designs/output_stationary/hardware/rtl/command_corelet.v (not instantiated by corelet)\n",
+      "stderr": ""
+    },
+    {
+      "design": "differential",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\fpga\\scripts\\prepare_course_quartus.py",
+        "--design",
+        "differential",
+        "--check-only"
+      ],
+      "exit": 0,
+      "stdout": "PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=8 virtual=848 toggle20=329 inactive=1\nPREPARE_RTL_CLOSURE mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v corelet.v\nPREPARE_RTL_EXCLUDED Part2_RTL/designs/differential/hardware/rtl/command_corelet.v (not instantiated by corelet)\n",
+      "stderr": ""
+    }
+  ],
+  "rom_generation": [
+    "baseline 8 cases including trained layer",
+    "output_stationary 8 cases including trained layer",
+    "multicore 4 cases including part4_golden"
+  ],
+  "source_and_patch_checks": [
+    "output_stationary verified source staging and SRAM patch",
+    "multicore verified source and supplemental TB staging, SRAM patch and registered release-reset patch"
+  ],
+  "iverilog_compilation": [
+    "tb_ax_selftest",
+    "tb_os_selftest",
+    "tb_mc_selftest"
+  ],
+  "source_negative_checks": [
+    {
+      "check": "reject an RTL blob identity mismatch",
+      "passed": true
+    },
+    {
+      "check": "reject an undeclared Python adapter",
+      "passed": true
+    }
+  ],
+  "archived_evidence_files_unchanged": 541,
+  "imported_files": 601,
+  "adapted_imported_files": [
+    "alpha/ax7020/baseline/scripts/common.py",
+    "alpha/ax7020/baseline/scripts/gen_mem.py",
+    "alpha/ax7020/baseline/scripts/prep_trained.py",
+    "alpha/ax7020/baseline/scripts/run_build.py",
+    "alpha/ax7020/baseline/scripts/run_sim.py",
+    "alpha/ax7020/multicore/scripts/mc_common.py",
+    "alpha/ax7020/output_stationary/scripts/os_common.py",
+    "fpga/scripts/prepare_course_quartus.py"
+  ],
+  "runtime_note": "The restricted process initially blocked Icarus startup with WinError 623; the same compile commands passed outside the sandbox. No RTL change was needed.",
+  "not_run": [
+    "full board self-test simulation",
+    "Quartus compilation/place-and-route",
+    "Vivado synthesis/implementation",
+    "physical AX7020 programming or observation",
+    "model retraining"
+  ],
+  "details": [
+    "initial_checks.json",
+    "input_checks.json",
+    "compile_checks.json",
+    "output_stationary_source_checks.json",
+    "multicore_source_checks.json",
+    "baseline_mem_manifest.json",
+    "output_stationary_mem_manifest.json",
+    "multicore_mem_manifest.json"
+  ],
+  "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]",
+  "fpga_source_manifest_sha256": "2950645d005da6aaf91bd7c6b54dd125792337c1ba79834bc9d1863bd08e8504"
+}

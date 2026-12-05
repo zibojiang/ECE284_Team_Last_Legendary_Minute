@@ -1,0 +1,1 @@
+PASS scalable_core_tb: cores=2 tiles=2 commands=76 checks=280 A=16 B=-24 tagged_merge=2

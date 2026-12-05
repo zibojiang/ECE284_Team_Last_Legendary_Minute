@@ -1,0 +1,23 @@
+{
+  "design": "output_stationary",
+  "source": {
+    "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+    "branch": "output_stationary",
+    "commit": "246b858d1b335b7dd265fcf6f9a9ce4a49414663",
+    "snapshot": "Team_Repo/output_stationary"
+  },
+  "files_verified": 194,
+  "filelists": {
+    "core.f": {
+      "sources": 16,
+      "modules": 16,
+      "top": "core"
+    },
+    "corelet.f": {
+      "sources": 12,
+      "modules": 12,
+      "top": "corelet"
+    }
+  },
+  "passed": true
+}

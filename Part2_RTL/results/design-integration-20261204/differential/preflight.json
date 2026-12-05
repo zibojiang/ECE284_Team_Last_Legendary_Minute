@@ -1,0 +1,23 @@
+{
+  "design": "differential",
+  "source": {
+    "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+    "branch": "part2-differential",
+    "commit": "e426b92339a62ee21fc5d0ba260b87be7fb4e248",
+    "snapshot": "Team_Repo/differential"
+  },
+  "files_verified": 189,
+  "filelists": {
+    "core.f": {
+      "sources": 13,
+      "modules": 13,
+      "top": "core"
+    },
+    "corelet.f": {
+      "sources": 9,
+      "modules": 9,
+      "top": "corelet"
+    }
+  },
+  "passed": true
+}

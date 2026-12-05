@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "result": "ALL_EXPECTED",
+  "cases": 25,
+  "positive_and_profile_cases": 18,
+  "expected_failure_cases": 7,
+  "builds": 6,
+  "golden_samples": [
+    "sample-00000",
+    "sample-00001",
+    "sample-00002"
+  ],
+  "rtl_tb_sources_unchanged": true,
+  "migrated_baseline_tb": "Part3_Verification/core_tb.v",
+  "final_results": "docs\\integration\\work\\verification-merge-checks\\ancillary\\alpha2-results\\verify-20261205T035113Z-357bc5\\summary.json",
+  "final_console": "docs\\integration\\work\\verification-merge-checks\\ancillary\\alpha2.fixed-relative.console.log",
+  "negative_log_checks": [
+    {
+      "name": "neg_bad_psum_line8_lsb",
+      "errors": 4,
+      "checks": 64,
+      "tb_failure_confirmed": true
+    },
+    {
+      "name": "neg_bad_weight_line41_bit31",
+      "errors": 20,
+      "checks": 64,
+      "tb_failure_confirmed": true
+    },
+    {
+      "name": "neg_bad_weight_kij8_line1_bit31_v2025",
+      "errors": 4,
+      "checks": 64,
+      "tb_failure_confirmed": true
+    },
+    {
+      "name": "neg_bad_activation_line15_bit31",
+      "errors": 36,
+      "checks": 64,
+      "tb_failure_confirmed": true
+    },
+    {
+      "name": "neg_truncated_psum",
+      "errors": 5,
+      "checks": 64,
+      "tb_failure_confirmed": true
+    },
+    {
+      "name": "neg_bad_psum_kij_line100_inter",
+      "errors": 1,
+      "checks": 420,
+      "tb_failure_confirmed": true
+    },
+    {
+      "name": "neg_skip2_bad_activation_line15_bit31",
+      "errors": 36,
+      "checks": 64,
+      "tb_failure_confirmed": true
+    }
+  ],
+  "path_fix": {
+    "file": "Part6_Alpha/Alpha2_PipelinedArray/scripts/run_alpha2.py",
+    "change": "Resolve --work-root and --results-root to absolute paths before changing simulation cwd. No RTL changes.",
+    "sha256": "44ff0d98467c31f411f4b59f523c60ccbf977a4a69a963763937d52190e10962",
+    "reproduced_with_relative_parameters": true,
+    "initial_failure": "alpha2-results/verify-20261205T034930Z-8db142/summary.json",
+    "absolute_path_baseline_pass": "alpha2-results/verify-20261205T035000Z-cb2e85/summary.json"
+  },
+  "limitations": [
+    "quick mode: only sample 0 is simulated; all three samples have golden self-checks",
+    "RTL and schedule mutation suites are not run",
+    "no synthesis, power analysis, FPGA build, or board test"
+  ]
+}

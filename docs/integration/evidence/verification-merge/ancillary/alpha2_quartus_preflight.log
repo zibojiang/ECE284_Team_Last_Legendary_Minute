@@ -1,0 +1,7 @@
+PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=6 virtual=453 toggle20=195 inactive=1
+  RTL Part2_RTL\rtl\ws_pe.v
+  RTL Part6_Alpha\Alpha2_PipelinedArray\rtl\ws_array_stream.v
+  RTL Part2_RTL\rtl\l0.v
+  RTL Part6_Alpha\Alpha2_PipelinedArray\rtl\ofifo_stream.v
+  RTL Part2_RTL\rtl\sfu.v
+  RTL Part6_Alpha\Alpha2_PipelinedArray\rtl\corelet.v

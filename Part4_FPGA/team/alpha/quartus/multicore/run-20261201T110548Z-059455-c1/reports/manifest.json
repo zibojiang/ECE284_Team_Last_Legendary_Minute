@@ -1,0 +1,368 @@
+{
+  "top": "mc_quartus_top",
+  "part": "EP4CGX150DF31I7AD",
+  "quartus": "19.1",
+  "clock": {
+    "port": "clk",
+    "name": "corelet_clk",
+    "period_ns": 20.0
+  },
+  "parameters": {
+    "NUM_CORES": 1,
+    "CORE_ID_W": 1
+  },
+  "design": {
+    "name": "scalable_core (board version)",
+    "num_cores": 1,
+    "source": {
+      "rtl": {
+        "branch": "alpha-scalable-multicore",
+        "commit": "3df6c1d2d747ccb54ef23be9a58b16e76e7f4ee3",
+        "paths": [
+          "hardware/rtl",
+          "hardware/filelists/scalable_core.f",
+          "hardware/tb/generate_vectors.py",
+          "hardware/tb/prepare_trained_vectors.py",
+          "hardware/tb/vectors",
+          "artifacts/vectors/part4_trained_validation_0000"
+        ]
+      },
+      "testbench": {
+        "branch": "multicore-testbench",
+        "commit": "0dd7d0ae9afbb2518b2aaa52862e56470b185d67",
+        "paths": [
+          "hardware/tb/scalable_core_tb.v",
+          "hardware/tb/scalable_vectors.py",
+          "docs/results/scalable_alpha_validation.json",
+          "docs/results/scalable_part4_golden_validation.json"
+        ]
+      },
+      "dir": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/src",
+      "sha256": {
+        "hardware/rtl/core.v": "66caaa8ada0d57f0be1f18bb35a9d63b82319e8605ff5630378940da33cdedf5",
+        "hardware/rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+        "hardware/rtl/pe/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+        "hardware/rtl/pe/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+        "hardware/rtl/array/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+        "hardware/rtl/buffers/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+        "hardware/rtl/buffers/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+        "hardware/rtl/buffers/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+        "hardware/rtl/sfu/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f",
+        "hardware/rtl/memory/sram_32b_w2048.v": "4bb9dcfcd969c5e909ea8039a82321c616df879356eb929ec8b0a72ee67c371a",
+        "hardware/rtl/memory/sram_128b_w2048.v": "0f2f1236e91a2cd816f429421f8d00f485e53f0eb740e65179eb033bc4da2cf9",
+        "hardware/rtl/scalable_core.v": "cece0fed9336445a0c9c7915a4b8633d5914aba4351580f259a91d371714d21b",
+        "hardware/tb/scalable_core_tb.v": "082baf16f0cb6da40737c7b25a15facf4fab3064287f918e0320a80b31b43f9a"
+      }
+    },
+    "rtl_fix": {
+      "hardware/rtl/memory/sram_32b_w2048.v": {
+        "original_sha256": "4bb9dcfcd969c5e909ea8039a82321c616df879356eb929ec8b0a72ee67c371a",
+        "patched": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/rtl_fix/sram_32b_w2048.v",
+        "patched_sha256": "0bb8e33c45b74fa7238fee2f642fed3367a26a26c80aa67f72c8653ef9746454",
+        "ports_patched": 6
+      },
+      "hardware/rtl/memory/sram_128b_w2048.v": {
+        "original_sha256": "0f2f1236e91a2cd816f429421f8d00f485e53f0eb740e65179eb033bc4da2cf9",
+        "patched": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/rtl_fix/sram_128b_w2048.v",
+        "patched_sha256": "52aa4d71d19f4aef451de82a3d98b7326499eb18cf3c542af4dcaeb893dfadb3",
+        "ports_patched": 6
+      },
+      "hardware/rtl/scalable_core.v": {
+        "original_sha256": "cece0fed9336445a0c9c7915a4b8633d5914aba4351580f259a91d371714d21b",
+        "patched": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/rtl_fix/scalable_core.v",
+        "patched_sha256": "ab82c8cc45602a908a4aa2cd9f3d4c056e8087cd3d828ae15f23a049e88cc6db",
+        "replacements": 3,
+        "purpose": "register the release-triggered core reset (removes DRC LUTLP-1 loop)"
+      }
+    },
+    "includes_srams": true
+  },
+  "rtl_closure": [
+    "core.v",
+    "corelet.v",
+    "mac.v",
+    "mac_tile.v",
+    "mac_array.v",
+    "fifo_sync.v",
+    "l0.v",
+    "ofifo.v",
+    "sfu.v",
+    "sram_32b_w2048.v",
+    "sram_128b_w2048.v",
+    "scalable_core.v",
+    "mc_quartus_top.v"
+  ],
+  "rtl_excluded_from_filelist": [],
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "reset",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_alloc_valid",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_alloc_ready",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_alloc_id",
+      "direction": "input",
+      "msb": 7,
+      "lsb": 0,
+      "width": 8
+    },
+    {
+      "name": "tile_alloc_core",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_release_valid",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_release_ready",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_release_id",
+      "direction": "input",
+      "msb": 7,
+      "lsb": 0,
+      "width": 8
+    },
+    {
+      "name": "tile_cmd_valid",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_cmd_ready",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_cmd_id",
+      "direction": "input",
+      "msb": 7,
+      "lsb": 0,
+      "width": 8
+    },
+    {
+      "name": "tile_cmd_inst",
+      "direction": "input",
+      "msb": 33,
+      "lsb": 0,
+      "width": 34
+    },
+    {
+      "name": "tile_cmd_d_xmem",
+      "direction": "input",
+      "msb": 31,
+      "lsb": 0,
+      "width": 32
+    },
+    {
+      "name": "tile_cmd_acc_clear",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_cmd_sfu_relu",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_cmd_pmem_write_sel",
+      "direction": "input",
+      "msb": 1,
+      "lsb": 0,
+      "width": 2
+    },
+    {
+      "name": "tile_cmd_core",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_status_valid",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_status_ofifo_valid",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_status_sfp_out",
+      "direction": "output",
+      "msb": 255,
+      "lsb": 0,
+      "width": 256
+    },
+    {
+      "name": "tile_status_array_busy",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_status_l0_ready",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_status_l0_full",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "tile_status_error",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "pmem_rsp_valid",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "pmem_rsp_tile_id",
+      "direction": "output",
+      "msb": 7,
+      "lsb": 0,
+      "width": 8
+    },
+    {
+      "name": "pmem_rsp_data",
+      "direction": "output",
+      "msb": 255,
+      "lsb": 0,
+      "width": 256
+    },
+    {
+      "name": "allocated_mask",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "array_busy_mask",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "ofifo_valid_mask",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "error_mask",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    }
+  ],
+  "counts": {
+    "virtual_pin_bits": 634,
+    "toggle_20pct_input_bits": 97,
+    "inactive_input_bits": 1,
+    "output_bits": 536
+  },
+  "toggle_rate_semantics": "POWER_TOGGLE_RATE_PERCENTAGE 20 per input bit = 0.2 transitions per corelet_clk period; static probability 0.5; reset 0/0; clk from SDC",
+  "created_utc": "2026-12-01T11:05:49.944796+00:00",
+  "git": {
+    "head": "0f14d5a1f1b74116f21b7df217e24cd4aa84e0f2",
+    "dirty": true
+  },
+  "sha256": {
+    "compile.tcl": "6c381c26461317ed668c70d6304d99808d6ba9ee236df7a889cfe645f3abf810",
+    "corelet.sdc": "3f860c97d5de5a436b5a82f7d89dab5319c7c3710b14e6e2c9378acf3c3717be",
+    "ports.tcl": "8385c6dc38459cbd3fb6d0ace88094fb828eb78b302437ce6ee0836393b005da",
+    "reg2reg_sta.tcl": "001865ec25c8bed1e1afc9afdd7ac8bd9268c3f2ba799b9789f638fa0f2b85e4",
+    "rtl/core.v": "66caaa8ada0d57f0be1f18bb35a9d63b82319e8605ff5630378940da33cdedf5",
+    "rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+    "rtl/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+    "rtl/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+    "rtl/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+    "rtl/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+    "rtl/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+    "rtl/mc_quartus_top.v": "1325b30eb46722a1ecc4e6a6cdca81074fdc6468375a599ab712d10d4f961c65",
+    "rtl/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+    "rtl/scalable_core.v": "ab82c8cc45602a908a4aa2cd9f3d4c056e8087cd3d828ae15f23a049e88cc6db",
+    "rtl/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f",
+    "rtl/sram_128b_w2048.v": "52aa4d71d19f4aef451de82a3d98b7326499eb18cf3c542af4dcaeb893dfadb3",
+    "rtl/sram_32b_w2048.v": "0bb8e33c45b74fa7238fee2f642fed3367a26a26c80aa67f72c8653ef9746454"
+  },
+  "rtl_sources": {
+    "core.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/src/hardware/rtl/core.v",
+    "corelet.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/src/hardware/rtl/corelet.v",
+    "mac.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/src/hardware/rtl/pe/mac.v",
+    "mac_tile.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/src/hardware/rtl/pe/mac_tile.v",
+    "mac_array.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/src/hardware/rtl/array/mac_array.v",
+    "fifo_sync.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/src/hardware/rtl/buffers/fifo_sync.v",
+    "l0.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/src/hardware/rtl/buffers/l0.v",
+    "ofifo.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/src/hardware/rtl/buffers/ofifo.v",
+    "sfu.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/src/hardware/rtl/sfu/sfu.v",
+    "sram_32b_w2048.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/rtl_fix/sram_32b_w2048.v",
+    "sram_128b_w2048.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/rtl_fix/sram_128b_w2048.v",
+    "scalable_core.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/rtl_fix/scalable_core.v",
+    "mc_quartus_top.v": "alpha/quartus/multicore/work/stage/run-20261201T110548Z-059455-c1/mc_quartus_top.v"
+  }
+}

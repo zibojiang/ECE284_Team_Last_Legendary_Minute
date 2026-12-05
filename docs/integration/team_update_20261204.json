@@ -1,0 +1,190 @@
+{
+  "local_date": "2026-12-04",
+  "source_repository": "https://github.com/CreamPumpkinCat/ece284-final-project",
+  "source_clone": "F:\\projects\\zynq_research\\ece284-final-project",
+  "remote_verification": {
+    "method": "git ls-remote --heads https://github.com/CreamPumpkinCat/ece284-final-project.git",
+    "verified_by": "Parent integration task during this session; remote heads match the commits below.",
+    "read_only": true
+  },
+  "original_manifest": "Team_Repo/manifest.json",
+  "original_snapshots_modified": false,
+  "branches": {
+    "alpha-nlp": {
+      "snapshot_directory": "onboard",
+      "snapshot_commit": "4379cbc773dbb2e77a6c6953107ad4361f6263aa",
+      "commit": "78805705812b679b2a7524878058ed3a7a5b90b5",
+      "tree": "9a3cc6632e40b5522670cbd62c32511e80218439",
+      "commit_author": "zbjiang525",
+      "committed": "2026-12-03T23:20:40-08:00",
+      "subject": "Add progress report",
+      "changes_since_snapshot": [
+        {
+          "status": "A",
+          "path": "ECE284 Progress Report_Last Legendary Minute.docx"
+        },
+        {
+          "status": "A",
+          "path": "Final v10-ECE284_Project_Poster_36x27.pdf"
+        },
+        {
+          "status": "M",
+          "path": "alpha/poster_tables.md"
+        }
+      ]
+    },
+    "part2-differential": {
+      "snapshot_directory": "differential",
+      "snapshot_commit": "e426b92339a62ee21fc5d0ba260b87be7fb4e248",
+      "commit": "e426b92339a62ee21fc5d0ba260b87be7fb4e248",
+      "tree": "9245f9372763318d7a6798568f15e1dee96dbd92",
+      "commit_author": "Chandler Chen",
+      "committed": "2026-11-26T18:13:06-08:00",
+      "subject": "Add differential video-frame processing (Part 2)",
+      "changes_since_snapshot": []
+    },
+    "output_stationary": {
+      "snapshot_directory": "output_stationary",
+      "snapshot_commit": "246b858d1b335b7dd265fcf6f9a9ce4a49414663",
+      "commit": "246b858d1b335b7dd265fcf6f9a9ce4a49414663",
+      "tree": "dcee2410b31d51ff8593c7af694587f08f3ff425",
+      "commit_author": "Chandler Chen",
+      "committed": "2026-11-26T16:45:25-08:00",
+      "subject": "Implement output-stationary core for Steps 2-4",
+      "changes_since_snapshot": []
+    },
+    "alpha-scalable-multicore": {
+      "snapshot_directory": "multicore",
+      "snapshot_commit": "68d3ad6aa78e2198ff92455ca0bfdd6a51f987a6",
+      "commit": "68d3ad6aa78e2198ff92455ca0bfdd6a51f987a6",
+      "tree": "8f5c9cff0622824dc43e77cc78a8f8d927d77a64",
+      "commit_author": "zbjiang525",
+      "committed": "2026-11-30T00:38:51-08:00",
+      "subject": "Revert accidental generated simulation files (bb6cb5e)",
+      "changes_since_snapshot": []
+    },
+    "multicore-testbench": {
+      "snapshot_directory": "multicore_tb",
+      "snapshot_commit": "0dd7d0ae9afbb2518b2aaa52862e56470b185d67",
+      "commit": "0dd7d0ae9afbb2518b2aaa52862e56470b185d67",
+      "tree": "df9a60cb2d976eb474c3b8b7b61b6800909cfc03",
+      "commit_author": "wuwlwuwl",
+      "committed": "2026-11-25T21:23:36-08:00",
+      "subject": "Add files via upload",
+      "changes_since_snapshot": []
+    },
+    "alpha-ax7020-onboard": {
+      "snapshot_commit": "cd0cf66a9a17065327158e634dcacedb25b0f955",
+      "commit": "cd0cf66a9a17065327158e634dcacedb25b0f955",
+      "tree": "2dd8911561f0552e9b3feeed15d323d16f79f522",
+      "commit_author": "zbjiang525",
+      "committed": "2026-12-01T12:30:16-08:00",
+      "subject": "Compile the multicore design in Quartus for 1, 2 and 4 cores",
+      "changes_since_snapshot": []
+    },
+    "main": {
+      "snapshot_commit": "5eaec06cc367c0422d9ae9f81f87d8254f5d5d7c",
+      "commit": "c561c788b677127b14c7ad7183db6fa8ce27af5c",
+      "tree": "036fb61e606070dbc6207e6a718ef10e6d4cca8c",
+      "commit_author": "zbjiang525",
+      "committed": "2026-12-03T23:24:17-08:00",
+      "subject": "Add progress report",
+      "changes_since_snapshot": [
+        {
+          "status": "A",
+          "path": "ECE284 Progress Report_Last Legendary Minute.docx"
+        },
+        {
+          "status": "A",
+          "path": "Final v10-ECE284_Project_Poster_36x27.pdf"
+        }
+      ]
+    }
+  },
+  "latest_materials": [
+    {
+      "source_path": "ECE284 Progress Report_Last Legendary Minute.docx",
+      "source_commit": "c561c788b677127b14c7ad7183db6fa8ce27af5c",
+      "destination_path": "Part7_Presentation_Report/team_materials/ECE284 Progress Report_Last Legendary Minute.docx",
+      "sha256": "a17b8b3b4b3a199858a640fb7375056f0f5593200e3e2071509b2010a59a2947",
+      "bytes": 12215,
+      "matches_alpha_nlp_blob": true,
+      "matches_existing_root_file": false,
+      "existing_root_sha256": "c950c6f0a1e630151280533ce2b61c0d843396a4dbd283d5edc736dd38cb2f08",
+      "existing_root_bytes": 10841,
+      "action": "Team version copied separately; different personal root report retained without modification."
+    },
+    {
+      "source_path": "Final v10-ECE284_Project_Poster_36x27.pdf",
+      "source_commit": "c561c788b677127b14c7ad7183db6fa8ce27af5c",
+      "destination_path": "Final v10-ECE284_Project_Poster_36x27.pdf",
+      "sha256": "8e211bfe349616874c6376fcfe34a085e9ab11d6292056839b05cefe8902f8f2",
+      "bytes": 1557512,
+      "matches_alpha_nlp_blob": true,
+      "matches_existing_root_file": true,
+      "existing_root_sha256": "8e211bfe349616874c6376fcfe34a085e9ab11d6292056839b05cefe8902f8f2",
+      "existing_root_bytes": 1557512,
+      "action": "Existing identical file retained; not copied or rewritten."
+    },
+    {
+      "source_path": "alpha/poster_tables.md",
+      "destination_path": "Part7_Presentation_Report/team_materials/poster_tables.md",
+      "source_commit": "78805705812b679b2a7524878058ed3a7a5b90b5",
+      "git_blob": "df11b048f25efae7f9ce20c38984975c8037da74",
+      "sha256": "9a43e9c42aac54a48b164fca75184b49e412824023e439689a833d41c08621b2",
+      "bytes": 3194,
+      "action": "Copied exact Git blob bytes; source table wording and source paths retained."
+    }
+  ],
+  "design_path_author_evidence": {
+    "output_stationary": {
+      "paths": [
+        "hardware/rtl/array/os_mac_array.v",
+        "hardware/rtl/pe/os_mac_tile.v"
+      ],
+      "git_author_names": [
+        "Chandler Chen"
+      ]
+    },
+    "alpha-scalable-multicore": {
+      "paths": [
+        "hardware/rtl/scalable_core.v"
+      ],
+      "git_author_names": [
+        "yiming-lu"
+      ]
+    },
+    "part2-differential": {
+      "paths": [
+        "hardware/tb/differential_tb.v"
+      ],
+      "git_author_names": [
+        "Chandler Chen"
+      ]
+    },
+    "multicore-testbench": {
+      "paths": [
+        "hardware/tb"
+      ],
+      "git_author_names": [
+        "Chandler Chen",
+        "CreamPumpkinCat",
+        "wuwlwuwl"
+      ]
+    },
+    "alpha-nlp": {
+      "paths": [
+        "alpha/nlp"
+      ],
+      "git_author_names": [
+        "zbjiang525"
+      ]
+    }
+  },
+  "scope": "Documentation update and provenance inspection. No new RTL, NLP model or mapping code was added by the changes from the pinned snapshots to these branch heads.",
+  "attribution_notes": [
+    "Commit authors identify recorded Git history, not a complete account of who designed or validated each feature.",
+    "Existing docs/SOURCES.md states that Part1 was replaced with a teammate implementation on 2026-10-31. Do not describe all imported model code as personal original work.",
+    "Root MIT LICENSE belongs to this repository; imported team and course files retain their own provenance and applicable notices. No new license is inferred."
+  ]
+}

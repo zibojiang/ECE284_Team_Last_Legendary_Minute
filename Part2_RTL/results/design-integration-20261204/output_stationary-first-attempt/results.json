@@ -1,0 +1,339 @@
+{
+  "created_at": "2026-12-04T19:18:18-08:00",
+  "scope": "Output-stationary course-template generated-vector regression; no trained-model/FPGA acceptance.",
+  "dataflow": "output stationary",
+  "language": "Verilog-2005",
+  "passed": false,
+  "steps": [
+    {
+      "name": "generate_vectors",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "hardware/tb/generate_vectors.py",
+        "--output-dir",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\generated_vectors"
+      ],
+      "returncode": 0,
+      "seconds": 0.421,
+      "passed": true,
+      "warnings": 0,
+      "output": "Generated random_7: raw range [-1062, 551]\nGenerated random_23: raw range [-383, 623]\nGenerated random_284: raw range [-713, 771]\nGenerated extrema: raw range [-7560, 7560]\nGenerated negative: raw range [-3915, -1740]\nGenerated zero: raw range [0, 0]\nGenerated impulse: raw range [-137, 126]"
+    },
+    {
+      "name": "compile_corelet",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "corelet",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\corelet.vvp",
+        "-f",
+        "hardware/filelists/corelet.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.204,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_os_array_8x8",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "os_mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\os_array_8x8.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/os_mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.156,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_os_array_8x8",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\os_array_8x8.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 12.75,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS os_mac_array_tb: 8x8, 295 tokens, 8 unloads, 640 signed sums, cycle/busy checks"
+    },
+    {
+      "name": "compile_os_array_3x5",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-Pos_mac_array_tb.ROWS=3",
+        "-Pos_mac_array_tb.COLS=5",
+        "-s",
+        "os_mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\os_array_3x5.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/os_mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.14,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_os_array_3x5",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\os_array_3x5.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.407,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS os_mac_array_tb: 3x5, 295 tokens, 8 unloads, 160 signed sums, cycle/busy checks"
+    },
+    {
+      "name": "compile_os_array_1x1",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-Pos_mac_array_tb.ROWS=1",
+        "-Pos_mac_array_tb.COLS=1",
+        "-s",
+        "os_mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\os_array_1x1.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/os_mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.14,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_os_array_1x1",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\os_array_1x1.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.032,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS os_mac_array_tb: 1x1, 295 tokens, 8 unloads, 10 signed sums, cycle/busy checks"
+    },
+    {
+      "name": "compile_array_8x8",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\array_8x8.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.187,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_array_8x8",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\array_8x8.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 4.391,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS mac_array_tb: 8x8, 82 vectors, 656 signed results, cycle/valid/busy checks"
+    },
+    {
+      "name": "compile_array_3x5",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-Pmac_array_tb.ROWS=3",
+        "-Pmac_array_tb.COLS=5",
+        "-s",
+        "mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\array_3x5.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.125,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_array_3x5",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\array_3x5.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.125,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS mac_array_tb: 3x5, 82 vectors, 410 signed results, cycle/valid/busy checks"
+    },
+    {
+      "name": "compile_array_1x1",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-Pmac_array_tb.ROWS=1",
+        "-Pmac_array_tb.COLS=1",
+        "-Pmac_array_tb.COL_W=1",
+        "-s",
+        "mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\array_1x1.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.125,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_array_1x1",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\array_1x1.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.047,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS mac_array_tb: 1x1, 82 vectors, 82 signed results, cycle/valid/busy checks"
+    },
+    {
+      "name": "compile_buffers_sfu",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "buffers_sfu_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\buffers_sfu.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/buffers_sfu_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.156,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_buffers_sfu",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\buffers_sfu.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.172,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS buffers_sfu_tb: 11668 checks, 250 FIFO + 250 OFIFO + 200 SFU random cycles"
+    },
+    {
+      "name": "compile_core_control",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "core_control_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\core_control.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/core_control_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.172,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_core_control",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\core_control.vvp"
+      ],
+      "returncode": 3,
+      "seconds": 0.031,
+      "passed": false,
+      "warnings": 0,
+      "output": "Assertion failed!\n\nProgram: F:\\iverilog\\bin\\vvp.exe\nFile: ../../verilog-10.1.1/vvp/array.cc, Line 790\n\nExpression: !array_find(label)"
+    }
+  ],
+  "iverilog_version": "Icarus Verilog version 10.1 (stable) (v10_1_1)",
+  "vector_reproducibility": {
+    "passed": true,
+    "files": 142
+  },
+  "error": "simulate_core_control failed; see F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\output_stationary\\run-20261205T031818.081558Z\\simulate_core_control.log"
+}

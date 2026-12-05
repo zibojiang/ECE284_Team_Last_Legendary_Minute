@@ -1,0 +1,147 @@
+{
+  "cases": [
+    {
+      "slot": 0,
+      "name": "random",
+      "tiles": 3,
+      "info": {
+        "activation_source": "random_7",
+        "weight_sources_by_tile": [
+          "random_7",
+          "random_23",
+          "random_284"
+        ],
+        "trained_output_channels": 0
+      },
+      "golden_lf_sha256": {
+        "psum_raw.txt": "424a1c7f294309fbd6951b60a498774d72be7bb3bc65ba2eef1565aab6477b6b",
+        "psum.txt": "09230d91578984011dd9b66af24285d7521eb2821ba0b8d263fbd3504cdf3705"
+      },
+      "fixture_sha256": {
+        "acc_addr.hex": "9fd2517522c9e35c5d5a3fb6037a2f0af35b11c00475e460326a63be0fa38d23",
+        "input.hex": "a3bc6b3deb0ac9ef079a009d84ff25ef183b40ded4f8c74e88edc4d67d8b759d",
+        "raw.hex": "12e5f553255ca93ffbcfc0588f149c61a4edaeb7ce156c98777cd1e1504504f3",
+        "relu.hex": "dc3a2f93517aa734bc50660f52210a1857a6dc1fa1e1672b2bd331dc14452f97",
+        "tap.hex": "670490a3969ba29403ffb5071bafdf05650b12782009811594d542b3caa96922",
+        "weight.hex": "d82e2035ac0aff5afb68f4fba0bd96034fdfba76cb16a1bf9f4a2898f8a3df0c"
+      }
+    },
+    {
+      "slot": 1,
+      "name": "edge",
+      "tiles": 3,
+      "info": {
+        "activation_source": "impulse",
+        "weight_sources_by_tile": [
+          "impulse",
+          "extrema",
+          "negative"
+        ],
+        "trained_output_channels": 0
+      },
+      "golden_lf_sha256": {
+        "psum_raw.txt": "ba2645d425121304d0c63cc33a8b83afffad813bda0421ee2208253c76b77813",
+        "psum.txt": "4ab8d4b69f49c35a174fb705ecbab4d6e632ff17162d883c61729df336d52934"
+      },
+      "fixture_sha256": {
+        "acc_addr.hex": "9fd2517522c9e35c5d5a3fb6037a2f0af35b11c00475e460326a63be0fa38d23",
+        "input.hex": "6e910291ecd59f12f50c1f48c4b0b0d8778f59756014ef6c4ae13fba8414a14c",
+        "raw.hex": "342198bd978edce025d4829da420d4f38280a3163254ca9352d37fa5b68ed44d",
+        "relu.hex": "0e9b06b81b2a0ad1337bda8a643f7d077c38c0a1feef939906a1f14457a5f17e",
+        "tap.hex": "7246bf29e8a044cd1fd8629da80330d0ccc4a5c0a716e33a362dfc34e1317e59",
+        "weight.hex": "36d50933b24178be5a744da782f8d28b6cf8725aac3d4a1ff296321d4b661064"
+      }
+    },
+    {
+      "slot": 2,
+      "name": "trained_plus_synthetic",
+      "tiles": 3,
+      "info": {
+        "activation_source": "Part 4 features.27 validation sample 0",
+        "weight_sources_by_tile": [
+          "Part 4 features.27 validation sample 0",
+          "random_23",
+          "negative"
+        ],
+        "trained_output_channels": 8
+      },
+      "golden_lf_sha256": {
+        "psum_raw.txt": "1cc9bd0874dafc4c2527407dc9ec1084d256e435da3d37e5bd6be4ed83ee3c73",
+        "psum.txt": "8018a9f46e100925eafba8a37173a7c5e49aa736302d7bd5e044fbbdb3ad0548"
+      },
+      "fixture_sha256": {
+        "acc_addr.hex": "9fd2517522c9e35c5d5a3fb6037a2f0af35b11c00475e460326a63be0fa38d23",
+        "input.hex": "d9f462c62328475a5d3cf15d6099d12708022976e4270f65f9bb3c15b26477a3",
+        "raw.hex": "c9db0a59a7358a265da82269ab07e4e536d9d1949f059062c3936f788c96a4d1",
+        "relu.hex": "b87ac0e9581571e7c61c7630331631b25d8375f040b40016b990f07ffcd146fc",
+        "tap.hex": "a019bda987d26f2473a309d43faf49b1b8f29ab6a24b46b657a85513a770a54f",
+        "weight.hex": "cafcc378cd0cdda8efcdbf83a48d60aaabe16cbbd99d7d0dd209a1f9b8f718d6"
+      }
+    },
+    {
+      "slot": 3,
+      "name": "part4_golden",
+      "tiles": 2,
+      "info": {
+        "golden_directory": "F:\\projects\\zynq_research\\ece284-final-project\\alpha\\ax7020\\multicore\\work\\f50\\src\\artifacts\\vectors\\part4_trained_validation_0000",
+        "source_sha256": {
+          "input.txt": "72d487a7ae7a6fbd7a3d10f2f9adacc72ec1a1149b170e8c497082ac17eeb7fa",
+          "weight.txt": "72afd5addb1795e3307a187205a07467a560de94ab5b80294e19b62243ee530c",
+          "psum_raw.txt": "75325d8bda29da02796fdcb81ae6932cf51e362236a7d538d1d584238ac6499f",
+          "psum.txt": "68ba95d8a3d758a7eaed0f85230e0e3728cbeccebe97ae68c94fbfe378165c5d"
+        },
+        "trained_output_channels": 8,
+        "active_output_lanes_per_core": 4,
+        "output_channel_ranges_by_tile": [
+          [
+            0,
+            3
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      },
+      "golden_lf_sha256": {
+        "psum_raw.txt": "75325d8bda29da02796fdcb81ae6932cf51e362236a7d538d1d584238ac6499f",
+        "psum.txt": "68ba95d8a3d758a7eaed0f85230e0e3728cbeccebe97ae68c94fbfe378165c5d"
+      },
+      "fixture_sha256": {
+        "acc_addr.hex": "9fd2517522c9e35c5d5a3fb6037a2f0af35b11c00475e460326a63be0fa38d23",
+        "input.hex": "d9f462c62328475a5d3cf15d6099d12708022976e4270f65f9bb3c15b26477a3",
+        "raw.hex": "05b5bee91f6385f8e890aee8ba3bb6a2884003b1b9a2604c33a22d7d7054e3b3",
+        "relu.hex": "6d2ed9a1bd6c826a04dde92a84423c9d40b1c03209331147e50e6cd3286d8125",
+        "tap.hex": "3def46dec60b48850bc8dd1be4efc280eccbfe56293bdd9f9b8565bdf938e6e2",
+        "weight.hex": "07536ec67ded164f951ed0c1ee8242ddea408d1b19883bc444bd2c73546305e3"
+      }
+    }
+  ],
+  "program": {
+    "words": 7545,
+    "w1_end": 4939,
+    "wait_edges": 15,
+    "expected": {
+      "3": {
+        "cycles": 7544,
+        "commands": 6984,
+        "responses": 1500,
+        "checks": 8544
+      },
+      "2": {
+        "cycles": 4939,
+        "commands": 4656,
+        "responses": 1000,
+        "checks": 5696
+      }
+    }
+  },
+  "corrupt": null,
+  "mem_sha256": {
+    "ucode.mem": "4ca4555e1ba7c2424eb2801d50e92ec369028b8c5fc54e6390030373f23b29ed",
+    "data.mem": "908b6f671994c016b6a0a95e1449ac2607b00b3c87bdcf87a112ee0bfa24a38d",
+    "acc.mem": "a253cc2eef09b0a2b4b62548c182c6c9b15574a4ac1fecacb752c5f050b027db",
+    "gold.mem": "b584c201388fbfc3ca3cbe075be59d7d944c965b10e1420786e6cfb03202e7af",
+    "slots.mem": "0083ab8798ed1706db5db6683aa058cdd700aee17effd085e3129778f7a971e2"
+  }
+}

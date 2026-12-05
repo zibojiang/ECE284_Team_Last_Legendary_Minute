@@ -1,0 +1,20 @@
+Fitter Status : Successful - Tue Dec  1 11:04:12 2026
+Quartus Prime Version : 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+Revision Name : course_corelet
+Top-level Entity Name : mc_quartus_top
+Family : Cyclone IV GX
+Device : EP4CGX150DF31I7AD
+Timing Models : Final
+Total logic elements : 6,845 / 149,760 ( 5 % )
+    Total combinational functions : 6,695 / 149,760 ( 4 % )
+    Dedicated logic registers : 3,417 / 149,760 ( 2 % )
+Total registers : 3417
+Total pins : 1 / 508 ( < 1 % )
+Total virtual pins : 634
+Total memory bits : 608,256 / 6,635,520 ( 9 % )
+Embedded Multiplier 9-bit elements : 0 / 720 ( 0 % )
+Total GXB Receiver Channel PCS : 0 / 8 ( 0 % )
+Total GXB Receiver Channel PMA : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PCS : 0 / 8 ( 0 % )
+Total GXB Transmitter Channel PMA : 0 / 8 ( 0 % )
+Total PLLs : 0 / 8 ( 0 % )

@@ -1,0 +1,133 @@
+{
+  "work": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f",
+  "checks": [
+    {
+      "check": "baseline trained-vector conversion",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\alpha\\ax7020\\baseline\\scripts\\prep_trained.py",
+        "--out",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\baseline_vectors"
+      ],
+      "exit": 0,
+      "stdout": "{\n \"case\": \"trained_validation_0000\",\n \"export_dir\": \"../../Part2_RTL/designs/team_baseline/artifacts/vectors/part4_trained_validation_0000\",\n \"official_manifest\": \"../../Part2_RTL/designs/team_baseline/docs/results/part4/trained_vector_manifest.json\",\n \"export_files_verified\": 8,\n \"course_files_match_official\": 14,\n \"checkpoint_sha256_recorded\": \"306e9d952b36503f23810e0760e843706d177d87db22bfab8d66bf78e5834367\",\n \"test_accuracy_percent_recorded\": 91.57,\n \"target_layer\": \"features.27\",\n \"sample\": {\n  \"kind\": \"CIFAR-10\",\n  \"split\": \"validation\",\n  \"index\": 0,\n  \"label\": 3,\n  \"data_root\": \"data\",\n  \"normalization\": {\n   \"mean\": [\n    0.491,\n    0.482,\n    0.447\n   ],\n   \"std\": [\n    0.247,\n    0.243,\n    0.262\n   ]\n  },\n  \"purpose\": \"Layer numerical verification, not classification-accuracy measurement.\"\n }\n}\nAX_TRAINED_OK files=14\n",
+      "stderr": ""
+    },
+    {
+      "check": "baseline ROM generation",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\alpha\\ax7020\\baseline\\scripts\\gen_mem.py",
+        "--vector-dir",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\baseline_vectors",
+        "--out",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\baseline_mem"
+      ],
+      "exit": 0,
+      "stdout": "GEN_MEM_OK out=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\baseline_mem cases=8 corrupt=0\n",
+      "stderr": ""
+    },
+    {
+      "check": "output_stationary source staging and board patches",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "-c",
+        "import sys,json; from pathlib import Path; sys.path.insert(0,sys.argv[1]); import os_common as c; out=Path(sys.argv[2]); source=c.extract_source(out/'src'); import prep_trained; vectors,trained=prep_trained.build_vector_dir(out/'vectors',out/'src'); patched,record=c.patch_srams(out/'rtl_fix',out/'src'); (out/'source_checks.json').write_text(json.dumps({'source':source,'patches':record},indent=2)+'\\n'); print('SOURCE_AND_PATCH_OK')",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\alpha\\ax7020\\output_stationary\\scripts",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\output_stationary"
+      ],
+      "exit": 0,
+      "stdout": "SOURCE_AND_PATCH_OK\n",
+      "stderr": ""
+    },
+    {
+      "check": "output_stationary ROM generation",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\alpha\\ax7020\\output_stationary\\scripts\\gen_mem.py",
+        "--vector-dir",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\output_stationary\\vectors",
+        "--out",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\output_stationary\\mem"
+      ],
+      "exit": 0,
+      "stdout": "AX_GEN_MEM_OK cases=8 corrupt=0 out=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\output_stationary\\mem\n",
+      "stderr": ""
+    },
+    {
+      "check": "multicore source staging and board patches",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "-c",
+        "import sys,json; from pathlib import Path; sys.path.insert(0,sys.argv[1]); import mc_common as c; out=Path(sys.argv[2]); source=c.extract_source(out/'src'); paths,record=c.board_rtl(out/'rtl_fix',out/'src'); (out/'source_checks.json').write_text(json.dumps({'source':source,'patches':record},indent=2)+'\\n'); print('SOURCE_AND_PATCH_OK')",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\alpha\\ax7020\\multicore\\scripts",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\multicore"
+      ],
+      "exit": 0,
+      "stdout": "SOURCE_AND_PATCH_OK\n",
+      "stderr": ""
+    },
+    {
+      "check": "multicore ROM generation",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\alpha\\ax7020\\multicore\\scripts\\gen_mem.py",
+        "--src",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\multicore\\src",
+        "--out",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\multicore\\mem"
+      ],
+      "exit": 0,
+      "stdout": "AX_GEN_MEM_OK cases=4 corrupt=0 words=7545 out=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\work\\inputs-286c8f\\multicore\\mem\n",
+      "stderr": ""
+    },
+    {
+      "check": "multicore Quartus precheck cores=1",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\alpha\\quartus\\multicore\\scripts\\prepare_mc_quartus.py",
+        "--cores",
+        "1",
+        "--check-only"
+      ],
+      "exit": 0,
+      "stdout": "PREPARE_INPUTS_OK top=mc_quartus_top cores=1 part=EP4CGX150DF31I7AD rtl=13 virtual=634 toggle20=97 inactive=1\nPREPARE_RTL_CLOSURE core.v corelet.v mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v sram_32b_w2048.v sram_128b_w2048.v scalable_core.v mc_quartus_top.v\n",
+      "stderr": ""
+    },
+    {
+      "check": "multicore Quartus precheck cores=2",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\alpha\\quartus\\multicore\\scripts\\prepare_mc_quartus.py",
+        "--cores",
+        "2",
+        "--check-only"
+      ],
+      "exit": 0,
+      "stdout": "PREPARE_INPUTS_OK top=mc_quartus_top cores=2 part=EP4CGX150DF31I7AD rtl=13 virtual=638 toggle20=97 inactive=1\nPREPARE_RTL_CLOSURE core.v corelet.v mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v sram_32b_w2048.v sram_128b_w2048.v scalable_core.v mc_quartus_top.v\n",
+      "stderr": ""
+    },
+    {
+      "check": "multicore Quartus precheck cores=4",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_FPGA\\team\\alpha\\quartus\\multicore\\scripts\\prepare_mc_quartus.py",
+        "--cores",
+        "4",
+        "--check-only"
+      ],
+      "exit": 0,
+      "stdout": "PREPARE_INPUTS_OK top=mc_quartus_top cores=4 part=EP4CGX150DF31I7AD rtl=13 virtual=648 toggle20=97 inactive=1\nPREPARE_RTL_CLOSURE core.v corelet.v mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v sram_32b_w2048.v sram_128b_w2048.v scalable_core.v mc_quartus_top.v\n",
+      "stderr": ""
+    }
+  ]
+}

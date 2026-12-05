@@ -1,0 +1,12 @@
+hardware/rtl/pe/mac.v
+hardware/rtl/pe/mac_tile.v
+hardware/rtl/array/mac_array.v
+hardware/rtl/buffers/fifo_sync.v
+hardware/rtl/buffers/l0.v
+hardware/rtl/buffers/ofifo.v
+hardware/rtl/sfu/sfu.v
+hardware/rtl/corelet.v
+hardware/rtl/memory/sram_32b_w2048.v
+hardware/rtl/memory/sram_128b_w2048.v
+hardware/rtl/core.v
+hardware/rtl/scalable_core.v

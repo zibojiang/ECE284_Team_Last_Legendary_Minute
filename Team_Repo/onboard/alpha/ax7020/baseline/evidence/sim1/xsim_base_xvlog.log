@@ -1,0 +1,33 @@
+COMMAND: F:\Vivado\Vivado\2018.3\bin\xvlog.bat F:/projects/zynq_research/ece284-final-project/alpha/alpha1_ax7020/work/sim1/ax_mem_dir_base.vh F:/projects/zynq_research/ece284-final-project/hardware/rtl/core.v F:/projects/zynq_research/ece284-final-project/hardware/rtl/corelet.v F:/projects/zynq_research/ece284-final-project/hardware/rtl/pe/mac.v F:/projects/zynq_research/ece284-final-project/hardware/rtl/pe/mac_tile.v F:/projects/zynq_research/ece284-final-project/hardware/rtl/array/mac_array.v F:/projects/zynq_research/ece284-final-project/hardware/rtl/buffers/fifo_sync.v F:/projects/zynq_research/ece284-final-project/hardware/rtl/buffers/l0.v F:/projects/zynq_research/ece284-final-project/hardware/rtl/buffers/ofifo.v F:/projects/zynq_research/ece284-final-project/hardware/rtl/sfu/sfu.v F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_128b_w2048.v F:/projects/zynq_research/ece284-final-project/alpha/alpha1_ax7020/rtl/ax_seq.v F:/projects/zynq_research/ece284-final-project/alpha/alpha1_ax7020/rtl/ax_selftest.v F:/projects/zynq_research/ece284-final-project/alpha/alpha1_ax7020/sim/tb_ax_selftest.v
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/alpha/alpha1_ax7020/work/sim1/ax_mem_dir_base.vh" into library work
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/hardware/rtl/core.v" into library work
+INFO: [VRFC 10-311] analyzing module core
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/hardware/rtl/corelet.v" into library work
+INFO: [VRFC 10-311] analyzing module corelet
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/hardware/rtl/pe/mac.v" into library work
+INFO: [VRFC 10-311] analyzing module mac
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/hardware/rtl/pe/mac_tile.v" into library work
+INFO: [VRFC 10-311] analyzing module mac_tile
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/hardware/rtl/array/mac_array.v" into library work
+INFO: [VRFC 10-311] analyzing module mac_array
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/hardware/rtl/buffers/fifo_sync.v" into library work
+INFO: [VRFC 10-311] analyzing module fifo_sync
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/hardware/rtl/buffers/l0.v" into library work
+INFO: [VRFC 10-311] analyzing module l0
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/hardware/rtl/buffers/ofifo.v" into library work
+INFO: [VRFC 10-311] analyzing module ofifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/hardware/rtl/sfu/sfu.v" into library work
+INFO: [VRFC 10-311] analyzing module sfu
+INFO: [VRFC 10-2263] Analyzing Verilog file "F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v" into library work
+INFO: [VRFC 10-311] analyzing module sram_32b_w2048
+ERROR: [VRFC 10-1103] net type must be explicitly specified for 'CLK' when default_nettype is none [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:9]
+ERROR: [VRFC 10-3594] non-net port 'CLK' cannot be of mode input [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:9]
+ERROR: [VRFC 10-1103] net type must be explicitly specified for 'WEN' when default_nettype is none [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:10]
+ERROR: [VRFC 10-3594] non-net port 'WEN' cannot be of mode input [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:10]
+ERROR: [VRFC 10-1103] net type must be explicitly specified for 'CEN' when default_nettype is none [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:11]
+ERROR: [VRFC 10-3594] non-net port 'CEN' cannot be of mode input [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:11]
+ERROR: [VRFC 10-845] illegal operand for operator ! [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:23]
+ERROR: [VRFC 10-845] illegal operand for operator ! [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:25]
+ERROR: [VRFC 10-2865] module 'sram_32b_w2048' ignored due to previous errors [F:/projects/zynq_research/ece284-final-project/hardware/rtl/memory/sram_32b_w2048.v:7]
+
+EXIT_CODE: 1

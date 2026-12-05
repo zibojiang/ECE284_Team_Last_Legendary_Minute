@@ -1,0 +1,13 @@
+{
+  "comment": "A1 candidate: FP32 with ReLU on AG News from the pretrained BERT-tiny, learning rate 5e-5; the candidate with the best validation accuracy is the teacher and the initialisation of A2/A3.",
+  "task": "ag_news",
+  "groups": "none",
+  "ffn_act": "relu",
+  "init": "pretrained",
+  "epochs": 3,
+  "batch_size": 32,
+  "lr": 5e-5,
+  "dropout": 0.1,
+  "seed": 0,
+  "out": "Part1_Models/bert_tiny/work/runs/ag_news_a1_fp32_relu_lr5e-5"
+}

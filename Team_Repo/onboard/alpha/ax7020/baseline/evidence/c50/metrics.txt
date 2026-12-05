@@ -1,0 +1,8 @@
+setup_wns_ns=8.162
+setup_endpoint=u_selftest/u_core/datapath/special_function_unit/relu_out_reg[191]/R
+hold_wns_ns=0.055
+hold_endpoint=u_selftest/mismatches_reg[4]/D
+core_clock=clk_mmcm
+core_clock_period_ns=20.000
+unrouted_nets=0
+timing_met=1

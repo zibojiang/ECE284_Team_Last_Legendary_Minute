@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "local_date": "2026-12-04",
+  "timezone": "America/Los_Angeles",
+  "branch": "main",
+  "head": "c364fe893585db359588a32dd99376e0502e8a50",
+  "committed_or_pushed_this_task": false,
+  "unittest_cases": 48,
+  "unittest_evidence": "Observed terminal execution; no separate saved test log",
+  "template_cases_per_simulator": 22,
+  "template_simulators": [
+    "XSim",
+    "Icarus"
+  ],
+  "numeric_scalar_results": 4400,
+  "numeric_negative_probes": 4,
+  "submission": "PASS",
+  "alpha2_quick_cases": 25,
+  "alpha2_builds": 6,
+  "alpha2_real_negative_cases": 7,
+  "frozen_files_unchanged": 309,
+  "final_document_files_checked": 11,
+  "final_document_links_checked": 140,
+  "git_diff_check": "PASS",
+  "old_directories_absent": true,
+  "evidence": {
+    "template": "template-tb-20261205T034444Z-e8fd00/summary.json",
+    "numeric": "numeric/summary.json",
+    "submission": "submission/summary.json",
+    "alpha2": "alpha2/summary.json",
+    "alpha2_path_fix": "alpha2/check-summary.json",
+    "ancillary": "ancillary/summary.json",
+    "preserved_files": "frozen-inputs-check.json"
+  },
+  "limits": [
+    "Alpha2 quick mode simulates sample 0 and self-checks all three golden samples",
+    "No new training, full-sentence NLP replay, FPGA synthesis or physical board run"
+  ]
+}

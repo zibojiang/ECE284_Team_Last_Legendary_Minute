@@ -1,0 +1,745 @@
+{
+  "task": "ag_news",
+  "cases": "alpha/nlp/work/cases",
+  "sim": "alpha/nlp/work/sim/real",
+  "sentences": 4,
+  "sentences_passed": 4,
+  "all_logits_identical": true,
+  "all_predictions_identical": true,
+  "all_ops_replaced": true,
+  "passed": true,
+  "reports": [
+    {
+      "index": 1,
+      "T": 64,
+      "label": 3,
+      "prediction_int": 3,
+      "ops_expected": 22,
+      "ops_replaced": 22,
+      "ops_actual_equal_psum": 22,
+      "ops_input_equal_stored": 22,
+      "ops_weight_equal_stored": 22,
+      "logits_rtl": [
+        -0.6568638682365417,
+        -3.095669746398926,
+        -1.4569194316864014,
+        4.998074531555176
+      ],
+      "logits_int": [
+        -0.6568638682365417,
+        -3.095669746398926,
+        -1.4569194316864014,
+        4.998074531555176
+      ],
+      "max_abs_logit_diff": 0.0,
+      "prediction_rtl": 3,
+      "ops": [
+        {
+          "name": "L0.q_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.k_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.v_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h0.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h1.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h0.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h1.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.o_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.ffn1",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.ffn2",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.q_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.k_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.v_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h0.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h1.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h0.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h1.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.o_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.ffn1",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.ffn2",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "pooler",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "classifier",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        }
+      ],
+      "ok": true,
+      "passed": true
+    },
+    {
+      "index": 38,
+      "T": 50,
+      "label": 0,
+      "prediction_int": 0,
+      "ops_expected": 22,
+      "ops_replaced": 22,
+      "ops_actual_equal_psum": 22,
+      "ops_input_equal_stored": 22,
+      "ops_weight_equal_stored": 22,
+      "logits_rtl": [
+        5.934503555297852,
+        -2.2933411598205566,
+        -2.2069716453552246,
+        -1.4137346744537354
+      ],
+      "logits_int": [
+        5.934503555297852,
+        -2.2933411598205566,
+        -2.2069716453552246,
+        -1.4137346744537354
+      ],
+      "max_abs_logit_diff": 0.0,
+      "prediction_rtl": 0,
+      "ops": [
+        {
+          "name": "L0.q_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.k_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.v_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h0.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h1.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h0.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h1.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.o_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.ffn1",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.ffn2",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.q_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.k_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.v_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h0.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h1.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h0.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h1.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.o_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.ffn1",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.ffn2",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "pooler",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "classifier",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        }
+      ],
+      "ok": true,
+      "passed": true
+    },
+    {
+      "index": 440,
+      "T": 56,
+      "label": 2,
+      "prediction_int": 3,
+      "ops_expected": 22,
+      "ops_replaced": 22,
+      "ops_actual_equal_psum": 22,
+      "ops_input_equal_stored": 22,
+      "ops_weight_equal_stored": 22,
+      "logits_rtl": [
+        -2.3774380683898926,
+        -3.225224256515503,
+        0.775053858757019,
+        4.241203784942627
+      ],
+      "logits_int": [
+        -2.3774380683898926,
+        -3.225224256515503,
+        0.775053858757019,
+        4.241203784942627
+      ],
+      "max_abs_logit_diff": 0.0,
+      "prediction_rtl": 3,
+      "ops": [
+        {
+          "name": "L0.q_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.k_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.v_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h0.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h1.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h0.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h1.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.o_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.ffn1",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.ffn2",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.q_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.k_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.v_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h0.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h1.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h0.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h1.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.o_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.ffn1",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.ffn2",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "pooler",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "classifier",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        }
+      ],
+      "ok": true,
+      "passed": true
+    },
+    {
+      "index": 2939,
+      "T": 18,
+      "label": 2,
+      "prediction_int": 3,
+      "ops_expected": 22,
+      "ops_replaced": 22,
+      "ops_actual_equal_psum": 22,
+      "ops_input_equal_stored": 22,
+      "ops_weight_equal_stored": 22,
+      "logits_rtl": [
+        -0.8182387351989746,
+        -5.427649974822998,
+        1.3955515623092651,
+        3.9048168659210205
+      ],
+      "logits_int": [
+        -0.8182387351989746,
+        -5.427649974822998,
+        1.3955515623092651,
+        3.9048168659210205
+      ],
+      "max_abs_logit_diff": 0.0,
+      "prediction_rtl": 3,
+      "ops": [
+        {
+          "name": "L0.q_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.k_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.v_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h0.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h1.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h0.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.h1.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.o_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.ffn1",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L0.ffn2",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.q_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.k_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.v_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h0.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h1.attn_scores",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h0.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.h1.attn_context",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.o_proj",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.ffn1",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "L1.ffn2",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "pooler",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        },
+        {
+          "name": "classifier",
+          "actual_equals_psum": true,
+          "mismatching_values": 0,
+          "input_equals_stored": true,
+          "weight_equals_stored": true
+        }
+      ],
+      "ok": true,
+      "passed": true
+    }
+  ]
+}

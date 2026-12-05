@@ -1,0 +1,13 @@
+{
+  "comment": "E1: FP32 with ReLU in the feed-forward block; teacher and initialisation of all QAT runs.",
+  "task": "sst2",
+  "groups": "none",
+  "ffn_act": "relu",
+  "init": "pretrained",
+  "epochs": 4,
+  "batch_size": 32,
+  "lr": 5e-5,
+  "dropout": 0.1,
+  "seed": 0,
+  "out": "Part1_Models/bert_tiny/work/runs/sst2_e1_fp32_relu"
+}

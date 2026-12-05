@@ -1,0 +1,92 @@
+{
+  "created_at": "2026-10-30T16:38:58-07:00",
+  "purpose": "Validate the simplified from-scratch W4A4 QAT workflow using short synthetic runs; no full CIFAR-10 accuracy result.",
+  "workflow": {
+    "initialization": "random",
+    "objective": "cross_entropy_with_dataset_class_labels",
+    "config": "configs/qat_w4a4.json",
+    "target_layer": "features.27",
+    "removed": [
+      "FP32 training",
+      "checkpoint fine-tuning",
+      "teacher distillation",
+      "weight transfer",
+      "alternate target layers"
+    ]
+  },
+  "unit_tests": {
+    "command": "python -m unittest discover -s verification/tests -v",
+    "passed": 14,
+    "failed": 0,
+    "coverage": [
+      "four-bit ranges and active quantizers",
+      "STE gradients and parameter identity",
+      "fixed 8-to-8 architecture",
+      "independent integer convolution and overflow bounds",
+      "native checkpoint and vector replay",
+      "float64 diagnostic cannot hide float32 failure",
+      "training-mode calibration without weight updates",
+      "observer cleanup after calibration failure",
+      "best checkpoint recovery after an interrupted save"
+    ]
+  },
+  "integration_checks": {
+    "synthetic_data_cli": "passed",
+    "cpu_from_scratch_qat_training_and_native_checkpoints": "passed",
+    "label_only_objective_and_no_teacher_transfer_checkpoint_fields": "passed",
+    "mps_from_scratch_qat_training_and_native_checkpoints": "passed",
+    "cpu_resume_model_optimizer_scheduler_rng_bitwise_agreement": "passed",
+    "interrupted_metrics_log_recovery": "passed",
+    "reject_best_checkpoint_resume_and_changed_validation_coverage": "passed",
+    "removed_init_and_teacher_flags_rejected": "passed",
+    "synthetic_evaluation_accuracy_gate_exit_code": 2,
+    "trained_qat_float32_layer_export": "passed"
+  },
+  "synthetic_layer_case": {
+    "target_layer": "features.27",
+    "input_shape": [
+      1,
+      8,
+      4,
+      4
+    ],
+    "weight_shape": [
+      8,
+      8,
+      3,
+      3
+    ],
+    "model_dtype": "float32",
+    "maximum_absolute_error": 4.705228540125006e-09,
+    "required_maximum_absolute_error_strictly_less_than": 1e-05,
+    "fp32_numerical_gate_passed": true,
+    "full_range_accumulation_bound": 7560,
+    "checkpoint_sha256": "65b5ce2c38fabc423a36df58a04ea591da39e82e4beda9fed767c68ef4e922af",
+    "accuracy_measured": false
+  },
+  "full_cifar10_training_performed": false,
+  "official_10000_image_test_accuracy_measured": false,
+  "accuracy_target_verified": false,
+  "rtl_or_fpga_verified": false,
+  "source_sha256": {
+    "configs/qat_w4a4.json": "2f8ff30fecf1e643779fa3cde6abf94dcad24ee97036bf97738bcdff7e903192",
+    "software/__init__.py": "7ffdffb900ba87cd474ef98a02e9c02fb1b8a0a135d9e2c1486e16137fff03a7",
+    "software/export/__init__.py": "d7a7f48199bf6400f827069e870fc41fce12a96798dc893e9e6bd6bc2d7996cd",
+    "software/export/export_layer.py": "7a846ab5fabcadc4a69e78b270964bc0331a1d465a7975f3a43cfb1990d92c41",
+    "software/models/__init__.py": "7357d298713906a304f60dd943d8db0ae502efa17e6675ab37894538c67d59e0",
+    "software/models/vgg.py": "d6c93178aab2a265ea08483fde39547059cc95b26d781689e23ab52d7ed81dd7",
+    "software/quantization/__init__.py": "82eb562e3475e4aed075b2c99bf770905f633fdef3d5070a4c4c6f49a375a24b",
+    "software/quantization/uniform.py": "3c636c99f7bb92f65b56c3f0aaf1fbd45a41527510eb309a64a7d4f5f94e7686",
+    "software/training/__init__.py": "9f51d46ebcd0f5f73daa63479249f108d243ed2fdd7bf780de375a503a1ead02",
+    "software/training/common.py": "0178f6db32292c42c33774bbee4d9dbec9b851a3da6b94f1468502b425e6a522",
+    "software/training/data.py": "07d8e0a2a6dea8f5c6d06ac8c499d6165b7f1b639e55f8901eea7fd73cd9ae64",
+    "software/training/evaluate.py": "c46c72ad8eaa3c68333a860f85e0c888fda9bdae4e5bf58ef991f244c28a5a37",
+    "software/training/train.py": "7a91710cd8d8d637c8b9456eea9a269e9e5f262ca255876024c186d85fc4f7f7",
+    "verification/__init__.py": "9e822a5b782fe67ae8e216bbb21cfb141acd372f6bfdf35fcc82b6c01adc9d74",
+    "verification/golden/__init__.py": "76d364b7d416d7cd0377de8336635828859fc4ba4a08971f806a234dd2092877",
+    "verification/golden/integer_conv2d.py": "f8e5474801775f18a9c51887380d5856ed5512ec9d3b749c65d1006f605f2fa6",
+    "verification/tests/test_qat.py": "5d426b17ab6d84f9f173021a27f604b63025c653156fd77561e9656fdc3807cf",
+    "verification/tests/test_training.py": "917ba64773608ff640094562218a9eff686cb5afd2e4f0d8f7fc16427dca333b"
+  },
+  "temporary_runtime_outputs": "/private/tmp/ece284-simple-qat-hikhhdp6"
+}

@@ -1,0 +1,602 @@
+{
+  "created_at": "2026-12-02T00:52:17-08:00",
+  "scope": "Output-stationary course-template generated-vector regression; no trained-model/FPGA acceptance.",
+  "dataflow": "output stationary",
+  "language": "Verilog-2005",
+  "passed": false,
+  "steps": [
+    {
+      "name": "generate_vectors",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "hardware/tb/generate_vectors.py",
+        "--output-dir",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\generated_vectors"
+      ],
+      "returncode": 0,
+      "seconds": 0.391,
+      "passed": true,
+      "warnings": 0,
+      "output": "Generated random_7: raw range [-1062, 551]\nGenerated random_23: raw range [-383, 623]\nGenerated random_284: raw range [-713, 771]\nGenerated extrema: raw range [-7560, 7560]\nGenerated negative: raw range [-3915, -1740]\nGenerated zero: raw range [0, 0]\nGenerated impulse: raw range [-137, 126]"
+    },
+    {
+      "name": "compile_corelet",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "corelet",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\corelet.vvp",
+        "-f",
+        "hardware/filelists/corelet.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.172,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_os_array_8x8",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "os_mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\os_array_8x8.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/os_mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.172,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_os_array_8x8",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\os_array_8x8.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 12.125,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS os_mac_array_tb: 8x8, 295 tokens, 8 unloads, 640 signed sums, cycle/busy checks"
+    },
+    {
+      "name": "compile_os_array_3x5",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-Pos_mac_array_tb.ROWS=3",
+        "-Pos_mac_array_tb.COLS=5",
+        "-s",
+        "os_mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\os_array_3x5.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/os_mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.14,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_os_array_3x5",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\os_array_3x5.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.313,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS os_mac_array_tb: 3x5, 295 tokens, 8 unloads, 160 signed sums, cycle/busy checks"
+    },
+    {
+      "name": "compile_os_array_1x1",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-Pos_mac_array_tb.ROWS=1",
+        "-Pos_mac_array_tb.COLS=1",
+        "-s",
+        "os_mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\os_array_1x1.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/os_mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.125,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_os_array_1x1",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\os_array_1x1.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.047,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS os_mac_array_tb: 1x1, 295 tokens, 8 unloads, 10 signed sums, cycle/busy checks"
+    },
+    {
+      "name": "compile_array_8x8",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\array_8x8.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.25,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_array_8x8",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\array_8x8.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 4.031,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS mac_array_tb: 8x8, 82 vectors, 656 signed results, cycle/valid/busy checks"
+    },
+    {
+      "name": "compile_array_3x5",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-Pmac_array_tb.ROWS=3",
+        "-Pmac_array_tb.COLS=5",
+        "-s",
+        "mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\array_3x5.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.141,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_array_3x5",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\array_3x5.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.125,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS mac_array_tb: 3x5, 82 vectors, 410 signed results, cycle/valid/busy checks"
+    },
+    {
+      "name": "compile_array_1x1",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-Pmac_array_tb.ROWS=1",
+        "-Pmac_array_tb.COLS=1",
+        "-Pmac_array_tb.COL_W=1",
+        "-s",
+        "mac_array_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\array_1x1.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/mac_array_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.125,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_array_1x1",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\array_1x1.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.046,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS mac_array_tb: 1x1, 82 vectors, 82 signed results, cycle/valid/busy checks"
+    },
+    {
+      "name": "compile_buffers_sfu",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "buffers_sfu_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\buffers_sfu.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/buffers_sfu_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.141,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_buffers_sfu",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\buffers_sfu.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.172,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS buffers_sfu_tb: 11668 checks, 250 FIFO + 250 OFIFO + 200 SFU random cycles"
+    },
+    {
+      "name": "compile_core_control",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "core_control_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\core_control.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/unit/core_control_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.25,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_core_control",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\core_control.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 1.187,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS core_control_tb: 492 checks, 11 malformed cycles refused"
+    },
+    {
+      "name": "compile_command_core",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "command_core_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\command_core.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/command_core_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.188,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_command_core",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\command_core.vvp",
+        "+VECTOR_DIR=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\generated_vectors"
+      ],
+      "returncode": 0,
+      "seconds": 40.484,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS: protocol, FIFO capacity/order/reuse, reset and SRAM preservation\nPASS: convolution case=random_7, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=random_23, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=random_284, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=extrema, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=negative, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=zero, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: convolution case=impulse, 1152 tap + 128 raw + 128 ReLU lanes\nPASS: command_core_tb cases=7 checked_lanes=10400 commands=8562 expected_errors=10"
+    },
+    {
+      "name": "compile_core",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-s",
+        "core_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\core.vvp",
+        "-f",
+        "hardware/filelists/core.f",
+        "hardware/tb/core_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.203,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_core",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\core.vvp",
+        "+VECTOR_DIR=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\generated_vectors",
+        "+OUTPUT_DIR=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2"
+      ],
+      "returncode": 0,
+      "seconds": 26.375,
+      "passed": true,
+      "warnings": 0,
+      "output": "STAGE 1: case=random_7 activation/weight L1 loading\nSTAGES 2-5: case=random_7 tile=0 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGES 2-5: case=random_7 tile=1 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGE 6: case=random_7 accumulation completed inside the PEs; SFU accumulator not used\nSTAGE 7: case=random_7 SFU ReLU and PMEM writeback\nPASS: course case=random_7 schedule=in_place checked_lanes=256 mismatches=0 final_outputs=128 cycles=1056 check_cycles=96 tokens=144 shifts=16 xmem_writes=216 xmem_reads=288 pmem_writes=32\nSTAGE 1: case=random_23 activation/weight L1 loading\nSTAGES 2-5: case=random_23 tile=0 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGES 2-5: case=random_23 tile=1 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGE 6: case=random_23 accumulation completed inside the PEs; SFU accumulator not used\nSTAGE 7: case=random_23 SFU ReLU and PMEM writeback\nPASS: course case=random_23 schedule=in_place checked_lanes=256 mismatches=0 final_outputs=128 cycles=1056 check_cycles=96 tokens=144 shifts=16 xmem_writes=216 xmem_reads=288 pmem_writes=32\nSTAGE 1: case=random_284 activation/weight L1 loading\nSTAGES 2-5: case=random_284 tile=0 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGES 2-5: case=random_284 tile=1 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGE 6: case=random_284 accumulation completed inside the PEs; SFU accumulator not used\nSTAGE 7: case=random_284 SFU ReLU and PMEM writeback\nPASS: course case=random_284 schedule=in_place checked_lanes=256 mismatches=0 final_outputs=128 cycles=1056 check_cycles=96 tokens=144 shifts=16 xmem_writes=216 xmem_reads=288 pmem_writes=32\nSTAGE 1: case=extrema activation/weight L1 loading\nSTAGES 2-5: case=extrema tile=0 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGES 2-5: case=extrema tile=1 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGE 6: case=extrema accumulation completed inside the PEs; SFU accumulator not used\nSTAGE 7: case=extrema SFU ReLU and PMEM writeback\nPASS: course case=extrema schedule=in_place checked_lanes=256 mismatches=0 final_outputs=128 cycles=1056 check_cycles=96 tokens=144 shifts=16 xmem_writes=216 xmem_reads=288 pmem_writes=32\nSTAGE 1: case=negative activation/weight L1 loading\nSTAGES 2-5: case=negative tile=0 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGES 2-5: case=negative tile=1 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGE 6: case=negative accumulation completed inside the PEs; SFU accumulator not used\nSTAGE 7: case=negative SFU ReLU and PMEM writeback\nPASS: course case=negative schedule=in_place checked_lanes=256 mismatches=0 final_outputs=128 cycles=1056 check_cycles=96 tokens=144 shifts=16 xmem_writes=216 xmem_reads=288 pmem_writes=32\nSTAGE 1: case=zero activation/weight L1 loading\nSTAGES 2-5: case=zero tile=0 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGES 2-5: case=zero tile=1 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGE 6: case=zero accumulation completed inside the PEs; SFU accumulator not used\nSTAGE 7: case=zero SFU ReLU and PMEM writeback\nPASS: course case=zero schedule=in_place checked_lanes=256 mismatches=0 final_outputs=128 cycles=1056 check_cycles=96 tokens=144 shifts=16 xmem_writes=216 xmem_reads=288 pmem_writes=32\nSTAGE 1: case=impulse activation/weight L1 loading\nSTAGES 2-5: case=impulse tile=0 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGES 2-5: case=impulse tile=1 IFIFO/L0/execute for 9 kernels, OFIFO verified\nSTAGE 6: case=impulse accumulation completed inside the PEs; SFU accumulator not used\nSTAGE 7: case=impulse SFU ReLU and PMEM writeback\nPASS: course case=impulse schedule=in_place checked_lanes=256 mismatches=0 final_outputs=128 cycles=1056 check_cycles=96 tokens=144 shifts=16 xmem_writes=216 xmem_reads=288 pmem_writes=32\nPASS: course core_tb schedule=in_place cases=7 checked_lanes=1792 mismatches=0 cycles=7392 check_cycles=672"
+    },
+    {
+      "name": "simulate_core_tap_wise",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\core.vvp",
+        "+VECTOR_DIR=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2\\generated_vectors",
+        "+OUTPUT_DIR=F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Team_Repo\\output_stationary\\artifacts\\sim\\part2",
+        "+TAPWISE"
+      ],
+      "returncode": 0,
+      "seconds": 34.907,
+      "passed": true,
+      "warnings": 0,
+      "output": "STAGE 1: case=random_7 activation/weight L1 loading\nSTAGES 2-5: case=random_7 tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_7 tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGE 6: case=random_7 SFU accumulation and PMEM writeback\nSTAGE 7: case=random_7 SFU ReLU and PMEM writeback\nPASS: course case=random_7 schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176\nSTAGE 1: case=random_23 activation/weight L1 loading\nSTAGES 2-5: case=random_23 tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_23 tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGE 6: case=random_23 SFU accumulation and PMEM writeback\nSTAGE 7: case=random_23 SFU ReLU and PMEM writeback\nPASS: course case=random_23 schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176\nSTAGE 1: case=random_284 activation/weight L1 loading\nSTAGES 2-5: case=random_284 tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=random_284 tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGE 6: case=random_284 SFU accumulation and PMEM writeback\nSTAGE 7: case=random_284 SFU ReLU and PMEM writeback\nPASS: course case=random_284 schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176\nSTAGE 1: case=extrema activation/weight L1 loading\nSTAGES 2-5: case=extrema tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=extrema tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGE 6: case=extrema SFU accumulation and PMEM writeback\nSTAGE 7: case=extrema SFU ReLU and PMEM writeback\nPASS: course case=extrema schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176\nSTAGE 1: case=negative activation/weight L1 loading\nSTAGES 2-5: case=negative tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=negative tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGE 6: case=negative SFU accumulation and PMEM writeback\nSTAGE 7: case=negative SFU ReLU and PMEM writeback\nPASS: course case=negative schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176\nSTAGE 1: case=zero activation/weight L1 loading\nSTAGES 2-5: case=zero tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=zero tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGE 6: case=zero SFU accumulation and PMEM writeback\nSTAGE 7: case=zero SFU ReLU and PMEM writeback\nPASS: course case=zero schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176\nSTAGE 1: case=impulse activation/weight L1 loading\nSTAGES 2-5: case=impulse tile=0 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=0 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=0 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=0 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=0 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=0 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=0 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=0 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=0 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=1 kernel=0 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=1 kernel=1 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=1 kernel=2 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=1 kernel=3 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=1 kernel=4 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=1 kernel=5 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=1 kernel=6 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=1 kernel=7 IFIFO/L0/execute/OFIFO verified\nSTAGES 2-5: case=impulse tile=1 kernel=8 IFIFO/L0/execute/OFIFO verified\nSTAGE 6: case=impulse SFU accumulation and PMEM writeback\nSTAGE 7: case=impulse SFU ReLU and PMEM writeback\nPASS: course case=impulse schedule=tap_wise checked_lanes=1536 mismatches=0 final_outputs=128 cycles=2320 check_cycles=528 tokens=144 shifts=144 xmem_writes=216 xmem_reads=288 pmem_writes=176\nPASS: course core_tb schedule=tap_wise cases=7 checked_lanes=10752 mismatches=0 cycles=16240 check_cycles=3696"
+    }
+  ],
+  "iverilog_version": "Icarus Verilog version 10.1 (stable) (v10_1_1)",
+  "vector_reproducibility": {
+    "passed": true,
+    "files": 142
+  },
+  "generated_cases": {
+    "in_place": {
+      "cases": 7,
+      "checked_lanes": 1792,
+      "mismatches": 0,
+      "cycles": 7392,
+      "check_cycles": 672,
+      "per_case": {
+        "random_7": {
+          "checked_lanes": 256,
+          "cycles": 1056,
+          "check_cycles": 96,
+          "schedule_cycles": 960,
+          "tokens": 144,
+          "psum_shifts": 16,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 32
+        },
+        "random_23": {
+          "checked_lanes": 256,
+          "cycles": 1056,
+          "check_cycles": 96,
+          "schedule_cycles": 960,
+          "tokens": 144,
+          "psum_shifts": 16,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 32
+        },
+        "random_284": {
+          "checked_lanes": 256,
+          "cycles": 1056,
+          "check_cycles": 96,
+          "schedule_cycles": 960,
+          "tokens": 144,
+          "psum_shifts": 16,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 32
+        },
+        "extrema": {
+          "checked_lanes": 256,
+          "cycles": 1056,
+          "check_cycles": 96,
+          "schedule_cycles": 960,
+          "tokens": 144,
+          "psum_shifts": 16,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 32
+        },
+        "negative": {
+          "checked_lanes": 256,
+          "cycles": 1056,
+          "check_cycles": 96,
+          "schedule_cycles": 960,
+          "tokens": 144,
+          "psum_shifts": 16,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 32
+        },
+        "zero": {
+          "checked_lanes": 256,
+          "cycles": 1056,
+          "check_cycles": 96,
+          "schedule_cycles": 960,
+          "tokens": 144,
+          "psum_shifts": 16,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 32
+        },
+        "impulse": {
+          "checked_lanes": 256,
+          "cycles": 1056,
+          "check_cycles": 96,
+          "schedule_cycles": 960,
+          "tokens": 144,
+          "psum_shifts": 16,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 32
+        }
+      }
+    },
+    "tap_wise": {
+      "cases": 7,
+      "checked_lanes": 10752,
+      "mismatches": 0,
+      "cycles": 16240,
+      "check_cycles": 3696,
+      "per_case": {
+        "random_7": {
+          "checked_lanes": 1536,
+          "cycles": 2320,
+          "check_cycles": 528,
+          "schedule_cycles": 1792,
+          "tokens": 144,
+          "psum_shifts": 144,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 176
+        },
+        "random_23": {
+          "checked_lanes": 1536,
+          "cycles": 2320,
+          "check_cycles": 528,
+          "schedule_cycles": 1792,
+          "tokens": 144,
+          "psum_shifts": 144,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 176
+        },
+        "random_284": {
+          "checked_lanes": 1536,
+          "cycles": 2320,
+          "check_cycles": 528,
+          "schedule_cycles": 1792,
+          "tokens": 144,
+          "psum_shifts": 144,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 176
+        },
+        "extrema": {
+          "checked_lanes": 1536,
+          "cycles": 2320,
+          "check_cycles": 528,
+          "schedule_cycles": 1792,
+          "tokens": 144,
+          "psum_shifts": 144,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 176
+        },
+        "negative": {
+          "checked_lanes": 1536,
+          "cycles": 2320,
+          "check_cycles": 528,
+          "schedule_cycles": 1792,
+          "tokens": 144,
+          "psum_shifts": 144,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 176
+        },
+        "zero": {
+          "checked_lanes": 1536,
+          "cycles": 2320,
+          "check_cycles": 528,
+          "schedule_cycles": 1792,
+          "tokens": 144,
+          "psum_shifts": 144,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 176
+        },
+        "impulse": {
+          "checked_lanes": 1536,
+          "cycles": 2320,
+          "check_cycles": 528,
+          "schedule_cycles": 1792,
+          "tokens": 144,
+          "psum_shifts": 144,
+          "xmem_writes": 216,
+          "xmem_reads": 288,
+          "pmem_writes": 176
+        }
+      }
+    }
+  },
+  "error": "[Errno 2] No such file or directory: 'F:\\\\projects\\\\zynq_research\\\\ECE284_Team_Last_Legendary_Minute\\\\Team_Repo\\\\output_stationary\\\\references\\\\ece284fa25\\\\project\\\\core_tb.v'"
+}

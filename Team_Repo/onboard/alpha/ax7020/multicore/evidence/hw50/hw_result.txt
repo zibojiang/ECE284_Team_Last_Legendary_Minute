@@ -1,0 +1,5 @@
+AX_HW_RESULT run=1 case=0 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=00000000 first_cycle=0 build_id=C1000032
+AX_HW_RESULT run=2 case=1 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=00000000 first_cycle=0 build_id=C1000032
+AX_HW_RESULT run=3 case=2 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=00000000 first_cycle=0 build_id=C1000032
+AX_HW_RESULT run=4 case=3 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=5696 cycles=4939 err_ticks=0 responses=1000 proto=0 commands=4656 first_fail=00000000 first_cycle=0 build_id=C1000032
+AX_HW_RESULT run=5 case=0 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=8544 cycles=7544 err_ticks=0 responses=1500 proto=0 commands=6984 first_fail=00000000 first_cycle=0 build_id=C1000032

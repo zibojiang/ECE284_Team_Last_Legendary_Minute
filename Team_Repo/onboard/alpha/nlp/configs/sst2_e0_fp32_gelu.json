@@ -1,0 +1,13 @@
+{
+  "comment": "E0: FP32 reference with the original GELU feed-forward activation.",
+  "task": "sst2",
+  "groups": "none",
+  "ffn_act": "gelu",
+  "init": "pretrained",
+  "epochs": 4,
+  "batch_size": 32,
+  "lr": 5e-5,
+  "dropout": 0.1,
+  "seed": 0,
+  "out": "alpha/nlp/work/runs/sst2_e0_fp32_gelu"
+}

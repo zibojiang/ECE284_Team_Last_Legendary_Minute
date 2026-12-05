@@ -1,0 +1,4 @@
+COMMAND: C:\Users\Admin\AppData\Local\Programs\Python\Python312\python.exe -B -I F:\projects\zynq_research\ece284-final-project\alpha\ax7020\baseline\scripts\gen_mem.py --out F:\projects\zynq_research\ece284-final-project\alpha\ax7020\baseline\work\c50\mem --corrupt
+GEN_MEM_OK out=F:\projects\zynq_research\ece284-final-project\alpha\ax7020\baseline\work\c50\mem cases=7 corrupt=1
+
+EXIT_CODE: 0

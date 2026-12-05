@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "format": "course binary files: three one-token header lines, then packed binary words",
+  "shape": {
+    "frame": [
+      8,
+      16,
+      16
+    ],
+    "weight": [
+      8,
+      8,
+      3,
+      3
+    ],
+    "output": [
+      8,
+      16,
+      16
+    ]
+  },
+  "padding": 1,
+  "stride": 1,
+  "precision": {
+    "frame": "unsigned 8-bit",
+    "nibble": "unsigned 4-bit",
+    "delta": "signed 4-bit, clamp(Xi - X0, -8, 7)",
+    "weight": "signed 4-bit, [-7, 7]",
+    "psum": "signed 32-bit, two's complement"
+  },
+  "delta_generation": "host (this script); not RTL",
+  "passes": {
+    "differential": 5,
+    "conventional": 8
+  },
+  "ordering": {
+    "x<i>_high.txt, x<i>_low.txt, delta<i>.txt": "324 padded positions py*18+px; input channel r at bits [4*r+:4]; zero halo",
+    "weight_itile0_otile0_kij<tap>.txt": "tap=3*ky+kx; output channels 0..7; input channel r at bits [4*r+:4]",
+    "h<i>.txt, l<i>.txt": "W x Xi_high and W x Xi_low; pixel y*16+x; output channel c at bits [32*c+:32]",
+    "d<i>.txt": "W x dXi, same layout",
+    "y0.txt": "golden Y0 = 16*h0 + l0 = W x X0",
+    "y<i>_reconstructed.txt": "Y0 + W x dXi",
+    "y<i>_reference.txt": "W x Xi with the full 8-bit Xi",
+    "decimal files": "one signed integer per line, channel-first row-major [8,16,16]"
+  },
+  "cases": {
+    "provided": {
+      "frames": {
+        "1": {
+          "delta_min_before_clamp": -7,
+          "delta_max_before_clamp": 7,
+          "saturated_values": 0,
+          "saturated_fraction": 0.0,
+          "reconstruction_vs_reference": {
+            "elements": 2048,
+            "mismatches": 0,
+            "max_abs_error": 0,
+            "mse": 0.0,
+            "sqnr_db": null,
+            "sqnr_note": "infinite: zero error"
+          }
+        },
+        "2": {
+          "delta_min_before_clamp": -7,
+          "delta_max_before_clamp": 7,
+          "saturated_values": 0,
+          "saturated_fraction": 0.0,
+          "reconstruction_vs_reference": {
+            "elements": 2048,
+            "mismatches": 0,
+            "max_abs_error": 0,
+            "mse": 0.0,
+            "sqnr_db": null,
+            "sqnr_note": "infinite: zero error"
+          }
+        },
+        "3": {
+          "delta_min_before_clamp": -7,
+          "delta_max_before_clamp": 7,
+          "saturated_values": 0,
+          "saturated_fraction": 0.0,
+          "reconstruction_vs_reference": {
+            "elements": 2048,
+            "mismatches": 0,
+            "max_abs_error": 0,
+            "mse": 0.0,
+            "sqnr_db": null,
+            "sqnr_note": "infinite: zero error"
+          }
+        }
+      },
+      "accumulator": {
+        "largest_output_magnitude": 10826,
+        "signed_bits_needed": 15,
+        "worst_case_bound": 128520,
+        "worst_case_signed_bits": 18,
+        "psum_bits": 32
+      },
+      "provenance": {
+        "frames": {
+          "X0.txt": {
+            "path": "differential_input_batch/X0.txt",
+            "sha256": "ae52db0a3ba5f29a0245d3d1c4cf1ea2d7fdc071bdbb62e40ab02af154c02991"
+          },
+          "X1.txt": {
+            "path": "differential_input_batch/X1.txt",
+            "sha256": "4db202588e671f11b9ac2f443a92a51a0b0b5ff2d988f515b6078339aa5a413f"
+          },
+          "X2.txt": {
+            "path": "differential_input_batch/X2.txt",
+            "sha256": "12c4511d83ffa0b3092f1693c18ee2b2d0f3940d9972893c0fc735b778e6e476"
+          },
+          "X3.txt": {
+            "path": "differential_input_batch/X3.txt",
+            "sha256": "a0c52092d3c2e3cb67fa363ddd34e167c48dd46bb06eaa4b72538351d50c66b8"
+          }
+        },
+        "weights": {
+          "source": "trained Part 1 layer export",
+          "path": "artifacts/vectors/part4_trained_validation_0000/weight.txt",
+          "sha256": "72afd5addb1795e3307a187205a07467a560de94ab5b80294e19b62243ee530c",
+          "target_layer": "features.27",
+          "checkpoint": {
+            "path": "artifacts/runs/qat_w4a4/best.pt",
+            "sha256": "306e9d952b36503f23810e0760e843706d177d87db22bfab8d66bf78e5834367"
+          }
+        },
+        "description": "course frames X0..X3 and the trained layer's weights"
+      },
+      "files": {
+        "course/weight_itile0_otile0_kij0.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "bb01ae1fa316f2988dd49d84d5846187e5f3c25062298a9cb09e9b446141a33f"
+        },
+        "course/weight_itile0_otile0_kij1.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "f8bba153721d4afa9f2fc2cb312b220fb675cdef79cdca97124e4bf4af89825d"
+        },
+        "course/weight_itile0_otile0_kij2.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "aaa57a84424c0732e8d314164aa8014d27489919d023fc081a6b5e902eef9bf5"
+        },
+        "course/weight_itile0_otile0_kij3.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "a441d13eaf951dcdb5a9032080e9376daa13c8d6ea1d17a142013fa71eb62829"
+        },
+        "course/weight_itile0_otile0_kij4.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "2cf8f21b8280abba642a60f4771f2ef5fc1ce3ffcc5d949fec7051159065bcf4"
+        },
+        "course/weight_itile0_otile0_kij5.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "baed7000da4dbd3ac6f02a65c6f7ad80075c30c58f8ded2b1a7579b68a80ca83"
+        },
+        "course/weight_itile0_otile0_kij6.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "7d5c8d1193106defe6b54ea8d5f8596c7c09c577018551e3725c1c1eb78951a9"
+        },
+        "course/weight_itile0_otile0_kij7.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "cb8ee98994f24f3e4cd5836fd1e15313a3fe30e953f79a1c96a745b9af7da894"
+        },
+        "course/weight_itile0_otile0_kij8.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "422987670eac4aa4a32f712f0a4bb9064ce2dd68fc6b67d5afbc74b117a1cad6"
+        },
+        "course/x0_high.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "920151eebbf0045e7521e174e6ebb10444f08046de069d4427719354046789bd"
+        },
+        "course/x0_low.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "95bad75f9852249dc7d16e7bad80dc7f4bb696fcfa6136bac4fa9b9e75b780bc"
+        },
+        "course/h0.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "b2b60d1c7cf7d7d8dd5e26d433a376483b52d9fa834572f18a9e55da0429b1b5"
+        },
+        "course/l0.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "f467769bd3fefcb8d2b0f04079b8b7e1082c5a4ff410c29e368bce494446eb5b"
+        },
+        "course/y0_reference.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "35f26b7bb47040426aed383432c817fa65c52776d3cfdd33b867f580396afb5d"
+        },
+        "course/x1_high.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "431e9c4f77813b8f469040ea442b4dd9430a4ddef4fd7f752ccee7dc5076317c"
+        },
+        "course/x1_low.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "21914b6067197e1508cbf3362938f58024e758a4c972095dff2512959897ecbd"
+        },
+        "course/h1.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "0ef0d847475fa58d986c44139557fde772121c36796a4af1de6982cbfea92f60"
+        },
+        "course/l1.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "a378eea397d749656548e9cb5557e88231fb2cbc4fa175cbd3b4bc49a7056e2b"
+        },
+        "course/y1_reference.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "a3f4d8e5c9c063d30313a581cee90a5e50ea6967016b10010a58543bd422c47d"
+        },
+        "course/x2_high.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "4e8a84cfb5bada589a5047325b46c2a4455c17d2af17117471e9ce6af3a187f1"
+        },
+        "course/x2_low.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "472c53a87c7b7a6f6c629a181e0748a3b33cff3cf4cb7e69c302537b5e382a53"
+        },
+        "course/h2.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "1d4520e1bd08f2532c4569d84c87cf1d6c5cc33dc16391111ece63f8c4ae76dd"
+        },
+        "course/l2.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "f434a77bceb6ff9f5e229b769e03dbb9c40d3ae5d6eadc5305e8785f6b8f06e2"
+        },
+        "course/y2_reference.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "ab436c5812a6e62a0428fb8de5e86a168b78de0238cd349fdbd69f3a960c104f"
+        },
+        "course/x3_high.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "0586d4c85cc0a0a386366b7d19abe74f436a532899df3c5a319ccb6d8e19b9a3"
+        },
+        "course/x3_low.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "42edb6d3f5a3484f3b2954ed466df0b525d7ff8e5d0000af64da4b38eff2a67f"
+        },
+        "course/h3.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "f117f3896d2743de85fddbf0af49683b6703212f01b97ce4314678a712a223d1"
+        },
+        "course/l3.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "3bea54aabe2abeff80b29d86b4a26c3658899fc22195ff9b24e733acf27f0380"
+        },
+        "course/y3_reference.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "ae8e8abcf168eabe0bf088476b6d9dea401b25991c85549bcebff0ed40ebdc82"
+        },
+        "course/y0.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "35f26b7bb47040426aed383432c817fa65c52776d3cfdd33b867f580396afb5d"
+        },
+        "course/delta1.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "1a52f4545400309dfacfc130a7db671bfc2cd38751c4d187fd36221a52c77e26"
+        },
+        "course/d1.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "6843ec0ac04b3f741c6cb1a807206523ee026eaa73e22d4237a25de41f4aa6fb"
+        },
+        "course/y1_reconstructed.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "a3f4d8e5c9c063d30313a581cee90a5e50ea6967016b10010a58543bd422c47d"
+        },
+        "course/delta2.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "b0cef9518cc85a32d010c06c730c5e5c8625026d9a2aaaa661c73be76d49cc1b"
+        },
+        "course/d2.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "77ab58f7139f2caefb56033e0e185b3d6130543681cd4a4515d37ab244d282b2"
+        },
+        "course/y2_reconstructed.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "ab436c5812a6e62a0428fb8de5e86a168b78de0238cd349fdbd69f3a960c104f"
+        },
+        "course/delta3.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "2542868d79cf0d8a2d45c093f4136d3bebbfaa44d6ce43a9893871dfde6ba9b4"
+        },
+        "course/d3.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "10527833272e4082c65df65d39dd1356b647021f52d7a3ae726560669d69e092"
+        },
+        "course/y3_reconstructed.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "ae8e8abcf168eabe0bf088476b6d9dea401b25991c85549bcebff0ed40ebdc82"
+        },
+        "x0_high.txt": {
+          "elements": 2048,
+          "sha256": "6670daf22e05740d5336c996d61287944534dc00aeec684bb420f09a3b62bb2d"
+        },
+        "x0_low.txt": {
+          "elements": 2048,
+          "sha256": "a57634aa5ebe5c4ac5b7266a1d04515e5291a3230663ecc007ef4d5610c20af9"
+        },
+        "y0_reference.txt": {
+          "elements": 2048,
+          "sha256": "99c1b9bc0076e3b46a6b297e54aa58b432c585c33598d5f7c95ce7748af11101"
+        },
+        "x1_high.txt": {
+          "elements": 2048,
+          "sha256": "2b5d30458eeb354c953dc5072b339073f1d4b7f604ffb90c5d2c951522c4d6ec"
+        },
+        "x1_low.txt": {
+          "elements": 2048,
+          "sha256": "ca236337e8626391780ad9dd332804f710da976a924b10ba268bd8b5470d2054"
+        },
+        "y1_reference.txt": {
+          "elements": 2048,
+          "sha256": "5bea6e34c6904f0a306503f93a6a63375d66d1a9d42f72f7a7e8199a7bb96dff"
+        },
+        "x2_high.txt": {
+          "elements": 2048,
+          "sha256": "0d5f9cf1219efcc70e0741e0be2c8913bc8b7da35173023450a61683eab869b4"
+        },
+        "x2_low.txt": {
+          "elements": 2048,
+          "sha256": "83da5b0dbbdedb07ddf0998777c35c309bc580023687c2887189605b85bb498a"
+        },
+        "y2_reference.txt": {
+          "elements": 2048,
+          "sha256": "47de3ce78c8324ca77ff22196662192e65ecdbe1343537139bdd3112f8ecfe08"
+        },
+        "x3_high.txt": {
+          "elements": 2048,
+          "sha256": "13cf09e187041cc610f2818057d715bce0a3dff1132314b96569a9bb138a8e34"
+        },
+        "x3_low.txt": {
+          "elements": 2048,
+          "sha256": "1ac39566f61079551ee9d52f92294bf1496f7a1a6939e86fbdecfded71b0056a"
+        },
+        "y3_reference.txt": {
+          "elements": 2048,
+          "sha256": "09cb5c2c210644f7515a87fbd4bed872c1ed113aa2f32ef1b79f079f924b7f4b"
+        },
+        "y0.txt": {
+          "elements": 2048,
+          "sha256": "99c1b9bc0076e3b46a6b297e54aa58b432c585c33598d5f7c95ce7748af11101"
+        },
+        "delta1.txt": {
+          "elements": 2048,
+          "sha256": "53f1a459843b6cd0d4e8ed267da48f80d4863e086616ae68100549e9ee64ff8b"
+        },
+        "y1_reconstructed.txt": {
+          "elements": 2048,
+          "sha256": "5bea6e34c6904f0a306503f93a6a63375d66d1a9d42f72f7a7e8199a7bb96dff"
+        },
+        "delta2.txt": {
+          "elements": 2048,
+          "sha256": "2710430a00a019592e42e4d9cc49f7f683c7d6d9c7aac0185c4ea3583e5e0302"
+        },
+        "y2_reconstructed.txt": {
+          "elements": 2048,
+          "sha256": "47de3ce78c8324ca77ff22196662192e65ecdbe1343537139bdd3112f8ecfe08"
+        },
+        "delta3.txt": {
+          "elements": 2048,
+          "sha256": "b43e8667a6286b38e3f43340ed6b43c0ef64c18e2cd491abe2f24ca15f30937a"
+        },
+        "y3_reconstructed.txt": {
+          "elements": 2048,
+          "sha256": "09cb5c2c210644f7515a87fbd4bed872c1ed113aa2f32ef1b79f079f924b7f4b"
+        }
+      }
+    },
+    "saturating": {
+      "frames": {
+        "1": {
+          "delta_min_before_clamp": -8,
+          "delta_max_before_clamp": 7,
+          "saturated_values": 0,
+          "saturated_fraction": 0.0,
+          "reconstruction_vs_reference": {
+            "elements": 2048,
+            "mismatches": 0,
+            "max_abs_error": 0,
+            "mse": 0.0,
+            "sqnr_db": null,
+            "sqnr_note": "infinite: zero error"
+          }
+        },
+        "2": {
+          "delta_min_before_clamp": -20,
+          "delta_max_before_clamp": 20,
+          "saturated_values": 1223,
+          "saturated_fraction": 0.59716796875,
+          "reconstruction_vs_reference": {
+            "elements": 2048,
+            "mismatches": 2045,
+            "max_abs_error": 772,
+            "mse": 42478.2724609375,
+            "sqnr_db": 27.176226606062137,
+            "sqnr_note": "10*log10(sum(ref^2)/sum(err^2))"
+          }
+        },
+        "3": {
+          "delta_min_before_clamp": -255,
+          "delta_max_before_clamp": 255,
+          "saturated_values": 1925,
+          "saturated_fraction": 0.93994140625,
+          "reconstruction_vs_reference": {
+            "elements": 2048,
+            "mismatches": 2048,
+            "max_abs_error": 12290,
+            "mse": 11618055.959960938,
+            "sqnr_db": 2.588256314189785,
+            "sqnr_note": "10*log10(sum(ref^2)/sum(err^2))"
+          }
+        }
+      },
+      "accumulator": {
+        "largest_output_magnitude": 13666,
+        "signed_bits_needed": 15,
+        "worst_case_bound": 128520,
+        "worst_case_signed_bits": 18,
+        "psum_bits": 32
+      },
+      "provenance": {
+        "description": "synthetic random.Random(284) frames and weights; frame 1 stays inside [-8, 7], frame 2 uses deltas up to +-20, frame 3 is unrelated to frame 0"
+      },
+      "files": {
+        "course/weight_itile0_otile0_kij0.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "29385105020e68a12a6f3a1436116021eafb432700c73b66f77acd2d71df6b5c"
+        },
+        "course/weight_itile0_otile0_kij1.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "01e6a62cf573cff602d38f494756333ec3999064311be5e1932adf7150be6988"
+        },
+        "course/weight_itile0_otile0_kij2.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "42119f33f507cc7d52121d3a924bcd01372564690c2e7aa42742dc5929c091ab"
+        },
+        "course/weight_itile0_otile0_kij3.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "b8bc44875d961cc86cf21a2e8bd2625cc7988a4916d1e65d209248a8f81af524"
+        },
+        "course/weight_itile0_otile0_kij4.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "ce4ba8e0b3e5a2a9041947d640eab71c85f05069ea811a363ee2d8969974f18f"
+        },
+        "course/weight_itile0_otile0_kij5.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "6e0220f7e6499dcf65ce5e655368975cdf3c2bf6afd8b361a39a2f54b4feb702"
+        },
+        "course/weight_itile0_otile0_kij6.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "268b2f08f6d7de5bbc68e308e4c34d283d540c6d325120c30ccc70d2da3e2592"
+        },
+        "course/weight_itile0_otile0_kij7.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "118992dffe16cec69e0cdf0967984b4ec07a4c8b46a535d65aeb52e89e798fa5"
+        },
+        "course/weight_itile0_otile0_kij8.txt": {
+          "words": 8,
+          "width_bits": 32,
+          "sha256": "1b64847001f7201ea4d9f8ed058b5338622a2e0e91e188fb9ff659007e808a1a"
+        },
+        "course/x0_high.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "34921e1a0d61f852259a9528d3519e8824c58d2c6ff6a694fc89f35f198b917c"
+        },
+        "course/x0_low.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "555b9701bbf7dd196a7a47130c9bad0806311432c430e66bd5b99e49f5828d14"
+        },
+        "course/h0.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "ee16c369cb429b50d561c3e173f24670e85f753db411f0c6ebd46780acc75a89"
+        },
+        "course/l0.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "77299417e4bf7078c666bfba3fc578b109e509e43e7de638a3337d62bebd9181"
+        },
+        "course/y0_reference.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "b8f0170f64ce4899eed4e815388e2d793c9f4b3660df5d55e0e8a1eec9147692"
+        },
+        "course/x1_high.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "b6b59f3171cf388ef9cfef3904cb86aa3e8b9b30fe9614c7ee39c290e86fcc24"
+        },
+        "course/x1_low.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "79c56553bdb2d525194768873df3cd81e09fb899f5867017a383712e8ea75f40"
+        },
+        "course/h1.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "1ad557d53b20f37884b118601287e5863c1118b3f6bdbf482fa150fcd2d6a774"
+        },
+        "course/l1.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "33fa13e2b8631828033df9e69d281e9398b8f37b3d0da90c36f9b77b6d7d5465"
+        },
+        "course/y1_reference.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "2646d5a03d5a61db04447216720b3028956da3c4969e03499857558ae2fd1ecd"
+        },
+        "course/x2_high.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "38aa1aa9d5734c4117d436441a18a324ca095477c80ebfcc3f675d0641af6e80"
+        },
+        "course/x2_low.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "319fdb079c912bf2627c82fff4040223124a8898bc6d1574c51ddfd0c9217bee"
+        },
+        "course/h2.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "d5682f843a769e099aa0eeb717541d54da116f83311221c7858008bf81da074b"
+        },
+        "course/l2.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "688fbbf44e9799cdb4feb26fcc59a4ee84a7d72fc73b1017dce2601e4602139e"
+        },
+        "course/y2_reference.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "57749c182ae5b1bb9b8fe8f16f91826b5fce616cd52d7709667c927aa7e4bf3e"
+        },
+        "course/x3_high.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "4b896412835dbd2d7c84e6f1f33323ffcefc871e9b43a63163f3b9532bb2a6b4"
+        },
+        "course/x3_low.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "2f194db36b8e18b10ca379e47406c5eba0a01f8133f4d931c0f8bd8c80191e81"
+        },
+        "course/h3.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "21f48ae00d8a07a5e69cd1d217e5ecf3ad6f5699847f5308f1ac457df214bbae"
+        },
+        "course/l3.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "b572e64bfedb233050d1e0cb11c4a65ef18bc38b93df58a71e1daf970f8b97fd"
+        },
+        "course/y3_reference.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "29c5f24bf7d405123e337c4d4d938ebafce43b8effec2a820eabcfa8de6f03e7"
+        },
+        "course/y0.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "b8f0170f64ce4899eed4e815388e2d793c9f4b3660df5d55e0e8a1eec9147692"
+        },
+        "course/delta1.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "9e6651de0c0da70e34fedad53ef92e67c9c293126b4f115f5ba203c4d99e4226"
+        },
+        "course/d1.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "a0424d0686fb65f1047afb0a79c63a651d0b60793ac3defc934a8ec499bf0bb2"
+        },
+        "course/y1_reconstructed.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "2646d5a03d5a61db04447216720b3028956da3c4969e03499857558ae2fd1ecd"
+        },
+        "course/delta2.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "b7bdbaaf7f305d53ca5510a2854a8a53c3575062a21afc1956956af3c9ab3641"
+        },
+        "course/d2.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "3632795363d4193ec70be937338566cdeebadf609b219a27941dd9f5ba29ef56"
+        },
+        "course/y2_reconstructed.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "ee31e209215d3c82bd60c3fbe86b2355ae0663101f5a08d54947900f8f6d4aa6"
+        },
+        "course/delta3.txt": {
+          "words": 324,
+          "width_bits": 32,
+          "sha256": "c20e52197edfd88fc6cb0e3d4f1c5a4e9bf747fb3c13526784454fbd59792561"
+        },
+        "course/d3.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "cd125b9a9c0f9551ede3e9479760ef40dd986010080c6f5e81c3e6a9246d53f8"
+        },
+        "course/y3_reconstructed.txt": {
+          "words": 256,
+          "width_bits": 256,
+          "sha256": "e43da981d954330e7f6c77b72e4b6136ded90e6149ff281add2c30e5ce73396a"
+        },
+        "x0_high.txt": {
+          "elements": 2048,
+          "sha256": "2c9f58359513b58411697a365b0badff07df2f5eb0b46ecb4d2bc6744621790e"
+        },
+        "x0_low.txt": {
+          "elements": 2048,
+          "sha256": "bcac22bcb6715aed11c49162c262955baae8333d576d6f37c1c0a768396ede19"
+        },
+        "y0_reference.txt": {
+          "elements": 2048,
+          "sha256": "c0e35d54f8ddee8fe1c480f56d110d9dc5d8631e7f10fc917f8d86800156d5a6"
+        },
+        "x1_high.txt": {
+          "elements": 2048,
+          "sha256": "2acda7ef93b95a97df20f52f60df82dcee3639b9e1476869a6462b2da32382fa"
+        },
+        "x1_low.txt": {
+          "elements": 2048,
+          "sha256": "43938266e474e1e9195c4ab1538aeb7c3359aa648083d427c50289dc338ea028"
+        },
+        "y1_reference.txt": {
+          "elements": 2048,
+          "sha256": "c1013e0429432ef40a9efcd696bcdaf8a615347535fe30684ae1d3fd411fa896"
+        },
+        "x2_high.txt": {
+          "elements": 2048,
+          "sha256": "f6da8f5f854a8f733c1d058fbab2433110947eaa52abe90d5da13a673c5b85dd"
+        },
+        "x2_low.txt": {
+          "elements": 2048,
+          "sha256": "13a8ec770da58b896cb6ab4a7e6901beeb7567b72d489e6394986c359d74ee26"
+        },
+        "y2_reference.txt": {
+          "elements": 2048,
+          "sha256": "7ba8b420d791fa27910d4e6642a752da1d4b10f974189126fa026fb80a689eb6"
+        },
+        "x3_high.txt": {
+          "elements": 2048,
+          "sha256": "fe4db82b0751592bf5c5245f3a5d0398d50a04d3ac86b124039df3ad8e4de44a"
+        },
+        "x3_low.txt": {
+          "elements": 2048,
+          "sha256": "d669d08bb3f5be4f60ee727934d8552d22b443cbdd6e630958061637f3453e7a"
+        },
+        "y3_reference.txt": {
+          "elements": 2048,
+          "sha256": "24e6e267035660472bb8e0c3480a2624cbe7c451dad4fbca6cc88b7eae38e93b"
+        },
+        "y0.txt": {
+          "elements": 2048,
+          "sha256": "c0e35d54f8ddee8fe1c480f56d110d9dc5d8631e7f10fc917f8d86800156d5a6"
+        },
+        "delta1.txt": {
+          "elements": 2048,
+          "sha256": "d84bb45ae12add891dc0389be01392fb9a5f224602d118b04844f329bbca850a"
+        },
+        "y1_reconstructed.txt": {
+          "elements": 2048,
+          "sha256": "c1013e0429432ef40a9efcd696bcdaf8a615347535fe30684ae1d3fd411fa896"
+        },
+        "delta2.txt": {
+          "elements": 2048,
+          "sha256": "2d176f02274f0de9b96f4f793f189ed8ab81a41cf6967d5723dcc7afa2a37c3e"
+        },
+        "y2_reconstructed.txt": {
+          "elements": 2048,
+          "sha256": "829b21b336e5220057bb054f68177bdaf288ef7182af2cf1774e1f0af8e36ee8"
+        },
+        "delta3.txt": {
+          "elements": 2048,
+          "sha256": "09e06fc3b2a42cdd6e9ebad79ed2c9970abae4f420d887510ccb0ecbe806fec9"
+        },
+        "y3_reconstructed.txt": {
+          "elements": 2048,
+          "sha256": "50d4be368d8776c4d52e023ab9402e0cd6bc34529bde10b768adcab9035c78dc"
+        }
+      }
+    }
+  }
+}

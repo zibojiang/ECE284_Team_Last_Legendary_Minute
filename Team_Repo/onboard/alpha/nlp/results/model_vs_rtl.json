@@ -1,0 +1,9 @@
+{
+ "ops": 220,
+ "ops_compared": 220,
+ "words_compared": 115406,
+ "values_compared": 923248,
+ "ops_with_mismatch": 0,
+ "word_mismatches": 0,
+ "not_compared": []
+}

@@ -1,0 +1,68 @@
+{
+  "design": "differential",
+  "scope": "vectors, full-frame TB compilation, and control-unit simulation only",
+  "full_frame_simulation": "not_run",
+  "passed": true,
+  "steps": [
+    {
+      "name": "prepare_vectors",
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "hardware/tb/prepare_differential_vectors.py",
+        "--output-dir",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\differential\\run-20261205T031819.956278Z\\vectors"
+      ],
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "compile_differential",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-f",
+        "hardware/filelists/core.f",
+        "-s",
+        "differential_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\differential\\run-20261205T031819.956278Z\\differential.vvp",
+        "hardware/tb/differential_tb.v"
+      ],
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "compile_control",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-I",
+        "hardware/rtl",
+        "-f",
+        "hardware/filelists/core.f",
+        "-s",
+        "differential_control_tb",
+        "-o",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\differential\\run-20261205T031819.956278Z\\control.vvp",
+        "hardware/tb/unit/differential_control_tb.v"
+      ],
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "simulate_control",
+      "command": [
+        "vvp",
+        "-N",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\work\\designs\\differential\\run-20261205T031819.956278Z\\control.vvp"
+      ],
+      "returncode": 0,
+      "passed": true
+    }
+  ]
+}

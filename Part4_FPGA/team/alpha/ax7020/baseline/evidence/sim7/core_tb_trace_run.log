@@ -1,0 +1,108 @@
+COMMAND: F:\iverilog\bin\vvp.exe -N F:\projects\zynq_research\ece284-final-project\alpha\ax7020\baseline\work\sim7\core_tb_trace.vvp +VECTOR_DIR=F:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/sim7/vectors +OUTPUT_DIR=F:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/sim7/core_tb_out +TRACE=F:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/sim7/core_tb_trace.txt
+STAGE 1: case=random_7 activation/weight L1 loading
+STAGES 2-5: case=random_7 kernel=0 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 kernel=1 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 kernel=2 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 kernel=3 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 kernel=4 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 kernel=5 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 kernel=6 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 kernel=7 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_7 kernel=8 weights/L0/execute/OFIFO verified
+STAGE 6: case=random_7 SFU accumulation and PMEM writeback
+STAGE 7: case=random_7 SFU ReLU and PMEM writeback
+PASS: course case=random_7 checked_lanes=2976 mismatches=0 final_outputs=128
+STAGE 1: case=random_23 activation/weight L1 loading
+STAGES 2-5: case=random_23 kernel=0 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 kernel=1 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 kernel=2 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 kernel=3 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 kernel=4 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 kernel=5 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 kernel=6 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 kernel=7 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_23 kernel=8 weights/L0/execute/OFIFO verified
+STAGE 6: case=random_23 SFU accumulation and PMEM writeback
+STAGE 7: case=random_23 SFU ReLU and PMEM writeback
+PASS: course case=random_23 checked_lanes=2976 mismatches=0 final_outputs=128
+STAGE 1: case=random_284 activation/weight L1 loading
+STAGES 2-5: case=random_284 kernel=0 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 kernel=1 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 kernel=2 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 kernel=3 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 kernel=4 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 kernel=5 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 kernel=6 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 kernel=7 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=random_284 kernel=8 weights/L0/execute/OFIFO verified
+STAGE 6: case=random_284 SFU accumulation and PMEM writeback
+STAGE 7: case=random_284 SFU ReLU and PMEM writeback
+PASS: course case=random_284 checked_lanes=2976 mismatches=0 final_outputs=128
+STAGE 1: case=extrema activation/weight L1 loading
+STAGES 2-5: case=extrema kernel=0 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema kernel=1 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema kernel=2 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema kernel=3 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema kernel=4 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema kernel=5 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema kernel=6 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema kernel=7 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=extrema kernel=8 weights/L0/execute/OFIFO verified
+STAGE 6: case=extrema SFU accumulation and PMEM writeback
+STAGE 7: case=extrema SFU ReLU and PMEM writeback
+PASS: course case=extrema checked_lanes=2976 mismatches=0 final_outputs=128
+STAGE 1: case=negative activation/weight L1 loading
+STAGES 2-5: case=negative kernel=0 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=negative kernel=1 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=negative kernel=2 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=negative kernel=3 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=negative kernel=4 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=negative kernel=5 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=negative kernel=6 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=negative kernel=7 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=negative kernel=8 weights/L0/execute/OFIFO verified
+STAGE 6: case=negative SFU accumulation and PMEM writeback
+STAGE 7: case=negative SFU ReLU and PMEM writeback
+PASS: course case=negative checked_lanes=2976 mismatches=0 final_outputs=128
+STAGE 1: case=zero activation/weight L1 loading
+STAGES 2-5: case=zero kernel=0 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=zero kernel=1 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=zero kernel=2 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=zero kernel=3 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=zero kernel=4 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=zero kernel=5 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=zero kernel=6 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=zero kernel=7 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=zero kernel=8 weights/L0/execute/OFIFO verified
+STAGE 6: case=zero SFU accumulation and PMEM writeback
+STAGE 7: case=zero SFU ReLU and PMEM writeback
+PASS: course case=zero checked_lanes=2976 mismatches=0 final_outputs=128
+STAGE 1: case=impulse activation/weight L1 loading
+STAGES 2-5: case=impulse kernel=0 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse kernel=1 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse kernel=2 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse kernel=3 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse kernel=4 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse kernel=5 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse kernel=6 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse kernel=7 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=impulse kernel=8 weights/L0/execute/OFIFO verified
+STAGE 6: case=impulse SFU accumulation and PMEM writeback
+STAGE 7: case=impulse SFU ReLU and PMEM writeback
+PASS: course case=impulse checked_lanes=2976 mismatches=0 final_outputs=128
+STAGE 1: case=trained_validation_0000 activation/weight L1 loading
+STAGES 2-5: case=trained_validation_0000 kernel=0 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=trained_validation_0000 kernel=1 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=trained_validation_0000 kernel=2 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=trained_validation_0000 kernel=3 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=trained_validation_0000 kernel=4 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=trained_validation_0000 kernel=5 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=trained_validation_0000 kernel=6 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=trained_validation_0000 kernel=7 weights/L0/execute/OFIFO verified
+STAGES 2-5: case=trained_validation_0000 kernel=8 weights/L0/execute/OFIFO verified
+STAGE 6: case=trained_validation_0000 SFU accumulation and PMEM writeback
+STAGE 7: case=trained_validation_0000 SFU ReLU and PMEM writeback
+PASS: course case=trained_validation_0000 checked_lanes=2976 mismatches=0 final_outputs=128
+PASS: course core_tb cases=8 checked_lanes=23808 mismatches=0 cycles=27440
+
+EXIT_CODE: 0

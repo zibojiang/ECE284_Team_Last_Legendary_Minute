@@ -1,0 +1,4 @@
+COMMAND: F:\iverilog\bin\vvp.exe -N F:\projects\zynq_research\ece284-final-project\alpha\ax7020\multicore\work\s2\tb2.vvp +VECTOR_DIR=F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/s2/mem/base/vectors/part4_golden +TRACE=F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/s2/tb_trace_3.txt
+PASS scalable_core_tb: cores=2 tiles=2 waves=1 commands=4656 cycles=4939 overlap_taps=9 responses=1000 partial_lanes=5184 raw_lanes=256 relu_lanes=256
+
+EXIT_CODE: 0

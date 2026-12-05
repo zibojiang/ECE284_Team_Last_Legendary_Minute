@@ -1,0 +1,28 @@
+{
+  "design": "multicore",
+  "source": {
+    "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+    "branch": "alpha-scalable-multicore",
+    "commit": "68d3ad6aa78e2198ff92455ca0bfdd6a51f987a6",
+    "snapshot": "Team_Repo/multicore"
+  },
+  "files_verified": 185,
+  "filelists": {
+    "core.f": {
+      "sources": 13,
+      "modules": 13,
+      "top": "core"
+    },
+    "corelet.f": {
+      "sources": 9,
+      "modules": 9,
+      "top": "corelet"
+    },
+    "scalable_core.f": {
+      "sources": 12,
+      "modules": 12,
+      "top": "scalable_core"
+    }
+  },
+  "passed": true
+}

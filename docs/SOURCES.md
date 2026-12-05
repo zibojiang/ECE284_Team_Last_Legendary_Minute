@@ -1,6 +1,8 @@
 # 来源、外部资源与证据边界
 
-> 2026-10-31现状：Part1已替换为队友的达标实现，直接位于[Part1_VGGnet](../Part1_VGGnet/README.md)。旧Part1及其专用恢复测试已移到仓库外，详见[Part1复现入口](../Part1_VGGnet/ECE284_Part1.ipynb)。以下2026-10-14来源、路径、hash和命令作为历史保留，不是当前Part1入口。
+2026-12-04：下文保留历史来源；当前团队工作的归属见 [整合来源](integration/SOURCES.md)。原模型目录现名 `Part1_Models`。
+
+> 2026-10-31现状：Part1已替换为队友的达标实现，直接位于[Part1_VGGnet](../Part1_Models/README.md)。旧Part1及其专用恢复测试已移到仓库外，详见[Part1复现入口](../Part1_Models/ECE284_Part1.ipynb)。以下2026-10-14来源、路径、hash和命令作为历史保留，不是当前Part1入口。
 
 更新：2026-10-14。该文件保留课程要求、个人实现、教师参考和实验数据的区别；实际逐文件接入清单和适配记录见 [MIGRATION_2026.md](MIGRATION_2026.md)。文中的个人路径仅定位历史来源，不能作为团队代码运行依赖。
 
@@ -34,7 +36,7 @@
 
 ## 数据、checkpoint 和可直接复验的小型向量
 
-接入的 [manifest](../Part4_Verification/vectors/vgg-one-epoch/manifest.json) 与三组 `input.txt`、`weight.txt`、`raw_psum.txt`、`psum.txt`、`oracle.json` 来自个人 1 full epoch best 的冻结捕获。fixed CIFAR-10 test indices 为 0、1、2，每图 raw 和 ReLU 各 128 值。元数据内保留原 checkpoint/capture 路径和 hashes 作为历史，不要求团队运行器打开那些路径。
+接入的 [manifest](../Part3_Verification/vectors/vgg-one-epoch/manifest.json) 与三组 `input.txt`、`weight.txt`、`raw_psum.txt`、`psum.txt`、`oracle.json` 来自个人 1 full epoch best 的冻结捕获。fixed CIFAR-10 test indices 为 0、1、2，每图 raw 和 ReLU 各 128 值。元数据内保留原 checkpoint/capture 路径和 hashes 作为历史，不要求团队运行器打开那些路径。
 
 | 资源 | 标识与校验 | 本轮接入/获取方式 |
 | --- | --- | --- |

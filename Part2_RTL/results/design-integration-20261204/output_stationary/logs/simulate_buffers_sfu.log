@@ -1,0 +1,1 @@
+PASS buffers_sfu_tb: 11668 checks, 250 FIFO + 250 OFIFO + 200 SFU random cycles

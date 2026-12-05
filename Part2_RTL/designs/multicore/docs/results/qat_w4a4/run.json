@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "synthetic": false,
+    "device": "cuda",
+    "training_mode": "from_scratch_qat",
+    "initialization": "random",
+    "objective": "cross_entropy_labels_only",
+    "max_train_batches": null,
+    "max_eval_batches": null,
+    "dataset_sizes": {
+      "train": 45000,
+      "validation": 5000,
+      "test": 10000
+    },
+    "calibration_batches": 16,
+    "note": "Synthetic or limited-batch runs verify execution only; they do not establish the course accuracy target."
+  },
+  "provenance": {
+    "created_at": "2026-10-30T20:51:39-07:00",
+    "python": "3.11.18",
+    "torch": "2.11.0+cu128",
+    "git_revision": "8ccade47cc7386138fa2abdb9d5599dd1d02f07b",
+    "git_dirty": false,
+    "source_sha256": {
+      "software/__init__.py": "7ffdffb900ba87cd474ef98a02e9c02fb1b8a0a135d9e2c1486e16137fff03a7",
+      "software/export/__init__.py": "d7a7f48199bf6400f827069e870fc41fce12a96798dc893e9e6bd6bc2d7996cd",
+      "software/export/export_layer.py": "7a846ab5fabcadc4a69e78b270964bc0331a1d465a7975f3a43cfb1990d92c41",
+      "software/models/__init__.py": "7357d298713906a304f60dd943d8db0ae502efa17e6675ab37894538c67d59e0",
+      "software/models/vgg.py": "d6c93178aab2a265ea08483fde39547059cc95b26d781689e23ab52d7ed81dd7",
+      "software/quantization/__init__.py": "82eb562e3475e4aed075b2c99bf770905f633fdef3d5070a4c4c6f49a375a24b",
+      "software/quantization/uniform.py": "3c636c99f7bb92f65b56c3f0aaf1fbd45a41527510eb309a64a7d4f5f94e7686",
+      "software/training/__init__.py": "9f51d46ebcd0f5f73daa63479249f108d243ed2fdd7bf780de375a503a1ead02",
+      "software/training/common.py": "0178f6db32292c42c33774bbee4d9dbec9b851a3da6b94f1468502b425e6a522",
+      "software/training/data.py": "07d8e0a2a6dea8f5c6d06ac8c499d6165b7f1b639e55f8901eea7fd73cd9ae64",
+      "software/training/evaluate.py": "c46c72ad8eaa3c68333a860f85e0c888fda9bdae4e5bf58ef991f244c28a5a37",
+      "software/training/train.py": "7a91710cd8d8d637c8b9456eea9a269e9e5f262ca255876024c186d85fc4f7f7"
+    }
+  },
+  "resume_checkpoint": null
+}

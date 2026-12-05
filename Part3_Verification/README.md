@@ -1,0 +1,77 @@
+# Part3 · Verification
+
+本目录将原 Part3_TB 与 Part4_Verification 合并，集中保存 testbench、独立整数参考模型、测试向量、仿真校验和提交打包工具。硬件源码仍由 Part2_RTL 的 filelist 选择。
+
+## 目录与数据流
+
+```text
+Part3_Verification/
+  run.py                    基线模板 / 数值回归入口
+  run_design.py             团队各硬件设计的统一入口
+  make_submission.py        生成并验证可独立运行的提交目录
+  core_tb.v                 基线七阶段 testbench
+  sim_tools.py              工具发现、进程、日志及 filelist 辅助
+  tb/                       数值边界 testbench
+  filelists/                数值测试编译清单
+  model/                    独立整数卷积与 lane 编码
+  scripts/                  向量生成、仿真驱动与结果校验
+  tests/                    golden、来源和工具逻辑测试
+  vectors/                  固定输入、参考答案及原始 manifest
+  evidence/                 归档验证结果
+  work/                     可重建仿真与打包产物（Git 忽略）
+```
+
+主流程：Part1 模型整数导出 → 独立 Python golden → 模板向量 → core_tb 驱动 Part2 core → Python 和 TB 校验结果。
+
+[core_tb.v](core_tb.v) 保留课程七阶段：写入 activation/weight、装载权重、装载 activation、执行阵列、OFIFO 写回、SFU 累加、ReLU 与结果读回。RTL 清单见 [Part2 core.f](../Part2_RTL/filelists/core.f)。
+
+## 运行
+
+从仓库根目录执行；按本机安装修改工具路径：
+
+```powershell
+$py = 'F:\Anaconda\python.exe'
+$vivado = 'F:\Vivado\Vivado\2018.3\bin'
+& $py -B -m unittest discover -s Part3_Verification/tests -v
+& $py -B Part3_Verification/run.py --vivado-bin $vivado
+& $py -B Part3_Verification/run.py --numeric --vivado-bin $vivado --check-failure-paths
+& $py -B Part3_Verification/make_submission.py --vivado-bin $vivado
+```
+
+`run.py` 默认调用 [run_template_tb.py](scripts/run_template_tb.py)，覆盖三张图、两种文件命名、完整中间值及坏输入检测。完整套件每个模拟器 22 例：10 个正常输入、12 个预期失败。XSim 为主，PATH 有 Icarus 时同跑；实际范围以每次 summary 为准。
+
+`--numeric` 必须放在 run.py 后的第一个参数位置，调用 [verify_course_numeric.py](scripts/verify_course_numeric.py)，检查有符号/无符号编码、累加回绕、SFU 加法与 ReLU，并支持错误注入。
+
+[make_submission.py](make_submission.py) 从当前 RTL、TB 和向量生成 hardware/{verilog,datafiles,sim}，从生成包内验证正常数据通过、损坏 golden 失败、替换样本通过。新增团队设计不会自动进入该基线提交包。
+
+## 团队架构验证
+
+```powershell
+python -B Part3_Verification/run_design.py --design team_baseline --check-only
+python -B Part3_Verification/run_design.py --design team_baseline
+python -B Part3_Verification/run_design.py --design output_stationary
+python -B Part3_Verification/run_design.py --design multicore
+python -B Part3_Verification/run_design.py --design differential --prepare-only
+```
+
+实际源码与配套 TB 位于 [Part2_RTL/designs](../Part2_RTL/designs/README.md)。`--check-only` 校验来源与独立 filelist；`--tool-dir` 指定 Icarus 目录。差分 `--prepare-only` 生成向量、编译完整帧 TB 并运行小型控制测试；完整帧回放需 `--design differential -- --differential`。这些设计的默认日志位于 Part2_RTL/work/designs/。
+
+## 向量、golden 与通过条件
+
+[gen_template_vectors.py](scripts/gen_template_vectors.py) 校验 Part1 导出 manifest/hash，用独立整数循环生成 golden，并逐值核对中间与最终输出。已有向量的 RTL 验证无需 checkpoint、CIFAR 数据集或 PyTorch。
+
+[course-template-best](vectors/course-template-best/) 保存三图，每图有 v2026 与 v2025 两种命名格式。默认 psum_bw=16；重新生成应写入新工作目录：
+
+```powershell
+& $py -B Part3_Verification/scripts/gen_template_vectors.py --out Part3_Verification/work/new-template-vectors
+```
+
+每个输入角色必须恰好有一种合法命名。正常输入必须出现 CORE_TB_PASS 且 errors=0；错误输入必须按预期失败。仅模拟器退出码不能证明功能通过。完整检查包含 420 项，默认 TA 模式包含 64 项；统计窗口在日志中分别记录。
+
+[course_integer.py](model/course_integer.py) 提供独立整数卷积与打包逻辑，[tests](tests/) 覆盖输入身份、数据损坏和失败路径。流式性能比较使用 [Alpha2](../Part6_Alpha/Alpha2_PipelinedArray/README.md)。
+
+## 归档与来源
+
+原 vectors 和 evidence 的文件字节、hash 及历史路径记录保留。冻结 manifest 中旧目录名记录生成时的来源；当前运行器使用新目录，并继续保留 Part1 旧路径的明确映射与内容校验。旧 vgg-one-epoch 目录用于历史追溯。
+
+本次合并与运行检查见 [验证合并记录](../docs/integration/VERIFICATION_MERGE.md)。课程模板和 HW7 文件的原作者声明仍适用；包含这些文件的提交包用于私有仓库和课程私下提交。

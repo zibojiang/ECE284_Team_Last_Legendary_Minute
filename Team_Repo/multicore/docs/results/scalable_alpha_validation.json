@@ -1,0 +1,138 @@
+{
+  "created_at": "2026-11-23T19:02:06-08:00",
+  "scope": "Parameterized scalable_core compile matrix and two-core tiled layer functional simulation; no FPGA place-and-route.",
+  "language": "Verilog-2005",
+  "passed": true,
+  "steps": [
+    {
+      "name": "compile_1_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=1",
+        "-o",
+        "/Users/luyiming/Documents/ChatGPT/ECE284project/ece284-final-project/artifacts/sim/scalable/scalable_1.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.031,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_2_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=2",
+        "-o",
+        "/Users/luyiming/Documents/ChatGPT/ECE284project/ece284-final-project/artifacts/sim/scalable/scalable_2.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.046,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_3_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=3",
+        "-o",
+        "/Users/luyiming/Documents/ChatGPT/ECE284project/ece284-final-project/artifacts/sim/scalable/scalable_3.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.064,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_4_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=4",
+        "-o",
+        "/Users/luyiming/Documents/ChatGPT/ECE284project/ece284-final-project/artifacts/sim/scalable/scalable_4.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.082,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_functional",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core_tb",
+        "-o",
+        "/Users/luyiming/Documents/ChatGPT/ECE284project/ece284-final-project/artifacts/sim/scalable/scalable_core_tb.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f",
+        "hardware/tb/scalable_core_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.047,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_functional",
+      "command": [
+        "vvp",
+        "-N",
+        "/Users/luyiming/Documents/ChatGPT/ECE284project/ece284-final-project/artifacts/sim/scalable/scalable_core_tb.vvp"
+      ],
+      "returncode": 0,
+      "seconds": 0.059,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS scalable_core_tb: cores=2 tiles=2 commands=76 checks=280 A=16 B=-24 tagged_merge=2"
+    }
+  ],
+  "iverilog_version": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "functional": {
+    "cores": 2,
+    "tiles": 2,
+    "commands": 76,
+    "checks": 280,
+    "tile_a_lane_value": 16,
+    "tile_b_lane_value": -24,
+    "tagged_responses": 2,
+    "output_lanes_per_tile": 8,
+    "mismatches": 0
+  }
+}

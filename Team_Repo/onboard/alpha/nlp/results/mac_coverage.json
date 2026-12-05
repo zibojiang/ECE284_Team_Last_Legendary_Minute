@@ -1,0 +1,1144 @@
+{
+  "definitions": {
+    "useful_macs": "primitive.mac_count(T, d_in, d_out), no padding",
+    "array_macs": "T * 8K * 8M with (K, M) = primitive.tile_counts(d_in, d_out)",
+    "kinds": "linear = the 12 encoder linear ops; attn_scores, attn_context = 4 ops each; head = pooler + classifier",
+    "host_elements_not_macs": "elementwise host-side operations per sentence; element counts, NOT MACs"
+  },
+  "formulas": {
+    "symbols": "T tokens, H=128 hidden, I=512 intermediate, heads=2, dh=64, layers=2, C classes; pad(n) = n rounded up to a multiple of 8",
+    "useful_linear": "layers * T * (4*H*H + 2*H*I)",
+    "useful_attn_scores": "layers * heads * T * dh * T",
+    "useful_attn_context": "layers * heads * T * T * dh",
+    "useful_head": "H*H + H*C",
+    "array_linear": "equal to useful (H and I are multiples of 8)",
+    "array_attn_scores": "layers * heads * T * dh * pad(T)",
+    "array_attn_context": "layers * heads * T * pad(T) * dh",
+    "array_head": "H*H + H*pad(C)"
+  },
+  "matmul_coverage": {
+    "share_of_matmul_macs_on_array": 1.0,
+    "statement": "The model has 22 matrix multiplications per sentence: per layer the six linear layers (q/k/v/o projections, ffn1, ffn2), one Q.K^T score product and one P.V context product per head (2 heads), and after the encoder the pooler and the classifier. They are exactly the 22 primitive ops, so 100 % of the matrix-multiply MACs run on the array. The embedding is a table lookup, not a matmul. Everything else (see host_elements_not_macs) is elementwise host-side work and is counted in elements, not in MACs."
+  },
+  "all_checks_passed": true,
+  "tasks": {
+    "sst2": {
+      "n_classes": 2,
+      "split": "val",
+      "op_names_match_model": true,
+      "ops_at_T8": [
+        {
+          "name": "L0.q_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L0.k_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L0.v_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L0.h0.attn_scores",
+          "kind": "attn_scores",
+          "T": 8,
+          "d_in": 64,
+          "d_out": 8,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L0.h1.attn_scores",
+          "kind": "attn_scores",
+          "T": 8,
+          "d_in": 64,
+          "d_out": 8,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L0.h0.attn_context",
+          "kind": "attn_context",
+          "T": 8,
+          "d_in": 8,
+          "d_out": 64,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L0.h1.attn_context",
+          "kind": "attn_context",
+          "T": 8,
+          "d_in": 8,
+          "d_out": 64,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L0.o_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L0.ffn1",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 512,
+          "useful_macs": 524288,
+          "array_macs": 524288
+        },
+        {
+          "name": "L0.ffn2",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 512,
+          "d_out": 128,
+          "useful_macs": 524288,
+          "array_macs": 524288
+        },
+        {
+          "name": "L1.q_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L1.k_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L1.v_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L1.h0.attn_scores",
+          "kind": "attn_scores",
+          "T": 8,
+          "d_in": 64,
+          "d_out": 8,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L1.h1.attn_scores",
+          "kind": "attn_scores",
+          "T": 8,
+          "d_in": 64,
+          "d_out": 8,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L1.h0.attn_context",
+          "kind": "attn_context",
+          "T": 8,
+          "d_in": 8,
+          "d_out": 64,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L1.h1.attn_context",
+          "kind": "attn_context",
+          "T": 8,
+          "d_in": 8,
+          "d_out": 64,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L1.o_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L1.ffn1",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 512,
+          "useful_macs": 524288,
+          "array_macs": 524288
+        },
+        {
+          "name": "L1.ffn2",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 512,
+          "d_out": 128,
+          "useful_macs": 524288,
+          "array_macs": 524288
+        },
+        {
+          "name": "pooler",
+          "kind": "head",
+          "T": 1,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 16384,
+          "array_macs": 16384
+        },
+        {
+          "name": "classifier",
+          "kind": "head",
+          "T": 1,
+          "d_in": 128,
+          "d_out": 2,
+          "useful_macs": 256,
+          "array_macs": 1024
+        }
+      ],
+      "average_over_split": {
+        "sentences": 872,
+        "mean_T": 25.163990825688074,
+        "min_T": 4,
+        "max_T": 55,
+        "mean_useful_macs": {
+          "linear": 9894883.816513762,
+          "attn_scores": 189628.18348623853,
+          "attn_context": 189628.18348623853,
+          "head": 16640.0,
+          "total": 10290780.183486238
+        },
+        "useful_share": {
+          "linear": 0.9615290230756481,
+          "attn_scores": 0.01842699776937589,
+          "attn_context": 0.01842699776937589,
+          "head": 0.001616981385600136
+        },
+        "mean_array_macs": {
+          "linear": 9894883.816513762,
+          "attn_scores": 212494.09174311926,
+          "attn_context": 212494.09174311926,
+          "head": 17408.0,
+          "total": 10337280.0
+        },
+        "array_share": {
+          "linear": 0.9572038114971987,
+          "attn_scores": 0.020556093260811283,
+          "attn_context": 0.020556093260811283,
+          "head": 0.0016840019811788015
+        },
+        "array_utilization": 0.9955017358034453,
+        "mean_host_elements_not_macs": {
+          "embedding_adds": 6441.981651376147,
+          "layernorm_elements": 16104.954128440368,
+          "softmax_elements": 2962.940366972477,
+          "residual_adds": 12883.963302752294,
+          "requant_output_scalings": 67512.75688073394,
+          "requant_input_roundings": 67638.75688073394,
+          "attn_score_const_adds": 6441.981651376147,
+          "tanh_elements": 128.0
+        },
+        "mean_host_elements_total": 180115.33486238532
+      },
+      "at_T": [
+        {
+          "T": 8,
+          "useful_macs": {
+            "linear": 3145728,
+            "attn_scores": 16384,
+            "attn_context": 16384,
+            "head": 16640,
+            "total": 3195136
+          },
+          "array_macs": {
+            "linear": 3145728,
+            "attn_scores": 16384,
+            "attn_context": 16384,
+            "head": 17408,
+            "total": 3195904
+          },
+          "useful_share": {
+            "linear": 0.9845364954731192,
+            "attn_scores": 0.005127794247255829,
+            "attn_context": 0.005127794247255829,
+            "head": 0.005207916032369201
+          },
+          "array_share": {
+            "linear": 0.9842999038769625,
+            "attn_scores": 0.00512656199935918,
+            "attn_context": 0.00512656199935918,
+            "head": 0.005446972124319128
+          },
+          "array_utilization": 0.99975969240628,
+          "host_elements_not_macs": {
+            "embedding_adds": 2048,
+            "layernorm_elements": 5120,
+            "softmax_elements": 256,
+            "residual_adds": 4096,
+            "requant_output_scalings": 20866,
+            "requant_input_roundings": 20992,
+            "attn_score_const_adds": 2048,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 55554
+        },
+        {
+          "T": 16,
+          "useful_macs": {
+            "linear": 6291456,
+            "attn_scores": 65536,
+            "attn_context": 65536,
+            "head": 16640,
+            "total": 6439168
+          },
+          "array_macs": {
+            "linear": 6291456,
+            "attn_scores": 65536,
+            "attn_context": 65536,
+            "head": 17408,
+            "total": 6439936
+          },
+          "useful_share": {
+            "linear": 0.9770603904106866,
+            "attn_scores": 0.01017771240011132,
+            "attn_context": 0.01017771240011132,
+            "head": 0.0025841847890907643
+          },
+          "array_share": {
+            "linear": 0.9769438702496422,
+            "attn_scores": 0.010176498648433773,
+            "attn_context": 0.010176498648433773,
+            "head": 0.002703132453490221
+          },
+          "array_utilization": 0.9998807441564637,
+          "host_elements_not_macs": {
+            "embedding_adds": 4096,
+            "layernorm_elements": 10240,
+            "softmax_elements": 1024,
+            "residual_adds": 8192,
+            "requant_output_scalings": 42114,
+            "requant_input_roundings": 42240,
+            "attn_score_const_adds": 4096,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 112130
+        },
+        {
+          "T": 24,
+          "useful_macs": {
+            "linear": 9437184,
+            "attn_scores": 147456,
+            "attn_context": 147456,
+            "head": 16640,
+            "total": 9748736
+          },
+          "array_macs": {
+            "linear": 9437184,
+            "attn_scores": 147456,
+            "attn_context": 147456,
+            "head": 17408,
+            "total": 9749504
+          },
+          "useful_share": {
+            "linear": 0.9680418056248523,
+            "attn_scores": 0.015125653212888317,
+            "attn_context": 0.015125653212888317,
+            "head": 0.0017068879493710774
+          },
+          "array_share": {
+            "linear": 0.967965549837202,
+            "attn_scores": 0.01512446171620628,
+            "attn_context": 0.01512446171620628,
+            "head": 0.0017855267303854637
+          },
+          "array_utilization": 0.9999212267618948,
+          "host_elements_not_macs": {
+            "embedding_adds": 6144,
+            "layernorm_elements": 15360,
+            "softmax_elements": 2304,
+            "residual_adds": 12288,
+            "requant_output_scalings": 63874,
+            "requant_input_roundings": 64000,
+            "attn_score_const_adds": 6144,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 170242
+        },
+        {
+          "T": 32,
+          "useful_macs": {
+            "linear": 12582912,
+            "attn_scores": 262144,
+            "attn_context": 262144,
+            "head": 16640,
+            "total": 13123840
+          },
+          "array_macs": {
+            "linear": 12582912,
+            "attn_scores": 262144,
+            "attn_context": 262144,
+            "head": 17408,
+            "total": 13124608
+          },
+          "useful_share": {
+            "linear": 0.9587827952794304,
+            "attn_scores": 0.019974641568321468,
+            "attn_context": 0.019974641568321468,
+            "head": 0.0012679215839266557
+          },
+          "array_share": {
+            "linear": 0.9587266911133651,
+            "attn_scores": 0.019973472731528438,
+            "attn_context": 0.019973472731528438,
+            "head": 0.0013263634235780603
+          },
+          "array_utilization": 0.9999414839666069,
+          "host_elements_not_macs": {
+            "embedding_adds": 8192,
+            "layernorm_elements": 20480,
+            "softmax_elements": 4096,
+            "residual_adds": 16384,
+            "requant_output_scalings": 86146,
+            "requant_input_roundings": 86272,
+            "attn_score_const_adds": 8192,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 229890
+        },
+        {
+          "T": 48,
+          "useful_macs": {
+            "linear": 18874368,
+            "attn_scores": 589824,
+            "attn_context": 589824,
+            "head": 16640,
+            "total": 20070656
+          },
+          "array_macs": {
+            "linear": 18874368,
+            "attn_scores": 589824,
+            "attn_context": 589824,
+            "head": 17408,
+            "total": 20071424
+          },
+          "useful_share": {
+            "linear": 0.9403961684162192,
+            "attn_scores": 0.02938738026300685,
+            "attn_context": 0.02938738026300685,
+            "head": 0.0008290710577671203
+          },
+          "array_share": {
+            "linear": 0.940360185704811,
+            "attn_scores": 0.029386255803275342,
+            "attn_context": 0.029386255803275342,
+            "head": 0.0008673026886383347
+          },
+          "array_utilization": 0.9999617366460894,
+          "host_elements_not_macs": {
+            "embedding_adds": 12288,
+            "layernorm_elements": 30720,
+            "softmax_elements": 9216,
+            "residual_adds": 24576,
+            "requant_output_scalings": 132226,
+            "requant_input_roundings": 132352,
+            "attn_score_const_adds": 12288,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 353794
+        },
+        {
+          "T": 64,
+          "useful_macs": {
+            "linear": 25165824,
+            "attn_scores": 1048576,
+            "attn_context": 1048576,
+            "head": 16640,
+            "total": 27279616
+          },
+          "array_macs": {
+            "linear": 25165824,
+            "attn_scores": 1048576,
+            "attn_context": 1048576,
+            "head": 17408,
+            "total": 27280384
+          },
+          "useful_share": {
+            "linear": 0.9225138652978107,
+            "attn_scores": 0.03843807772074211,
+            "attn_context": 0.03843807772074211,
+            "head": 0.000609979260705136
+          },
+          "array_share": {
+            "linear": 0.9224878945985511,
+            "attn_scores": 0.03843699560827296,
+            "attn_context": 0.03843699560827296,
+            "head": 0.0006381141849029691
+          },
+          "array_utilization": 0.9999718479036073,
+          "host_elements_not_macs": {
+            "embedding_adds": 16384,
+            "layernorm_elements": 40960,
+            "softmax_elements": 16384,
+            "residual_adds": 32768,
+            "requant_output_scalings": 180354,
+            "requant_input_roundings": 180480,
+            "attn_score_const_adds": 16384,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 483842
+        }
+      ],
+      "matmul_audit": {
+        "outside_calls": 0,
+        "int_calls": 18,
+        "int_ops": 22,
+        "int_macs": 9748736,
+        "sentence": 2,
+        "formula_useful_macs": 9748736,
+        "all_matmuls_are_array_ops": true
+      },
+      "exported_sentences_check": [
+        {
+          "index": 2,
+          "T": 24,
+          "cases": 22,
+          "useful_macs_cases": 9748736,
+          "useful_macs_formula": 9748736,
+          "array_macs_cases": 9749504,
+          "array_macs_formula": 9749504,
+          "match": true
+        },
+        {
+          "index": 6,
+          "T": 8,
+          "cases": 22,
+          "useful_macs_cases": 3195136,
+          "useful_macs_formula": 3195136,
+          "array_macs_cases": 3195904,
+          "array_macs_formula": 3195904,
+          "match": true
+        },
+        {
+          "index": 9,
+          "T": 40,
+          "cases": 22,
+          "useful_macs_cases": 16564480,
+          "useful_macs_formula": 16564480,
+          "array_macs_cases": 16565248,
+          "array_macs_formula": 16565248,
+          "match": true
+        },
+        {
+          "index": 104,
+          "T": 55,
+          "cases": 22,
+          "useful_macs_cases": 23192320,
+          "useful_macs_formula": 23192320,
+          "array_macs_cases": 23221248,
+          "array_macs_formula": 23221248,
+          "match": true
+        },
+        {
+          "index": 130,
+          "T": 16,
+          "cases": 22,
+          "useful_macs_cases": 6439168,
+          "useful_macs_formula": 6439168,
+          "array_macs_cases": 6439936,
+          "array_macs_formula": 6439936,
+          "match": true
+        },
+        {
+          "index": 203,
+          "T": 4,
+          "cases": 22,
+          "useful_macs_cases": 1597696,
+          "useful_macs_formula": 1597696,
+          "array_macs_cases": 1606656,
+          "array_macs_formula": 1606656,
+          "match": true
+        }
+      ],
+      "exported_sentences_all_match": true
+    },
+    "ag_news": {
+      "n_classes": 4,
+      "split": "test",
+      "op_names_match_model": true,
+      "ops_at_T8": [
+        {
+          "name": "L0.q_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L0.k_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L0.v_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L0.h0.attn_scores",
+          "kind": "attn_scores",
+          "T": 8,
+          "d_in": 64,
+          "d_out": 8,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L0.h1.attn_scores",
+          "kind": "attn_scores",
+          "T": 8,
+          "d_in": 64,
+          "d_out": 8,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L0.h0.attn_context",
+          "kind": "attn_context",
+          "T": 8,
+          "d_in": 8,
+          "d_out": 64,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L0.h1.attn_context",
+          "kind": "attn_context",
+          "T": 8,
+          "d_in": 8,
+          "d_out": 64,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L0.o_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L0.ffn1",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 512,
+          "useful_macs": 524288,
+          "array_macs": 524288
+        },
+        {
+          "name": "L0.ffn2",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 512,
+          "d_out": 128,
+          "useful_macs": 524288,
+          "array_macs": 524288
+        },
+        {
+          "name": "L1.q_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L1.k_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L1.v_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L1.h0.attn_scores",
+          "kind": "attn_scores",
+          "T": 8,
+          "d_in": 64,
+          "d_out": 8,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L1.h1.attn_scores",
+          "kind": "attn_scores",
+          "T": 8,
+          "d_in": 64,
+          "d_out": 8,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L1.h0.attn_context",
+          "kind": "attn_context",
+          "T": 8,
+          "d_in": 8,
+          "d_out": 64,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L1.h1.attn_context",
+          "kind": "attn_context",
+          "T": 8,
+          "d_in": 8,
+          "d_out": 64,
+          "useful_macs": 4096,
+          "array_macs": 4096
+        },
+        {
+          "name": "L1.o_proj",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 131072,
+          "array_macs": 131072
+        },
+        {
+          "name": "L1.ffn1",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 128,
+          "d_out": 512,
+          "useful_macs": 524288,
+          "array_macs": 524288
+        },
+        {
+          "name": "L1.ffn2",
+          "kind": "linear",
+          "T": 8,
+          "d_in": 512,
+          "d_out": 128,
+          "useful_macs": 524288,
+          "array_macs": 524288
+        },
+        {
+          "name": "pooler",
+          "kind": "head",
+          "T": 1,
+          "d_in": 128,
+          "d_out": 128,
+          "useful_macs": 16384,
+          "array_macs": 16384
+        },
+        {
+          "name": "classifier",
+          "kind": "head",
+          "T": 1,
+          "d_in": 128,
+          "d_out": 4,
+          "useful_macs": 512,
+          "array_macs": 1024
+        }
+      ],
+      "average_over_split": {
+        "sentences": 7600,
+        "mean_T": 49.97,
+        "min_T": 18,
+        "max_T": 64,
+        "mean_useful_macs": {
+          "linear": 19649003.52,
+          "attn_scores": 667540.5473684211,
+          "attn_context": 667540.5473684211,
+          "head": 16896.0,
+          "total": 21000980.614736844
+        },
+        "useful_share": {
+          "linear": 0.9356231444836375,
+          "attn_scores": 0.03178616082812787,
+          "attn_context": 0.03178616082812787,
+          "head": 0.0008045338601066899
+        },
+        "mean_array_macs": {
+          "linear": 19649003.52,
+          "attn_scores": 702316.867368421,
+          "attn_context": 702316.867368421,
+          "head": 17408.0,
+          "total": 21071045.25473684
+        },
+        "array_share": {
+          "linear": 0.9325120459120478,
+          "attn_scores": 0.03333089834309657,
+          "attn_context": 0.03333089834309657,
+          "head": 0.0008261574017590145
+        },
+        "array_utilization": 0.9966748379516557,
+        "mean_host_elements_not_macs": {
+          "embedding_adds": 12792.32,
+          "layernorm_elements": 31980.8,
+          "softmax_elements": 10430.32105263158,
+          "residual_adds": 25584.64,
+          "requant_output_scalings": 138485.52105263158,
+          "requant_input_roundings": 138609.52105263158,
+          "attn_score_const_adds": 12792.32,
+          "tanh_elements": 128.0
+        },
+        "mean_host_elements_total": 370803.4431578947
+      },
+      "at_T": [
+        {
+          "T": 8,
+          "useful_macs": {
+            "linear": 3145728,
+            "attn_scores": 16384,
+            "attn_context": 16384,
+            "head": 16896,
+            "total": 3195392
+          },
+          "array_macs": {
+            "linear": 3145728,
+            "attn_scores": 16384,
+            "attn_context": 16384,
+            "head": 17408,
+            "total": 3195904
+          },
+          "useful_share": {
+            "linear": 0.9844576189713187,
+            "attn_scores": 0.005127383432142285,
+            "attn_context": 0.005127383432142285,
+            "head": 0.005287614164396731
+          },
+          "array_share": {
+            "linear": 0.9842999038769625,
+            "attn_scores": 0.00512656199935918,
+            "attn_context": 0.00512656199935918,
+            "head": 0.005446972124319128
+          },
+          "array_utilization": 0.9998397949375201,
+          "host_elements_not_macs": {
+            "embedding_adds": 2048,
+            "layernorm_elements": 5120,
+            "softmax_elements": 256,
+            "residual_adds": 4096,
+            "requant_output_scalings": 20868,
+            "requant_input_roundings": 20992,
+            "attn_score_const_adds": 2048,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 55556
+        },
+        {
+          "T": 16,
+          "useful_macs": {
+            "linear": 6291456,
+            "attn_scores": 65536,
+            "attn_context": 65536,
+            "head": 16896,
+            "total": 6439424
+          },
+          "array_macs": {
+            "linear": 6291456,
+            "attn_scores": 65536,
+            "attn_context": 65536,
+            "head": 17408,
+            "total": 6439936
+          },
+          "useful_share": {
+            "linear": 0.9770215472688241,
+            "attn_scores": 0.01017730778405025,
+            "attn_context": 0.01017730778405025,
+            "head": 0.002623837163075455
+          },
+          "array_share": {
+            "linear": 0.9769438702496422,
+            "attn_scores": 0.010176498648433773,
+            "attn_context": 0.010176498648433773,
+            "head": 0.002703132453490221
+          },
+          "array_utilization": 0.9999204961043091,
+          "host_elements_not_macs": {
+            "embedding_adds": 4096,
+            "layernorm_elements": 10240,
+            "softmax_elements": 1024,
+            "residual_adds": 8192,
+            "requant_output_scalings": 42116,
+            "requant_input_roundings": 42240,
+            "attn_score_const_adds": 4096,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 112132
+        },
+        {
+          "T": 24,
+          "useful_macs": {
+            "linear": 9437184,
+            "attn_scores": 147456,
+            "attn_context": 147456,
+            "head": 16896,
+            "total": 9748992
+          },
+          "array_macs": {
+            "linear": 9437184,
+            "attn_scores": 147456,
+            "attn_context": 147456,
+            "head": 17408,
+            "total": 9749504
+          },
+          "useful_share": {
+            "linear": 0.9680163856940287,
+            "attn_scores": 0.015125256026469198,
+            "attn_context": 0.015125256026469198,
+            "head": 0.0017331022530329288
+          },
+          "array_share": {
+            "linear": 0.967965549837202,
+            "attn_scores": 0.01512446171620628,
+            "attn_context": 0.01512446171620628,
+            "head": 0.0017855267303854637
+          },
+          "array_utilization": 0.9999474845079298,
+          "host_elements_not_macs": {
+            "embedding_adds": 6144,
+            "layernorm_elements": 15360,
+            "softmax_elements": 2304,
+            "residual_adds": 12288,
+            "requant_output_scalings": 63876,
+            "requant_input_roundings": 64000,
+            "attn_score_const_adds": 6144,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 170244
+        },
+        {
+          "T": 32,
+          "useful_macs": {
+            "linear": 12582912,
+            "attn_scores": 262144,
+            "attn_context": 262144,
+            "head": 16896,
+            "total": 13124096
+          },
+          "array_macs": {
+            "linear": 12582912,
+            "attn_scores": 262144,
+            "attn_context": 262144,
+            "head": 17408,
+            "total": 13124608
+          },
+          "useful_share": {
+            "linear": 0.9587640931611594,
+            "attn_scores": 0.019974251940857488,
+            "attn_context": 0.019974251940857488,
+            "head": 0.0012874029571255804
+          },
+          "array_share": {
+            "linear": 0.9587266911133651,
+            "attn_scores": 0.019973472731528438,
+            "attn_context": 0.019973472731528438,
+            "head": 0.0013263634235780603
+          },
+          "array_utilization": 0.9999609893110712,
+          "host_elements_not_macs": {
+            "embedding_adds": 8192,
+            "layernorm_elements": 20480,
+            "softmax_elements": 4096,
+            "residual_adds": 16384,
+            "requant_output_scalings": 86148,
+            "requant_input_roundings": 86272,
+            "attn_score_const_adds": 8192,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 229892
+        },
+        {
+          "T": 48,
+          "useful_macs": {
+            "linear": 18874368,
+            "attn_scores": 589824,
+            "attn_context": 589824,
+            "head": 16896,
+            "total": 20070912
+          },
+          "array_macs": {
+            "linear": 18874368,
+            "attn_scores": 589824,
+            "attn_context": 589824,
+            "head": 17408,
+            "total": 20071424
+          },
+          "useful_share": {
+            "linear": 0.9403841738731155,
+            "attn_scores": 0.029387005433534858,
+            "attn_context": 0.029387005433534858,
+            "head": 0.0008418152598148006
+          },
+          "array_share": {
+            "linear": 0.940360185704811,
+            "attn_scores": 0.029386255803275342,
+            "attn_context": 0.029386255803275342,
+            "head": 0.0008673026886383347
+          },
+          "array_utilization": 0.999974491097393,
+          "host_elements_not_macs": {
+            "embedding_adds": 12288,
+            "layernorm_elements": 30720,
+            "softmax_elements": 9216,
+            "residual_adds": 24576,
+            "requant_output_scalings": 132228,
+            "requant_input_roundings": 132352,
+            "attn_score_const_adds": 12288,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 353796
+        },
+        {
+          "T": 64,
+          "useful_macs": {
+            "linear": 25165824,
+            "attn_scores": 1048576,
+            "attn_context": 1048576,
+            "head": 16896,
+            "total": 27279872
+          },
+          "array_macs": {
+            "linear": 25165824,
+            "attn_scores": 1048576,
+            "attn_context": 1048576,
+            "head": 17408,
+            "total": 27280384
+          },
+          "useful_share": {
+            "linear": 0.9225052082355811,
+            "attn_scores": 0.03843771700981588,
+            "attn_context": 0.03843771700981588,
+            "head": 0.0006193577447870724
+          },
+          "array_share": {
+            "linear": 0.9224878945985511,
+            "attn_scores": 0.03843699560827296,
+            "attn_context": 0.03843699560827296,
+            "head": 0.0006381141849029691
+          },
+          "array_utilization": 0.9999812319357382,
+          "host_elements_not_macs": {
+            "embedding_adds": 16384,
+            "layernorm_elements": 40960,
+            "softmax_elements": 16384,
+            "residual_adds": 32768,
+            "requant_output_scalings": 180356,
+            "requant_input_roundings": 180480,
+            "attn_score_const_adds": 16384,
+            "tanh_elements": 128
+          },
+          "host_elements_total": 483844
+        }
+      ],
+      "matmul_audit": {
+        "outside_calls": 0,
+        "int_calls": 18,
+        "int_ops": 22,
+        "int_macs": 27279872,
+        "sentence": 1,
+        "formula_useful_macs": 27279872,
+        "all_matmuls_are_array_ops": true
+      },
+      "exported_sentences_check": [
+        {
+          "index": 1,
+          "T": 64,
+          "cases": 22,
+          "useful_macs_cases": 27279872,
+          "useful_macs_formula": 27279872,
+          "array_macs_cases": 27280384,
+          "array_macs_formula": 27280384,
+          "match": true
+        },
+        {
+          "index": 38,
+          "T": 50,
+          "cases": 22,
+          "useful_macs_cases": 20957696,
+          "useful_macs_formula": 20957696,
+          "array_macs_cases": 21111808,
+          "array_macs_formula": 21111808,
+          "match": true
+        },
+        {
+          "index": 440,
+          "T": 56,
+          "cases": 22,
+          "useful_macs_cases": 23642624,
+          "useful_macs_formula": 23642624,
+          "array_macs_cases": 23643136,
+          "array_macs_formula": 23643136,
+          "match": true
+        },
+        {
+          "index": 2939,
+          "T": 18,
+          "cases": 22,
+          "useful_macs_cases": 7260672,
+          "useful_macs_formula": 7260672,
+          "array_macs_cases": 7316480,
+          "array_macs_formula": 7316480,
+          "match": true
+        }
+      ],
+      "exported_sentences_all_match": true
+    }
+  }
+}

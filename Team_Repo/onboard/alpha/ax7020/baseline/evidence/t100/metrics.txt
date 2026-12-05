@@ -1,0 +1,8 @@
+setup_wns_ns=1.716
+setup_endpoint=u_selftest/u_core/g_pmem[0].memory/memory_reg_7/ADDRBWRADDR[4]
+hold_wns_ns=0.042
+hold_endpoint=u_selftest/u_core/datapath/array/g_row[2].g_col[0].u_tile/out_s_reg[8]/D
+core_clock=clk_mmcm
+core_clock_period_ns=10.000
+unrouted_nets=0
+timing_met=1

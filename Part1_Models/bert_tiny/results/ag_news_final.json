@@ -1,0 +1,818 @@
+{
+  "a2_seed_check": {
+    "runs": [
+      "ag_news_a2_w4a4_all (seed 0)",
+      "ag_news_x1_a2_seed1 (seed 1)"
+    ],
+    "seed1_run": {
+      "best_epoch": 4,
+      "description": "A2 configuration with seed 1 (seed-spread check only)",
+      "epochs": 4,
+      "ffn_act": "relu",
+      "first_epoch_listed": 0,
+      "lr": 0.0001,
+      "op_error_float32_max": 3.7904828786849976e-06,
+      "op_error_sentences": 100,
+      "quant_groups": [
+        "linear",
+        "attention",
+        "head"
+      ],
+      "run": "ag_news_x1_a2_seed1",
+      "seed": 1,
+      "test": {
+        "acc_fake": 0.9286841750144958,
+        "acc_int": 0.9286841750144958,
+        "correct_fake": 7058,
+        "correct_int": 7058,
+        "max_logit_diff": 0.19845232367515564,
+        "n": 7600,
+        "pred_diff": 0
+      },
+      "val": {
+        "acc_fake": 0.9301999807357788,
+        "acc_int": 0.9301999807357788,
+        "correct_fake": 4651,
+        "correct_int": 4651,
+        "max_logit_diff": 0.11633419990539551,
+        "n": 5000,
+        "pred_diff": 0
+      },
+      "val_acc_fake_per_epoch": [
+        0.9253999590873718,
+        0.9293999671936035,
+        0.9296000003814697,
+        0.9296000003814697,
+        0.9301999807357788
+      ],
+      "val_pred_diff_per_epoch": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_seconds": 583.8
+    },
+    "test_acc_int": [
+      0.930263102054596,
+      0.9286841750144958
+    ],
+    "test_correct_int": [
+      7070,
+      7058
+    ],
+    "val_acc_fake": [
+      0.9319999814033508,
+      0.9301999807357788
+    ]
+  },
+  "accuracy_table": {
+    "A1": {
+      "best_epoch": 3,
+      "delta_test_correct_vs_a1": 0,
+      "delta_test_int_vs_a1_points": 0.0,
+      "description": "FP32, ReLU feed-forward, from the pretrained BERT-tiny (teacher and initialisation of A2/A3; the candidate with the best validation accuracy)",
+      "epochs": 3,
+      "ffn_act": "relu",
+      "first_epoch_listed": 1,
+      "lr": 0.0002,
+      "quant_groups": [],
+      "run": "ag_news_a1_fp32_relu_lr2e-4",
+      "seed": 0,
+      "test": {
+        "acc_fake": 0.9286841750144958,
+        "acc_int": 0.9286841750144958,
+        "correct_fake": 7058,
+        "correct_int": 7058,
+        "max_logit_diff": 0.0,
+        "n": 7600,
+        "pred_diff": 0
+      },
+      "val": {
+        "acc_fake": 0.9296000003814697,
+        "acc_int": 0.9296000003814697,
+        "correct_fake": 4648,
+        "correct_int": 4648,
+        "max_logit_diff": 0.0,
+        "n": 5000,
+        "pred_diff": 0
+      },
+      "val_acc_fake_per_epoch": [
+        0.920799970626831,
+        0.9271999597549438,
+        0.9296000003814697
+      ],
+      "val_pred_diff_per_epoch": [
+        0,
+        0,
+        0
+      ],
+      "wall_seconds": 139.0
+    },
+    "A2": {
+      "best_epoch": 3,
+      "delta_test_correct_vs_a1": 12,
+      "delta_test_int_vs_a1_points": 0.16,
+      "description": "W4A4, groups linear + attention + head (final model); init and logit distillation from A1",
+      "epochs": 4,
+      "ffn_act": "relu",
+      "first_epoch_listed": 0,
+      "lr": 0.0001,
+      "op_error_float32_max": 3.7997961044311523e-06,
+      "op_error_sentences": 100,
+      "quant_groups": [
+        "linear",
+        "attention",
+        "head"
+      ],
+      "run": "ag_news_a2_w4a4_all",
+      "seed": 0,
+      "test": {
+        "acc_fake": 0.930263102054596,
+        "acc_int": 0.930263102054596,
+        "correct_fake": 7070,
+        "correct_int": 7070,
+        "max_logit_diff": 0.18864965438842773,
+        "n": 7600,
+        "pred_diff": 0
+      },
+      "val": {
+        "acc_fake": 0.9319999814033508,
+        "acc_int": 0.9319999814033508,
+        "correct_fake": 4660,
+        "correct_int": 4660,
+        "max_logit_diff": 0.15001040697097778,
+        "n": 5000,
+        "pred_diff": 0
+      },
+      "val_acc_fake_per_epoch": [
+        0.9249999523162842,
+        0.9265999794006348,
+        0.9301999807357788,
+        0.9319999814033508,
+        0.9301999807357788
+      ],
+      "val_pred_diff_per_epoch": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_seconds": 583.2
+    },
+    "A3": {
+      "best_epoch": 2,
+      "delta_test_correct_vs_a1": 9,
+      "delta_test_int_vs_a1_points": 0.12,
+      "description": "W4A4, groups linear + attention (pooler and classifier FP32); otherwise as A2",
+      "epochs": 4,
+      "ffn_act": "relu",
+      "first_epoch_listed": 0,
+      "lr": 0.0001,
+      "op_error_float32_max": 4.040077328681946e-06,
+      "op_error_sentences": 100,
+      "quant_groups": [
+        "linear",
+        "attention"
+      ],
+      "run": "ag_news_a3_w4a4_linear_attention",
+      "seed": 0,
+      "test": {
+        "acc_fake": 0.9298684000968933,
+        "acc_int": 0.9298684000968933,
+        "correct_fake": 7067,
+        "correct_int": 7067,
+        "max_logit_diff": 0.0733085572719574,
+        "n": 7600,
+        "pred_diff": 0
+      },
+      "val": {
+        "acc_fake": 0.9305999875068665,
+        "acc_int": 0.9305999875068665,
+        "correct_fake": 4653,
+        "correct_int": 4653,
+        "max_logit_diff": 0.20732180774211884,
+        "n": 5000,
+        "pred_diff": 0
+      },
+      "val_acc_fake_per_epoch": [
+        0.9249999523162842,
+        0.923799991607666,
+        0.9305999875068665,
+        0.9301999807357788,
+        0.9293999671936035
+      ],
+      "val_pred_diff_per_epoch": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "wall_seconds": 542.8
+    }
+  },
+  "campaign": {
+    "parallelism": "the three teacher candidates ran together, then A2, A3 and the seed-1 run together, on one RTX 4080 SUPER",
+    "sum_of_run_wall_seconds": 2126.9,
+    "wall_seconds_first_launch_to_last_result": 874.0
+  },
+  "final_model": {
+    "best_epoch": 3,
+    "calibrated_step_sizes": {
+      "L0.act_ctx": 0.29389689564704896,
+      "L0.act_ffn1": 0.554965546131134,
+      "L0.act_ffn2": 0.31787537066141763,
+      "L0.act_in": 0.438991539478302,
+      "L0.act_q": 0.37302610456943514,
+      "L0.dyn_k": 0.3688086100987026,
+      "L0.dyn_v": 0.6191416222708566,
+      "L0.w_ffn1": 0.037038157667432514,
+      "L0.w_ffn2": 0.03287516764232091,
+      "L0.w_k": 0.026406991481781005,
+      "L0.w_o": 0.0424885892868042,
+      "L0.w_q": 0.027478084393909998,
+      "L0.w_v": 0.04482009104319981,
+      "L1.act_ctx": 0.34048678278923034,
+      "L1.act_ffn1": 0.36224296867847444,
+      "L1.act_ffn2": 0.28738013140360513,
+      "L1.act_in": 0.42382622718811036,
+      "L1.act_q": 0.4421017408370972,
+      "L1.dyn_k": 0.3392471940176828,
+      "L1.dyn_v": 0.5275075674057007,
+      "L1.w_ffn1": 0.03698322772979736,
+      "L1.w_ffn2": 0.04092668039458139,
+      "L1.w_k": 0.027425670198031833,
+      "L1.w_o": 0.058106666803359984,
+      "L1.w_q": 0.037764479645660945,
+      "L1.w_v": 0.035320737617356435,
+      "head.act_cls": 0.125,
+      "head.act_pool": 0.3232701534032822,
+      "head.w_cls": 0.015338303446769714,
+      "head.w_pool": 0.04798008441925049
+    },
+    "checkpoint": "alpha/nlp/work/runs/ag_news_a2_w4a4_all/best.pt",
+    "config": {
+      "model": {
+        "bits": 4,
+        "dropout": 0.0,
+        "ffn_act": "relu",
+        "hidden": 128,
+        "intermediate": 512,
+        "layer_norm_eps": 1e-12,
+        "max_position": 512,
+        "n_classes": 4,
+        "n_heads": 2,
+        "n_layers": 2,
+        "quant_groups": [
+          "linear",
+          "attention",
+          "head"
+        ],
+        "type_vocab": 2,
+        "vocab_size": 30522
+      },
+      "train": {
+        "batch_size": 32,
+        "bits": 4,
+        "calib_batches": 16,
+        "ce_weight": 1.0,
+        "device": "cuda",
+        "dropout": 0.0,
+        "epochs": 4,
+        "eval_batch_size": 256,
+        "ffn_act": "relu",
+        "groups": [
+          "linear",
+          "attention",
+          "head"
+        ],
+        "init": "alpha/nlp/work/runs/ag_news_a1_fp32_relu_lr2e-4/best.pt",
+        "kd_attn": 0.0,
+        "kd_hidden": 0.0,
+        "kd_logit": 1.0,
+        "kd_temp": 1.0,
+        "lr": 0.0001,
+        "max_length": 64,
+        "op_error_sentences": 100,
+        "out": "alpha/nlp/work/runs/ag_news_a2_w4a4_all",
+        "seed": 0,
+        "step_lr": 0.001,
+        "task": "ag_news",
+        "teacher": "alpha/nlp/work/runs/ag_news_a1_fp32_relu_lr2e-4/best.pt",
+        "warmup_ratio": 0.1,
+        "weight_decay": 0.01
+      }
+    },
+    "config_file": "alpha/nlp/configs/ag_news_a2_w4a4_all.json",
+    "exceeds_90_percent_test_accuracy": true,
+    "experiment": "A2",
+    "full_op_error_check": {
+      "file": "alpha/nlp/results/ag_news_a2_eval.json",
+      "max_abs_error": 4.521571099758148e-06,
+      "meets_target": true,
+      "per_op_max_abs_error": {
+        "L0.ffn1": 4.289671778678894e-06,
+        "L0.ffn2": 1.860782504081726e-06,
+        "L0.h0.attn_context": 7.655471563339233e-07,
+        "L0.h0.attn_scores": 4.502944648265839e-06,
+        "L0.h1.attn_context": 1.1101365089416504e-06,
+        "L0.h1.attn_scores": 3.0547380447387695e-06,
+        "L0.k_proj": 4.6193599700927734e-07,
+        "L0.o_proj": 3.086403012275696e-06,
+        "L0.q_proj": 2.8014183044433594e-06,
+        "L0.v_proj": 4.157423973083496e-06,
+        "L1.ffn1": 4.187226295471191e-06,
+        "L1.ffn2": 2.9578804969787598e-06,
+        "L1.h0.attn_context": 1.383945345878601e-06,
+        "L1.h0.attn_scores": 3.232620656490326e-06,
+        "L1.h1.attn_context": 1.3131648302078247e-06,
+        "L1.h1.attn_scores": 2.8228387236595154e-06,
+        "L1.k_proj": 2.4279579520225525e-06,
+        "L1.o_proj": 4.521571099758148e-06,
+        "L1.q_proj": 3.5651028156280518e-06,
+        "L1.v_proj": 2.6477500796318054e-06,
+        "classifier": 1.1138617992401123e-06,
+        "pooler": 1.0868534445762634e-06
+      },
+      "primitive_cases_checked": 110000,
+      "sentences": 5000,
+      "split": "val",
+      "target": 1e-05,
+      "test_recheck": {
+        "acc_fake": 0.930263102054596,
+        "acc_int": 0.930263102054596,
+        "correct_fake": 7070,
+        "correct_int": 7070,
+        "pred_diff": 0
+      },
+      "val_recheck": {
+        "acc_fake": 0.9319999814033508,
+        "acc_int": 0.9319999814033508,
+        "pred_diff": 0
+      }
+    },
+    "hardware_magnitudes": {
+      "bias_tap_limit": 742,
+      "file": "alpha/nlp/results/ag_news_a2_magnitudes.json",
+      "per_op": {
+        "L0.ffn1": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 518,
+          "max_abs_y": 588,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L0.ffn2": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 55,
+          "max_abs_y": 750,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L0.h0.attn_context": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 0,
+          "max_abs_y": 210,
+          "max_taps": 0,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L0.h0.attn_scores": {
+          "cases_with_2plus_taps": 2,
+          "max_abs_const": 768,
+          "max_abs_y": 794,
+          "max_taps": 2,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L0.h1.attn_context": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 0,
+          "max_abs_y": 252,
+          "max_taps": 0,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L0.h1.attn_scores": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 656,
+          "max_abs_y": 567,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L0.k_proj": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 341,
+          "max_abs_y": 577,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L0.o_proj": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 577,
+          "max_abs_y": 644,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L0.q_proj": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 412,
+          "max_abs_y": 511,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L0.v_proj": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 163,
+          "max_abs_y": 495,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L1.ffn1": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 403,
+          "max_abs_y": 656,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L1.ffn2": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 26,
+          "max_abs_y": 845,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L1.h0.attn_context": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 0,
+          "max_abs_y": 270,
+          "max_taps": 0,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L1.h0.attn_scores": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 640,
+          "max_abs_y": 810,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L1.h1.attn_context": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 0,
+          "max_abs_y": 277,
+          "max_taps": 0,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L1.h1.attn_scores": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 648,
+          "max_abs_y": 783,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L1.k_proj": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 241,
+          "max_abs_y": 521,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L1.o_proj": {
+          "cases_with_2plus_taps": 7600,
+          "max_abs_const": 758,
+          "max_abs_y": 825,
+          "max_taps": 2,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L1.q_proj": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 534,
+          "max_abs_y": 564,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "L1.v_proj": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 243,
+          "max_abs_y": 565,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "classifier": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 484,
+          "max_abs_y": 3028,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        },
+        "pooler": {
+          "cases_with_2plus_taps": 0,
+          "max_abs_const": 246,
+          "max_abs_y": 731,
+          "max_taps": 1,
+          "w_max": 7,
+          "w_min": -7,
+          "x_max": 15
+        }
+      },
+      "sentences": 7600,
+      "sentences_at_64_tokens": 1246,
+      "split": "test",
+      "tokens_max": 64,
+      "tokens_median": 50.0,
+      "tokens_min": 18
+    },
+    "op_error_in_training_run": {
+      "dtype": "float32",
+      "max_abs_error": 3.7997961044311523e-06,
+      "meets_target": true,
+      "ops_per_sentence": 22,
+      "per_op_max_abs_error": {
+        "L0.ffn1": 3.382563591003418e-06,
+        "L0.ffn2": 1.346692442893982e-06,
+        "L0.h0.attn_context": 4.954636096954346e-07,
+        "L0.h0.attn_scores": 2.8247013688087463e-06,
+        "L0.h1.attn_context": 9.424984455108643e-07,
+        "L0.h1.attn_scores": 2.518296241760254e-06,
+        "L0.k_proj": 3.5762786865234375e-07,
+        "L0.o_proj": 2.1997839212417603e-06,
+        "L0.q_proj": 2.8014183044433594e-06,
+        "L0.v_proj": 3.5818666219711304e-06,
+        "L1.ffn1": 3.7997961044311523e-06,
+        "L1.ffn2": 2.0563602447509766e-06,
+        "L1.h0.attn_context": 1.2684613466262817e-06,
+        "L1.h0.attn_scores": 2.7138739824295044e-06,
+        "L1.h1.attn_context": 1.1436641216278076e-06,
+        "L1.h1.attn_scores": 2.2193416953086853e-06,
+        "L1.k_proj": 1.8142163753509521e-06,
+        "L1.o_proj": 3.3034011721611023e-06,
+        "L1.q_proj": 2.462416887283325e-06,
+        "L1.v_proj": 2.332031726837158e-06,
+        "classifier": 7.413327693939209e-07,
+        "pooler": 8.00006091594696e-07
+      },
+      "per_op_max_abs_value": {
+        "L0.ffn1": 7.658542964607477,
+        "L0.ffn2": 5.018831130117178,
+        "L0.h0.attn_context": 2.7615059074014425,
+        "L0.h0.attn_scores": 10.034454919397831,
+        "L0.h1.attn_context": 4.027928998693824,
+        "L0.h1.attn_scores": 7.571177582256496,
+        "L0.k_proj": 4.828738756477833,
+        "L0.o_proj": 6.402425640262663,
+        "L0.q_proj": 4.9525328278541565,
+        "L0.v_proj": 8.970705300569534,
+        "L1.ffn1": 7.027760304510593,
+        "L1.ffn2": 6.81611392647028,
+        "L1.h0.attn_context": 3.474483059719205,
+        "L1.h0.attn_scores": 7.037963742390275,
+        "L1.h1.attn_context": 3.460529312491417,
+        "L1.h1.attn_scores": 7.049064631573856,
+        "L1.k_proj": 4.0791061744093895,
+        "L1.o_proj": 10.853320363909006,
+        "L1.q_proj": 5.603875627741218,
+        "L1.v_proj": 8.12330860644579,
+        "classifier": 6.7345591224730015,
+        "pooler": 7.444468851201236
+      },
+      "primitive_cases_checked": 2200,
+      "sentences": 100,
+      "target": 1e-05
+    },
+    "step_sizes": {
+      "L0.act_ctx": 0.25306954979896545,
+      "L0.act_ffn1": 0.4586242735385895,
+      "L0.act_ffn2": 0.26025936007499695,
+      "L0.act_in": 0.41499167680740356,
+      "L0.act_p": 0.02749055251479149,
+      "L0.act_q": 0.3379043936729431,
+      "L0.dyn_k": 0.35778477787971497,
+      "L0.dyn_v": 0.6398273706436157,
+      "L0.w_ffn1": 0.030142508447170258,
+      "L0.w_ffn2": 0.03235563635826111,
+      "L0.w_k": 0.02644488401710987,
+      "L0.w_o": 0.044777125120162964,
+      "L0.w_q": 0.02634449303150177,
+      "L0.w_v": 0.04658748209476471,
+      "L1.act_ctx": 0.27124419808387756,
+      "L1.act_ffn1": 0.3434322774410248,
+      "L1.act_ffn2": 0.24262560904026031,
+      "L1.act_in": 0.3577282726764679,
+      "L1.act_p": 0.02855781838297844,
+      "L1.act_q": 0.3056226670742035,
+      "L1.dyn_k": 0.29057765007019043,
+      "L1.dyn_v": 0.48861390352249146,
+      "L1.w_ffn1": 0.03399219736456871,
+      "L1.w_ffn2": 0.03624920919537544,
+      "L1.w_k": 0.025006156414747238,
+      "L1.w_o": 0.05526670813560486,
+      "L1.w_q": 0.03190463408827782,
+      "L1.w_v": 0.03784674033522606,
+      "head.act_cls": 0.1407819390296936,
+      "head.act_pool": 0.2837114930152893,
+      "head.w_cls": 0.01614472270011902,
+      "head.w_pool": 0.04380563274025917
+    },
+    "test": {
+      "acc_fake": 0.930263102054596,
+      "acc_int": 0.930263102054596,
+      "correct_fake": 7070,
+      "correct_int": 7070,
+      "max_logit_diff": 0.18864965438842773,
+      "n": 7600,
+      "pred_diff": 0
+    },
+    "val": {
+      "acc_fake": 0.9319999814033508,
+      "acc_int": 0.9319999814033508,
+      "correct_fake": 4660,
+      "correct_int": 4660,
+      "max_logit_diff": 0.15001040697097778,
+      "n": 5000,
+      "pred_diff": 0
+    }
+  },
+  "model": "google/bert_uncased_L-2_H-128_A-2 (BERT-tiny), ReLU in the feed-forward block",
+  "notes": [
+    "One test example is 0.013 points; the binomial standard error at 0.93 on 7600 examples is about 0.29 points, so differences of a few tenths of a point between rows are not significant.",
+    "All QAT runs use the SST-2 E4 recipe unchanged (cross entropy + logit distillation at temperature 1, lr 1e-4, step-size lr 1e-3, dropout 0, batch 32), with 4 epochs instead of 6 because an AG News epoch has 1.7 times as many steps.",
+    "Epoch 0 of a QAT run is the model right after step-size calibration, before any training.",
+    "This file was assembled by a throw-away script from final.json, metrics.json and config.json of the runs under alpha/nlp/work/runs/ (ignored by Git)."
+  ],
+  "splits": {
+    "test": "7600 examples; evaluated once per run on the selected checkpoint; never used for selection",
+    "train": 115000,
+    "val": "5000 examples held out from the training set (fixed, seed 20261202); used for model selection (best epoch per run, choice of the teacher)"
+  },
+  "statement": "The final W4A4 model (A2, all groups quantized) reaches 0.9303 test accuracy in integer mode (7070 of 7600) and 0.9303 in fake mode (7070 of 7600), with 0 differing predictions between the modes; this exceeds 90% (the FP32 ReLU teacher A1 reaches 0.9287, 7058 of 7600).",
+  "task": "AG News (fancyzhx/ag_news), 4 classes, maximum length 64 tokens with truncation",
+  "teacher_candidates": {
+    "lr1e-4": {
+      "best_epoch": 3,
+      "description": "FP32 ReLU teacher candidate, lr1e-4, 3 epochs",
+      "epochs": 3,
+      "ffn_act": "relu",
+      "first_epoch_listed": 1,
+      "lr": 0.0001,
+      "quant_groups": [],
+      "run": "ag_news_a1_fp32_relu_lr1e-4",
+      "seed": 0,
+      "test": {
+        "acc_fake": 0.9252631068229675,
+        "acc_int": 0.9252631068229675,
+        "correct_fake": 7032,
+        "correct_int": 7032,
+        "max_logit_diff": 0.0,
+        "n": 7600,
+        "pred_diff": 0
+      },
+      "val": {
+        "acc_fake": 0.9277999997138977,
+        "acc_int": 0.9277999997138977,
+        "correct_fake": 4639,
+        "correct_int": 4639,
+        "max_logit_diff": 0.0,
+        "n": 5000,
+        "pred_diff": 0
+      },
+      "val_acc_fake_per_epoch": [
+        0.9145999550819397,
+        0.923799991607666,
+        0.9277999997138977
+      ],
+      "val_pred_diff_per_epoch": [
+        0,
+        0,
+        0
+      ],
+      "wall_seconds": 139.0
+    },
+    "lr2e-4": {
+      "best_epoch": 3,
+      "description": "FP32 ReLU teacher candidate, lr2e-4, 3 epochs",
+      "epochs": 3,
+      "ffn_act": "relu",
+      "first_epoch_listed": 1,
+      "lr": 0.0002,
+      "quant_groups": [],
+      "run": "ag_news_a1_fp32_relu_lr2e-4",
+      "seed": 0,
+      "test": {
+        "acc_fake": 0.9286841750144958,
+        "acc_int": 0.9286841750144958,
+        "correct_fake": 7058,
+        "correct_int": 7058,
+        "max_logit_diff": 0.0,
+        "n": 7600,
+        "pred_diff": 0
+      },
+      "val": {
+        "acc_fake": 0.9296000003814697,
+        "acc_int": 0.9296000003814697,
+        "correct_fake": 4648,
+        "correct_int": 4648,
+        "max_logit_diff": 0.0,
+        "n": 5000,
+        "pred_diff": 0
+      },
+      "val_acc_fake_per_epoch": [
+        0.920799970626831,
+        0.9271999597549438,
+        0.9296000003814697
+      ],
+      "val_pred_diff_per_epoch": [
+        0,
+        0,
+        0
+      ],
+      "wall_seconds": 139.0
+    },
+    "lr5e-5": {
+      "best_epoch": 3,
+      "description": "FP32 ReLU teacher candidate, lr5e-5, 3 epochs",
+      "epochs": 3,
+      "ffn_act": "relu",
+      "first_epoch_listed": 1,
+      "lr": 5e-05,
+      "quant_groups": [],
+      "run": "ag_news_a1_fp32_relu_lr5e-5",
+      "seed": 0,
+      "test": {
+        "acc_fake": 0.9209210276603699,
+        "acc_int": 0.9209210276603699,
+        "correct_fake": 6999,
+        "correct_int": 6999,
+        "max_logit_diff": 0.0,
+        "n": 7600,
+        "pred_diff": 0
+      },
+      "val": {
+        "acc_fake": 0.9211999773979187,
+        "acc_int": 0.9211999773979187,
+        "correct_fake": 4606,
+        "correct_int": 4606,
+        "max_logit_diff": 0.0,
+        "n": 5000,
+        "pred_diff": 0
+      },
+      "val_acc_fake_per_epoch": [
+        0.9106000065803528,
+        0.9177999496459961,
+        0.9211999773979187
+      ],
+      "val_pred_diff_per_epoch": [
+        0,
+        0,
+        0
+      ],
+      "wall_seconds": 139.1
+    }
+  },
+  "teacher_choice": {
+    "chosen": "lr2e-4",
+    "rule": "highest validation accuracy among three learning rates (5e-5, 1e-4, 2e-4), 3 epochs each, seed 0",
+    "run": "ag_news_a1_fp32_relu_lr2e-4"
+  }
+}

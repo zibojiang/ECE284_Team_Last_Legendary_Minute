@@ -1,11 +1,13 @@
 # Part2 · 课程接口 RTL
 
-当前基线使用 core / corelet 和课程 inst[33:0] 指令总线，另有 inst_relu 控制 SFU ReLU。Part3 testbench 安排每拍操作；旧命令接口及其专用测试、编译清单已经退役。
+原有基线使用 core / corelet 和课程 inst[33:0] 指令总线，另有 inst_relu 控制 SFU ReLU。Part3 testbench 安排每拍操作；这套基线的旧命令接口及其专用测试、编译清单已经退役。
+
+团队新增的硬件现已实质集成到 [designs/](designs/README.md)：`team_baseline`、`output_stationary`、`multicore`、`differential` 各含 RTL、独立 filelist、TB、输入及来源记录。统一运行入口为 [Part3_Verification/run_design.py](../Part3_Verification/run_design.py)，这些设计无需读取 `Team_Repo/`。原有基线和团队基线的位宽、接口及模块实现不同，使用各自的编译清单，不能混编。
 
 ## 模块与边界
 
 - [core.v](rtl/core.v)：完整核心，连接 corelet、保存输入/权重的 xmem、保存部分和的 pmem。
-- [corelet.v](rtl/corelet.v)：计算核心，连接 L0、8×8 PE 阵列、OFIFO 和 SFU；Part5 的综合顶层。
+- [corelet.v](rtl/corelet.v)：计算核心，连接 L0、8×8 PE 阵列、OFIFO 和 SFU；Part4_FPGA 基线流程的综合顶层。
 - [l0.v](rtl/l0.v)：八组权重向量和一组 activation 向量，每组 32 bit。
 - [ws_array.v](rtl/ws_array.v)、[ws_pe.v](rtl/ws_pe.v)：64 个 weight-stationary PE；activation 向右、部分和向下传播。
 - [ofifo.v](rtl/ofifo.v)：两项 256-bit 输出队列。
@@ -41,6 +43,6 @@ l0_wr/load/execute 经过一拍译码寄存器；acc/ofifo_rd 按指令在下一
 & 'F:\Anaconda\python.exe' -B -m unittest Part2_RTL.tests.test_source_inputs -v
 ```
 
-默认检查围绕当前接口：源码身份、完整 core / 独立 corelet 编译、SRAM 行为、数值边界、三张图的模板回归及错误输入检测。以该次 summary.json 记录的实际工具和完成范围为准。主 TB 见 [Part3](../Part3_TB/README.md)，独立 golden 与向量见 [Part4](../Part4_Verification/README.md)。
+默认检查围绕当前接口：源码身份、完整 core / 独立 corelet 编译、SRAM 行为、数值边界、三张图的模板回归及错误输入检测。以该次 summary.json 记录的实际工具和完成范围为准。主 TB、独立 golden 与向量统一见 [Part3_Verification](../Part3_Verification/README.md)。
 
-历史来源修复和旧接口证据保留：[2026-11-07 报告](results/hw7-sourcefix-20261107/REPORT.md)、[当时汇总](results/run-20261107T223208Z-ffc494/summary.json)。这些不能替代当前源码验证。rtl.zip 是旧接口快照，不用于当前提交；使用 [make_submission.py](../Part3_TB/make_submission.py) 生成当前源码包。
+历史来源修复和旧接口证据保留：[2026-11-07 报告](results/hw7-sourcefix-20261107/REPORT.md)、[当时汇总](results/run-20261107T223208Z-ffc494/summary.json)。这些不能替代当前源码验证。rtl.zip 是旧接口快照，不用于当前提交；使用 [make_submission.py](../Part3_Verification/make_submission.py) 生成当前源码包。

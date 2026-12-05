@@ -1,0 +1,11 @@
+STAGE A: case=provided L1 loading of weights, X0 nibbles, and three deltas
+STAGE B: case=provided five passes per kernel position, weights kept in the PEs
+STAGE C: case=provided SFU shift-and-add, Y0 stored in its bank
+STAGE D: case=provided SFU reconstruction Yi = Y0 + W x dXi
+PASS: differential case=provided method=differential passes=5 kernel_loads=9 tokens=11520 load_tokens=72 cycles=83850 check_cycles=8448 load_cycles=1720 array_cycles=26964 accumulate_cycles=42600 combine_cycles=4104 other_cycles=14 xmem_writes=1692 xmem_reads=11592 pmem_writes=12544 pmem_reads=12288 checked_lanes=22528 mismatches=0
+STAGE A: case=saturating L1 loading of weights, X0 nibbles, and three deltas
+STAGE B: case=saturating five passes per kernel position, weights kept in the PEs
+STAGE C: case=saturating SFU shift-and-add, Y0 stored in its bank
+STAGE D: case=saturating SFU reconstruction Yi = Y0 + W x dXi
+PASS: differential case=saturating method=differential passes=5 kernel_loads=9 tokens=11520 load_tokens=72 cycles=83850 check_cycles=8448 load_cycles=1720 array_cycles=26964 accumulate_cycles=42600 combine_cycles=4104 other_cycles=14 xmem_writes=1692 xmem_reads=11592 pmem_writes=12544 pmem_reads=12288 checked_lanes=22528 mismatches=0
+PASS: differential_tb method=differential cases=2 checked_lanes=45056 mismatches=0 cycles=167700 check_cycles=16896

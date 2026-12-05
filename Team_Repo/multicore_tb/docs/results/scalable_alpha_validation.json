@@ -1,0 +1,289 @@
+{
+  "created_at": "2026-11-24T15:45:43-08:00",
+  "scope": "Parameterized scalable_core compile matrix and full tiled W4A4 convolution through the two-core RTL wrapper.",
+  "language": "Verilog-2005",
+  "passed": true,
+  "steps": [
+    {
+      "name": "compile_1_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=1",
+        "-o",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/scalable_1.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.041,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_2_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=2",
+        "-o",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/scalable_2.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.062,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_3_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=3",
+        "-o",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/scalable_3.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.087,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_4_cores",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core",
+        "-Pscalable_core.NUM_CORES=4",
+        "-o",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/scalable_4.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f"
+      ],
+      "returncode": 0,
+      "seconds": 0.107,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "compile_functional",
+      "command": [
+        "iverilog",
+        "-g2005",
+        "-Wall",
+        "-Ihardware/rtl",
+        "-s",
+        "scalable_core_tb",
+        "-o",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/scalable_core_tb.vvp",
+        "-f",
+        "hardware/filelists/scalable_core.f",
+        "hardware/tb/scalable_core_tb.v"
+      ],
+      "returncode": 0,
+      "seconds": 0.065,
+      "passed": true,
+      "warnings": 0,
+      "output": ""
+    },
+    {
+      "name": "simulate_random",
+      "command": [
+        "vvp",
+        "-N",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/scalable_core_tb.vvp",
+        "+VECTOR_DIR=/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/random"
+      ],
+      "returncode": 0,
+      "seconds": 1.925,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS scalable_core_tb: cores=2 tiles=3 waves=2 commands=6984 cycles=7544 overlap_taps=9 responses=1500 partial_lanes=7776 raw_lanes=384 relu_lanes=384"
+    },
+    {
+      "name": "simulate_edge",
+      "command": [
+        "vvp",
+        "-N",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/scalable_core_tb.vvp",
+        "+VECTOR_DIR=/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/edge"
+      ],
+      "returncode": 0,
+      "seconds": 1.508,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS scalable_core_tb: cores=2 tiles=3 waves=2 commands=6984 cycles=7544 overlap_taps=9 responses=1500 partial_lanes=7776 raw_lanes=384 relu_lanes=384"
+    },
+    {
+      "name": "simulate_trained_plus_synthetic",
+      "command": [
+        "vvp",
+        "-N",
+        "/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/scalable_core_tb.vvp",
+        "+VECTOR_DIR=/Users/wuwenlan/Downloads/284proj/ece284-final-project-alpha-scalable-multicore/artifacts/sim/scalable/trained_plus_synthetic"
+      ],
+      "returncode": 0,
+      "seconds": 1.64,
+      "passed": true,
+      "warnings": 0,
+      "output": "PASS scalable_core_tb: cores=2 tiles=3 waves=2 commands=6984 cycles=7544 overlap_taps=9 responses=1500 partial_lanes=7776 raw_lanes=384 relu_lanes=384"
+    }
+  ],
+  "iverilog_version": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "input_shape_nchw": [
+    1,
+    8,
+    4,
+    4
+  ],
+  "weight_shape_oihw": [
+    24,
+    8,
+    3,
+    3
+  ],
+  "output_shape_nchw": [
+    1,
+    24,
+    4,
+    4
+  ],
+  "tile_tags_in_output_order": [
+    33,
+    66,
+    99
+  ],
+  "functional": {
+    "random": {
+      "activation_source": "random_7",
+      "weight_sources_by_tile": [
+        "random_7",
+        "random_23",
+        "random_284"
+      ],
+      "trained_output_channels": 0,
+      "cores": 2,
+      "tiles": 3,
+      "waves": 2,
+      "commands": 6984,
+      "cycles": 7544,
+      "overlap_taps": 9,
+      "responses": 1500,
+      "partial_lanes": 7776,
+      "raw_lanes": 384,
+      "relu_lanes": 384,
+      "raw_comparison": {
+        "elements": 384,
+        "mismatches": 0,
+        "maximum_absolute_integer_error": 0,
+        "byte_identical": true,
+        "expected_sha256": "424a1c7f294309fbd6951b60a498774d72be7bb3bc65ba2eef1565aab6477b6b",
+        "actual_sha256": "424a1c7f294309fbd6951b60a498774d72be7bb3bc65ba2eef1565aab6477b6b"
+      },
+      "relu_comparison": {
+        "elements": 384,
+        "mismatches": 0,
+        "maximum_absolute_integer_error": 0,
+        "byte_identical": true,
+        "expected_sha256": "09230d91578984011dd9b66af24285d7521eb2821ba0b8d263fbd3504cdf3705",
+        "actual_sha256": "09230d91578984011dd9b66af24285d7521eb2821ba0b8d263fbd3504cdf3705"
+      },
+      "passed": true
+    },
+    "edge": {
+      "activation_source": "impulse",
+      "weight_sources_by_tile": [
+        "impulse",
+        "extrema",
+        "negative"
+      ],
+      "trained_output_channels": 0,
+      "cores": 2,
+      "tiles": 3,
+      "waves": 2,
+      "commands": 6984,
+      "cycles": 7544,
+      "overlap_taps": 9,
+      "responses": 1500,
+      "partial_lanes": 7776,
+      "raw_lanes": 384,
+      "relu_lanes": 384,
+      "raw_comparison": {
+        "elements": 384,
+        "mismatches": 0,
+        "maximum_absolute_integer_error": 0,
+        "byte_identical": true,
+        "expected_sha256": "ba2645d425121304d0c63cc33a8b83afffad813bda0421ee2208253c76b77813",
+        "actual_sha256": "ba2645d425121304d0c63cc33a8b83afffad813bda0421ee2208253c76b77813"
+      },
+      "relu_comparison": {
+        "elements": 384,
+        "mismatches": 0,
+        "maximum_absolute_integer_error": 0,
+        "byte_identical": true,
+        "expected_sha256": "4ab8d4b69f49c35a174fb705ecbab4d6e632ff17162d883c61729df336d52934",
+        "actual_sha256": "4ab8d4b69f49c35a174fb705ecbab4d6e632ff17162d883c61729df336d52934"
+      },
+      "passed": true
+    },
+    "trained_plus_synthetic": {
+      "activation_source": "Part 4 features.27 validation sample 0",
+      "weight_sources_by_tile": [
+        "Part 4 features.27 validation sample 0",
+        "random_23",
+        "negative"
+      ],
+      "trained_output_channels": 8,
+      "cores": 2,
+      "tiles": 3,
+      "waves": 2,
+      "commands": 6984,
+      "cycles": 7544,
+      "overlap_taps": 9,
+      "responses": 1500,
+      "partial_lanes": 7776,
+      "raw_lanes": 384,
+      "relu_lanes": 384,
+      "raw_comparison": {
+        "elements": 384,
+        "mismatches": 0,
+        "maximum_absolute_integer_error": 0,
+        "byte_identical": true,
+        "expected_sha256": "1cc9bd0874dafc4c2527407dc9ec1084d256e435da3d37e5bd6be4ed83ee3c73",
+        "actual_sha256": "1cc9bd0874dafc4c2527407dc9ec1084d256e435da3d37e5bd6be4ed83ee3c73"
+      },
+      "relu_comparison": {
+        "elements": 384,
+        "mismatches": 0,
+        "maximum_absolute_integer_error": 0,
+        "byte_identical": true,
+        "expected_sha256": "8018a9f46e100925eafba8a37173a7c5e49aa736302d7bd5e044fbbdb3ad0548",
+        "actual_sha256": "8018a9f46e100925eafba8a37173a7c5e49aa736302d7bd5e044fbbdb3ad0548"
+      },
+      "passed": true
+    }
+  }
+}

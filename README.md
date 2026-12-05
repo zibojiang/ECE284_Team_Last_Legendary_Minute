@@ -1,109 +1,94 @@
-# ECE 284 Final Project · Team Last Legendary Minute
+# Versatile and Scalable Systolic Array Accelerator
 
-W4A4 量化 VGG16（CIFAR-10）与 8×8 weight-stationary 阵列的软硬件实现：训练与整数恢复 → 独立 golden → 课程接口 RTL → 仿真 → FPGA 分析 → 流式优化与实板自检。
+A W4A4 neural-network accelerator project covering CNN and transformer matrix workloads, weight-stationary and output-stationary dataflows, multicore execution, and FPGA validation.
 
-当前主线只保留课程 core/corelet 接口。默认入口和提交打包都引用当前源码；旧命令接口及其专用测试、清单已经退役。目录详见 [README_STRUCTURE](README_STRUCTURE.md)。 本次完整验收与证据见 [当前工程状态](PROJECT_STATUS.md)。
+Workload-specific control schedules map CNN and transformer matrix operations onto the array. Hardware variants are selected at build time, with parameterized multicore execution for scaling. Each architecture has its own source list and verification.
 
-Windows 与 ieng6 同步、首次 clone、Linux 工具边界和 Part5 重建步骤见 [GitHub → ieng6 操作指南](docs/IENG6_WORKFLOW.md)。源码、必要测试向量、来源记录及选定报告进入 Git；数据集、模型 checkpoint 和 EDA 工作目录单独准备。
+Developed for ECE 284 by Team Last Legendary Minute. This portfolio integrates the maintained baseline and the team's extensions into functional directories, preserving source attribution and original experimental evidence. See [sources and contributions](docs/integration/SOURCES.md).
 
-## 各 Part 与证据
+中文导览：模型与 NLP 看 **Part1_Models**；基线、OS、多核和差分硬件看 **Part2_RTL**；仿真入口看 **Part3_Verification**；FPGA 工程看 **Part4_FPGA**。完整目录见 [README_STRUCTURE.md](README_STRUCTURE.md)。
 
-- [Part1 VGGnet](Part1_VGGnet/README.md)：归档复测 validation 91.96%、test 91.79%，整数恢复误差严格小于 1e-5；当前模型复验从 notebook 进入。
-- [Part2 RTL](Part2_RTL/README.md)：九个基线源文件，课程 inst[33:0] 接口、11-bit 字地址、HW7 SRAM 来源记录。默认 core 的 xmem/pmem 分别为 32/128 bit。
-- [Part3 TB](Part3_TB/README.md)：七阶段课程模板、数值边界检查及可重建提交包。
-- [Part4 Verification](Part4_Verification/README.md)：独立 Python golden、三图两种命名、完整中间值及错误输入检测。每次运行记录其实际完成范围。
-- [Part5 FPGA](Part5_FPGA/README.md)：[归档 Quartus 实现](Part5_FPGA/results/run-20261104T041133Z-41eec2/summary.md)为 98.16 MHz（Slow 1200mV 100C），4,743 LE、2,259 registers；50 MHz / 20% 输入活动率下 vectorless 功耗 163.87 mW，confidence Low。
-- [Part6 Alpha](Part6_Alpha/README.md)：Alpha2 流式阵列及 padding-skip；归档阶段 1–7 周期为基线 8256、流式 921、叠加 skip=2 为 653。Alpha3 的 AX7020 基线自检和历史实板证据也在本仓库中。
-- [Part7 Report](Part7_Presentation_Report/README.md)：[报告草稿](Part7_Presentation_Report/report_draft/)已包含 DOCX、PDF 和 Overleaf 材料，需要与最终源码、运行证据和教师格式逐项对齐。
+## Capabilities
 
-Part5 和 Alpha2 的 Quartus 数字仍对应归档源码快照，当前清理后的源码待重新实现。2026-11-08 的 [AX7020 50 MHz GUI 验证](Part6_Alpha/Alpha3_AX7020_OnBoard/evidence/gui-20261108-base50/summary.md)记录本轮实现结果与 sample 0/1 开启中间检查的两组用户实板截图；其余组合按该记录的范围解读。软件准确率、RTL 一致性、时序、估算功耗、实板功能分别引用证据。
+- **Quantized CNN:** VGG16 W4A4 training, integer layer export, and independent reference checking on CIFAR-10.
+- **Transformer mapping:** all 22 BERT-tiny matrix products mapped onto an unchanged 8×8 WS core through tiling, signed-input correction and generated instruction schedules. Embeddings, normalization, softmax and other host operations remain in software.
+- **Hardware variants:** a maintained 16-bit-psum baseline, a separate 32-bit-psum team baseline, an OS array, a parameterized multicore wrapper, and differential video-frame processing.
+- **Scheduling:** streamed execution and padding-zero skipping, compared using common inputs and reference results.
+- **Verification and implementation:** integer golden models, positive/negative RTL tests, Quartus reports and AX7020 board self-tests.
 
-## 环境与运行
+## Source organization
 
-所有命令从仓库根目录执行，按本机修改路径：
-
-```powershell
-$py = 'F:\Anaconda\python.exe'
-$torch = 'F:\Anaconda\envs\pytorch\python.exe'
-$vivado = 'F:\Vivado\Vivado\2018.3\bin'
+```text
+Part1_Models/                         VGG16 software, notebook and exports
+  bert_tiny/                         BERT model, quantization, mapping and RTL replay
+Part2_RTL/
+  rtl/                               maintained baseline (design A)
+  designs/
+    team_baseline/hardware/          32-bit WS core used by BERT (design B)
+    output_stationary/hardware/      OS array, IFIFO, core and testbenches
+    multicore/hardware/              scalable_core and its verification
+    differential/hardware/           frame deltas and reference-frame accumulation
+Part3_Verification/                  testbenches, golden models, vectors and unified runners
+Part4_FPGA/                          baseline Quartus flow
+  team/                              team board/Quartus flows and evidence
+Part6_Alpha/                         streaming implementation and course extension index
+Part7_Presentation_Report/           report sources, drafts and team presentation material
+Part8_Differential/                  course-numbering index to the differential design
+Team_Repo/                          original upstream snapshots for provenance
+docs/                               requirements, source history and integration records
 ```
 
-Part1 使用 PyTorch、torchvision、NumPy 和 Jupyter。打开 [ECE284_Part1.ipynb](Part1_VGGnet/ECE284_Part1.ipynb)，在 PyTorch kernel 下运行默认 verify 模式。数据与 checkpoint 不在 Git 中，准备方法和 hash 见 Part1 README；现有向量→RTL 仿真无需加载模型。
+The design directories contain actual source files, filelists, testbenches and required small inputs, with pinned source records. The integrated model and hardware entry points use these functional directories. The original snapshots remain available for comparison and historical evidence.
 
-当前 RTL 汇总验证和单独课程模板验证：
+## Evidence highlights
 
-```powershell
-& $py -B Part2_RTL/run_checks.py --vivado-bin $vivado
-& $py -B Part3_TB/run.py --vivado-bin $vivado
-& $py -B Part3_TB/run.py --numeric --vivado-bin $vivado --check-failure-paths
+These are **archived measurements**, not new measurements from the directory integration:
+
+- **VGG16:** 91.79% CIFAR-10 test accuracy and integer recovery error below 1e-5; see [model evidence](Part1_Models/README.md).
+- **Streaming and padding skip:** 8,256 → 921 → 653 cycles over stages 1–7, excluding verification readback; see [Alpha2](Part6_Alpha/Alpha2_PipelinedArray/README.md).
+- **Baseline A FPGA:** 98.16 MHz on Cyclone IV GX in the [archived run](Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md). The cleaned source has not been reimplemented for that figure.
+- **Team architectures:** OS 69.96 MHz; multicore configurations 1/2/4 cores at 62.09/58.99/55.01 MHz. Corelet and full multicore designs have different SRAM boundaries; see [FPGA evidence](Part4_FPGA/README.md).
+- **BERT-tiny:** SST-2 82.45%, AG News 93.03%; 220 RTL matrix calls from 10 sentences compared 921,280 results with zero mismatches; see [mapping and evidence](Part1_Models/bert_tiny/README.md).
+- **Differential frames:** four frames use 5 array passes instead of 8, with 118,896 → 75,402 scheduling cycles on the archived case; see [differential processing](Part8_Differential/README.md).
+
+Baseline A and the team baseline B are different implementations. Team extensions compare against baseline B (67.91 MHz), not baseline A. Power estimates, timing, RTL cycle counts and board observations retain their original conditions and scopes.
+
+## Run locally
+
+Run from the repository root. Python is required; RTL simulation additionally needs Icarus Verilog (`iverilog`, `vvp`) or the documented Vivado 2018.3 tools. Datasets and checkpoints are prepared separately. Checked-in small vectors support RTL testing without retraining.
+
+```bash
+# Check integrated source provenance and filelists
+python -B Part3_Verification/run_design.py --design team_baseline --check-only
+
+# Run one architecture; also supports output_stationary and multicore
+python -B Part3_Verification/run_design.py --design team_baseline
+
+# Prepare differential vectors and compile/check its testbench
+python -B Part3_Verification/run_design.py --design differential --prepare-only
+
+# Independent reference and input-validation tests
+python -B -m unittest discover -s Part3_Verification/tests -v
+python -B -m unittest Part2_RTL.tests.test_source_inputs Part4_FPGA.tests.test_prepare_course_quartus -v
+
+# Existing baseline A RTL suite: provide your Vivado bin directory
+python -B Part3_Verification/run.py --vivado-bin /path/to/Vivado/2018.3/bin
+
+# BERT mapping, schedule and small RTL tests
+python -B -m unittest discover -s Part1_Models/bert_tiny/tests -v
+
+# Validate baseline Quartus package inputs; does not run synthesis
+python -B -m Part4_FPGA.scripts.prepare_course_quartus --check-only
 ```
 
-Part2 汇总入口包含主流程检查，后两条适合单独重跑对应部分。XSim 为 Vivado 2018.3；模板 runner 在 PATH 上发现 Icarus 时会一起验证。完整模板套件每个模拟器 22 例，包含预期失败用例；实际结果以新运行 summary 为准。
+See the [Part2](Part2_RTL/README.md), [Part3](Part3_Verification/README.md), [BERT](Part1_Models/bert_tiny/README.md) and [FPGA](Part4_FPGA/README.md) guides for dependencies and detailed commands. Windows/ieng6 setup is in [IENG6_WORKFLOW.md](docs/IENG6_WORKFLOW.md).
 
-支撑测试和当前提交目录：
+## Reports and collaboration
 
-```powershell
-& $py -B -m unittest discover -s Part4_Verification/tests -v
-& $py -B -m unittest Part2_RTL.tests.test_source_inputs Part5_FPGA.tests.test_prepare_course_quartus -v
-& $py -B Part3_TB/make_submission.py --vivado-bin $vivado
-```
+- [Directory and dependency guide](README_STRUCTURE.md)
+- [Integration record](docs/integration/REORGANIZATION.md) and [source attribution](docs/integration/SOURCES.md)
+- [Project status and historical acceptance records](PROJECT_STATUS.md)
+- [Report drafts](Part7_Presentation_Report/README.md): PDF/LaTeX and Word have different revision dates.
+- [Original team repository](https://github.com/CreamPumpkinCat/ece284-final-project)
 
-make_submission.py 从当前 filelist 生成 hardware/{verilog,datafiles,sim} 并实际运行检查；旧 rtl.zip 是历史快照，不用于当前提交。最终提交布局和课程源文件分发限制见 [Part3](Part3_TB/README.md)。
-
-Part5 使用 Quartus Prime 19.1 和 Cyclone IV GX EP4CGX150DF31I7AD：
-
-```powershell
-& $py -B -m Part5_FPGA.scripts.prepare_course_quartus --check-only
-& $py -B -m Part5_FPGA.scripts.prepare_course_quartus
-```
-
-进入生成的 Part5_FPGA/work/run-*/，执行 quartus_sh -t compile.tcl，再用 summarize_quartus 提取报告。打包和预检通过不等于已经重新综合；完整步骤见 [Part5 README](Part5_FPGA/README.md)。
-
-Alpha2 的完整三图、性能和错误检测回归：
-
-```powershell
-& $py -B Part6_Alpha/Alpha2_PipelinedArray/scripts/run_alpha2.py --iverilog 'F:\iverilog\bin\iverilog.exe' --vvp 'F:\iverilog\bin\vvp.exe'
-```
-
-work/ 保存可重建产物，results/ 和 evidence/ 保存需要追溯的运行证据。检查报告时同时确认源码版本、输入 hash、统计窗口和工具条件。
-
-## 文档与来源
-
-- [README_STRUCTURE](README_STRUCTURE.md)：当前目录和依赖。
-- [PROJECT_STATUS](PROJECT_STATUS.md)、[需求矩阵](docs/REQUIREMENTS_MATRIX.md)：包含历史验收记录，按日期和源码版本解读。
-- [迁移记录](docs/MIGRATION_2026.md)、[来源说明](docs/SOURCES.md)：导入来源与许可边界。
-- [HW7 来源记录](Part2_RTL/provenance/wk7_sram_2026.json)：Fall 2026 课程 SRAM 身份，运行不依赖外部 checkout。
-- 根目录 ECE 284 Final Project Requirements.docx：当前本地要求文档；最终报告和提交格式需与教师正式要求一致。
-
-## Collaboration
-
-所有新功能在独立分支上开发，通过Pull Request合并到 `main`。
-
-```powershell
-# 1. 首次克隆
-git clone https://github.com/zibojiang/ECE284_Team_Last_Legendary_Minute.git
-cd ECE284_Team_Last_Legendary_Minute
-
-# 2. 从最新main创建任务分支
-git switch main
-git pull --ff-only origin main
-git switch -c feat/my-task
-
-# 3. 提交（只add实际修改的文件）
-git status
-git add <changed files>
-git commit -m "part3: adapt core_tb interface"
-
-# 4. 推送分支
-git push -u origin feat/my-task
-```
-
-5. 在GitHub上 **Pull requests → New pull request**，选择 `base: main`、`compare: feat/my-task`，请另一位组员审核后再合并。
-6. 合并后同步本地：`git switch main; git pull --ff-only origin main`。
-
-### Team rules
-
-- 不要把未测试的修改直接推到 `main`；一个任务一个分支。
-- PR里写清楚改了什么、跑了哪些检查、结果如何。
-- 不要提交密码、数据集、checkpoint（`.pt`）或 `work/` 下的仿真/EDA产物。
-- 报告中的数字必须来自实际运行；没测的频率/功耗写"待测"，不要填估计值。
+This personal repository is maintained directly on `main`, as requested by its owner. Commit source, configuration, small inputs and selected evidence; keep datasets, checkpoints and generated EDA workspaces out of Git. Resume claims should identify the actual contribution and its corresponding evidence.

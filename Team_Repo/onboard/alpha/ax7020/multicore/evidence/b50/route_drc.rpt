@@ -1,0 +1,53 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Tue Dec  1 02:04:29 2026
+| Host         : ZiboJiang running 64-bit major release  (build 9200)
+| Command      : report_drc -file F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/b50/vivado/route_drc.rpt
+| Design       : mc_board_top
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Fully Routed
+--------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: mc_board_top
+          Floorplan: design_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max violations: <unlimited>
+             Violations found: 3
++-----------+------------------+--------------------------+------------+
+| Rule      | Severity         | Description              | Violations |
++-----------+------------------+--------------------------+------------+
+| LUTLP-1   | Critical Warning | Combinatorial Loop Alert | 1          |
+| RTSTAT-10 | Warning          | No routable loads        | 1          |
+| ZPS7-1    | Warning          | PS7 block required       | 1          |
++-----------+------------------+--------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+LUTLP-1#1 Critical Warning
+Combinatorial Loop Alert  
+20 LUT cells form a combinatorial loop. This can create a race condition. Timing analysis may not be accurate. The preferred resolution is to modify the design to remove combinatorial logic loops. If the loop is known and understood, this DRC can be bypassed by acknowledging the condition and setting the following XDC constraint on any one of the nets in the loop: 'set_property ALLOW_COMBINATORIAL_LOOPS TRUE [get_nets <myHier/myNet>]'. One net in the loop is u_selftest/u_dut/g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/e_nproto[0]_i_16_n_0. Please evaluate your design. The cells in the loop are: u_selftest/u_dut/g_core[1].tile_core/datapath/array/g_row[7].g_col[7].u_tile/e_nproto[0]_i_8, u_selftest/u_dut/g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/e_nproto[0]_i_9, u_selftest/u_dut/g_core[1].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/e_nproto[0]_i_15, u_selftest/u_dut/g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/e_nproto[0]_i_16, u_selftest/u_dut/g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/owner_valid[1]_i_2, u_selftest/u_dut/g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/owner_valid[1]_i_4, u_selftest/u_dut/g_core[1].tile_core/datapath/array/g_row[7].g_col[7].u_tile/owner_valid[1]_i_6, u_selftest/u_dut/g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/owner_valid[1]_i_7, u_selftest/u_dut/g_core[0].tile_core/datapath/input_buffer/vector_fifo/read_ptr[4]_i_1, u_selftest/u_dut/g_core[0].tile_core/datapath/output_buffer/g_lane[5].lane_fifo/read_ptr[4]_i_1__0, u_selftest/u_dut/g_core[1].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/read_ptr[4]_i_1__1, u_selftest/u_dut/g_core[1].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/read_ptr[4]_i_1__2, u_selftest/u_dut/g_core[0].tile_core/datapath/input_buffer/vector_fifo/read_ptr[4]_i_3, u_selftest/u_dut/g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/read_ptr[4]_i_3__2, u_selftest/u_dut/g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/read_ptr[4]_i_4 (the first 15 of 20 listed).
+Related violations: <none>
+
+RTSTAT-10#1 Warning
+No routable loads  
+19 net(s) have no routable loads. The problem bus(es) and/or net(s) are dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_CTL/ctl_reg[2:0], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_CTL/ctl_reg_en_2[1], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/ctl_reg_en_2[1], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_capture[0], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_drck[0], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_runtest[0], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwhf.whf/overflow, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwhf.whf/overflow, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwas.wsts/ram_full_i, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/rd_rst_reg[0], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/s_bscan_tms, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/grhf.rhf/underflow, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/grhf.rhf/underflow (the first 15 of 17 listed).
+Related violations: <none>
+
+ZPS7-1#1 Warning
+PS7 block required  
+The PS7 cell must be used in this Zynq design in order to enable correct default configuration.
+Related violations: <none>
+
+

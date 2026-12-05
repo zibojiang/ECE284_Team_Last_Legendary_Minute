@@ -1,7 +1,7 @@
 # Generated simulations/EDA databases only; vectors and evidence remain visible.
 /Part2_RTL/work/
-/Part4_Verification/work/
-/Part5_FPGA/work/
+/Part3_Verification/work/
+/Part4_FPGA/work/
 /Part6_Alpha/Alpha2_PipelinedArray/work/
 /Part6_Alpha/Alpha3_AX7020_OnBoard/work/
 /docs/verify/**/work/
@@ -17,9 +17,21 @@
 /external/data/
 /external/models/
 # Part1 local dataset/checkpoints are transferred separately; keep logs/vectors visible.
-/Part1_VGGnet/data/*
-!/Part1_VGGnet/data/.gitkeep
-/Part1_VGGnet/artifacts/runs/**/*.pt
+/Part1_Models/data/*
+!/Part1_Models/data/.gitkeep
+/Part1_Models/artifacts/runs/**/*.pt
+/Part1_Models/bert_tiny/work/
+/Part1_Models/bert_tiny/artifacts/
+/Part1_Models/bert_tiny/data/
+/Part1_Models/bert_tiny/checkpoints/
+
+# Integrated design workspaces and migration scratch files.
+/docs/integration/work/
+/Part2_RTL/designs/**/work/
+/Part2_RTL/designs/**/artifacts/sim/
+/Part2_RTL/designs/**/artifacts/fpga/
+/Part4_FPGA/team/**/work/
+/Part4_FPGA/team/artifacts/
 __pycache__/
 *.pyc
 .pytest_cache/

@@ -21,9 +21,9 @@ PART = Path(__file__).resolve().parent
 ROOT = PART.parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT))
-from Part3_TB.sim_tools import VerificationFailure, locate_tools, read_filelist, run_tool, write_json
-from Part4_Verification.scripts.verify_course_numeric import simulate as simulate_numeric
-from Part4_Verification.scripts.run_template_tb import DEFAULT_VECTORS
+from Part3_Verification.sim_tools import VerificationFailure, locate_tools, read_filelist, run_tool, write_json
+from Part3_Verification.scripts.verify_course_numeric import simulate as simulate_numeric
+from Part3_Verification.scripts.run_template_tb import DEFAULT_VECTORS
 
 # Git's 2026 WK7 source blob uses LF. Accept CRLF checkouts, but no other edits.
 # Keep sha() below byte-exact for all run snapshots and input manifests.
@@ -134,14 +134,14 @@ def main(argv=None):
     try:
         core_sources = read_filelist(PART / "filelists/core.f", ROOT)
         corelet_sources = read_filelist(PART / "filelists/corelet.f", ROOT)
-        numeric_sources = read_filelist(ROOT / "Part3_TB/filelists/course_numeric.f", ROOT)
-        benches = [PART / "tb/tb_hw7_sram.sv", ROOT / "Part3_TB/core_tb.v"]
-        dependencies = [Path(__file__), HW7_SOURCE_RECORD, ROOT / "Part3_TB/sim_tools.py",
-                        ROOT / "Part4_Verification/scripts/verify_course_numeric.py",
-                        ROOT / "Part4_Verification/scripts/run_template_tb.py",
-                        ROOT / "Part4_Verification/scripts/gen_template_vectors.py",
+        numeric_sources = read_filelist(ROOT / "Part3_Verification/filelists/course_numeric.f", ROOT)
+        benches = [PART / "tb/tb_hw7_sram.sv", ROOT / "Part3_Verification/core_tb.v"]
+        dependencies = [Path(__file__), HW7_SOURCE_RECORD, ROOT / "Part3_Verification/sim_tools.py",
+                        ROOT / "Part3_Verification/scripts/verify_course_numeric.py",
+                        ROOT / "Part3_Verification/scripts/run_template_tb.py",
+                        ROOT / "Part3_Verification/scripts/gen_template_vectors.py",
                         PART / "filelists/core.f", PART / "filelists/corelet.f",
-                        ROOT / "Part3_TB/filelists/course_numeric.f"]
+                        ROOT / "Part3_Verification/filelists/course_numeric.f"]
         tracked = sorted(set(core_sources + corelet_sources + numeric_sources + benches + dependencies))
         before = {p.relative_to(ROOT).as_posix(): sha(p) for p in tracked}
         result["source_sha256"] = before
@@ -183,7 +183,7 @@ def main(argv=None):
             lambda: simulate_numeric(run, tools, commands, 120, injected=True),
             "injected.console.log", ["NUMERIC_INJECTED_MISMATCH", "NUMERIC_PE_MISMATCH"], "COURSE_NUMERIC_PASS"))
         print("PASS SRAM and current-core signed/unsigned numeric checks, including injected failures", flush=True)
-        command = [sys.executable, "-B", str(ROOT / "Part4_Verification/scripts/run_template_tb.py"),
+        command = [sys.executable, "-B", str(ROOT / "Part3_Verification/scripts/run_template_tb.py"),
                    "--vectors", str(vectors), "--work-root", str(run / "template"),
                    "--evidence-root", str(run / "template-evidence")]
         if args.vivado_bin:

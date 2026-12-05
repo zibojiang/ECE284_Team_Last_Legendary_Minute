@@ -1,6 +1,6 @@
 # 2026 团队工程迁移与复验记录
 
-> 2026-10-31现状：Part1已替换为队友的达标实现，直接位于[Part1_VGGnet](../Part1_VGGnet/README.md)。旧Part1及其专用恢复测试已移到仓库外，详见[Part1复现入口](../Part1_VGGnet/ECE284_Part1.ipynb)。以下2026-10-14来源、路径、hash和命令作为历史保留，不是当前Part1入口。
+> 2026-10-31现状：Part1已替换为队友的达标实现，直接位于[Part1_VGGnet](../Part1_Models/README.md)。旧Part1及其专用恢复测试已移到仓库外，详见[Part1复现入口](../Part1_Models/ECE284_Part1.ipynb)。以下2026-10-14来源、路径、hash和命令作为历史保留，不是当前Part1入口。
 
 日期：2026-10-14，America/Los_Angeles。UTC 运行目录名已跨至 20261015，本地仍为 10 月 14 日。本轮执行目录重整、选择性接入、路径适配及有限真实复验；不重新长训练、不启动正式 FPGA 实现、不新增 Alpha 算法。课程完成度以 [要求矩阵](REQUIREMENTS_MATRIX.md) 和 [PROJECT_STATUS](../PROJECT_STATUS.md) 为准。
 
@@ -127,16 +127,16 @@ Python 使用仓库内部 `Part1_VGGnet`、`Part3_TB`、`Part4_Verification`、`
 
 ## 本轮验证范围与证据入口
 
-本轮最终团队完整层、数值边界和独立位置回归均已结束并 PASS，三份原生 summary 均为 returncode=0、source snapshot stable。统一命令、退出码和证据入口见 [execution-summary.json](../Part4_Verification/evidence/migration-20261014/execution-summary.json)。以下状态来自各次实际运行，不借用个人历史通过记录。
+本轮最终团队完整层、数值边界和独立位置回归均已结束并 PASS，三份原生 summary 均为 returncode=0、source snapshot stable。统一命令、退出码和证据入口见 [execution-summary.json](../Part3_Verification/evidence/migration-20261014/execution-summary.json)。以下状态来自各次实际运行，不借用个人历史通过记录。
 
 - Part1：团队 12 项模型/恢复门控测试与 3 个 CLI help 通过，见 `team-migration-validation.json`（历史文件已移出当前工程）。图像为合成 fixture；没有真实数据训练、加载 checkpoint 权重、capture/export 或独立三进程恢复实验。后者仅有个人历史通过证据。
-- Python 基础回归：29 项通过，见 [python-tests.txt](../Part4_Verification/evidence/migration-20261014/python-tests.txt)。其中包含 4 项 Quartus 输入测试，不能把它们再累加一次冒称额外覆盖。
+- Python 基础回归：29 项通过，见 [python-tests.txt](../Part3_Verification/evidence/migration-20261014/python-tests.txt)。其中包含 4 项 Quartus 输入测试，不能把它们再累加一次冒称额外覆盖。
 - 初次团队全层 run：`Part4_Verification/work/vgg_rtl/run-20261015T000249Z-00f129`，新编译后完整 PASS。随后独立位置的空格问题及修复分别留证。
-- 最终代码团队 run `run-20261015T000543Z-c3ec65`：新编译后 **PASS**，三真图每模式合计384 raw+384 ReLU、全部零 mismatch；baseline/padding-skip 每模式各7项坏golden/短文件/缺失/非法字符/多记录/X/Z负向检查均按预期拒绝。三种合成形状每模式另有104 raw+104 ReLU，全部通过。[team-vgg-summary.json](../Part4_Verification/evidence/migration-20261014/team-vgg-summary.json)。
-- 数值边界 run `run-20261015T000841Z-3e6f5c`：两种 signed/unsigned 模式、256 A/W 编码对、7类psum，共3584 PE标量结果；公共 core 链768标量结果、SFU24边界结果全部 **PASS**，另4项负向检查正确拒绝。[numeric-summary.json](../Part4_Verification/evidence/migration-20261014/numeric-summary.json)。
-- 独立含空格目录 run `run-20261015T000604Z-9d445b`：最终源码重新编译，三真图两模式各384 raw+384 ReLU、零 mismatch，完整周期和流量与团队run一致，**PASS**。此副本只运行正向A/B，没有另跑负向和合成校准，不重复计入对应覆盖。[portable-vgg-summary.json](../Part4_Verification/evidence/migration-20261014/portable-vgg-summary.json)。
+- 最终代码团队 run `run-20261015T000543Z-c3ec65`：新编译后 **PASS**，三真图每模式合计384 raw+384 ReLU、全部零 mismatch；baseline/padding-skip 每模式各7项坏golden/短文件/缺失/非法字符/多记录/X/Z负向检查均按预期拒绝。三种合成形状每模式另有104 raw+104 ReLU，全部通过。[team-vgg-summary.json](../Part3_Verification/evidence/migration-20261014/team-vgg-summary.json)。
+- 数值边界 run `run-20261015T000841Z-3e6f5c`：两种 signed/unsigned 模式、256 A/W 编码对、7类psum，共3584 PE标量结果；公共 core 链768标量结果、SFU24边界结果全部 **PASS**，另4项负向检查正确拒绝。[numeric-summary.json](../Part3_Verification/evidence/migration-20261014/numeric-summary.json)。
+- 独立含空格目录 run `run-20261015T000604Z-9d445b`：最终源码重新编译，三真图两模式各384 raw+384 ReLU、零 mismatch，完整周期和流量与团队run一致，**PASS**。此副本只运行正向A/B，没有另跑负向和合成校准，不重复计入对应覆盖。[portable-vgg-summary.json](../Part3_Verification/evidence/migration-20261014/portable-vgg-summary.json)。
 - 独立位置验证只复制 37 个必要文件，清单见 [detached-inputs.json](migration/detached-inputs.json)；不复制 `.git`、checkpoint 或数据集，不移动/隐藏个人工程。它用于证明向量→RTL 路径可以离开固定团队路径，不能据此认证完整训练资源。
-- Part5：4 项输入测试、prepare 和 12 文件独立副本检查通过，见 [local-input-summary.json](../Part5_FPGA/evidence/migration-20261014/local-input-summary.json)、[detached-preflight.json](../Part5_FPGA/evidence/migration-20261014/detached-preflight.json)。`LOCAL_TOOL_NOT_FOUND`，正式 implementation/timing/power/board 均 `NOT_RUN`；本轮没有重新 SSH 或启动综合。
+- Part5：4 项输入测试、prepare 和 12 文件独立副本检查通过，见 [local-input-summary.json](../Part4_FPGA/evidence/migration-20261014/local-input-summary.json)、[detached-preflight.json](../Part4_FPGA/evidence/migration-20261014/detached-preflight.json)。`LOCAL_TOOL_NOT_FOUND`，正式 implementation/timing/power/board 均 `NOT_RUN`；本轮没有重新 SSH 或启动综合。
 
 完整层边界仍为首条权重写入接受拍到最后一条最终结果读回完成拍，包含初始搬运、psum、SFU、raw验证、最终读回和命令间隙，不含复位。团队三张真实图均新测得 **6606→4934 拍（减少1672拍/25.3103%）**，SRAM端口流量 **22212→16404字节**；命令810→634，命令占用5797→4301、间隙809→633，互斥分解与总周期一致。原个人结果只作对照，团队数字从新trace/events解析而来。
 
@@ -163,7 +163,7 @@ Set-Location 'F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute'
 & 'F:\Anaconda\python.exe' -B -m Part5_FPGA.scripts.prepare_course_quartus
 ```
 
-`Part3_TB/run.py` 可从其他 cwd 以其绝对路径启动；相对 manifest 按团队根解析。具体依赖和训练/捕获的未执行示例见各 Part README。已有向量回归无需 PyTorch、checkpoint 或 CIFAR 数据；训练/捕获需先取得外部资源，并通过 hashes 识别它们。[Part1 资源与恢复边界](../Part1_VGGnet/README.md)。
+`Part3_TB/run.py` 可从其他 cwd 以其绝对路径启动；相对 manifest 按团队根解析。具体依赖和训练/捕获的未执行示例见各 Part README。已有向量回归无需 PyTorch、checkpoint 或 CIFAR 数据；训练/捕获需先取得外部资源，并通过 hashes 识别它们。[Part1 资源与恢复边界](../Part1_Models/README.md)。
 
 `Part4_Verification/work/` 与 `Part5_FPGA/work/` 为生成仿真/EDA数据，忽略规则只覆盖这些明确工作目录及 Python 缓存和声明的外部资源位置；必要向量与选取的证据在 vectors/evidence 下可进入版本管理。没有整目录排除或复制 build。
 

@@ -1,0 +1,8 @@
+setup_wns_ns=7.261
+setup_endpoint=u_selftest/gold_q_reg_54/ADDRARDADDR[11]
+hold_wns_ns=0.036
+hold_endpoint=u_selftest/u_dut/g_core[1].tile_core/datapath/output_buffer/g_lane[1].lane_fifo/storage_reg_0_63_12_14/RAMA/I
+core_clock=clk_mmcm
+core_clock_period_ns=20.000
+unrouted_nets=0
+timing_met=1

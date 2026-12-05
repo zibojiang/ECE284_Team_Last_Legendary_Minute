@@ -1,0 +1,6 @@
+# Reproducible staging trees, ROM images, compiled databases and bitstreams.
+work/
+**/work/
+artifacts/
+__pycache__/
+*.pyc

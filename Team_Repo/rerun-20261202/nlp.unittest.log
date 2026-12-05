@@ -1,0 +1,13 @@
+......................................................F............
+======================================================================
+FAIL: test_rtl_is_the_committed_design (test_rtl.RealRtl.test_rtl_is_the_committed_design)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Team_Repo\onboard\alpha\nlp\tests\test_rtl.py", line 57, in test_rtl_is_the_committed_design
+    self.assertTrue(fingerprint["unmodified"], "hardware/rtl differs from HEAD")
+AssertionError: False is not true : hardware/rtl differs from HEAD
+
+----------------------------------------------------------------------
+Ran 67 tests in 37.838s
+
+FAILED (failures=1)

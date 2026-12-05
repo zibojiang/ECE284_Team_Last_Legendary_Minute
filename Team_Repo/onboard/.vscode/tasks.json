@@ -1,0 +1,36 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Verify Part 2 RTL",
+			"type": "shell",
+			"command": "python3",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"args": [
+				"hardware/tb/run_sim.py",
+				"--vcd"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Verify Parts 3 and 4",
+			"type": "shell",
+			"command": "python3",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"args": [
+				"hardware/tb/run_sim.py",
+				"--part4",
+				"--vcd"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}

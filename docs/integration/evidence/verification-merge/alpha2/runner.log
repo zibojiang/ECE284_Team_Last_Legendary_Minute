@@ -1,0 +1,26 @@
+OK  pos_baseline_0_v2026_ta                                    expect=PASS got=PASS errors=0 checks=64 total=8385 s1to5=7951
+OK  pos_alpha2_0_v2026_ta                                      expect=PASS got=PASS errors=0 checks=64 total=1050 s1to5=616
+OK  pos_baseline_0_v2026_inter                                 expect=PASS got=PASS errors=0 checks=420 total=9681 s1to5=7951
+OK  pos_alpha2_0_v2026_inter                                   expect=PASS got=PASS errors=0 checks=420 total=2346 s1to5=616
+OK  pos_baseline_0_v2025_ta                                    expect=PASS got=PASS errors=0 checks=64 total=8385 s1to5=7951
+OK  pos_alpha2_0_v2025_ta                                      expect=PASS got=PASS errors=0 checks=64 total=1050 s1to5=616
+OK  pos_baseline_0_v2025_inter                                 expect=PASS got=PASS errors=0 checks=420 total=9681 s1to5=7951
+OK  pos_alpha2_0_v2025_inter                                   expect=PASS got=PASS errors=0 checks=420 total=2346 s1to5=616
+OK  pos_alpha2_skip1_0_v2026_inter                             expect=PASS got=PASS errors=0 checks=240 total=1446 s1to5=436
+OK  pos_alpha2_skip1_0_v2025_ta                                expect=PASS got=PASS errors=0 checks=64 total=870 s1to5=436
+OK  pos_alpha2_skip2_0_v2026_inter                             expect=PASS got=PASS errors=0 checks=196 total=1182 s1to5=392
+OK  pos_alpha2_skip2_0_v2025_ta                                expect=PASS got=PASS errors=0 checks=64 total=782 s1to5=392
+OK  pos_compat_0_v2026_inter                                   expect=PASS got=PASS errors=0 checks=420 total=9033 s1to5=7303
+OK  neg_bad_psum_line8_lsb                                     expect=FAIL got=FAIL errors=4 checks=64 total=1050 s1to5=616
+OK  neg_bad_weight_line41_bit31                                expect=FAIL got=FAIL errors=20 checks=64 total=1050 s1to5=616
+OK  neg_bad_weight_kij8_line1_bit31_v2025                      expect=FAIL got=FAIL errors=4 checks=64 total=1050 s1to5=616
+OK  neg_bad_activation_line15_bit31                            expect=FAIL got=FAIL errors=36 checks=64 total=1050 s1to5=616
+OK  neg_truncated_psum                                         expect=FAIL got=FAIL errors=5 checks=64 total=1050 s1to5=616
+OK  neg_bad_psum_kij_line100_inter                             expect=FAIL got=FAIL errors=1 checks=420 total=2346 s1to5=616
+OK  neg_skip2_bad_activation_line15_bit31                      expect=FAIL got=FAIL errors=36 checks=64 total=782 s1to5=392
+OK  perf_baseline_0                                            expect=PASS got=PASS errors=0 checks=64 total=8385 s1to5=7951
+OK  perf_alpha2_0                                              expect=PASS got=PASS errors=0 checks=64 total=1050 s1to5=616
+OK  perf_alpha2_skip1_0                                        expect=PASS got=PASS errors=0 checks=64 total=870 s1to5=436
+OK  perf_alpha2_skip2_0                                        expect=PASS got=PASS errors=0 checks=64 total=782 s1to5=392
+OK  perf_compat_0                                              expect=PASS got=PASS errors=0 checks=64 total=7737 s1to5=7303
+RESULT ALL_EXPECTED cases=25 results=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\docs\integration\work\verification-merge-checks\ancillary\alpha2-results\verify-20261205T035113Z-357bc5

@@ -1,0 +1,27 @@
+COMMAND: F:\Vivado\Vivado\2018.3\bin\xsim.bat ax_sim -R -f F:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/sim7/xsim_base/xsim_opts.txt
+
+****** xsim v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/ax_sim/xsim_script.tcl
+# xsim {ax_sim} -testplusarg NCASES=8 -testplusarg TRACE=F:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/sim7/xsim_base/board_trace.txt -autoloadwcfg -runall
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+run -all
+AX_SIM_RESULT run=1 case=0 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=2976 cycles=3430 err_ticks=0 timeouts=0 ofifo_miss=0 first_fail=00000000
+AX_SIM_RESULT run=2 case=1 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=2976 cycles=3430 err_ticks=0 timeouts=0 ofifo_miss=0 first_fail=00000000
+AX_SIM_RESULT run=3 case=2 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=2976 cycles=3430 err_ticks=0 timeouts=0 ofifo_miss=0 first_fail=00000000
+AX_SIM_RESULT run=4 case=3 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=2976 cycles=3430 err_ticks=0 timeouts=0 ofifo_miss=0 first_fail=00000000
+AX_SIM_RESULT run=5 case=4 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=2976 cycles=3430 err_ticks=0 timeouts=0 ofifo_miss=0 first_fail=00000000
+AX_SIM_RESULT run=6 case=5 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=2976 cycles=3430 err_ticks=0 timeouts=0 ofifo_miss=0 first_fail=00000000
+AX_SIM_RESULT run=7 case=6 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=2976 cycles=3430 err_ticks=0 timeouts=0 ofifo_miss=0 first_fail=00000000
+AX_SIM_RESULT run=8 case=7 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=2976 cycles=3430 err_ticks=0 timeouts=0 ofifo_miss=0 first_fail=00000000
+AX_SIM_RESULT run=9 case=0 slot_ok=1 done=1 busy=0 pass=1 fail=0 mismatches=0 checks=2976 cycles=3430 err_ticks=0 timeouts=0 ofifo_miss=0 first_fail=00000000
+AX_SIM_END runs=9
+$finish called at time : 309265 ns : File "F:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/sim/tb_ax_selftest.v" Line 87
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 22:38:33 2026...
+
+EXIT_CODE: 0

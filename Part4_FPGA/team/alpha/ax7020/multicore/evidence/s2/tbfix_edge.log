@@ -1,0 +1,4 @@
+COMMAND: F:\iverilog\bin\vvp.exe -N F:\projects\zynq_research\ece284-final-project\alpha\ax7020\multicore\work\s2\tbfix3.vvp +VECTOR_DIR=F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/s2/mem/base/vectors/edge +TRACE=F:/projects/zynq_research/ece284-final-project/alpha/ax7020/multicore/work/s2/tbfix_trace_1.txt
+PASS scalable_core_tb: cores=2 tiles=3 waves=2 commands=6984 cycles=7544 overlap_taps=9 responses=1500 partial_lanes=7776 raw_lanes=384 relu_lanes=384
+
+EXIT_CODE: 0

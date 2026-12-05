@@ -1,0 +1,41 @@
+COMMAND: F:\Vivado\Vivado\2018.3\bin\xelab.bat -debug off tb_ax_selftest -s ax_sim
+Vivado Simulator 2018.3
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: F:/Vivado/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe -debug off tb_ax_selftest -s ax_sim 
+Multi-threading is on. Using 26 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.ax_seq
+Compiling module work.fifo_sync_default
+Compiling module work.mac
+Compiling module work.mac_tile_default
+Compiling module work.mac_tile(COL_INDEX=1)
+Compiling module work.mac_tile(COL_INDEX=2)
+Compiling module work.mac_tile(COL_INDEX=3)
+Compiling module work.mac_tile(COL_INDEX=4)
+Compiling module work.mac_tile(COL_INDEX=5)
+Compiling module work.mac_tile(COL_INDEX=6)
+Compiling module work.mac_tile(COL_INDEX=7)
+Compiling module work.mac_array_default
+Compiling module work.ofifo_default
+Compiling module work.sfu
+Compiling module work.corelet_default
+Compiling module work.sram_32b_w2048
+Compiling module work.sram_128b_w2048
+Compiling module work.core_default
+Compiling module work.ax_selftest(MEM_DIR="F:/projects...
+Compiling module work.tb_ax_selftest
+Built simulation snapshot ax_sim
+
+****** Webtalk v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source F:/projects/zynq_research/ece284-final-project/alpha/ax7020/baseline/work/sim6/xsim_corrupt/xsim.dir/ax_sim/webtalk/xsim_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Mon Nov 30 20:05:31 2026...
+
+EXIT_CODE: 0

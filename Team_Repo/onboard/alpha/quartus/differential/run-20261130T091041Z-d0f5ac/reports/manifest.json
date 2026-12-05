@@ -1,0 +1,201 @@
+{
+  "top": "corelet",
+  "part": "EP4CGX150DF31I7AD",
+  "quartus": "19.1",
+  "clock": {
+    "port": "clk",
+    "name": "corelet_clk",
+    "period_ns": 20.0
+  },
+  "parameters": {
+    "bw": 4,
+    "psum_bw": 32,
+    "row": 8,
+    "col": 8,
+    "FIFO_DEPTH": 64
+  },
+  "rtl_closure": [
+    "mac.v",
+    "mac_tile.v",
+    "mac_array.v",
+    "fifo_sync.v",
+    "l0.v",
+    "ofifo.v",
+    "sfu.v",
+    "corelet.v"
+  ],
+  "rtl_excluded_from_filelist": [
+    "hardware/rtl/command_corelet.v"
+  ],
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "reset",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "inst",
+      "direction": "input",
+      "msb": 33,
+      "lsb": 0,
+      "width": 34
+    },
+    {
+      "name": "Q_xmem",
+      "direction": "input",
+      "msb": 31,
+      "lsb": 0,
+      "width": 32
+    },
+    {
+      "name": "Q_pmem",
+      "direction": "input",
+      "msb": 255,
+      "lsb": 0,
+      "width": 256
+    },
+    {
+      "name": "D_pmem",
+      "direction": "output",
+      "msb": 255,
+      "lsb": 0,
+      "width": 256
+    },
+    {
+      "name": "acc_clear",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "sfu_relu",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "pmem_write_sel",
+      "direction": "input",
+      "msb": 1,
+      "lsb": 0,
+      "width": 2
+    },
+    {
+      "name": "act_signed",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "sfu_ofifo",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "sfu_shift",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "pmem_write_ready",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "ofifo_valid",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "sfp_out",
+      "direction": "output",
+      "msb": 255,
+      "lsb": 0,
+      "width": 256
+    },
+    {
+      "name": "array_busy",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "l0_ready",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "l0_full",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "error",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    }
+  ],
+  "counts": {
+    "virtual_pin_bits": 848,
+    "toggle_20pct_input_bits": 329,
+    "inactive_input_bits": 1,
+    "output_bits": 518
+  },
+  "toggle_rate_semantics": "POWER_TOGGLE_RATE_PERCENTAGE 20 per input bit = 0.2 transitions per corelet_clk period; static probability 0.5; reset 0/0; clk from SDC",
+  "created_utc": "2026-11-30T09:10:41.673599+00:00",
+  "git": {
+    "head": "e426b92339a62ee21fc5d0ba260b87be7fb4e248",
+    "dirty": false
+  },
+  "sha256": {
+    "compile.tcl": "6c381c26461317ed668c70d6304d99808d6ba9ee236df7a889cfe645f3abf810",
+    "corelet.sdc": "e755b0731e7c18eb3409d19e16a7b57b1739d1eed59db6a18be007dee4dedb41",
+    "ports.tcl": "d6680b2c62725c00777954403ac4755a46a3565e5c3a7667a9a882b9bb050287",
+    "reg2reg_sta.tcl": "001865ec25c8bed1e1afc9afdd7ac8bd9268c3f2ba799b9789f638fa0f2b85e4",
+    "rtl/corelet.v": "c88423cdb4085970c2a608118480345497cc4e5726d48f3f3e6553f3d3bb3205",
+    "rtl/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+    "rtl/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+    "rtl/mac.v": "70f2da14944fa2dd0da77e673a27899b950023d9aa4418ac8fb4d3818df9df25",
+    "rtl/mac_array.v": "276bba33988f947779875ddc13c51bfd259a4aba4bca74e86e59136b76a2f100",
+    "rtl/mac_tile.v": "88d04d91d8e99a6da3f80040b79228ec0c604697bc1d0eec5cf441c25d39b607",
+    "rtl/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+    "rtl/sfu.v": "d82d898e8fc7511ea31925c6d65a7c45208f075ab1b680569956969f71ad9a4e"
+  },
+  "rtl_sources": {
+    "mac.v": "hardware/rtl/pe/mac.v",
+    "mac_tile.v": "hardware/rtl/pe/mac_tile.v",
+    "mac_array.v": "hardware/rtl/array/mac_array.v",
+    "fifo_sync.v": "hardware/rtl/buffers/fifo_sync.v",
+    "l0.v": "hardware/rtl/buffers/l0.v",
+    "ofifo.v": "hardware/rtl/buffers/ofifo.v",
+    "sfu.v": "hardware/rtl/sfu/sfu.v",
+    "corelet.v": "hardware/rtl/corelet.v"
+  }
+}

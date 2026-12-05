@@ -1,0 +1,59 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Tue Dec  1 01:12:33 2026
+| Host         : ZiboJiang running 64-bit major release  (build 9200)
+| Command      : report_clocks -file F:/projects/zynq_research/ece284-final-project/alpha/ax7020/output_stationary/work/t100/vivado/route_clocks.rpt
+| Design       : os_board_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.11 2014-09-11
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock                                                                                       Period(ns)  Waveform(ns)    Attributes  Sources
+sys_clk                                                                                     20.000      {0.000 10.000}  P           {sys_clk}
+clkfb                                                                                       20.000      {0.000 10.000}  P,G,A       {u_mmcm/CLKFBOUT}
+clk_mmcm                                                                                    10.000      {0.000 5.000}   P,G,A       {u_mmcm/CLKOUT1}
+dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK  33.000      {0.000 16.500}  P           {dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : clkfb
+Master Source       : u_mmcm/CLKIN1
+Master Clock        : sys_clk
+Multiply By         : 1
+Generated Sources   : {u_mmcm/CLKFBOUT}
+
+Generated Clock     : clk_mmcm
+Master Source       : u_mmcm/CLKIN1
+Master Clock        : sys_clk
+Multiply By         : 2
+Generated Sources   : {u_mmcm/CLKOUT1}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+
+
+====================================================
+User Jitter
+====================================================
+
+
