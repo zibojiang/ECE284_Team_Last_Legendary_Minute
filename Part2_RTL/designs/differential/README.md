@@ -19,4 +19,4 @@ python -B Part3_Verification/run_design.py --design differential -- --differenti
 
 `--prepare-only` 生成完整向量、编译完整帧 TB，并运行小型差分控制单元检查；其结果明确写 `full_frame_simulation=not_run`。默认 runner 运行基线与控制回归，最后一条才增加两个方法的完整帧回放。Icarus 10.1 下完整回放可能需要约一小时。
 
-权重校验允许 CRLF→LF 的文本换行差异，仍核对来源 manifest 的 hash。RTL 保持来源原字节。新产物默认放在 `Part2_RTL/work/designs/differential/`，不读取 `Team_Repo` 或课程参考目录；缺失参考模板的身份检查记为 `unavailable`。
+权重校验允许 CRLF→LF 的文本换行差异，仍核对来源 manifest 的 hash。RTL 保持来源原字节。新产物默认放在 `Part2_RTL/work/designs/differential/`，不读取 `archive/Team_Repo` 或课程参考目录；缺失参考模板的身份检查记为 `unavailable`。

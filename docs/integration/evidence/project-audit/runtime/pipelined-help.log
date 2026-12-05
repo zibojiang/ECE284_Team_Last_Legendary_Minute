@@ -1,0 +1,29 @@
+usage: run_alpha2.py [-h] [--iverilog IVERILOG] [--vvp VVP]
+                     [--work-root WORK_ROOT] [--results-root RESULTS_ROOT]
+                     [--quick]
+
+Pipelined-array regression and cycle profiling with Icarus Verilog.
+
+Usage (repository root, Python >= 3.7; on ieng6 use /software/Python/python-3.11.3/bin/python3.11):
+    python -B Part3_Verification/pipelined/scripts/run_alpha2.py [--iverilog /usr/bin/iverilog] [--quick]
+
+Every simulation follows the course flow: a fresh sim/ + datafiles/ folder per case, `iverilog -o compiled
+-c filelist` (no other flags) and `vvp compiled [+plusargs]` from sim/. Designs:
+  baseline : Part2_RTL/filelists/core.f + Part3_Verification/core_tb.v               (frozen course deliverable)
+  alpha2   : Alpha2 filelists/core.f   + tb/core_tb_pipelined.v           (streaming array + pipelined TB)
+  compat   : Alpha2 filelists/core.f   + Part3_Verification/core_tb.v               (Alpha2 RTL under the unchanged TB)
+Profile builds add tb/stage_profiler.v as a second top-level module (read-only hierarchical probes).
+
+Checks: positive cases must print CORE_TB_PASS errors=0; negative data cases, RTL mutations and a schedule
+mutation must print CORE_TB_FAIL (or otherwise not PASS); one schedule mutation (S1) is informational and is
+expected to PASS (see TB_MUTATIONS). An independent integer golden (written here, not
+the template-vector generator) first reproduces psum_kij/psum_acc/psum for every sample and confirms that each corrupted
+input really changes the expected outputs. Results: Part3_Verification/pipelined/results/<run-id>/.
+
+options:
+  -h, --help            show this help message and exit
+  --iverilog IVERILOG
+  --vvp VVP             default: vvp next to --iverilog
+  --work-root WORK_ROOT
+  --results-root RESULTS_ROOT
+  --quick               sample 0 only, no mutations

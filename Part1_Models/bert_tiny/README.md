@@ -2,7 +2,7 @@
 
 本模块已集成到 `Part1_Models/bert_tiny`，包含模型、量化训练、整数参考、矩阵分块调度、testbench 和回归测试。RTL 从 [Part2_RTL/designs/team_baseline](../../Part2_RTL/designs/team_baseline/) 编译，使用该变体的 32-bit 部分和及课程扩展接口。它与 `Part2_RTL/rtl` 的 16-bit 默认基线分别维护。
 
-来源为团队仓库 `CreamPumpkinCat/ece284-final-project` 的 `alpha-nlp` 分支，固定提交 `4379cbc773dbb2e77a6c6953107ad4361f6263aa`；每文件原始 blob、SHA256 和本次适配记录见 [INTEGRATION.json](INTEGRATION.json)。源快照保留在 `Team_Repo/onboard`。RTL 身份检查读取 Part2 的 `provenance.json` 并核对固定 Git blob，不依赖当前项目的 HEAD 或 origin/main。
+来源为团队仓库 `CreamPumpkinCat/ece284-final-project` 的 `alpha-nlp` 分支，固定提交 `4379cbc773dbb2e77a6c6953107ad4361f6263aa`；每文件原始 blob、SHA256 和本次适配记录见 [INTEGRATION.json](INTEGRATION.json)。源快照保留在 `archive/Team_Repo/onboard`。RTL 身份检查读取 Part2 的 `provenance.json` 并核对固定 Git blob，不依赖当前项目的 HEAD 或 origin/main。
 
 下文准确率、10 句 RTL 验证和性能数据来自导入的历史结果，迁移不会重新训练或把历史结果标作本次运行。`results/` 原始字节与旧路径记录保留；当前脚本能将其中 `alpha/nlp/work/...` checkpoint 引用解析到本目录的 `work/...`。预训练模型、训练 checkpoint、数据集缓存及完整句子仿真文件需要单独准备。
 

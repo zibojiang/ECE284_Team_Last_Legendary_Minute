@@ -1,3 +1,5 @@
+> 后续 Alpha2/Alpha3 与归档目录已迁移，当前路径和本轮运行结果见 [扩展整合记录](EXTENSIONS_REORGANIZATION.md)。本文保留此前检查时的命令和证据。
+
 # 验证目录合并与运行检查 · 2026-12-04
 
 个人项目的 `Part3_TB` 与 `Part4_Verification` 已实际合并为 [Part3_Verification](../../Part3_Verification/README.md)。两个旧目录不再存在。当前四个主目录依次为 `Part1_Models`、`Part2_RTL`、`Part3_Verification`、`Part4_FPGA`。

@@ -4,6 +4,8 @@ The FPGA directory was renamed from `Part5_FPGA` to `Part4_FPGA`. Current comman
 
 ## Integrated team flows (2026-12-04)
 
+The personal baseline's streaming-array Quartus package and reports are in [pipelined/](pipelined/README.md). Its AX7020 board RTL, constraints, ROM generator, self-test, build tools and evidence are in [ax7020/](ax7020/README.md). These replace the former Alpha2 and Alpha3 implementation directories.
+
 Actual team board/Quartus sources and evidence are now in [team/](team/README.md). Their computation sources come from [Part2_RTL/designs](../Part2_RTL/designs/), with documented board-only patches applied to generated copies. The original baseline A flow below remains independent. Directory integration does not establish a fresh FPGA implementation or board measurement.
 
 Course requirement: map `corelet.v` (not `core.v`) onto Cyclone IV GX **EP4CGX150DF31I7AD** with
@@ -87,14 +89,14 @@ cd - && $PY -B -m Part4_FPGA.scripts.summarize_quartus Part4_FPGA/work/run-<id> 
 This flow was ported to the team repository and applied, unchanged, to the team's designs.
 Their RTL differs from the corelet above (32-bit psums, FIFOs mapped to M9K blocks), so compare
 them with the team baseline, not with the 98.16 MHz result of this page. Summaries and report
-copies are in the [team snapshot](../Team_Repo/onboard/alpha/quartus/README.md).
+copies are in the [team snapshot](../archive/Team_Repo/onboard/alpha/quartus/README.md).
 
 | Design | Fmax, Slow 1200mV 100C | Total thermal power | Logic elements |
 | --- | --- | --- | --- |
 | Team baseline corelet (weight-stationary) | 67.91 MHz | 184.76 mW | 6,200 |
-| [Output-stationary corelet](../Part6_Alpha/Alpha4_OutputStationary/README.md) | 69.96 MHz | 192.36 mW | 7,559 |
-| [Differential corelet, course Part 2](../Part8_Differential/README.md) | 65.88 MHz | 190.80 mW | 6,593 |
-| [Multi-core with SRAMs, 1 / 2 / 4 cores](../Part6_Alpha/Alpha5_ScalableMulticore/README.md) | 62.09 / 58.99 / 55.01 MHz | 235.34 / 332.95 / 544.15 mW | 6,845 / 13,862 / 28,348 |
+| [Output-stationary corelet](../docs/part6/alpha4/README.md) | 69.96 MHz | 192.36 mW | 7,559 |
+| [Differential corelet, course Part 2](../docs/part8/README.md) | 65.88 MHz | 190.80 mW | 6,593 |
+| [Multi-core with SRAMs, 1 / 2 / 4 cores](../docs/part6/alpha5/README.md) | 62.09 / 58.99 / 55.01 MHz | 235.34 / 332.95 / 544.15 mW | 6,845 / 13,862 / 28,348 |
 
 ## Warnings in this run (all reviewed)
 

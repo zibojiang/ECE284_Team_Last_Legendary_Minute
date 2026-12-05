@@ -1,0 +1,3 @@
+PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=8 virtual=848 toggle20=329 inactive=1
+PREPARE_RTL_CLOSURE mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v corelet.v
+PREPARE_RTL_EXCLUDED Part2_RTL/designs/differential/hardware/rtl/command_corelet.v (not instantiated by corelet)

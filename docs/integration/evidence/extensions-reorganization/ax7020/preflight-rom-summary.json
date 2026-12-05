@@ -1,0 +1,233 @@
+{
+  "scope": "AX7020 relocation: CLI/imports, build inputs, full ROM content and fault injection; no synthesis or hardware connection",
+  "passed": true,
+  "commands": [
+    {
+      "name": "gen_mem_help",
+      "returncode": 0,
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\ax7020\\scripts\\gen_mem.py",
+        "--help"
+      ]
+    },
+    {
+      "name": "run_sim_help",
+      "returncode": 0,
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\ax7020\\scripts\\run_sim.py",
+        "--help"
+      ]
+    },
+    {
+      "name": "run_build_help",
+      "returncode": 0,
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\ax7020\\scripts\\run_build.py",
+        "--help"
+      ]
+    },
+    {
+      "name": "run_hw_help",
+      "returncode": 0,
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\ax7020\\scripts\\run_hw.py",
+        "--help"
+      ]
+    },
+    {
+      "name": "build_inputs",
+      "returncode": 0,
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\ax7020\\scripts\\run_build.py",
+        "--check-only"
+      ]
+    },
+    {
+      "name": "rom_good",
+      "returncode": 0,
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\ax7020\\scripts\\gen_mem.py",
+        "--out",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\extensions-reorganization\\ax7020\\alpha3\\good"
+      ]
+    },
+    {
+      "name": "rom_corrupt",
+      "returncode": 0,
+      "command": [
+        "F:\\Anaconda\\python.exe",
+        "-B",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\ax7020\\scripts\\gen_mem.py",
+        "--out",
+        "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\integration\\work\\extensions-reorganization\\ax7020\\alpha3\\corrupt",
+        "--corrupt"
+      ]
+    }
+  ],
+  "build_inputs": {
+    "status": "A3_BUILD_INPUTS_OK",
+    "synthesis": "not_run",
+    "sources": [
+      "Part2_RTL/rtl/ws_pe.v",
+      "Part2_RTL/rtl/ws_array.v",
+      "Part2_RTL/rtl/l0.v",
+      "Part2_RTL/rtl/ofifo.v",
+      "Part2_RTL/rtl/sfu.v",
+      "Part2_RTL/rtl/corelet.v",
+      "Part2_RTL/rtl/sram_32b_w2048.v",
+      "Part2_RTL/rtl/sram.v",
+      "Part2_RTL/rtl/core.v",
+      "Part4_FPGA/ax7020/rtl/a3_seq.v",
+      "Part4_FPGA/ax7020/rtl/a3_selftest.v",
+      "Part4_FPGA/ax7020/rtl/a3_reset_sync.v",
+      "Part4_FPGA/ax7020/fpga/a3_board_top.v"
+    ],
+    "sha256": {
+      "Part2_RTL/rtl/ws_pe.v": "4d711b33ff69d441bd54160855405c5ddd1b466484d41e7db7719671ad248ab9",
+      "Part2_RTL/rtl/ws_array.v": "511ed868dcab5a1991c15e614f2e6e0325193b74442c278d2450d6b34c375694",
+      "Part2_RTL/rtl/l0.v": "1f7aca45eaedc56c7f96d9c08d4caf40aa37a48cb154be6bf91ea542aeb56587",
+      "Part2_RTL/rtl/ofifo.v": "9b99101450a835124a4ecceaf8e91a7854b92b37df46599b6f6a77fd748494db",
+      "Part2_RTL/rtl/sfu.v": "2ef548aff5781bacfcab0210295bf18d3b2008bb64befb97289bac25d524cb97",
+      "Part2_RTL/rtl/corelet.v": "03d366b5e542033c9b4f48793a0a62a5612a48873adfb676fa27522fe824bbce",
+      "Part2_RTL/rtl/sram_32b_w2048.v": "bbb4d499b22c08f470498b1ee23ac6092eaa37a2032f772bde497047271d4aad",
+      "Part2_RTL/rtl/sram.v": "ab38b5135d5c641bdf06878c4720e697bfb2e538e1568aaf9daff21ee6402da5",
+      "Part2_RTL/rtl/core.v": "43644fb6d957acd5bc16a7406868edc626ef634881163de92b2cb9f15e6219bd",
+      "Part4_FPGA/ax7020/rtl/a3_seq.v": "98e8055497e79a89a5f81085da9faf336867a07bd24559cbd54a024cf88c377c",
+      "Part4_FPGA/ax7020/rtl/a3_selftest.v": "c3b39877c96077245fcf70a2ed0c7a7da481de51d7926b2940612509f4c6774c",
+      "Part4_FPGA/ax7020/rtl/a3_reset_sync.v": "23b6eceb330fca001390c327c42e74a3302c61a6df1bb6363defa521d77ce33e",
+      "Part4_FPGA/ax7020/fpga/a3_board_top.v": "8a09416d814472a41579f517b4d096a9bd8913435468db71d8c7e491efacfa64",
+      "Part2_RTL/filelists/core.f": "246e8b1a4c89040098025bb6c82aa49c3cde707348c4223476abda0d1d7a9656",
+      "Part4_FPGA/ax7020/constraints/ax7020_a3.xdc": "d3644212237e8026d36fa01591f25e63ff463f31dc14f1fb8edf7c8de50d510f",
+      "Part4_FPGA/ax7020/scripts/build.tcl": "8cf72a214de89a101300ad9547d80a24e9f687f37fc473e8fa59a921fff51320",
+      "Part3_Verification/vectors/course-template-best/sample-00000/v2026/input.txt": "0c8f699e48ced6fb89bda541f44747617e64f7b495229c5a54db1ee14ebec20f",
+      "Part3_Verification/vectors/course-template-best/sample-00000/v2026/weight.txt": "87141a73c6dc9723715481df339abb751b105ffa098014544d0915fa9e5a3e77",
+      "Part3_Verification/vectors/course-template-best/sample-00000/v2026/acc_address.txt": "203ec9c8f821fd1a2cb5d6f08cba0fc228a55ff7764e65d21d3ca4026afd5cf6",
+      "Part3_Verification/vectors/course-template-best/sample-00000/v2026/psum.txt": "abde7c46cb139413a5e39103448501c895ffcb109b0f9945a276b908090aa98a",
+      "Part3_Verification/vectors/course-template-best/sample-00000/v2026/psum_acc.txt": "8e57f8906413b45a82bfd16913bee3baed9e8ba69c41088f47c8062fb66f128f",
+      "Part3_Verification/vectors/course-template-best/sample-00000/v2026/psum_kij.txt": "a79db382aef8ca89a49580c8d3b6d80bafe4886ca0fa5ba76b30d411dbe627b3",
+      "Part3_Verification/vectors/course-template-best/sample-00001/v2026/input.txt": "d0b5e6d86316ffd602e6cca0486a92de3e7edd71f14bdb01867d4a692a762ed4",
+      "Part3_Verification/vectors/course-template-best/sample-00001/v2026/weight.txt": "87141a73c6dc9723715481df339abb751b105ffa098014544d0915fa9e5a3e77",
+      "Part3_Verification/vectors/course-template-best/sample-00001/v2026/acc_address.txt": "203ec9c8f821fd1a2cb5d6f08cba0fc228a55ff7764e65d21d3ca4026afd5cf6",
+      "Part3_Verification/vectors/course-template-best/sample-00001/v2026/psum.txt": "15c76bba33405d10afe3112708f960b67b5682bf56f57eec487db8913c79db44",
+      "Part3_Verification/vectors/course-template-best/sample-00001/v2026/psum_acc.txt": "ef0fdca3ee4247afe315ed2398490faf2cbd0badfb90cfcb4ef9d81511e0d936",
+      "Part3_Verification/vectors/course-template-best/sample-00001/v2026/psum_kij.txt": "5d27b0c601b29ccd9e30f62b050666f8b63434ffbf947bb643d07e86025cbc37",
+      "Part3_Verification/vectors/course-template-best/sample-00002/v2026/input.txt": "902a35d7111bd85083ca3e9dd20ccc0cd29841ba0c03a41d77f0c227af6ec4f7",
+      "Part3_Verification/vectors/course-template-best/sample-00002/v2026/weight.txt": "87141a73c6dc9723715481df339abb751b105ffa098014544d0915fa9e5a3e77",
+      "Part3_Verification/vectors/course-template-best/sample-00002/v2026/acc_address.txt": "203ec9c8f821fd1a2cb5d6f08cba0fc228a55ff7764e65d21d3ca4026afd5cf6",
+      "Part3_Verification/vectors/course-template-best/sample-00002/v2026/psum.txt": "3aea2f5d5ed82fe2c592711aaf16e390fef52ec29084b4ad33d02985a2d309d0",
+      "Part3_Verification/vectors/course-template-best/sample-00002/v2026/psum_acc.txt": "591dc00bb80279b75b32c1b0d8faa65e49cb762cbd9c0c0f412be43ef2e5a1ce",
+      "Part3_Verification/vectors/course-template-best/sample-00002/v2026/psum_kij.txt": "9c831b2a8869cdee2c3d0379606d2a2600e0b4f3f01a52f33446da9d544226e3"
+    }
+  },
+  "roms": {
+    "passed": true,
+    "samples": [
+      "sample-00000",
+      "sample-00001",
+      "sample-00002"
+    ],
+    "dimensions": {
+      "xin": {
+        "words": 384,
+        "width": 32
+      },
+      "aad": {
+        "words": 768,
+        "width": 11
+      },
+      "fin": {
+        "words": 64,
+        "width": 128
+      },
+      "acc": {
+        "words": 64,
+        "width": 128
+      },
+      "kij": {
+        "words": 1024,
+        "width": 128
+      }
+    },
+    "all_rom_words_match_migrated_sources": true,
+    "manifest_input_hashes_match": true,
+    "manifest_output_hashes_match": true,
+    "observed_corrupt_differences": {
+      "fin": [
+        {
+          "index": 5,
+          "xor": 1
+        }
+      ],
+      "kij": [
+        {
+          "index": 100,
+          "xor": 1
+        }
+      ]
+    }
+  },
+  "existing_recorded_artifacts": [
+    {
+      "report": "Part4_FPGA/ax7020/evidence/bc100/summary.json",
+      "artifact": "a3_board_top.bit",
+      "resolved": "Part4_FPGA/ax7020/work/bc100/vivado/a3_board_top.bit",
+      "sha256_match": true
+    },
+    {
+      "report": "Part4_FPGA/ax7020/evidence/bc100/summary.json",
+      "artifact": "a3_board_top.ltx",
+      "resolved": "Part4_FPGA/ax7020/work/bc100/vivado/a3_board_top.ltx",
+      "sha256_match": true
+    },
+    {
+      "report": "Part4_FPGA/ax7020/evidence/build-base-100mhz/summary.json",
+      "artifact": "a3_board_top.bit",
+      "resolved": "Part4_FPGA/ax7020/work/build-base-100mhz/vivado/a3_board_top.bit",
+      "sha256_match": true
+    },
+    {
+      "report": "Part4_FPGA/ax7020/evidence/build-base-100mhz/summary.json",
+      "artifact": "a3_board_top.ltx",
+      "resolved": "Part4_FPGA/ax7020/work/build-base-100mhz/vivado/a3_board_top.ltx",
+      "sha256_match": true
+    },
+    {
+      "report": "Part4_FPGA/ax7020/evidence/build-base-50mhz/summary.json",
+      "artifact": "a3_board_top.bit",
+      "resolved": "Part4_FPGA/ax7020/work/build-base-50mhz/vivado/a3_board_top.bit",
+      "sha256_match": true
+    },
+    {
+      "report": "Part4_FPGA/ax7020/evidence/build-base-50mhz/summary.json",
+      "artifact": "a3_board_top.ltx",
+      "resolved": "Part4_FPGA/ax7020/work/build-base-50mhz/vivado/a3_board_top.ltx",
+      "sha256_match": true
+    },
+    {
+      "report": "Part4_FPGA/ax7020/evidence/build-corrupt-50mhz/summary.json",
+      "artifact": "a3_board_top.bit",
+      "resolved": "Part4_FPGA/ax7020/work/build-corrupt-50mhz/vivado/a3_board_top.bit",
+      "sha256_match": true
+    },
+    {
+      "report": "Part4_FPGA/ax7020/evidence/build-corrupt-50mhz/summary.json",
+      "artifact": "a3_board_top.ltx",
+      "resolved": "Part4_FPGA/ax7020/work/build-corrupt-50mhz/vivado/a3_board_top.ltx",
+      "sha256_match": true
+    }
+  ],
+  "legacy_prefix_mapping_checked": true,
+  "source_paths_resolved": true
+}

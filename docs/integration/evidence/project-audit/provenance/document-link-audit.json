@@ -1,0 +1,1486 @@
+{
+  "scope": "Local Markdown file/directory targets only; external URLs and anchors are not checked. Frozen archive snapshot internals, generated runs/evidence/results/work and published report drafts are excluded.",
+  "historical_policy": {
+    "prefixes": [
+      "docs/history/",
+      "docs/overnight/",
+      "docs/verify/",
+      "docs/part5/"
+    ],
+    "files": [
+      "Part2_RTL/designs/multicore/supplemental/docs/design/scalable_alpha.md",
+      "Part5_Presentation_Report/team_materials/poster_tables.md",
+      "docs/MIGRATION_2026.md",
+      "docs/REQUIREMENTS_MATRIX.md",
+      "docs/part6/alpha2/ALPHA2_REPORT.md",
+      "docs/part6/alpha3/ALPHA3_REPORT.md"
+    ]
+  },
+  "files_scanned": {
+    "active": 47,
+    "historical": 19
+  },
+  "local_targets_checked": {
+    "active": 496,
+    "historical": 248
+  },
+  "active_broken_count": 0,
+  "historical_broken_count": 48,
+  "broken_links": [
+    {
+      "category": "historical",
+      "file": "Part2_RTL/designs/multicore/supplemental/docs/design/scalable_alpha.md",
+      "line": 183,
+      "target": "../../hardware/tb/run_scalable.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part2_RTL\\designs\\multicore\\supplemental\\hardware\\tb\\run_scalable.py"
+    },
+    {
+      "category": "historical",
+      "file": "Part5_Presentation_Report/team_materials/poster_tables.md",
+      "line": 66,
+      "target": "quartus/README.md",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_Presentation_Report\\team_materials\\quartus\\README.md"
+    },
+    {
+      "category": "historical",
+      "file": "Part5_Presentation_Report/team_materials/poster_tables.md",
+      "line": 67,
+      "target": "quartus/multicore/README.md",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_Presentation_Report\\team_materials\\quartus\\multicore\\README.md"
+    },
+    {
+      "category": "historical",
+      "file": "Part5_Presentation_Report/team_materials/poster_tables.md",
+      "line": 68,
+      "target": "quartus/differential/README.md",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_Presentation_Report\\team_materials\\quartus\\differential\\README.md"
+    },
+    {
+      "category": "historical",
+      "file": "Part5_Presentation_Report/team_materials/poster_tables.md",
+      "line": 69,
+      "target": "ax7020/",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_Presentation_Report\\team_materials\\ax7020"
+    },
+    {
+      "category": "historical",
+      "file": "Part5_Presentation_Report/team_materials/poster_tables.md",
+      "line": 69,
+      "target": "nlp/README.md",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part5_Presentation_Report\\team_materials\\nlp\\README.md"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 139,
+      "target": "../Part4_FPGA/evidence/migration-20261014/local-input-summary.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\evidence\\migration-20261014\\local-input-summary.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 139,
+      "target": "../Part4_FPGA/evidence/migration-20261014/detached-preflight.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\evidence\\migration-20261014\\detached-preflight.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/REQUIREMENTS_MATRIX.md",
+      "line": 19,
+      "target": "../ECE 284 Final Project要求.docx",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\ECE 284 Final Project要求.docx"
+    },
+    {
+      "category": "historical",
+      "file": "docs/REQUIREMENTS_MATRIX.md",
+      "line": 29,
+      "target": "../Part3_Verification/tb/tb_course_vgg.sv",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\tb\\tb_course_vgg.sv"
+    },
+    {
+      "category": "historical",
+      "file": "docs/REQUIREMENTS_MATRIX.md",
+      "line": 30,
+      "target": "../Part3_Verification/scripts/verify_course_vgg.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\scripts\\verify_course_vgg.py"
+    },
+    {
+      "category": "historical",
+      "file": "docs/REQUIREMENTS_MATRIX.md",
+      "line": 31,
+      "target": "../Part4_FPGA/evidence/migration-20261014/local-input-summary.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\evidence\\migration-20261014\\local-input-summary.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/REQUIREMENTS_MATRIX.md",
+      "line": 31,
+      "target": "../Part4_FPGA/evidence/migration-20261014/detached-preflight.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\evidence\\migration-20261014\\detached-preflight.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/REQUIREMENTS_MATRIX.md",
+      "line": 32,
+      "target": "../Part3_Verification/model/course_performance.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\model\\course_performance.py"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 22,
+      "target": "../../tb/tb_course_vgg.sv",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\tb\\tb_course_vgg.sv"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 23,
+      "target": "../../scripts/verify_course_vgg.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\scripts\\verify_course_vgg.py"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 24,
+      "target": "../../model/course_performance.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\model\\course_performance.py"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 24,
+      "target": "../../tests/test_course_performance.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\tests\\test_course_performance.py"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 25,
+      "target": "../../scripts/train_course_vgg_epochs.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\scripts\\train_course_vgg_epochs.py"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 25,
+      "target": "../../scripts/verify_course_vgg_resume.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\scripts\\verify_course_vgg_resume.py"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 25,
+      "target": "../../tests/course_vgg_resume_test.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\tests\\course_vgg_resume_test.py"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 26,
+      "target": "../../scripts/prepare_course_quartus.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\scripts\\prepare_course_quartus.py"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 26,
+      "target": "../../quartus/course_baseline/README.md",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\quartus\\course_baseline\\README.md"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 26,
+      "target": "../../tests/test_course_quartus_inputs.py",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\tests\\test_course_quartus_inputs.py"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 27,
+      "target": "../COURSE_PERFORMANCE.md",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\history\\COURSE_PERFORMANCE.md"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 27,
+      "target": "../COURSE_VGG_TRAINING.md",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\history\\COURSE_VGG_TRAINING.md"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 91,
+      "target": "../COURSE_VGG_TRAINING.md",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\history\\COURSE_VGG_TRAINING.md"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 93,
+      "target": "../evidence/course-perf-20261014/archive-index.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\history\\evidence\\course-perf-20261014\\archive-index.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 94,
+      "target": "../evidence/course-perf-20261014/comparison.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\history\\evidence\\course-perf-20261014\\comparison.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 95,
+      "target": "../evidence/course-quartus-20261014/local-input-check.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\history\\evidence\\course-quartus-20261014\\local-input-check.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/history/personal/RL-20261014-002.md",
+      "line": 105,
+      "target": "../RESEARCH_LOG.md",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\docs\\history\\RESEARCH_LOG.md"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/AUDIT.md",
+      "line": 5,
+      "target": "../../../Part1_VGGnet/artifacts/rechecks/overnight-20261102/",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\rechecks\\overnight-20261102"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 16,
+      "target": "../../../Part1_VGGnet/artifacts/rechecks/overnight-20261102/",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\rechecks\\overnight-20261102"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 18,
+      "target": "../../../Part3_TB/core_tb.v",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_TB\\core_tb.v"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 19,
+      "target": "../../../Part4_Verification/evidence/",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 61,
+      "target": "../../../Part1_VGGnet/artifacts/rechecks/overnight-20261102/",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_VGGnet\\artifacts\\rechecks\\overnight-20261102"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 64,
+      "target": "../../../Part4_Verification/vectors/course-template-best/manifest.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\vectors\\course-template-best\\manifest.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 65,
+      "target": "../../../Part4_Verification/evidence/template-tb-20261103T071821Z-3d9544/summary.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence\\template-tb-20261103T071821Z-3d9544\\summary.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 66,
+      "target": "../../../Part4_Verification/evidence/submission-20261103T071952Z-f55e61/",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence\\submission-20261103T071952Z-f55e61"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 71,
+      "target": "../../../Part4_Verification/evidence/template-tb-20261103T072500Z-3681d0/summary.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence\\template-tb-20261103T072500Z-3681d0\\summary.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 74,
+      "target": "../../../Part4_Verification/evidence/template-tb-20261103T074735Z-16597b/summary.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence\\template-tb-20261103T074735Z-16597b\\summary.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 74,
+      "target": "../../../Part4_Verification/evidence/submission-20261103T074904Z-eee801/",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence\\submission-20261103T074904Z-eee801"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PART3_DESIGN.md",
+      "line": 103,
+      "target": "../../../Part4_Verification/vectors/course-template-best/manifest.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\vectors\\course-template-best\\manifest.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 51,
+      "target": "../../../Part4_Verification/evidence/template-tb-20261103T071821Z-3d9544/summary.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence\\template-tb-20261103T071821Z-3d9544\\summary.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 53,
+      "target": "../../../Part4_Verification/evidence/submission-20261103T071952Z-f55e61/",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence\\submission-20261103T071952Z-f55e61"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 57,
+      "target": "../../../Part4_Verification/evidence/template-tb-20261103T072500Z-3681d0/summary.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence\\template-tb-20261103T072500Z-3681d0\\summary.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 62,
+      "target": "../../../Part4_Verification/evidence/template-tb-20261103T074735Z-16597b/summary.json",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence\\template-tb-20261103T074735Z-16597b\\summary.json"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 63,
+      "target": "../../../Part4_Verification/evidence/submission-20261103T074904Z-eee801/",
+      "resolved": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_Verification\\evidence\\submission-20261103T074904Z-eee801"
+    }
+  ],
+  "old_directory_mentions": [
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 3,
+      "text": "报告目录已从 Part7_Presentation_Report 改为 [Part5_Presentation_Report](Part5_Presentation_Report/README.md)，顶层五个功能目录连续编号。当前目录、文件完整性及运行入口的全项目检查见 [PROJECT_FILE_AUDIT.md](docs/integration/PROJECT_FILE_AUDIT.md)。"
+    },
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 9,
+      "text": "已将 `Part1_VGGnet` 改名为 `Part1_Models` 并纳入 BERT-tiny；团队 WS、OS、多核和差分源码位于 `Part2_RTL/designs/`，团队 FPGA 工程位于 `Part4_FPGA/team/`。新版入口见 [目录说明](README_STRUCTURE.md)、[整合记录](docs/integration/REORGANIZATION.md) 和 [本次验证](docs/integration/VALIDATION.md)。"
+    },
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 11,
+      "text": "原 `Part3_TB` 与 `Part4_Verification` 已合并为 `Part3_Verification`，相关 Python 导入、filelist、下游 Alpha2/Alpha3 入口和文档路径一并更新。个人仓库当前直接在 `main` 上维护，本次修改尚未提交或推送。合并后的运行检查见 [验证目录合并记录](docs/integration/VERIFICATION_MERGE.md)。"
+    },
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 74,
+      "text": "注意：原 `Part5_FPGA/config`、`scripts/prepare_course_quartus.py` 与29项单元测试套件不在git中（仅存在于Windows工作副本），本次在ieng6依据RTL重新编写；合并前请对照Windows上的未跟踪文件。"
+    },
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 78,
+      "text": "**2026-11-02夜间（分支 `overnight/2026-11-02`，未push）：Part3/Part4课程模板适配完成。** 新 `core`/`corelet` 采用课程 `core_tb.v` 的 `inst[33:0]` 接口（另加1位 `inst_relu`），[Part3_TB/core_tb.v](Part3_Verification/core_tb.v) 为填完全部占位的模板TB，七阶段（含SFU累加写回、ReLU写回）。[模板格式向量](Part3_Verification/vectors/course-template-best/) 3张图×两种命名零mismatch，错误psum/weight与截断psum均FAIL；提交目录式相对 `filelist` 从 `sim/` 运行通过。原命令总线设计更名为 `cmd_core`/`cmd_corelet`，其回归（run_checks、Part3 run.py）仍通过。Part1复测 test 91.79%、validation 91.96%、恢复误差3.15e-7。详情：[夜间报告](docs/overnight/2026-11-02/MORNING_REPORT.md) · [审计](docs/overnight/2026-11-02/AUDIT.md) · [设计说明](docs/overnight/2026-11-02/PART3_DESIGN.md)。"
+    },
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 86,
+      "text": "**后续工作主目录为本团队仓库，按Part分别开发。** 本轮采用`Part1_VGGnet`的已训练模型；旧个人工程保留为历史，不自动迁移、commit或push。"
+    },
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 130,
+      "text": "& 'F:\\Anaconda\\python.exe' -B -m unittest discover -s Part4_Verification/tests -v"
+    },
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 132,
+      "text": "& 'F:\\Anaconda\\python.exe' -B Part3_TB/run.py --manifest Part4_Verification/vectors/vgg-one-epoch/manifest.json --vivado-bin 'F:\\Vivado\\Vivado\\2018.3\\bin' --check-performance --compare-padding-skip --check-failure-paths"
+    },
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 134,
+      "text": "& 'F:\\Anaconda\\python.exe' -B Part3_TB/run.py --numeric --vivado-bin 'F:\\Vivado\\Vivado\\2018.3\\bin' --check-failure-paths"
+    },
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 136,
+      "text": "& 'F:\\Anaconda\\envs\\pytorch\\python.exe' -B -m unittest Part4_Verification.tests.course_vgg_qat_test Part4_Verification.tests.course_vgg_resume_test -v"
+    },
+    {
+      "category": "active",
+      "file": "PROJECT_STATUS.md",
+      "line": 138,
+      "text": "& 'F:\\Anaconda\\python.exe' -B -m Part5_FPGA.scripts.prepare_course_quartus"
+    },
+    {
+      "category": "active",
+      "file": "Part1_Models/README.md",
+      "line": 8,
+      "text": "目录由 `Part1_VGGnet` 重命名，既有数据、checkpoint 和历史证据一起保留。历史结果中的旧路径属于运行记录；当前命令和 notebook 使用 `Part1_Models`。BERT 的逐文件来源与路径适配记录见 [INTEGRATION.json](bert_tiny/INTEGRATION.json)。"
+    },
+    {
+      "category": "active",
+      "file": "Part3_Verification/README.md",
+      "line": 3,
+      "text": "本目录将原 Part3_TB 与 Part4_Verification 合并，集中保存 testbench、独立整数参考模型、测试向量、仿真校验和提交打包工具。硬件源码仍由 Part2_RTL 的 filelist 选择。"
+    },
+    {
+      "category": "active",
+      "file": "Part4_FPGA/README.md",
+      "line": 3,
+      "text": "The FPGA directory was renamed from `Part5_FPGA` to `Part4_FPGA`. Current commands use the new path; references to course Part 5 in archived results retain their original meaning."
+    },
+    {
+      "category": "active",
+      "file": "Part5_Presentation_Report/README.md",
+      "line": 3,
+      "text": "本目录由 `Part7_Presentation_Report` 整体改名，当前项目按 Part1 模型、Part2 RTL、Part3 验证、Part4 FPGA、Part5 报告排列。原报告源文件和 PDF/DOCX/ZIP 内容保持不变；目录调整与全项目文件检查见 [检查记录](../docs/integration/PROJECT_FILE_AUDIT.md)。"
+    },
+    {
+      "category": "active",
+      "file": "README_STRUCTURE.md",
+      "line": 9,
+      "text": "原 `Part1_VGGnet/` 已整体改名为 `Part1_Models/`，本地数据、checkpoint、notebook 和导出文件一起保留。"
+    },
+    {
+      "category": "active",
+      "file": "README_STRUCTURE.md",
+      "line": 32,
+      "text": "原 `Part3_TB/` 和 `Part4_Verification/` 已合并为一个目录，统一包含 testbench、Python golden、向量、验证运行器和提交打包工具。"
+    },
+    {
+      "category": "active",
+      "file": "README_STRUCTURE.md",
+      "line": 47,
+      "text": "原 `Part5_FPGA/` 已整体改名为 `Part4_FPGA/`。当前主流程依次为 `Part1_Models → Part2_RTL → Part3_Verification → Part4_FPGA`；历史报告中的课程 Part5 编号保持原含义。"
+    },
+    {
+      "category": "active",
+      "file": "README_STRUCTURE.md",
+      "line": 59,
+      "text": "原 `Part7_Presentation_Report/` 整体改名为 `Part5_Presentation_Report/`，项目主目录现按 `Part1_Models → Part2_RTL → Part3_Verification → Part4_FPGA → Part5_Presentation_Report` 排列。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 35,
+      "text": "Python 使用仓库内部 `Part1_VGGnet`、`Part3_TB`、`Part4_Verification`、`Part5_FPGA` 包。入口、filelist、Tcl、来源记录和输出路径已按团队位置适配。`Part3_TB/sim_tools.py` 只从个人通用 runner 提取工具/进程辅助，移除旧 M5/ISA 模型导入；团队不需要复制 `arithmetic.py`、`systolic.py`、`verification.py` 旧依赖链。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 37,
+      "text": "模型的教师来源固定为仓库内 `Part1_VGGnet/provenance/source_inventory.json`，运行不再遍历 A/B 资料路径。已导出的 manifest、个人历史日志和摘要中的绝对路径保持原样，只用于追溯，程序不打开它们作为运行依赖。没有 symlink、PYTHONPATH 注入或指向 B 的 sys.path 旁路。外部 Python/XSim/Quartus 安装、数据与 checkpoint 仍是显式声明的资源。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 59,
+      "text": "| `tb/tb_course_vgg.sv` | `Part3_TB/tb/tb_course_vgg.sv` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 60,
+      "text": "| `tb/tb_course_numeric.sv` | `Part3_TB/tb/tb_course_numeric.sv` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 61,
+      "text": "| `model/course_integer.py` | `Part4_Verification/model/course_integer.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 62,
+      "text": "| `model/course_performance.py` | `Part4_Verification/model/course_performance.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 63,
+      "text": "| `scripts/verify_course_vgg.py` | `Part4_Verification/scripts/verify_course_vgg.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 64,
+      "text": "| `scripts/verify_course_numeric.py` | `Part4_Verification/scripts/verify_course_numeric.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 65,
+      "text": "| `scripts/export_course_vgg.py` | `Part4_Verification/scripts/export_course_vgg.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 66,
+      "text": "| `tests/test_course_integer.py` | `Part4_Verification/tests/test_course_integer.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 67,
+      "text": "| `tests/test_course_performance.py` | `Part4_Verification/tests/test_course_performance.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 68,
+      "text": "| `tests/test_course_vgg_gate.py` | `Part4_Verification/tests/test_course_vgg_gate.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 69,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/manifest.json` | `Part4_Verification/vectors/vgg-one-epoch/manifest.json` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 70,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00000/input.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00000/input.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 71,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00000/oracle.json` | `Part4_Verification/vectors/vgg-one-epoch/sample-00000/oracle.json` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 72,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00000/psum.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00000/psum.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 73,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00000/raw_psum.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00000/raw_psum.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 74,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00000/weight.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00000/weight.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 75,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00001/input.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00001/input.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 76,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00001/oracle.json` | `Part4_Verification/vectors/vgg-one-epoch/sample-00001/oracle.json` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 77,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00001/psum.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00001/psum.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 78,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00001/raw_psum.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00001/raw_psum.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 79,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00001/weight.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00001/weight.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 80,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00002/input.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00002/input.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 81,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00002/oracle.json` | `Part4_Verification/vectors/vgg-one-epoch/sample-00002/oracle.json` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 82,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00002/psum.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00002/psum.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 83,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00002/raw_psum.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00002/raw_psum.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 84,
+      "text": "| `build/course_vgg_vectors/full-epoch-20261014-a/sample-00002/weight.txt` | `Part4_Verification/vectors/vgg-one-epoch/sample-00002/weight.txt` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 87,
+      "text": "| `scripts/verify_rtl.py` | `Part3_TB/sim_tools.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 95,
+      "text": "| `model/course_vgg_qat.py` | `Part1_VGGnet/model/course_vgg_qat.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 96,
+      "text": "| `scripts/train_course_vgg.py` | `Part1_VGGnet/scripts/train_course_vgg.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 97,
+      "text": "| `scripts/train_course_vgg_epochs.py` | `Part1_VGGnet/scripts/train_course_vgg_epochs.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 98,
+      "text": "| `scripts/verify_course_vgg_resume.py` | `Part4_Verification/scripts/verify_course_vgg_resume.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 99,
+      "text": "| `tests/course_vgg_qat_test.py` | `Part4_Verification/tests/course_vgg_qat_test.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 100,
+      "text": "| `tests/course_vgg_resume_test.py` | `Part4_Verification/tests/course_vgg_resume_test.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 101,
+      "text": "| `build/course_vgg_qat/run-20261014-real32/metadata.json` | `Part1_VGGnet/provenance/source_inventory.json` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 102,
+      "text": "| `build/course_vgg_training/full-epoch-20261014-a/summary.json` | `Part1_VGGnet/evidence/personal-history/full-epoch-summary.json` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 103,
+      "text": "| `build/course_vgg_training/full-epoch-20261014-a/postcheck.json` | `Part1_VGGnet/evidence/personal-history/full-epoch-postcheck.json` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 104,
+      "text": "| `build/course_vgg_resume/diagnostic-20261014-a/summary.json` | `Part1_VGGnet/evidence/personal-history/resume-diagnostic-summary.json` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 112,
+      "text": "| `scripts/prepare_course_quartus.py` | `Part5_FPGA/scripts/prepare_course_quartus.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 113,
+      "text": "| `quartus/course_baseline/compile.tcl` | `Part5_FPGA/config/compile.tcl` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 114,
+      "text": "| `quartus/course_baseline/corelet.sdc` | `Part5_FPGA/config/corelet.sdc` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 115,
+      "text": "| `scripts/m7_quartus.py` | `Part5_FPGA/scripts/tool_discovery.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 116,
+      "text": "| `tests/test_course_quartus_inputs.py` | `Part4_Verification/tests/test_course_quartus_inputs.py` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 124,
+      "text": "最小修复只在 runner：将每次运行需要的四个小型 stimulus 文件暂存到该 run 的 `stimuli/`，对存在文件做字节/hash 检查，传递不含空格的相对 DATA 路径。负向 missing/malformed 数据仍原样交给 TB；不修改数据内容，不移除失败探针。修复前 runner 保存在 `Part4_Verification/evidence/migration-20261014/runner-before-space-fix.py`。修复后从团队目录与独立副本分别新编译并回归。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 134,
+      "text": "- 初次团队全层 run：`Part4_Verification/work/vgg_rtl/run-20261015T000249Z-00f129`，新编译后完整 PASS。随后独立位置的空格问题及修复分别留证。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 152,
+      "text": "& 'F:\\Anaconda\\python.exe' -B -m unittest discover -s Part4_Verification/tests -v"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 155,
+      "text": "Part4_Verification.tests.course_vgg_qat_test `"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 156,
+      "text": "Part4_Verification.tests.course_vgg_resume_test -v"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 158,
+      "text": "& 'F:\\Anaconda\\python.exe' -B Part3_TB/run.py `"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 159,
+      "text": "--manifest Part4_Verification/vectors/vgg-one-epoch/manifest.json `"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 163,
+      "text": "& 'F:\\Anaconda\\python.exe' -B -m Part5_FPGA.scripts.prepare_course_quartus"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 166,
+      "text": "`Part3_TB/run.py` 可从其他 cwd 以其绝对路径启动；相对 manifest 按团队根解析。具体依赖和训练/捕获的未执行示例见各 Part README。已有向量回归无需 PyTorch、checkpoint 或 CIFAR 数据；训练/捕获需先取得外部资源，并通过 hashes 识别它们。[Part1 资源与恢复边界](../Part1_Models/README.md)。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/MIGRATION_2026.md",
+      "line": 168,
+      "text": "`Part4_Verification/work/` 与 `Part5_FPGA/work/` 为生成仿真/EDA数据，忽略规则只覆盖这些明确工作目录及 Python 缓存和声明的外部资源位置；必要向量与选取的证据在 vectors/evidence 下可进入版本管理。没有整目录排除或复制 build。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/REQUIREMENTS_MATRIX.md",
+      "line": 10,
+      "text": "> - Part3：使用课程 `core_tb.v` 模板，全部占位填写，七阶段 + 写回读回，错误计数与PASS/FAIL标记。[Part3_TB/core_tb.v](../Part3_Verification/core_tb.v)"
+    },
+    {
+      "category": "historical",
+      "file": "docs/REQUIREMENTS_MATRIX.md",
+      "line": 29,
+      "text": "| 3 · TB | 使用课程 `core_tb.v` 模板；经 core 端口完成七阶段；全部 RTL+TB 无编译错误 | [完整层 TB](../Part3_Verification/tb/tb_course_vgg.sv)、[编码边界 TB](../Part3_Verification/tb/tb_course_numeric.sv)、[filelists](../Part3_Verification/filelists/) | `python -m Part4_Verification.scripts.verify_course_vgg --manifest Part4_Verification/vectors/vgg-one-epoch/manifest.json` | [新编译/整层运行](../Part3_Verification/evidence/migration-20261014/team-vgg-summary.json)；模板差异见 [来源审计](migration/requirements-source.json) | 自有七阶段 TB 功能历史通过；官方模板兼容未验收 | TB/filelist 接入并引用 Part2，不复制 RTL | **团队本轮功能复验通过**：公共端口七阶段、三真图两模式及边界 TB；独立含空格路径副本重新编译 PASS；正式模板兼容仍待确认 | **功能验证与正式模板兼容分别判定**；今年模板未找到，旧模板也不能直接连接当前 cmd 接口 |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/REQUIREMENTS_MATRIX.md",
+      "line": 31,
+      "text": "| 5 · FPGA | EP4CGX150DF31I7AD；Quartus Prime 19.1；corelet 顶层；综合+P&R；slow-corner 频率；20% 输入活动率功耗 | [配置](../Part4_FPGA/config/)、[准备入口](../Part4_FPGA/scripts/prepare_course_quartus.py)，引用 Part2 corelet 及依赖 | `python -m Part5_FPGA.scripts.prepare_course_quartus`；正式实现命令以该 Part README 为准 | [本轮输入检查](../Part4_FPGA/evidence/migration-20261014/local-input-summary.json)、[独立副本](../Part4_FPGA/evidence/migration-20261014/detached-preflight.json)；个人 SSH 阻塞仅为历史 | **2026-11-03完成**（ieng6 Quartus 19.1）：Slow 1200mV 100C Fmax 98.16 MHz；20%输入toggle 163.87 mW；4,743 LE；见上方更新与 [结果](../Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md)。（本行其余为2026-10-14历史） | 接入可重建输入，不复制综合产物或 TB 进综合 filelist | **团队本轮本地检查通过**：4项输入测试、prepare、12文件独立副本；`LOCAL_TOOL_NOT_FOUND`，正式实现仍 `NOT_RUN`；本轮未重试 SSH | 配置存在≠Quartus 接受配置；仍需准确器件和版本、完整实现、slow corner/活动率/功耗报告；目标时钟≠实现频率 |"
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/PROJECT_FILE_AUDIT.md",
+      "line": 3,
+      "text": "`Part7_Presentation_Report` 已整体改名为 `Part5_Presentation_Report`，顶层编号目录现在依次是模型、RTL、验证、FPGA、报告五部分。相关活动文档和导航链接已更新；没有 Python、Tcl 或 filelist 运行入口依赖原报告目录。修改直接位于个人仓库 `main`，没有提交或推送。"
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/REORGANIZATION.md",
+      "line": 9,
+      "text": "- `Part1_VGGnet` becomes `Part1_Models`. VGG16 keeps its existing software structure; actual BERT-tiny code is added under `bert_tiny/`."
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/REORGANIZATION.md",
+      "line": 12,
+      "text": "- `Part3_TB` and `Part4_Verification` are merged into `Part3_Verification`: testbenches, filelists, golden models, vectors, result checkers and submission packaging share one package. Its `run.py` and `run_design.py` expose the baseline and integrated hardware regressions."
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/REORGANIZATION.md",
+      "line": 14,
+      "text": "- The FPGA directory was renamed from `Part5_FPGA` to `Part4_FPGA`, including its original baseline and integrated team flows. The four functional stages are now Models, RTL, Verification and FPGA."
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/REORGANIZATION.md",
+      "line": 23,
+      "text": "Frozen results, source-manifest hashes and historical paths are not rewritten as new experiments. Active loaders resolve the former `Part1_VGGnet/` prefix to the renamed directory while retaining original content checks."
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/VALIDATION.md",
+      "line": 9,
+      "text": "The current FPGA directory is `Part4_FPGA`, renamed from `Part5_FPGA` at the user's request. Earlier commands below keep the path used when they were executed; their report links resolve to the renamed directory. The formerly separate `Part4_Verification` and `Part3_TB` directories have since been merged into `Part3_Verification`; see [the merge validation](VERIFICATION_MERGE.md)."
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/VALIDATION.md",
+      "line": 11,
+      "text": "After the rename, all 19 existing tests in `Part4_FPGA.tests.test_prepare_course_quartus` and `Part4_Verification.tests.test_course_quartus_inputs` passed. Package input checks also passed for the original baseline, Alpha2 streaming, the team baseline and the two-core team design. Active imports/configuration paths, ignore rules, README links and the integrated team README hash were updated. No RTL simulation or FPGA implementation was rerun for this path-only change."
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/VALIDATION.md",
+      "line": 17,
+      "text": "- Part4 support suite: `python -B -m unittest discover -s Part4_Verification/tests -v` — 24 tests passed, including legacy/current model paths, missing/tampered sources and repository-boundary checks."
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/VALIDATION.md",
+      "line": 18,
+      "text": "- Part2 source and Part5 package suites: `python -B -m unittest Part2_RTL.tests.test_source_inputs Part5_FPGA.tests.test_prepare_course_quartus -v` — 24 tests passed."
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/VALIDATION.md",
+      "line": 19,
+      "text": "- Regenerated all three template samples from the relocated VGG integer exports with `Part4_Verification/scripts/gen_template_vectors.py`; generation passed without modifying frozen fixtures."
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/VALIDATION.md",
+      "line": 25,
+      "text": "The original baseline A course-template regression also passed all **22 cases on both XSim and Icarus** (44 simulator-case executions), including all three samples in both file-naming formats, expected failures for damaged inputs, and file-format/ambiguity checks. See its [summary](evidence/template-tb-20261205T032200Z-ceb689/summary.json). Command: `python -B Part3_TB/run.py --vivado-bin F:/Vivado/Vivado/2018.3/bin --work-root docs/integration/work/baseline-template --evidence-root docs/integration/evidence`."
+    },
+    {
+      "category": "active",
+      "file": "docs/integration/VERIFICATION_MERGE.md",
+      "line": 5,
+      "text": "个人项目的 `Part3_TB` 与 `Part4_Verification` 已实际合并为 [Part3_Verification](../../Part3_Verification/README.md)。两个旧目录不再存在。当前四个主目录依次为 `Part1_Models`、`Part2_RTL`、`Part3_Verification`、`Part4_FPGA`。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/AUDIT.md",
+      "line": 5,
+      "text": "[`Part1_VGGnet/artifacts/rechecks/overnight-20261102/`](../../../Part1_VGGnet/artifacts/rechecks/overnight-20261102/). Commands are run from"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/AUDIT.md",
+      "line": 6,
+      "text": "`Part1_VGGnet/` with `F:\\Anaconda\\envs\\pytorch\\python.exe`; checkpoint SHA256 checked first:"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/AUDIT.md",
+      "line": 30,
+      "text": "- **Fixed tonight (doc):** `Part1_VGGnet/README.md` linked `notebook_runs/20261031T181043Z_a20b237b/`, which"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/AUDIT.md",
+      "line": 64,
+      "text": "1. Part5 on the new corelet: sync `Part5_FPGA/config/corelet.sdc` + `compile.tcl` port lists (and the"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/AUDIT.md",
+      "line": 68,
+      "text": "2. Install Icarus Verilog (10.2 like the TAs, or current) and run `Part3_TB/make_submission.py` /"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/AUDIT.md",
+      "line": 70,
+      "text": "3. When the 2026 `core_tb.v` template is released, diff it against `Part3_TB/core_tb.v` and adapt (keep"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 18,
+      "text": "| 3 TB | 只有自定义功能TB；模板适配🟡 | `Part3_TB/core_tb.v` = 模板（保留教授header），全部 `...` 已填，七阶段 + 读回 + 错误计数 + `CORE_TB_PASS/FAIL` 标记 | [core_tb.v](../../../Part3_TB/core_tb.v) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 41,
+      "text": "- `Part3_TB/core_tb.v`、`Part3_TB/make_submission.py`"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 42,
+      "text": "- `Part4_Verification/scripts/gen_template_vectors.py`、`run_template_tb.py`；`Part4_Verification/vectors/course-template-best/`"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 43,
+      "text": "- 证据：`Part4_Verification/evidence/template-tb-*`、`submission-*`；`Part2_RTL/results/run-20261103T*`；`Part1_VGGnet/artifacts/rechecks/overnight-20261102/`；`docs/overnight/2026-11-02/`"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 47,
+      "text": "- `Part2_RTL/tb/tb_part2_integration.sv`、`Part3_TB/tb/tb_course_vgg.sv`、`tb_course_numeric.sv`、`Part3_TB/filelists/*.f`（实例化 `cmd_core`）"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 56,
+      "text": "| B1 | `python -B -m unittest discover -s Part4_Verification/tests -v`（改动前） | PASS 29/29 | [baseline/unittest.log](baseline/unittest.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 58,
+      "text": "| B3 | 同上加 `--source-dir Part1_VGGnet/artifacts/notebook_runs/20261031` | PASS | [baseline/part2_checks_sourcedir.log](baseline/part2_checks_sourcedir.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 59,
+      "text": "| B4 | `Part3_TB/run.py --manifest ...vgg-one-epoch... --compare-padding-skip --check-performance --check-failure-paths` | PASS | [baseline/part3_vgg.log](baseline/part3_vgg.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 60,
+      "text": "| B5 | `Part3_TB/run.py --numeric --check-failure-paths` | PASS | [baseline/part3_numeric.log](baseline/part3_numeric.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 61,
+      "text": "| P1 | `evaluate --split validation` / `--split test`（pytorch env，Part1_VGGnet 下） | 91.96% / 91.79% | [rechecks](../../../Part1_VGGnet/artifacts/rechecks/overnight-20261102/) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 64,
+      "text": "| G1 | `python -B Part4_Verification/scripts/gen_template_vectors.py` | GENERATOR_PASS 3 图（交叉核对全部通过） | [vectors manifest](../../../Part4_Verification/vectors/course-template-best/manifest.json) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 65,
+      "text": "| T1 | `python -B Part4_Verification/scripts/run_template_tb.py --vivado-bin ...` | TEMPLATE_TB_PASS 14/14 符合预期 | [template-tb-20261103T071821Z-3d9544](../../../Part4_Verification/evidence/template-tb-20261103T071821Z-3d9544/summary.json) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 66,
+      "text": "| S1 | `python -B Part3_TB/make_submission.py --vivado-bin ...` | SUBMISSION_PASS（正例 PASS，坏 psum FAIL；iverilog 未安装未跑） | [submission-20261103T071952Z-f55e61](../../../Part4_Verification/evidence/submission-20261103T071952Z-f55e61/) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/MORNING_REPORT.md",
+      "line": 109,
+      "text": "- **Part5（第一步）**：新 corelet 端口为 `clk, reset, inst[33:0], inst_relu, xmem_q[31:0], pmem_q[127:0], pmem_d[127:0], ofifo_valid, sfp_out[127:0]`。需要：(a) `Part5_FPGA/scripts/prepare_course_quartus.py::read_ports` 支持 `[psum_bw*col-1:0]` 这种参数表达式宽度（或改为数字宽度）；(b) `Part5_FPGA/config/corelet.sdc` 的 input/output delay 端口列表；(c) `Part5_FPGA/config/compile.tcl` 的 VIRTUAL_PIN 列表与 20% toggle-rate 列表（输入：`inst[*] inst_relu xmem_q[*] pmem_q[*]`；reset 维持 0 toggle）。然后 `python -m Part5_FPGA.scripts.prepare_course_quartus` 应恢复 29/29，再跑 `quartus_sh -t compile.tcl` 取 slow-corner Fmax 和功耗。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PART3_DESIGN.md",
+      "line": 19,
+      "text": "`cmd_corelet`); its regressions (run_checks.py, Part3_TB/run.py) now point to those names. It remains the"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 11,
+      "text": "`Part1_VGGnet/ Part2_RTL/ Part3_TB/ Part4_Verification/ Part5_FPGA/ Part7_Presentation_Report/ docs/ ece284fa25-main/`,"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 32,
+      "text": "| `python -B -m unittest discover -s Part4_Verification/tests -v` | PASS, 29 tests | [unittest.log](baseline/unittest.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 33,
+      "text": "| `python -B Part2_RTL/run_checks.py --vivado-bin ...` | **FAIL (pre-existing)**: compile/SRAM/core/numeric stages PASS, then `source directory not found: Part1_VGGnet/artifacts/notebook_runs/20261031T181043Z_a20b237b`. The exports now live in `notebook_runs/20261031/`; manifest/input/weight SHA256 equal those recorded by the last passing run `Part2_RTL/results/run-20261101T010213Z-0a8af2`. | [part2_checks.log](baseline/part2_checks.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 34,
+      "text": "| same with `--source-dir Part1_VGGnet/artifacts/notebook_runs/20261031` | PASS (all stages; `Part2_RTL/results/run-20261103T070723Z-bf3201`) | [part2_checks_sourcedir.log](baseline/part2_checks_sourcedir.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 35,
+      "text": "| `Part3_TB/run.py --manifest ...vgg-one-epoch/manifest.json --compare-padding-skip --check-performance --check-failure-paths` | PASS (3 images x 2 schedules, 128 raw + 128 ReLU each, 0 mismatch; synthetic shapes PASS) | [part3_vgg.log](baseline/part3_vgg.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 36,
+      "text": "| `Part3_TB/run.py --numeric --check-failure-paths` | PASS | [part3_numeric.log](baseline/part3_numeric.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 47,
+      "text": "- [x] Phase 2 TB: `Part3_TB/core_tb.v` (template + all placeholders, stages 6/7, readback, error counter, markers)."
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 48,
+      "text": "- [x] Phase 2 vectors: `Part4_Verification/scripts/gen_template_vectors.py` -> `Part4_Verification/vectors/course-template-best/`"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 50,
+      "text": "- [x] Phase 2 runner: `Part4_Verification/scripts/run_template_tb.py`. First full run 14/14 as expected:"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 52,
+      "text": "- [x] Submission-style folder: `Part3_TB/make_submission.py` -> PASS from its own sim/, bad psum FAILs:"
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 55,
+      "text": "prehook error 3.15e-7, structure) in `Part1_VGGnet/artifacts/rechecks/overnight-20261102/`."
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 78,
+      "text": "`Part5_FPGA/config/corelet.sdc`/`compile.tcl` and `prepare_course_quartus.read_ports` describe the old corelet ports."
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/PROGRESS.md",
+      "line": 84,
+      "text": "- Keep the GitHub repo private (template-derived `Part3_TB/core_tb.v`)."
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/TASK.md",
+      "line": 13,
+      "text": "6. Before changing anything, run the existing checks listed in README.md once (Part2_RTL/run_checks.py, the Part4 unit tests, the Part3_TB/run.py commands) and save the results as the baseline. Record anything that already fails as pre-existing."
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/TASK.md",
+      "line": 46,
+      "text": "3. Part3 (in Part3_TB/): core_tb.v = the template with every placeholder filled, all 7 stages, an error counter and clear PASS/FAIL marker lines. Keep the professor's header. Write the TB and RTL in plain Verilog-2001: they must also compile with xvlog without --sv (a proxy for iverilog). If iverilog is available, run it too."
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/TASK.md",
+      "line": 47,
+      "text": "4. Part4 (in Part4_Verification/): a generator that writes the template-format files (both naming schemes) for the squeezed layer from the existing Part1 checkpoint/exports, for the 3 existing validation images (more only if cheap), with a manifest + SHA256, an independent golden, and a runner that executes the template TB per image in XSim (and iverilog if available)."
+    },
+    {
+      "category": "historical",
+      "file": "docs/overnight/2026-11-02/TASK.md",
+      "line": 54,
+      "text": "- Write docs/overnight/2026-11-02/MORNING_REPORT.md in Simplified Chinese (technical terms in English): a per-Part status table (before -> after, evidence link); files changed; every test command run and its PASS/FAIL; \"Needs Zibo\" (things only I can do); what is left unfinished and exactly where to resume; next steps for Part5 (Quartus 19.1 flow on the new corelet: update the virtual-pin/toggle-rate port lists in Part5_FPGA/config/compile.tcl) and for a Part6 alpha running the design on my ALINX AX7020 (Zynq XC7Z020) board; a ranked list of alpha options (on-board demo, WS/OS reconfiguration, 2-bit/4-bit SIMD, sparsity/zero-skipping, multi-layer or tiled verification, ...) with effort and expected payoff; risks."
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 24,
+      "text": "用当前HEAD重新组装提交目录（`Part3_TB/make_submission.py`），用"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 26,
+      "text": "10个 `.v` 与仓库 `Part2_RTL/rtl` + `Part3_TB/core_tb.v` 完全一致（[sha256](step0_iverilog102/verilog.sha256)）。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 47,
+      "text": "**重要发现：** 任务描述里的 `Part5_FPGA/config/compile.tcl`、`corelet.sdc`、`Part5_FPGA/scripts/prepare_course_quartus.py`，"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 48,
+      "text": "以及29项单元测试套件（`Part4_Verification/tests/`），都**不在git里**：所有分支和历史中都没有，本clone的"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 49,
+      "text": "`Part5_FPGA/` 只有一个1行README。它们只存在于Windows工作副本（日志中的路径是 `F:\\projects\\...`）。因此本次在ieng6上"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 56,
+      "text": "| `Part5_FPGA/scripts/prepare_course_quartus.py`（新） | 从 `Part2_RTL/rtl/corelet.v` 的ANSI header**自动推导**端口：parameter表达式宽度（`[bw*row-1:0]`、`[psum_bw*col-1:0]`）用模块parameter默认值通过受限AST求值，不手工维护端口表。RTL文件集合取自 `Part2_RTL/filelists/corelet.f`。同时校验config：part必须恰为EP4CGX150DF31I7AD、19.1版本门禁、`NUM_PARALLEL_PROCESSORS` ≤4、禁止POWER赋值用通配符、SDC为20.000 ns时钟且input/output的min/max delay齐全。输出 `Part5_FPGA/work/run-*/`（git-ignored），含 rtl/、compile.tcl、corelet.sdc、ports.tcl、manifest.json（sha256） |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 57,
+      "text": "| `Part5_FPGA/config/compile.tcl`（新） | 基于旧版：版本/part/family检查、assignment名检查、`set_parameter`、virtual pin、逐位20% toggle（reset 0/0）、multicorner STA、`execute_flow -compile`，并检查4个rpt非空。文件中不出现任何端口名，全部来自生成的 `ports.tcl` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 58,
+      "text": "| `Part5_FPGA/config/corelet.sdc`（新） | `create_clock -name corelet_clk -period 20.000 [get_ports {clk}]`（沿用20 ns预算，课程未规定时钟）、`derive_clock_uncertainty`、所有非时钟端口 2 ns max / 0 ns min 的input/output delay；端口占位符由脚本从RTL填入 |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 59,
+      "text": "| `Part5_FPGA/config/reg2reg_sta.tcl`（新） | 补充视图：在同一post-fit数据库上把所有virtual-pin路径设为false path，再出reg-to-reg Fmax（不替代官方sta.rpt） |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 60,
+      "text": "| `Part5_FPGA/scripts/summarize_quartus.py`（新） | 从报告表格**原样复制**数值到 summary.json/summary.md；复制 `*.summary`、flow.rpt、关键表格摘录、全部warning |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 61,
+      "text": "| `Part5_FPGA/tests/test_prepare_course_quartus.py`（新） | 15项测试：端口推导、参数宽度、新增端口自动出现、inout/缺reset被拒、缺input min/output max被拒、时钟周期被改被拒、part后缀替换被拒、19.1门禁、线程上限、通配符POWER被拒、包内容/manifest/拒绝重用、报告解析 |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 62,
+      "text": "| `Part5_FPGA/.gitignore`（新） | `work/` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 63,
+      "text": "| 文档 | `Part5_FPGA/README.md`、`README.md` 状态表、`PROJECT_STATUS.md`、`docs/REQUIREMENTS_MATRIX.md` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 69,
+      "text": "你在Windows上pull本分支时，这些路径（`Part5_FPGA/config/`、`scripts/`）可能和Windows上的未跟踪文件冲突，git会拒绝覆盖。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 70,
+      "text": "请先备份或比对Windows版本，再决定保留哪一份。另外，Windows版的 `Part4_Verification/tests/test_course_quartus_inputs.py`"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 71,
+      "text": "依赖旧的 `prepare_course_quartus` 接口，需要改为调用新脚本，或者删除（由 `Part5_FPGA/tests` 代替）。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 81,
+      "text": "| 2 | `python3 -B Part3_TB/make_submission.py ...` | FAIL：Python 3.6 SyntaxError，改用 `$PY` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 82,
+      "text": "| 3 | `$PY -B Part3_TB/make_submission.py --out-root <scratch>/sub` | 组装完成；随后 `SUBMISSION_FAIL tool not found: xvlog`（ieng6没有Vivado，符合预期） |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 87,
+      "text": "| 8 | `$PY -B -m Part5_FPGA.scripts.prepare_course_quartus --check-only` | PASS：`virtual=453 toggle20=195 inactive=1 rtl=6` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 88,
+      "text": "| 9 | `$PY -B -m unittest -v Part5_FPGA.tests.test_prepare_course_quartus` | PASS 15/15（第一次用 `unittest discover` 时因namespace package报ImportError，改为按模块运行） |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 89,
+      "text": "| 10 | `$PY -B -m Part5_FPGA.scripts.prepare_course_quartus` | PASS → `Part5_FPGA/work/run-20261104T041133Z-41eec2` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part5/2026-11-03/PART5_REPORT.md",
+      "line": 94,
+      "text": "| 15 | `$PY -B -m Part5_FPGA.scripts.summarize_quartus Part5_FPGA/work/run-20261104T041133Z-41eec2` | PASS → `Part5_FPGA/results/run-20261104T041133Z-41eec2/` |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part6/alpha2/ALPHA2_REPORT.md",
+      "line": 8,
+      "text": "原则：基线（Part2_RTL/rtl、Part3_TB/core_tb.v、Part4向量/脚本、Part5结果）冻结不改；所有数字为本次实测，"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part6/alpha2/ALPHA2_REPORT.md",
+      "line": 40,
+      "text": "| 3 | 基线剖析：在 `work/probe/sim` 用 `Part2_RTL/filelists/core.f` + `Part3_TB/core_tb.v` + `tb/stage_profiler.v` 生成filelist，`/usr/bin/iverilog -o compiled -c filelist && vvp compiled` | **PASS** errors=0 checks=64；`CORE_TB_CYCLES total=8385 stages1to5=7951 stage6=225 stage7=80 readback=129`；profiler见第3节 |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part6/alpha2/ALPHA2_REPORT.md",
+      "line": 46,
+      "text": "| 9 | `$PY -B .../scripts/prepare_quartus_alpha2.py`，在包内 `nohup quartus_sh -t compile.tcl`，`quartus_sta -t reg2reg_sta.tcl`，`$PY -B -m Part5_FPGA.scripts.summarize_quartus <包> --out-root .../results/quartus` | run `run-20261104T073111Z-ccc3b7`：flow successful，0 errors；**Fmax 82.56 MHz**（瓶颈 `u_ofifo|read_ptr → pmem_d`，4:1读mux），272 memory bits（deskew被映射为M9K shift taps） |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part6/alpha2/ALPHA2_REPORT.md",
+      "line": 100,
+      "text": "| 向后兼容 | 未改的 `Part3_TB/core_tb.v` 跑Alpha2 RTL，3图 `+check_intermediate` | PASS | 3/3 PASS，checks=420，stages1to5=7303（每向量21拍） |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part6/alpha3/ALPHA3_REPORT.md",
+      "line": 37,
+      "text": "提交前又出现了未跟踪的 `Part7_Presentation_Report/report_draft/`。它不是本任务创建的，未触碰、未提交。本任务只新增两个目录：`Part6_Alpha/Alpha3_AX7020_OnBoard/` 和 `docs/part6/alpha3/`。未修改 Part6_Alpha/README.md、根 README、PROJECT_STATUS、REQUIREMENTS_MATRIX，也未修改 Part1–Part5。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/part6/alpha3/ALPHA3_REPORT.md",
+      "line": 72,
+      "text": "- **ROM 来源。** [gen_mem.py](../../../Part4_FPGA/ax7020/scripts/gen_mem.py) 读取 `Part4_Verification/vectors/course-template-best/sample-0000{0,1,2}/v2026/` 中的 input、weight、acc_address、psum、psum_acc、psum_kij，去掉 `#` 行，生成 `$readmemb` 文件，源文件 SHA-256 记录在 `mem_manifest.json`。`--corrupt` 翻转 fin[样本0][onij 5] 的 bit0（4 项检查用到）和 kij[样本0][地址 100] 的 bit0（1 项，仅 inter）。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-03/VERIFY_REPORT.md",
+      "line": 20,
+      "text": "| 未提交改动（保持原样，未 stash/reset） | 20 个旧 Part 占位文件删除（` D Part1_Vanilla/...` 等）、` M README_STRUCTURE.md`、大量 untracked（`Part1_VGGnet/...`、`ece284fa25-main/`、.docx 等）；`stash@{0}`（part6）未动 |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-03/VERIFY_REPORT.md",
+      "line": 194,
+      "text": "| C4 | `python -B Part3_TB/make_submission.py --vivado-bin ...`（修复前） | SUBMISSION_PASS | [S0](logs/S0_make_submission.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-03/VERIFY_REPORT.md",
+      "line": 200,
+      "text": "| C10 | 修改 `Part3_TB/core_tb.v`（B1、B2） | — | — |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-03/VERIFY_REPORT.md",
+      "line": 203,
+      "text": "| C13 | `python -B -m unittest discover -s Part4_Verification/tests -v` | **26/29**：3 项 `test_course_quartus_inputs`（Part5 预检）失败，与夜间 A1/C1 相同（Part5 配置未随新 corelet 端口更新） | [unittest](logs/project_regress/unittest.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-03/VERIFY_REPORT.md",
+      "line": 205,
+      "text": "| C15 | `python -B Part3_TB/run.py --manifest .../vgg-one-epoch/manifest.json ... --compare-padding-skip --check-performance --check-failure-paths`（cmd_core） | PASS | [part3_vgg](logs/project_regress/part3_vgg.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-03/VERIFY_REPORT.md",
+      "line": 206,
+      "text": "| C16 | `python -B Part3_TB/run.py --numeric ... --check-failure-paths`（cmd_core） | PASS | [part3_numeric](logs/project_regress/part3_numeric.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-03/VERIFY_REPORT.md",
+      "line": 207,
+      "text": "| C17 | `python -B Part4_Verification/scripts/run_template_tb.py --vivado-bin ...` | TEMPLATE_TB_PASS cases=22 | [template_tb](logs/project_regress/template_tb.log) |"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-03/VERIFY_REPORT.md",
+      "line": 215,
+      "text": "C14、C17 由项目脚本在本地生成了 `Part2_RTL/results/run-20261103T191909Z-1ff42e/`、`Part4_Verification/evidence/template-tb-20261103T192256Z-740026/`，**未提交**（控制台输出已在 `logs/project_regress/`）。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-03/VERIFY_REPORT.md",
+      "line": 246,
+      "text": "- 代码改动：`Part3_TB/core_tb.v`（B1、B2）、`Part3_TB/make_submission.py`（B3）"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/PART1_4_TEST_REPORT.md",
+      "line": 30,
+      "text": "本轮固定 checkpoint 是 `Part1_VGGnet/artifacts/runs/vgg16_qat_w4a4_20261031_011045/best.pt`，SHA256："
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/PART1_4_TEST_REPORT.md",
+      "line": 35,
+      "text": "- 当前课程路径：`Part2_RTL/rtl/core.v` + `corelet.v`，`inst[33:0]` + `inst_relu`，默认 16-bit psum，四个 psum SRAM bank；使用 `Part3_TB/core_tb.v`。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/PART1_4_TEST_REPORT.md",
+      "line": 102,
+      "text": "位置：`Part1_VGGnet/ECE284_Part1.ipynb:164–165`，调用位于311附近。原函数实测抛出 `ValueError: Source does not match the checkpoint: software\\\\__init__.py`。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/PART1_4_TEST_REPORT.md",
+      "line": 124,
+      "text": "位置：`Part3_TB/core_tb.v:205–206,311–314,628–631`。本轮在未改动 RTL/TB 上实际复现："
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/PART1_4_TEST_REPORT.md",
+      "line": 134,
+      "text": "位置：`Part4_Verification/scripts/run_template_tb.py:134–150,199,208–215,225`；`Part3_TB/make_submission.py:53–55,97–98,127–130` 有类似问题。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/PART1_4_TEST_REPORT.md",
+      "line": 144,
+      "text": "位置：`Part4_Verification/scripts/run_template_tb.py:165–179`。程序读取样本名称并记录 manifest 自身 SHA，但不校验所声明的每个输入文件及捕获来源 SHA。"
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part1/findings.md",
+      "line": 7,
+      "text": "- **P1 — Notebook provenance gate rejects the current checkout** (`Part1_VGGnet/ECE284_Part1.ipynb:164–165`, invoked at line 311). Executing its exact `source_check` function raises `ValueError: Source does not match the checkpoint: software\\__init__.py`. All 12 byte hashes differ because checkout uses CRLF; after LF normalization 10 match. The other two (`uniform.py`, `train.py`) differ only in comments/formatting: both ASTs equal original files whose SHA256 matches the checkpoint. This blocks the default notebook before model checks/evaluation/export even though direct commands pass. No fix applied. Evidence: `source_provenance.json`, `source_provenance.diff`, `source_probe.log`."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 11,
+      "text": "The local `Part2_RTL/rtl.zip` contains nine HDL files, including an old `core` with `rst/cmd_valid/cmd_data` ports. The current testbench instantiation at `Part3_TB/core_tb.v:130` requires `inst`, `inst_relu`, `ofifo_valid`, `D_xmem`, `sfp_out`, and `reset`. A fresh Icarus compile of only safely extracted archive HDL plus the unchanged current testbench exits **6**, reporting all six ports missing and four missing-parameter warnings. This is an actual incompatible handoff if that ZIP is selected."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 17,
+      "text": "`Part3_TB/core_tb.v:205` accepts a binary number into a 256-bit temporary without checking its digit count. `Part3_TB/core_tb.v:311` then retains only `psum_bw*col` low bits, which is 128 bits with the default parameters. Prepending a `1` to the first valid 128-bit line of `psum.txt` changes that line's numeric value but is silently discarded. The unchanged testbench prints `CORE_TB_PASS errors=0 checks=64`, without a `FILE_ERROR`."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 23,
+      "text": "The reader's parse-failure branch at `Part3_TB/core_tb.v:206` prints `FILE_ERROR` but neither increments `error` nor distinguishes malformed content from EOF through `rv_ok`. After the 16 expected vectors, `core_tb.v:313` reads one extra line and `core_tb.v:314` increments the error count only when `rv_ok` is true. Appending `this_is_not_a_binary_vector` therefore prints `FILE_ERROR line is not a binary number`, followed by `CORE_TB_PASS errors=0 checks=64`."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 25,
+      "text": "Evidence: `trailing_nonbinary_expected_line.log` and `parser_probes.json`. The repository runner's `classify()` rejects `FILE_ERROR` (`Part4_Verification/scripts/run_template_tb.py:35`, `:136`), so this does not fool that runner. It does make the raw testbench's PASS marker contradictory and fails a negative-test contract requiring `CORE_TB_FAIL`. A fix would report malformed input separately from EOF and increment the common error counter on parse failure."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 29,
+      "text": "- Extra activation data is ignored after 36 vectors: `Part3_TB/core_tb.v:361` consumes the fixed count and `:370` closes the file without checking for extra data. The fresh `extra_activation_line.log` confirms a 37th binary vector is ignored and the run passes. Weights and intermediate files likewise lack an extra-data check. This is input-length robustness, not an explicit standalone course criterion."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 30,
+      "text": "- `Part4_Verification/scripts/run_template_tb.py:210` and `:213` record simulator exit codes, but `:214`–`:215` decide success only from output markers and the oracle. An abnormal simulator exit after a PASS marker would be accepted. The optional Icarus compile result at `:199` is also not folded into `all_ok`; a compile failure skips Icarus execution at `:211` while the overall summary can still pass. These are source-confirmed runner weaknesses; this audit did not inject fake external tool failures. All fresh parser-probe tool exit codes were zero after a successful compile."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 31,
+      "text": "- The testbench ends with `$finish` on both pass and fail (`Part3_TB/core_tb.v:644`). The negative control returned native exit code zero while printing `CORE_TB_FAIL`. Its documented contract is marker-based, and the repository runner observes those markers; a generic exit-code-only wrapper must not infer correctness."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 32,
+      "text": "- Default mode compares the accumulated result after applying a software ReLU (`Part3_TB/core_tb.v:555`), then separately checks actual hardware ReLU (`:610`) and its SRAM readback (`:622`). This is legitimate final-output checking. Use `+check_intermediate` to check every pre-ReLU value exactly (`:532`, `:564`, `:620`); default mode cannot distinguish different negative values that have the same final zero."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 48,
+      "text": "The current testbench preserves the template's instruction mapping: `acc[33]`, pmem controls/address `[32:20]`, xmem controls/address `[19:7]`, OFIFO read `[6]`, unused IFIFO controls `[5:4]`, L0 read/write `[3:2]`, execute `[1]`, and load `[0]` (`Part3_TB/core_tb.v:114`–`:127`). `Part2_RTL/rtl/core.v:34`–`:40` and `corelet.v:39`–`:44` consume this mapping. No IFIFO is instantiated. L0 read is retained in the instruction bus but not decoded by the implementation; load/execute drive the actual L0 consumers. The requirement does not demand standalone L0-read semantics."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 58,
+      "text": "- Stage1: activation SRAM writes `Part3_TB/core_tb.v:360`–`:368`; weight SRAM writes `:419`–`:430`."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part3/findings.md",
+      "line": 70,
+      "text": "Run `python -B docs/verify/2026-11-05/part3/run_parser_probes.py` from the repository root. It compiles the actual `Part2_RTL/filelists/core.f` sources plus the actual `Part3_TB/core_tb.v`, with Icarus Verilog-2001 and VCD disabled, then runs five isolated copied-data cases. `parser_probes.json` records source hashes, compile command, exit codes, and result markers. Compilation succeeded without diagnostics. Original sources and original vectors were not modified."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part4/findings.md",
+      "line": 7,
+      "text": "The actual local checkpoint `Part1_VGGnet/artifacts/runs/vgg16_qat_w4a4_20261031_011045/best.pt` hashes to `cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160`, matching all current native manifests and `course-template-best`."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part4/findings.md",
+      "line": 21,
+      "text": "`Part4_Verification/scripts/run_template_tb.py:135–151` classifies using a substring and selected bad-marker blacklist. Its case gate at lines 210–215 records but never gates `native_exit`; it also does not enforce a unique completion record or the expected check count. Running the actual `main()` with only external tools mocked returns exit 0 and `summary.status=PASS` across all eight positive cases when XSim returns **37**. A separate probe returns the same overall PASS for `CORE_TB_PASS errors=19 checks=0`. The classifier also accepts `NOT_CORE_TB_PASS`, duplicate PASS lines, and a PASS followed by `Fatal: shutdown failed`. `Part3_TB/make_submission.py:53–55,97–98,127–130` has the same verdict limitation."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part4/findings.md",
+      "line": 52,
+      "text": "- The historical `vectors/vgg-one-epoch` manifest names checkpoint `9e68b2a14630d9e941ef2ed3ea3e2d99e38cf2705000afff9e3e8d4679737f66`. Its command-bus verifier compiles `cmd_core`/`cmd_corelet` via `Part3_TB/filelists/course_vgg.f`. The current template flow compiles `core`/`corelet` via `Part2_RTL/filelists/core.f`. Historical PASS/performance evidence cannot substitute for current template-core evidence."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part4/findings.md",
+      "line": 61,
+      "text": "1. `-m unittest Part4_Verification.tests.test_course_integer Part4_Verification.tests.test_course_vgg_gate Part4_Verification.tests.test_course_performance -v` — exit 0, 25 tests; `unittest.log`."
+    },
+    {
+      "category": "historical",
+      "file": "docs/verify/2026-11-05/part4/findings.md",
+      "line": 63,
+      "text": "3. `Part4_Verification/scripts/gen_template_vectors.py --out docs/verify/2026-11-05/part4/regenerated-vectors` — exit 0; `regenerate.log`."
+    }
+  ],
+  "passed_active_local_links": true
+}

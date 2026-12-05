@@ -1,0 +1,30 @@
+usage: run_sim.py [-h] [--sims SIMS] [--iverilog-bin IVERILOG_BIN]
+                  [--vivado-bin VIVADO_BIN] --tag TAG
+
+Simulate the multicore AX7020 board self-test before any build.
+
+1. Extract scalable_core (alpha-scalable-multicore) and the testbench
+   (multicore-testbench) at their pinned commits into work/<tag>/src/, and
+   generate the ROM images (gen_mem.py, which also creates the testbench fixtures).
+2. Reference traces: compile the branch's hardware/tb/scalable_core_tb.v
+   (unchanged) with sim/mc_tb_trace.v as a second top level, with TILES = 3 and
+   TILES = 2, and run every case on its fixtures. Each run must print the
+   testbench's PASS line with the expected commands, cycles and responses.
+3. For each ROM variant (base, corrupt) and simulator (iverilog, XSim): compile
+   the RTL + rtl/mc_selftest.v + sim/tb_mc_selftest.v and run the self-test for
+   every case (os order of mc_common.run_order). Every result row must match
+   mc_common.expected_row, and each case's board trace must equal its
+   testbench trace byte for byte.
+The board sources use patched SRAM copies (explicit `wire` ports) and the
+board fix of scalable_core.v (mc_common.SCALABLE_FIX: the release-triggered
+core reset is registered); the reference uses the branch files unchanged. The
+branch's testbench is also run on the board RTL and must pass with a trace equal
+to its trace on the original RTL. Logs and summary.json go to
+evidence/<tag>/; traces, sources and ROM images stay in work/<tag>/.
+
+options:
+  -h, --help            show this help message and exit
+  --sims SIMS
+  --iverilog-bin IVERILOG_BIN
+  --vivado-bin VIVADO_BIN
+  --tag TAG

@@ -1220,17 +1220,20 @@
     "alpha/ax7020/baseline/scripts/run_sim.py": "fdb26b246ed51787dbe61b1ec78614c636fe3f86982adb8aa0557ab6e98f1ff8",
     "alpha/ax7020/multicore/scripts/mc_common.py": "8ff754aced473e1f06f0172020da2f6c50e321c9fb6c7a2ebbad46fba6c97f4c",
     "alpha/ax7020/output_stationary/scripts/os_common.py": "213c95e18c318417d8baadf4ca1bae348270152a8d06549a34f56c13763a33e3",
-    "fpga/scripts/prepare_course_quartus.py": "5689dd14c54d0f98784be9c6680a1b69816c6271f7727b833ec476134516f066"
+    "fpga/scripts/prepare_course_quartus.py": "5689dd14c54d0f98784be9c6680a1b69816c6271f7727b833ec476134516f066",
+    "alpha/quartus/README.md": "1730e39696b4b53ba2d860342ba3b81d973fefacaaf501c1823529a44960395c",
+    "alpha/ax7020/baseline/README.md": "619dba5ee7866f5073be786e8c19b2ae20ae5a58887afe7651f69abb103677d6"
   },
   "notes": [
     "Only FPGA board logic, build scripts, constraints, and archived Quartus/board reports are imported.",
     "Core RTL and input vectors are resolved from Part2_RTL/designs; alpha/nlp is not copied.",
     "Original Team_Repo snapshots and all archived evidence bytes remain unchanged.",
     "Python source helpers explicitly recorded in a design adapted_sha256 may be staged; RTL changes remain rejected.",
-    "The selected multicore RTL_PATHS have no Git diff between board pin 3df6c1d2d747ccb54ef23be9a58b16e76e7f4ee3 and imported commit 68d3ad6aa78e2198ff92455ca0bfdd6a51f987a6 (checked 2026-12-04)."
+    "The selected multicore RTL_PATHS have no Git diff between board pin 3df6c1d2d747ccb54ef23be9a58b16e76e7f4ee3 and imported commit 68d3ad6aa78e2198ff92455ca0bfdd6a51f987a6 (checked 2026-12-04).",
+    "Relocated maintained documentation links to the archived baseline Quartus report and integrated core TB; original documents remain in archive/Team_Repo."
   ],
   "integration_files_sha256": {
-    "README.md": "efe1e1863e79733a802a21bff681b40da1c956ec61cf54abf2bcfbd2f371b247",
+    "README.md": "e27d1efd7aa4ac8591acc6a508a0b3e986c3a6841a9540ad5c6f89666d9edb27",
     "integration_sources.py": "17a34b15271d632ba059bc176bd14c84ad1869ae53d9c8239df5bd7e0486521b",
     ".gitignore": "2b719b8c3d092d4d003156ffa22f7c16a8f88467478d05f166ec7ab90b6b46ec"
   }

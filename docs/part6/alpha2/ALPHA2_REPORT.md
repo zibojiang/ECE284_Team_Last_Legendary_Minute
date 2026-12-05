@@ -1,8 +1,10 @@
+> 本文为历史实验报告；当前目录和执行命令见 [现行入口](README.md)。历史数字与命令按原运行状态解读。
+
 # Part6 Alpha2 报告：流水化（streaming）脉动阵列 · 2026-11-03/04（ieng6）
 
 分支 `part6-alpha2-pipelined`（从 `main` @ `5a4ac12` 创建；本地原名 `part6/alpha2-pipelined`，因GitHub上已有 `part6` 分支，push前改名）。设计说明：
-[DESIGN.md](../../../Part6_Alpha/Alpha2_PipelinedArray/DESIGN.md) · 使用说明：
-[README.md](../../../Part6_Alpha/Alpha2_PipelinedArray/README.md)。
+[DESIGN.md](DESIGN.md) · 使用说明：
+[README.md](README.md)。
 原则：基线（Part2_RTL/rtl、Part3_TB/core_tb.v、Part4向量/脚本、Part5结果）冻结不改；所有数字为本次实测，
 由实测推导的数字（latency = cycles / Fmax，energy = power × latency）均标注“推导”。
 
@@ -45,7 +47,7 @@
 | 10 | 改RTL：OFIFO改为shift FIFO（entry 0恒为队头寄存器），deskew寄存器加同步reset；中止正在跑的旧RTL回归 | 冒烟仿真 skip=0/2 **PASS**，周期不变 |
 | 11 | 同 #9，第2次Quartus | run `run-20261104T202839Z-ad9d09`：flow successful，0 errors；**Fmax 99.03 MHz**，0 memory bits（最终结果） |
 | 12 | `run_alpha2.py` 全量（第3次） | 中途退出：M5变异的匹配串因加reset而不再唯一匹配（脚本按设计拒绝），修正匹配串 |
-| 13 | `$PY -B Part6_Alpha/Alpha2_PipelinedArray/scripts/run_alpha2.py`（最终） | **`RESULT ALL_EXPECTED cases=70`** → [results/verify-20261104T204101Z-4e4d7d](../../../Part6_Alpha/Alpha2_PipelinedArray/results/verify-20261104T204101Z-4e4d7d/summary.md) |
+| 13 | `$PY -B Part6_Alpha/Alpha2_PipelinedArray/scripts/run_alpha2.py`（最终） | **`RESULT ALL_EXPECTED cases=70`** → [results/verify-20261104T204101Z-4e4d7d](../../../Part3_Verification/pipelined/results/verify-20261104T204101Z-4e4d7d/summary.md) |
 | 14 | `$PY -B Part6_Alpha/Alpha2_PipelinedArray/scripts/plot_cycles.py` | 生成 `cycles_per_stage.svg/.png` |
 | 15 | README中的单次手动运行命令在scratch目录复现 | **PASS** checks=420，`total=2346 stages1to5=616` |
 
@@ -53,7 +55,7 @@
 
 ## 3. 基线：为什么每个向量要 23 拍（实测）
 
-stage 1–5 窗口 7951 拍的独占分类（[stage_profiler.v](../../../Part6_Alpha/Alpha2_PipelinedArray/tb/stage_profiler.v)，只读层次引用，不改TB）：
+stage 1–5 窗口 7951 拍的独占分类（[stage_profiler.v](../../../Part3_Verification/pipelined/tb/stage_profiler.v)，只读层次引用，不改TB）：
 reset 110；stage 1 xmem写 108（激活36 + 权重72）；stage 2 kernel→L0/PE 144；stage 3+4 指令 648；stage 5 pop 323；
 **等待阵列/OFIFO 6156（77.4%）**；idle 462（模板intermission 99、每次pop后的空指令324等）。MAC总数 20736 = 324×64，
 **MAC利用率 4.1%**。
@@ -129,7 +131,7 @@ stage 6/7（305拍）不变——受模板SFU协议与单口psum SRAM限制，Al
 Alpha2的616拍：reset 11、xmem写 44（其余64次kernel写与pop重叠）、kernel→L0/PE 63、激活/执行发射 333、仅pop（排空）161、
 等待 0、idle 4；307拍同时承载两个以上stage的操作。
 
-![每阶段周期](../../../Part6_Alpha/Alpha2_PipelinedArray/results/verify-20261104T204101Z-4e4d7d/cycles_per_stage.png)
+![每阶段周期](../../../Part3_Verification/pipelined/results/verify-20261104T204101Z-4e4d7d/cycles_per_stage.png)
 
 ## 7. 硬件代价（Quartus，最终 run `run-20261104T202839Z-ad9d09`）
 

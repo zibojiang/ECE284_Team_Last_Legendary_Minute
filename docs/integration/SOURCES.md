@@ -16,13 +16,13 @@ The team source is [CreamPumpkinCat/ece284-final-project](https://github.com/Cre
 
 The newest changes add the progress report and poster to `main` and `alpha-nlp`. The latter also reorders the board-validation and NLP blocks in `alpha/poster_tables.md` and labels them Alpha 5 and Alpha 4. **These updates contain no additional RTL, NLP model, or mapping implementation.** The substantive integration work reorganizes the designs already present in the pinned team snapshots into maintained project directories.
 
-The original [Team_Repo manifest](../../Team_Repo/manifest.json), source snapshots and archived evidence remain unchanged. New integration adapters record their source separately; they do not replace the hashes of the original designs or imply that historical measurements were rerun.
+The original [Team_Repo manifest](../../archive/Team_Repo/manifest.json), source snapshots and archived evidence remain unchanged. New integration adapters record their source separately; they do not replace the hashes of the original designs or imply that historical measurements were rerun.
 
 ## Latest presentation materials
 
-- [Team progress report](../../Part7_Presentation_Report/team_materials/ECE284%20Progress%20Report_Last%20Legendary%20Minute.docx): the latest team file is **12,215 bytes**, SHA256 `a17b8b3b4b3a199858a640fb7375056f0f5593200e3e2071509b2010a59a2947`. It was copied separately because the existing personal root report is a different **10,841-byte** file, SHA256 `c950c6f0a1e630151280533ce2b61c0d843396a4dbd283d5edc736dd38cb2f08`. The personal report was retained without modification.
-- [Root poster](../../Final%20v10-ECE284_Project_Poster_36x27.pdf): already identical to both latest team branches, SHA256 `8e211bfe349616874c6376fcfe34a085e9ab11d6292056839b05cefe8902f8f2`. It was not copied or rewritten.
-- [Latest poster tables](../../Part7_Presentation_Report/team_materials/poster_tables.md): copied byte-for-byte from `alpha-nlp` at `7880570`, SHA256 `9a43e9c42aac54a48b164fca75184b49e412824023e439689a833d41c08621b2`. Relative source names inside this historical table retain the team repository's layout; consult the integrated directory guides when following them.
+- [Team progress report](../../Part5_Presentation_Report/team_materials/ECE284 Progress Report_Last Legendary Minute.docx): the latest team file is **12,215 bytes**, SHA256 `a17b8b3b4b3a199858a640fb7375056f0f5593200e3e2071509b2010a59a2947`. It was copied separately because the existing personal root report is a different **10,841-byte** file, SHA256 `c950c6f0a1e630151280533ce2b61c0d843396a4dbd283d5edc736dd38cb2f08`. The personal report was retained without modification.
+- [Root poster](../../Final v10-ECE284_Project_Poster_36x27.pdf): already identical to both latest team branches, SHA256 `8e211bfe349616874c6376fcfe34a085e9ab11d6292056839b05cefe8902f8f2`. It was not copied or rewritten.
+- [Latest poster tables](../../Part5_Presentation_Report/team_materials/poster_tables.md): copied byte-for-byte from `alpha-nlp` at `7880570`, SHA256 `9a43e9c42aac54a48b164fca75184b49e412824023e439689a833d41c08621b2`. Relative source names inside this historical table retain the team repository's layout; consult the integrated directory guides when following them.
 
 ## Design provenance and authorship
 

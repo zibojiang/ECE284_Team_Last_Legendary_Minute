@@ -1,0 +1,17 @@
+usage: plot_cycles.py [-h] [summary]
+
+Per-stage cycle bar chart (SVG + PNG; no Python packages needed: matplotlib is
+not installed on ieng6, the PNG is rendered from the SVG with rsvg-convert
+when it is on PATH). python -B
+Part3_Verification/pipelined/scripts/plot_cycles.py [path/to/summary.json]
+Reads the perf_* cases (TA mode, sample 0; all samples are identical) of a
+run_alpha2.py summary and writes cycles_per_stage.svg next to it. Every number
+is a measured cycle count. Hovering a segment shows its value (SVG <title>).
+Palette: validated 4-slot categorical set (light surface); the same numbers
+are in the summary/report tables for readers who cannot rely on color.
+
+positional arguments:
+  summary     Run summary; default: latest pipelined/results/verify-* run.
+
+options:
+  -h, --help  show this help message and exit

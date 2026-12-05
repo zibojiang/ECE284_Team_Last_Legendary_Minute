@@ -1,0 +1,22 @@
+usage: run_build.py [-h] [--clk-div CLK_DIV] [--variant {base,corrupt}]
+                    [--mode {synth,full}] [--vivado-bin VIVADO_BIN] --tag TAG
+                    [--trained]
+
+Build the AX7020 core self-test bitstream with Vivado 2018.3 (batch, non-project).
+
+Generates the ROM images (base or corrupt), writes the source list (core
+instantiation closure + rtl/ax_*.v + board top), runs build.tcl, copies the
+reports to evidence/<tag>/ and writes summary.json. Exit 0 only when the
+requested mode finished, every $readmemb file was read, and (full mode) setup
+and hold timing are met and the bitstream + .ltx exist. Bitstreams, checkpoints
+and ROM images stay in the git-ignored work/<tag>/.
+
+options:
+  -h, --help            show this help message and exit
+  --clk-div CLK_DIV     MMCM divide of the 1000 MHz VCO: 20=50 MHz, 10=100 MHz
+  --variant {base,corrupt}
+  --mode {synth,full}
+  --vivado-bin VIVADO_BIN
+  --tag TAG             short build tag (work path limit)
+  --trained             add the real trained Part 4 case as slot 7 (see
+                        prep_trained.py)

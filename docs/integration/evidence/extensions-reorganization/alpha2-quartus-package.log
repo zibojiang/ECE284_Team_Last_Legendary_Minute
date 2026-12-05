@@ -1,0 +1,8 @@
+PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=6 virtual=453 toggle20=195 inactive=1
+  RTL Part2_RTL\rtl\ws_pe.v
+  RTL Part2_RTL\designs\pipelined\rtl\ws_array_stream.v
+  RTL Part2_RTL\rtl\l0.v
+  RTL Part2_RTL\designs\pipelined\rtl\ofifo_stream.v
+  RTL Part2_RTL\rtl\sfu.v
+  RTL Part2_RTL\designs\pipelined\rtl\corelet.v
+PREPARE_PACKAGE F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_FPGA\pipelined\work\quartus\run-20261205T042622Z-d25413

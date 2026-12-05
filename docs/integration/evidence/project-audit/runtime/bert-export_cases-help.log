@@ -1,0 +1,15 @@
+usage: export_cases.py [-h] --task {ag_news,sst2} [--out OUT]
+                       [--checkpoint CHECKPOINT] [--summary SUMMARY]
+                       [--find_two_tap]
+
+Export real sentences as primitive op cases for the RTL simulation.
+
+options:
+  -h, --help            show this help message and exit
+  --task {ag_news,sst2}
+  --out OUT
+  --checkpoint CHECKPOINT
+                        default: the final model of the task
+  --summary SUMMARY     default: results/export_<task>.json
+  --find_two_tap        also look for a sentence whose L0.h0.attn_scores needs
+                        two bias taps

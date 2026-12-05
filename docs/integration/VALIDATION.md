@@ -1,3 +1,5 @@
+> 后续 Alpha2/Alpha3 与归档目录已迁移，当前路径和本轮运行结果见 [扩展整合记录](EXTENSIONS_REORGANIZATION.md)。本文保留此前检查时的命令和证据。
+
 # Integration validation — 2026-12-04
 
 Scope: verify the functional directory integration and its execution paths. Archived training, FPGA timing/power and full-sentence NLP results retain their original provenance; they are not new measurements from this work.

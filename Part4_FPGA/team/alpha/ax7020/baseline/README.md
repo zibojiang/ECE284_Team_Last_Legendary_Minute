@@ -1,7 +1,7 @@
 # Part 1: the `main` weight-stationary core on the AX7020 board
 
 The unmodified `core` of `main` (corelet + HW7 SRAM models) runs on the AX7020 PL.
-[rtl/ax_seq.v](rtl/ax_seq.v) replays [hardware/tb/core_tb.v](../../../hardware/tb/core_tb.v)
+[rtl/ax_seq.v](rtl/ax_seq.v) replays [hardware/tb/core_tb.v](../../../../../Part2_RTL/designs/team_baseline/hardware/tb/core_tb.v)
 one testbench step per clock for each case in `hardware/tb/vectors/cases.txt`.
 [rtl/ax_selftest.v](rtl/ax_selftest.v) holds the ROMs, the testbench's registered
 `*_q` stage, `core`, and the compare logic. Per case the board must report 2976

@@ -1,6 +1,6 @@
 # GitHub 与 ieng6 同步及 FPGA 工程重建
 
-2026-12-04 目录更新：模型、验证和 FPGA 目录分别为 `Part1_Models`、`Part3_Verification`、`Part4_FPGA`，团队设计入口见 [当前 README](../README.md)。个人仓库直接在 `main` 维护；本次本地整合尚未提交或推送，clone 只能取得 GitHub 上已发布的版本。
+2026-12-04 目录更新：模型、验证、FPGA 和报告目录分别为 `Part1_Models`、`Part3_Verification`、`Part4_FPGA`、`Part5_Presentation_Report`，团队设计入口见 [当前 README](../README.md)。个人仓库直接在 `main` 维护；clone 和 pull 取得 GitHub main 上已提交并推送的版本。
 
 更新：2026-11-08，America/Los_Angeles。Windows 仓库维护源码，GitHub 保存已提交版本，ieng6 使用其 clone 运行 Quartus。三者不会自动同步；编译报告只属于生成它的输入快照。
 
@@ -38,7 +38,7 @@ git rev-parse HEAD
 - `Part3_Verification/` 的 testbench、独立 golden、三图测试向量及其依赖的 Part1 整数导出；这些仿真输入随源码保存。
 - `Part2_RTL/provenance/wk7_sram_2026.json` 和根目录 `ECE 284 Final Project Requirements.docx`：当前 Part2 验证的必需输入。
 - `Part4_FPGA/` 的配置、生成脚本、报告解析器，以及历史结果。
-- Alpha2/Alpha3 的 RTL、脚本和选定证据；Part7 草稿明确标为待最终对齐。
+- Part2–4 中的流水线及板级工程、脚本和选定证据；Part5_Presentation_Report 中的报告仍明确标为草稿。
 
 `work/` 下的仿真/Quartus/Vivado 数据库需要重新生成。CIFAR-10 和模型 `.pt` 文件单独准备，获取方式及 hash 见 [Part1 README](../Part1_Models/README.md)。不需要完整模型就能运行已导出向量的硬件仿真或 FPGA 工程生成。
 
@@ -60,7 +60,7 @@ QUARTUS=/software/quartus-lite/quartus/bin
 `Part2_RTL/run_checks.py`、`Part3_Verification/run.py` 的默认流程和 `Part3_Verification/make_submission.py` 需要 XSim；它们不会在只有 Icarus 的环境自动退化为 Icarus-only。完整 XSim 验证在配有 Vivado 的环境运行。Alpha2 的独立 runner 可以显式使用 Linux Icarus：
 
 ```bash
-"$PY" -B Part6_Alpha/Alpha2_PipelinedArray/scripts/run_alpha2.py \
+"$PY" -B Part3_Verification/pipelined/scripts/run_alpha2.py \
   --iverilog /usr/bin/iverilog --vvp /usr/bin/vvp
 ```
 
@@ -104,4 +104,4 @@ tail -n 20 compile.log
 
 ## 当前证据边界
 
-历史 Part5 的 98.16 MHz / 163.87 mW 对应 `run-20261104T041133Z-41eec2`。当前改名和清理后的源码仍需新的 Quartus 结果。[AX7020 本轮 GUI 记录](../Part6_Alpha/Alpha3_AX7020_OnBoard/evidence/gui-20261108-base50/summary.md)属于 Xilinx 实板功能验证，不能替代课程要求的 Intel Part5 分析。
+历史 Part5 的 98.16 MHz / 163.87 mW 对应 `run-20261104T041133Z-41eec2`。当前改名和清理后的源码仍需新的 Quartus 结果。[AX7020 本轮 GUI 记录](../Part4_FPGA/ax7020/evidence/gui-20261108-base50/summary.md)属于 Xilinx 实板功能验证，不能替代课程要求的 Intel Part5 分析。

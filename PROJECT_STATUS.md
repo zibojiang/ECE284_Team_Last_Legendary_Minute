@@ -1,10 +1,14 @@
 # 2026-12-04 · 简历项目目录整合
 
+报告目录已从 Part7_Presentation_Report 改为 [Part5_Presentation_Report](Part5_Presentation_Report/README.md)，顶层五个功能目录连续编号。当前目录、文件完整性及运行入口的全项目检查见 [PROJECT_FILE_AUDIT.md](docs/integration/PROJECT_FILE_AUDIT.md)。
+
+后续目录收尾已将 Alpha2 的硬件、验证、综合分别移至 Part2/3/4 的 pipelined 目录，Alpha3 板级工程移至 Part4_FPGA/ax7020。Part6、Part8 说明分别位于 docs/part6、docs/part8；团队快照位于 archive/Team_Repo。个人仓库直接在 main 维护，发布版本以 GitHub main 的提交记录为准；运行结果见 [扩展整合检查](docs/integration/EXTENSIONS_REORGANIZATION.md)。
+
 项目名称确定为 **Versatile and Scalable Systolic Array Accelerator**。本次修改和整合位于个人项目 `F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute`；团队项目 `F:\projects\zynq_research\ece284-final-project` 仅作为只读来源。
 
 已将 `Part1_VGGnet` 改名为 `Part1_Models` 并纳入 BERT-tiny；团队 WS、OS、多核和差分源码位于 `Part2_RTL/designs/`，团队 FPGA 工程位于 `Part4_FPGA/team/`。新版入口见 [目录说明](README_STRUCTURE.md)、[整合记录](docs/integration/REORGANIZATION.md) 和 [本次验证](docs/integration/VALIDATION.md)。
 
-原 `Part3_TB` 与 `Part4_Verification` 已合并为 `Part3_Verification`，相关 Python 导入、filelist、下游 Alpha2/Alpha3 入口和文档路径一并更新。个人仓库当前直接在 `main` 上维护，本次修改尚未提交或推送。合并后的运行检查见 [验证目录合并记录](docs/integration/VERIFICATION_MERGE.md)。
+原 `Part3_TB` 与 `Part4_Verification` 已合并为 `Part3_Verification`，相关 Python 导入、filelist、下游 Alpha2/Alpha3 入口和文档路径一并更新。合并后的运行检查见 [验证目录合并记录](docs/integration/VERIFICATION_MERGE.md)。
 
 下面是按日期保留的历史记录，其中“尚未整合”“只在 Team_Repo”以及旧路径描述均按当时状态理解。归档性能数字不因本次目录变更而成为新测量。
 
@@ -14,21 +18,21 @@
 
 并入的工作及其位置：
 
-- 课程新版说明（根目录 ECE 284 Project Description.docx，2026-11-22）的 Part 2 差分处理 → [Part8_Differential](Part8_Differential/README.md)：硬件 Y0 与期望完全一致，课程帧上 Y1–Y3 对 8-bit 参考零误差；四帧 8 遍降为 5 遍，调度周期 118,896 → 75,402；Quartus 65.88 MHz、190.80 mW、6,593 LE。
-- +alpha output-stationary → [Alpha4](Part6_Alpha/Alpha4_OutputStationary/README.md)：69.96 MHz、192.36 mW、7,559 LE；AX7020 上 50/100 MHz 通过。
-- +alpha 多核 → [Alpha5](Part6_Alpha/Alpha5_ScalableMulticore/README.md)：1/2/4 核 62.09 / 58.99 / 55.01 MHz；2 核在 AX7020 上 50/100 MHz 通过。
-- +alpha BERT-tiny 映射 → [Alpha6](Part6_Alpha/Alpha6_BertTiny_NLP/README.md)：RTL 不改，W4A4 BERT-tiny 的全部 22 个矩阵乘法在阵列上执行；SST-2 82.45%、AG News 93.03%；10 个真实句子 921,280 个结果在 RTL 仿真中零不匹配。
-- 团队设计的 Quartus 运行和上板结果 → 汇总在 [Part5](Part4_FPGA/README.md) 和 [Alpha3](Part6_Alpha/Alpha3_AX7020_OnBoard/README.md) 的说明里。
+- 课程新版说明（根目录 ECE 284 Project Description.docx，2026-11-22）的 Part 2 差分处理 → [Part8_Differential](docs/part8/README.md)：硬件 Y0 与期望完全一致，课程帧上 Y1–Y3 对 8-bit 参考零误差；四帧 8 遍降为 5 遍，调度周期 118,896 → 75,402；Quartus 65.88 MHz、190.80 mW、6,593 LE。
+- +alpha output-stationary → [Alpha4](docs/part6/alpha4/README.md)：69.96 MHz、192.36 mW、7,559 LE；AX7020 上 50/100 MHz 通过。
+- +alpha 多核 → [Alpha5](docs/part6/alpha5/README.md)：1/2/4 核 62.09 / 58.99 / 55.01 MHz；2 核在 AX7020 上 50/100 MHz 通过。
+- +alpha BERT-tiny 映射 → [Alpha6](docs/part6/alpha6/README.md)：RTL 不改，W4A4 BERT-tiny 的全部 22 个矩阵乘法在阵列上执行；SST-2 82.45%、AG News 93.03%；10 个真实句子 921,280 个结果在 RTL 仿真中零不匹配。
+- 团队设计的 Quartus 运行和上板结果 → 汇总在 [Part5](Part4_FPGA/README.md) 和 [Alpha3](docs/part6/alpha3/README.md) 的说明里。
 
-这些工作的源码与证据以快照形式放在 [Team_Repo](Team_Repo/README.md)：组内仓库五个分支各一份，共 2,146 个文件，逐文件与组内提交核对一致。Alpha4、Alpha5、Alpha6 和 Part8 四个目录只放说明。
+这些工作的源码与证据以快照形式放在 [Team_Repo](archive/Team_Repo/README.md)：组内仓库五个分支各一份，共 2,146 个文件，逐文件与组内提交核对一致。Alpha4、Alpha5、Alpha6 和 Part8 四个目录只放说明。
 
 这四项是团队在团队基线 RTL（psum 32 bit；67.91 MHz、184.76 mW、6,200 LE）上完成的，没有移植到本仓库的 Part2_RTL，对比基准是团队基线，不是下面 Part5 的 98.16 MHz。团队基线也在快照里，但只是这些设计依赖的底座，本项目的基线仍是 Part1–Part5。
 
-本机复跑（Icarus 10.1）：团队基线、output-stationary、多核和差分的仿真步骤均通过，差分两个方法的日志与团队提交的日志逐行相同；BERT-tiny 映射的 67 个单元测试通过 66 个，剩下一个是依赖组内仓库 git 状态的来源检查。Quartus、上板、训练和 10 个句子的完整 RTL 仿真没有复跑，数字来自快照内归档的报告。命令、结果和运行限制见 [Team_Repo/README](Team_Repo/README.md#本机复跑记录2026-12-02)。
+本机复跑（Icarus 10.1）：团队基线、output-stationary、多核和差分的仿真步骤均通过，差分两个方法的日志与团队提交的日志逐行相同；BERT-tiny 映射的 67 个单元测试通过 66 个，剩下一个是依赖组内仓库 git 状态的来源检查。Quartus、上板、训练和 10 个句子的完整 RTL 仿真没有复跑，数字来自快照内归档的报告。命令、结果和运行限制见 [Team_Repo/README](archive/Team_Repo/README.md#本机复跑记录2026-12-02)。
 
-根目录的进度报告（ECE284 Progress Report_Last Legendary Minute.docx）以本仓库的结果为基础：Part 1 各行是我这套实现的数字，Part 2 各行和 Alpha 4、5、6 是团队新增工作的结果。团队海报（根目录的 Final v10 PDF）用的是团队基线的数字和另一套 alpha 编号，对应关系见 [Part6 的说明](Part6_Alpha/README.md)。
+根目录的进度报告（ECE284 Progress Report_Last Legendary Minute.docx）以本仓库的结果为基础：Part 1 各行是我这套实现的数字，Part 2 各行和 Alpha 4、5、6 是团队新增工作的结果。团队海报（根目录的 Final v10 PDF）用的是团队基线的数字和另一套 alpha 编号，对应关系见 [Part6 的说明](docs/part6/README.md)。
 
-2026-12-03 补充：[Part7 的报告草稿](Part7_Presentation_Report/README.md)已按上述内容更新，包括 LaTeX 源码、Overleaf 压缩包和 PDF，共 4 页。报告同样以本仓库的结果为基础，团队新增的部分在文中标为 design B。Word 草稿仍是 2026-11-04 的版本。
+2026-12-03 补充：[Part7 的报告草稿](Part5_Presentation_Report/README.md)已按上述内容更新，包括 LaTeX 源码、Overleaf 压缩包和 PDF，共 4 页。报告同样以本仓库的结果为基础，团队新增的部分在文中标为 design B。Word 草稿仍是 2026-11-04 的版本。
 
 以下 2026-11-08 及更早的记录保持原样。
 
@@ -40,7 +44,7 @@ Git 同步范围包括当前源码、测试工具、必要的 Part1 整数导出
 
 2026-11-08 已确认 ieng6 的历史 Part5 工程与完整报告仍存在；远端当前源码仍有旧 `course_` 命名及旧命令模块。当前 Windows 的六模块 Quartus 输入预检通过，但尚未对清理后的源码重新运行 Quartus。旧 Part5 98.16 MHz / 163.87 mW 数字仍属于原运行。
 
-[本轮 AX7020 GUI 证据](Part6_Alpha/Alpha3_AX7020_OnBoard/evidence/gui-20261108-base50/summary.md)：50 MHz 实现 WNS 10.513 ns、WHS 0.043 ns；用户 VIO 截图确认 sample 0/1、inter=1 均为 420 checks、9681 cycles、0 mismatches、0 watchdog。该记录不把尚未提供本轮证据的其他样本/模式算作通过。
+[本轮 AX7020 GUI 证据](Part4_FPGA/ax7020/evidence/gui-20261108-base50/summary.md)：50 MHz 实现 WNS 10.513 ns、WHS 0.043 ns；用户 VIO 截图确认 sample 0/1、inter=1 均为 420 checks、9681 cycles、0 mismatches、0 watchdog。该记录不把尚未提供本轮证据的其他样本/模式算作通过。
 
 ## 2026-11-07 主线整理与回归
 
@@ -51,9 +55,9 @@ Git 同步范围包括当前源码、测试工具、必要的 Part1 整数导出
 - Python 单元测试 44 项通过（Part4 20、Part5 15、Part2 来源检查 9）。
 - [最终 Part2 验收](Part2_RTL/results/run-20261108T072434Z-a7ce1e/summary.json)：当前 core/corelet Verilog-2001 编译展开通过；SRAM 263 项；PE 3584、当前 core 768、SFU 24、16-bit wrap/ReLU 24 个标量结果匹配；源码和输入快照稳定。
 - 课程模板 22 个用例在 XSim 与 Icarus 各跑一遍，全部符合预期；核验三张 Part1 导出及两种命名、正常结果和预期失败。
-- [Alpha2 新回归](Part6_Alpha/Alpha2_PipelinedArray/results/verify-20261108T071620Z-0985c6/summary.md)：70 例全部符合预期，包含基线、流水化、padding-skip、兼容调度及错误注入。
+- [Alpha2 新回归](Part3_Verification/pipelined/results/verify-20261108T071620Z-0985c6/summary.md)：70 例全部符合预期，包含基线、流水化、padding-skip、兼容调度及错误注入。
 - [当前提交目录验收](Part3_Verification/evidence/submission-20261108T072411Z-f375c6/summary.json)通过；[源码包](Part3_Verification/evidence/submission-20261108T072411Z-f375c6/hardware-source.zip)包含 9 个 RTL、core_tb、数据及相对 filelist，不含 EDA 缓存。上述两项从原 work 逐字节归档；work/ 本身可重建且不入 Git。
-- Part5 输入预检通过。本次没有重新运行 Quartus、训练或实板下载；历史面积/频率/功耗和实板记录仍对应各自冻结源码。最终材料入口见 [Part7](Part7_Presentation_Report/README.md)。
+- Part5 输入预检通过。本次没有重新运行 Quartus、训练或实板下载；历史面积/频率/功耗和实板记录仍对应各自冻结源码。最终材料入口见 [Part7](Part5_Presentation_Report/README.md)。
 
 以下保留历史记录，按日期和源码快照解读。
 
@@ -61,7 +65,7 @@ Git 同步范围包括当前源码、测试工具、必要的 Part1 整数导出
 
 # ECE284 团队工程状态 · 最新更新2026-11-04（Part6 Alpha2）
 
-**2026-11-04（分支 `part6-alpha2-pipelined`，已push）：Part6 Alpha2 流式脉动阵列完成。** Part6目录重组为 `Alpha1_PaddingSkip/`、`Alpha2_PipelinedArray/`（Alpha3实板在另一分支）。Alpha2只改 `corelet`（端口与inst编码不变）并新增 `course_ws_array_stream`、`course_ofifo_stream`，其余模块按相对路径复用；TB `core_tb_pipelined.v` 只替换kij循环。iverilog 10.2：每层 stage1–7 **8256 → 921 cycles（8.96×）**，stage1–5 7951 → 616，MAC利用率 4.1% → 52.6%；`+skip=2`（叠加padding-skip）653。70例回归全部符合预期（基线12例不变PASS、Alpha2 24例PASS、兼容3例PASS、7负例FAIL、7个RTL变异+1个调度变异FAIL）。Quartus 19.1（同Part5流程）：**Fmax 99.03 MHz**（Slow 1200mV 100C；基线98.16），5,269 LE（+11%）、2,806 reg（+24%）、0 memory bit、**168.44 mW**（+2.8%）；推导：每层latency 84.11 → 9.30 µs，50 MHz下每层能量 27.06 → 3.10 µJ。[Alpha2](Part6_Alpha/Alpha2_PipelinedArray/README.md) · [报告](docs/part6/alpha2/ALPHA2_REPORT.md)。
+**2026-11-04（分支 `part6-alpha2-pipelined`，已push）：Part6 Alpha2 流式脉动阵列完成。** Part6目录重组为 `Alpha1_PaddingSkip/`、`Alpha2_PipelinedArray/`（Alpha3实板在另一分支）。Alpha2只改 `corelet`（端口与inst编码不变）并新增 `course_ws_array_stream`、`course_ofifo_stream`，其余模块按相对路径复用；TB `core_tb_pipelined.v` 只替换kij循环。iverilog 10.2：每层 stage1–7 **8256 → 921 cycles（8.96×）**，stage1–5 7951 → 616，MAC利用率 4.1% → 52.6%；`+skip=2`（叠加padding-skip）653。70例回归全部符合预期（基线12例不变PASS、Alpha2 24例PASS、兼容3例PASS、7负例FAIL、7个RTL变异+1个调度变异FAIL）。Quartus 19.1（同Part5流程）：**Fmax 99.03 MHz**（Slow 1200mV 100C；基线98.16），5,269 LE（+11%）、2,806 reg（+24%）、0 memory bit、**168.44 mW**（+2.8%）；推导：每层latency 84.11 → 9.30 µs，50 MHz下每层能量 27.06 → 3.10 µJ。[Alpha2](docs/part6/alpha2/README.md) · [报告](docs/part6/alpha2/ALPHA2_REPORT.md)。
 
 ## 2026-11-03（Part5）
 
@@ -116,9 +120,9 @@ Part1当前：固定best178（SHA `cff2ffd760d19baa81150bf85ad7c92f4207938f6af36
 
 本轮统一周期从首条权重写入被接受，到最后输出读回完成（含首尾），包含raw验证读回和TB命令间隙；不含最初5拍reset/startup。因此TB总计6611/4939，统计窗口为6606/4934，降低约25.31%。访问量统计32bit L1和256bit psum SRAM全部读写，降低约26.15%。不能将这些周期换算为已实现Fmax、功耗或实板延迟。合成1×1为1116→812拍，2×3及3×2为2946→1958拍。
 
-## 团队运行命令
+## 2026-10-14 的历史运行命令
 
-以下命令已在本机执行；其他机器把Python和Vivado路径替换为实际安装。向量回归只需Python标准库和XSim，不需要Torch、数据集或模型权重。
+以下保留当时实际执行的命令，其中目录、参数和旧测试已退役，不作为当前复现入口。当前命令见 [根 README](README.md#run-locally)、[Part3 验证](Part3_Verification/README.md) 和 [Part4 FPGA](Part4_FPGA/README.md)。
 
 ```powershell
 Set-Location 'F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute'

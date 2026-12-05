@@ -1,0 +1,29 @@
+test_dilation_and_negative_relu (test_course_integer.CourseIntegerTests.test_dilation_and_negative_relu) ... ok
+test_packing_signed_and_unsigned_interpretation (test_course_integer.CourseIntegerTests.test_packing_signed_and_unsigned_interpretation) ... ok
+test_padding_edges (test_course_integer.CourseIntegerTests.test_padding_edges) ... ok
+test_strict_files (test_course_integer.CourseIntegerTests.test_strict_files) ... ok
+test_wide_integer_accumulation (test_course_integer.CourseIntegerTests.test_wide_integer_accumulation) ... ok
+test_zero_points_use_real_zero_padding (test_course_integer.CourseIntegerTests.test_zero_points_use_real_zero_padding) ... ok
+test_missing_min_delay_rejected (test_course_quartus_inputs.CourseQuartusInputTests.test_missing_min_delay_rejected) ... ok
+test_part_suffix_substitution_rejected (test_course_quartus_inputs.CourseQuartusInputTests.test_part_suffix_substitution_rejected) ... ok
+test_real_local_contract (test_course_quartus_inputs.CourseQuartusInputTests.test_real_local_contract) ... ok
+test_sram_excluded_from_fpga_closure (test_course_quartus_inputs.CourseQuartusInputTests.test_sram_excluded_from_fpga_closure) ... ok
+test_additional_candidate_file_rejected (test_template_gate.TemplateGateTests.test_additional_candidate_file_rejected) ... ok
+test_available_icarus_compile_failure_aborts (test_template_gate.TemplateGateTests.test_available_icarus_compile_failure_aborts) ... ok
+test_changed_vector_rejected_even_if_manifest_digest_updated (test_template_gate.TemplateGateTests.test_changed_vector_rejected_even_if_manifest_digest_updated) ... ok
+test_current_and_legacy_source_paths_verify_the_same_exports (test_template_gate.TemplateGateTests.test_current_and_legacy_source_paths_verify_the_same_exports) ... ok
+test_current_three_sample_fixture_ties_back_to_part1 (test_template_gate.TemplateGateTests.test_current_three_sample_fixture_ties_back_to_part1) ... ok
+test_duplicate_unknown_or_empty_selection_rejected (test_template_gate.TemplateGateTests.test_duplicate_unknown_or_empty_selection_rejected) ... ok
+test_expected_negative_requires_functional_failure_not_tool_error (test_template_gate.TemplateGateTests.test_expected_negative_requires_functional_failure_not_tool_error) ... ok
+test_incomplete_manifest_rejected (test_template_gate.TemplateGateTests.test_incomplete_manifest_rejected) ... ok
+test_line_endings_only_are_accepted (test_template_gate.TemplateGateTests.test_line_endings_only_are_accepted) ... ok
+test_migrated_export_still_requires_its_original_hash (test_template_gate.TemplateGateTests.test_migrated_export_still_requires_its_original_hash) ... ok
+test_missing_migrated_export_is_not_silently_accepted (test_template_gate.TemplateGateTests.test_missing_migrated_export_is_not_silently_accepted) ... ok
+test_positive_requires_zero_exit_and_one_real_completion (test_template_gate.TemplateGateTests.test_positive_requires_zero_exit_and_one_real_completion) ... ok
+test_repeated_source_image_cannot_claim_another_sample (test_template_gate.TemplateGateTests.test_repeated_source_image_cannot_claim_another_sample) ... ok
+test_source_migration_keeps_repository_boundary (test_template_gate.TemplateGateTests.test_source_migration_keeps_repository_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.293s
+
+OK

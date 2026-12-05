@@ -1,0 +1,5 @@
+WROTE Part3_Verification\pipelined\results\verify-20261205T042550Z-414a48\cycles_per_stage.svg
+  Baseline (frozen)    issue=1223 wait/idle/reset=6728 stage6=225 stage7=80 total=8256
+  Alpha2 pipelined     issue=601 wait/idle/reset=15 stage6=225 stage7=80 total=921
+  Alpha2 + skip=1      issue=419 wait/idle/reset=17 stage6=225 stage7=80 total=741
+  Alpha2 + skip=2      issue=368 wait/idle/reset=24 stage6=181 stage7=80 total=653

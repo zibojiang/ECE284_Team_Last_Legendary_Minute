@@ -1,0 +1,13 @@
+usage: replay_from_rtl.py [-h] --task {ag_news,sst2} [--cases CASES] --sim SIM
+                          [--out OUT] [--checkpoint CHECKPOINT]
+
+Closed-loop replay: logits and prediction computed from the RTL op results.
+
+options:
+  -h, --help            show this help message and exit
+  --task {ag_news,sst2}
+  --cases CASES
+  --sim SIM             mirror tree written by the RTL runner
+  --out OUT             default: results/replay_<task>.json
+  --checkpoint CHECKPOINT
+                        default: the one in sentence.json

@@ -1,0 +1,26 @@
+usage: make_submission.py [-h] [--vivado-bin VIVADO_BIN] [--sample SAMPLE]
+                          [--out-root OUT_ROOT]
+
+Assemble a submission-style hardware folder and run it from its own sim/ directory.
+
+Layout (last year's TA convention; git-ignored location, default Part3_Verification/work/submission/):
+  hardware/verilog/    core_tb.v + every RTL file of Part2_RTL/filelists/core.f (flat copies)
+  hardware/datafiles/  one sample under the course Part4 names: input.txt, weight.txt, psum.txt
+                       + acc_address.txt (+ psum_kij.txt / psum_acc.txt for +check_intermediate)
+  hardware/datafiles_2025_names/  the same sample under the 2025 template names (reference only)
+  hardware/sim/filelist  plain relative paths (../verilog/*.v), no absolute paths
+core_tb.v accepts exactly one file per role (activation: input.txt | activation.txt | activation_tile0.txt;
+weight: weight.txt | weight_itile0_otile0_kij0..8.txt; expected: psum.txt | out.txt) and FAILS loudly if two
+names for one role are present, so a grader's file is never silently ignored. Replace files by the same name.
+
+Then, from hardware/sim: XSim compile (Verilog-2001, no --sv) of exactly the filelist entries, elaborate,
+run (VCD on, as a grader would), and require CORE_TB_PASS; then corrupt one bit of datafiles/psum.txt and
+require CORE_TB_FAIL; then drop in another image as activation.txt/weight.txt/psum.txt (course README names)
+and require CORE_TB_PASS; restore. iverilog/vvp are used too when on PATH.
+The template header forbids distribution: keep the produced folder and the repository private.
+
+options:
+  -h, --help            show this help message and exit
+  --vivado-bin VIVADO_BIN
+  --sample SAMPLE
+  --out-root OUT_ROOT

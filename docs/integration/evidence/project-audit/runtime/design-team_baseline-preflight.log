@@ -1,0 +1,24 @@
+PASS design preflight: team_baseline, 182 pinned/adapted files
+{
+  "design": "team_baseline",
+  "source": {
+    "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+    "branch": "alpha-nlp",
+    "commit": "4379cbc773dbb2e77a6c6953107ad4361f6263aa",
+    "snapshot": "Team_Repo/onboard"
+  },
+  "files_verified": 182,
+  "filelists": {
+    "core.f": {
+      "sources": 13,
+      "modules": 13,
+      "top": "core"
+    },
+    "corelet.f": {
+      "sources": 9,
+      "modules": 9,
+      "top": "corelet"
+    }
+  },
+  "passed": true
+}

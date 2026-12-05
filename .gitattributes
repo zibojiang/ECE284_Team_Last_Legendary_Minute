@@ -6,8 +6,9 @@
 /Part2_RTL/results/run-20261108T071701Z-4d0d6d/** -text
 /Part2_RTL/results/run-20261108T072434Z-a7ce1e/** -text
 /Part3_Verification/evidence/submission-20261108T072411Z-f375c6/** -text
-/Part6_Alpha/Alpha2_PipelinedArray/results/verify-20261108T071620Z-0985c6/** -text
-/Part6_Alpha/Alpha3_AX7020_OnBoard/evidence/gui-20261108-base50/** -text
+/Part3_Verification/pipelined/results/** -text
+/Part4_FPGA/pipelined/results/** -text
+/Part4_FPGA/ax7020/evidence/** -text
 /docs/verify/2026-11-05/** -text
 
 # Integrated copies include raw-byte provenance, frozen vectors, and evidence.
@@ -17,3 +18,7 @@
 /Part4_FPGA/team/** -text
 /docs/integration/evidence/** -text
 /Part2_RTL/results/design-integration-20261204/** -text
+
+# Report source packages and original team tables are checked by byte hashes.
+/Part5_Presentation_Report/report_draft/** -text
+/Part5_Presentation_Report/team_materials/poster_tables.md -text

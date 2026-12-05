@@ -2,8 +2,9 @@
 /Part2_RTL/work/
 /Part3_Verification/work/
 /Part4_FPGA/work/
-/Part6_Alpha/Alpha2_PipelinedArray/work/
-/Part6_Alpha/Alpha3_AX7020_OnBoard/work/
+/Part3_Verification/pipelined/work/
+/Part4_FPGA/pipelined/work/
+/Part4_FPGA/ax7020/work/
 /docs/verify/**/work/
 /runs/course_vgg/
 

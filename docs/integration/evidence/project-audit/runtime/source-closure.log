@@ -1,0 +1,10 @@
+team_baseline-source-closure PASS 182 []
+output_stationary-source-closure PASS 194 []
+multicore-source-closure PASS 191 []
+differential-source-closure PASS 190 []
+bert-rtl-source-closure PASS 11 []
+Part1_Models/bert_tiny-manifest PASS 65 []
+Part4_FPGA/team-manifest PASS 604 []
+multicore-board-selected-source-stage PASS  
+multicore-new-package-hashes PASS 17 []
+Presentation directory: {'directory_exists': True, 'legacy_directory_absent': True, 'code_files': []}

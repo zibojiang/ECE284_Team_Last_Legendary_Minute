@@ -1,0 +1,17 @@
+usage: run_hw.py [-h] --build-tag BUILD_TAG [--cable CABLE] [--runs RUNS]
+                 [--vivado-bin VIVADO_BIN] [--tag TAG]
+
+Program the AX7020 over JTAG (volatile) with an Alpha3 build and read the
+self-test through VIO: the automatic run after configuration plus each
+sample x {check_intermediate 1, 0}. Results are checked against the build's
+variant (base: all PASS with core_tb.v cycles/checks; corrupt: sample 0 FAIL with
+the predicted mismatch count, samples 1/2 PASS). Logs go to evidence/<tag>/.
+
+options:
+  -h, --help            show this help message and exit
+  --build-tag BUILD_TAG
+                        evidence/<build-tag>/summary.json of a full build
+  --cable CABLE         hw_target glob (AX7020 on-board Digilent JTAG)
+  --runs RUNS
+  --vivado-bin VIVADO_BIN
+  --tag TAG

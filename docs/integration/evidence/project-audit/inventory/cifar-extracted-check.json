@@ -1,0 +1,140 @@
+{
+  "torchvision_version": "0.29.0+cu130",
+  "class_source": "F:\\Anaconda\\envs\\pytorch\\Lib\\site-packages\\torchvision\\datasets\\cifar.py",
+  "source_of_expected_hashes": "Installed torchvision.datasets.CIFAR10 train_list, test_list and meta declarations",
+  "data_root": "Part1_Models/data",
+  "checks": [
+    {
+      "split": "train",
+      "file": "Part1_Models/data/cifar-10-batches-py/data_batch_1",
+      "exists": true,
+      "bytes": 31035704,
+      "expected_md5": "c99cafc152244af753f735de768cd75f",
+      "actual_md5": "c99cafc152244af753f735de768cd75f",
+      "matches": true
+    },
+    {
+      "split": "train",
+      "file": "Part1_Models/data/cifar-10-batches-py/data_batch_2",
+      "exists": true,
+      "bytes": 31035320,
+      "expected_md5": "d4bba439e000b95fd0a9bffe97cbabec",
+      "actual_md5": "d4bba439e000b95fd0a9bffe97cbabec",
+      "matches": true
+    },
+    {
+      "split": "train",
+      "file": "Part1_Models/data/cifar-10-batches-py/data_batch_3",
+      "exists": true,
+      "bytes": 31035999,
+      "expected_md5": "54ebc095f3ab1f0389bbae665268c751",
+      "actual_md5": "54ebc095f3ab1f0389bbae665268c751",
+      "matches": true
+    },
+    {
+      "split": "train",
+      "file": "Part1_Models/data/cifar-10-batches-py/data_batch_4",
+      "exists": true,
+      "bytes": 31035696,
+      "expected_md5": "634d18415352ddfa80567beed471001a",
+      "actual_md5": "634d18415352ddfa80567beed471001a",
+      "matches": true
+    },
+    {
+      "split": "train",
+      "file": "Part1_Models/data/cifar-10-batches-py/data_batch_5",
+      "exists": true,
+      "bytes": 31035623,
+      "expected_md5": "482c414d41f54cd18b22e5b47cb7c3cb",
+      "actual_md5": "482c414d41f54cd18b22e5b47cb7c3cb",
+      "matches": true
+    },
+    {
+      "split": "test",
+      "file": "Part1_Models/data/cifar-10-batches-py/test_batch",
+      "exists": true,
+      "bytes": 31035526,
+      "expected_md5": "40351d587109b95175f43aff81a1287e",
+      "actual_md5": "40351d587109b95175f43aff81a1287e",
+      "matches": true
+    },
+    {
+      "split": "meta",
+      "file": "Part1_Models/data/cifar-10-batches-py/batches.meta",
+      "exists": true,
+      "bytes": 158,
+      "expected_md5": "5ff9c542aee3614f3951f8cda6e48888",
+      "actual_md5": "5ff9c542aee3614f3951f8cda6e48888",
+      "matches": true
+    }
+  ],
+  "all_declared_extracted_files_match": true,
+  "other_extracted_files": [
+    "readme.html"
+  ],
+  "archive_dependency": "CIFAR10 __init__ with download=False validates the extracted batch files, then opens the extracted pickle files. It does not open the tar archive.",
+  "loader_code": "    def __init__(\n        self,\n        root: Union[str, Path],\n        train: bool = True,\n        transform: Optional[Callable] = None,\n        target_transform: Optional[Callable] = None,\n        download: bool = False,\n    ) -> None:\n\n        super().__init__(root, transform=transform, target_transform=target_transform)\n\n        self.train = train  # training set or test set\n\n        if download:\n            self.download()\n\n        if not self._check_integrity():\n            raise RuntimeError(\"Dataset not found or corrupted. You can use download=True to download it\")\n\n        if self.train:\n            downloaded_list = self.train_list\n        else:\n            downloaded_list = self.test_list\n\n        self.data: Any = []\n        self.targets = []\n\n        # now load the picked numpy arrays\n        for file_name, checksum in downloaded_list:\n            file_path = os.path.join(self.root, self.base_folder, file_name)\n            with open(file_path, \"rb\") as f:\n                entry = pickle.load(f, encoding=\"latin1\")\n                self.data.append(entry[\"data\"])\n                if \"labels\" in entry:\n                    self.targets.extend(entry[\"labels\"])\n                else:\n                    self.targets.extend(entry[\"fine_labels\"])\n\n        self.data = np.vstack(self.data).reshape(-1, 3, 32, 32)\n        self.data = self.data.transpose((0, 2, 3, 1))  # convert to HWC\n\n        self._load_meta()\n",
+  "integrity_code": "    def _check_integrity(self) -> bool:\n        for filename, md5 in self.train_list + self.test_list:\n            fpath = os.path.join(self.root, self.base_folder, filename)\n            if not check_integrity(fpath, md5):\n                return False\n        return True\n",
+  "download_code": "    def download(self) -> None:\n        if self._check_integrity():\n            return\n        download_and_extract_archive(self.url, self.root, filename=self.filename, md5=self.tgz_md5)\n",
+  "meta_code": "    def _load_meta(self) -> None:\n        path = os.path.join(self.root, self.base_folder, self.meta[\"filename\"])\n        if not check_integrity(path, self.meta[\"md5\"]):\n            raise RuntimeError(\"Dataset metadata file not found or corrupted. You can use download=True to download it\")\n        with open(path, \"rb\") as infile:\n            data = pickle.load(infile, encoding=\"latin1\")\n            self.classes = data[self.meta[\"key\"]]\n        self.class_to_idx = {_class: i for i, _class in enumerate(self.classes)}\n",
+  "dataset_loads": [
+    {
+      "split": "train",
+      "download": false,
+      "samples": 50000,
+      "shape": [
+        50000,
+        32,
+        32,
+        3
+      ],
+      "class_count": 10,
+      "loaded": true
+    },
+    {
+      "split": "test",
+      "download": false,
+      "samples": 10000,
+      "shape": [
+        10000,
+        32,
+        32,
+        3
+      ],
+      "class_count": 10,
+      "loaded": true
+    }
+  ],
+  "project_pipeline": {
+    "function": "software.training.data.make_datasets",
+    "actual_load_succeeded": true,
+    "synthetic": false,
+    "download": false,
+    "split_sizes": {
+      "train": 45000,
+      "validation": 5000,
+      "test": 10000
+    },
+    "opened_dataset_files": [
+      "Part1_Models/data/cifar-10-batches-py/batches.meta",
+      "Part1_Models/data/cifar-10-batches-py/data_batch_1",
+      "Part1_Models/data/cifar-10-batches-py/data_batch_2",
+      "Part1_Models/data/cifar-10-batches-py/data_batch_3",
+      "Part1_Models/data/cifar-10-batches-py/data_batch_4",
+      "Part1_Models/data/cifar-10-batches-py/data_batch_5",
+      "Part1_Models/data/cifar-10-batches-py/test_batch"
+    ],
+    "tar_archive_open_attempts": 0,
+    "download_method_calls": 0,
+    "training_entry": "Part1_Models/software/training/train.py:247 calls make_datasets(config, download=args.download, synthetic=synthetic)",
+    "evaluation_entry": "Part1_Models/software/training/evaluate.py:39 calls make_datasets(config, download=args.download, synthetic=args.synthetic)",
+    "default_download_flags": "--download is store_true in both CLIs, false unless explicitly supplied",
+    "dependency_conclusion": "The real project data pipeline reads the validated extracted batch and meta files directly. Training/evaluation use this same pipeline; the damaged tar is unnecessary while those extracted files remain intact. No model training or accuracy evaluation was performed.",
+    "source_sha256": {
+      "Part1_Models/software/training/data.py": "561c256e39959c2e720acc3e73393e4216d37b836d6d267659d3a0ef7d64e50b",
+      "Part1_Models/software/training/train.py": "eb18bc7151e57f33a2b7fbbfc240a5e0aeaef0f904d84fa6c9b5af9cca071544",
+      "Part1_Models/software/training/evaluate.py": "9be30df13c0397a3faa08e92a50e3008113d2054b2be10e5a430b865b3a36b2d",
+      "Part1_Models/software/training/common.py": "a6f0c6892e0dbee9b17b7f2fd9bad18269814d1ce976d1f36d3294d6266502b0"
+    }
+  }
+}

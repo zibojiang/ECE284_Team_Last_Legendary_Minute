@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "scope": "AX7020 relocation: self-test simulation, ROM content, source/build-input paths and legacy artifact resolution",
+  "simulators": {
+    "xsim": {
+      "passed": true,
+      "runs": 14,
+      "cases": {
+        "xsim_base": {
+          "runs": 7,
+          "passed": true,
+          "coverage": "auto-start plus all 3 samples with inter=1 and inter=0",
+          "cycles_checks_mismatches_verified": true
+        },
+        "xsim_corrupt": {
+          "runs": 7,
+          "passed": true,
+          "coverage": "auto-start plus all 3 samples with inter=1 and inter=0",
+          "cycles_checks_mismatches_verified": true
+        }
+      },
+      "summary": "Part4_FPGA/ax7020/evidence/move-xs/summary.json",
+      "rtl_tb_hashes_stable": true,
+      "roms_match_independent_full_word_check": true
+    },
+    "iverilog": {
+      "passed": true,
+      "runs": 14,
+      "cases": {
+        "iverilog_base": {
+          "runs": 7,
+          "passed": true,
+          "coverage": "auto-start plus all 3 samples with inter=1 and inter=0",
+          "cycles_checks_mismatches_verified": true
+        },
+        "iverilog_corrupt": {
+          "runs": 7,
+          "passed": true,
+          "coverage": "auto-start plus all 3 samples with inter=1 and inter=0",
+          "cycles_checks_mismatches_verified": true
+        }
+      },
+      "summary": "Part4_FPGA/ax7020/evidence/move-iv/summary.json",
+      "rtl_tb_hashes_stable": true,
+      "roms_match_independent_full_word_check": true
+    }
+  },
+  "limits": [
+    "No Vivado synthesis, implementation or bitstream rebuild",
+    "No JTAG programming or board observation",
+    "Self-test simulation excludes MMCM/VIO; build check-only validates paths and input hashes"
+  ],
+  "preflight_summary": "docs/integration/work/extensions-reorganization/ax7020/preflight-rom-summary.json",
+  "preflight_command_count": 7,
+  "legacy_artifact_hash_checks": 8,
+  "total_selftest_runs": 28,
+  "active_script_sha256": {
+    "Part4_FPGA/ax7020/scripts/a3_common.py": "294abcd7b840c2ab8a954cb52039bb31a74ef7f300f8d765f1119f50d75545df",
+    "Part4_FPGA/ax7020/scripts/build.tcl": "8cf72a214de89a101300ad9547d80a24e9f687f37fc473e8fa59a921fff51320",
+    "Part4_FPGA/ax7020/scripts/gen_mem.py": "2a252474f76315daa5e63adcffe7e5ca294688bda1c83a1f21f290513ef1c819",
+    "Part4_FPGA/ax7020/scripts/hw_run.tcl": "56d09e287f2d8ae969a6ea446bd6941c5ba9029cb575d54e2b2dbd06e4483060",
+    "Part4_FPGA/ax7020/scripts/run_build.py": "a843f8813889f84262ffbc1cd031e7bd10730852edee903344b276dd2cbdac9a",
+    "Part4_FPGA/ax7020/scripts/run_hw.py": "15e42e7247d3c8995d61b849c752161abc123af439f79716b17d91c72cefb446",
+    "Part4_FPGA/ax7020/scripts/run_sim.py": "3badf223ee3b1aa5a53d36c37694f2791203d13737868b979b0d72eb38df7306"
+  }
+}

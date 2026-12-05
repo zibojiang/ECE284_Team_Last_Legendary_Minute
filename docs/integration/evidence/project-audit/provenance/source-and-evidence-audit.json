@@ -1,0 +1,109 @@
+{
+  "local_date": "2026-12-04",
+  "scope": "Read-only source and existing simulation-evidence audit; no simulation rerun.",
+  "archive": {
+    "passed": true,
+    "exit": 0,
+    "snapshot_files": 2146
+  },
+  "bert_tiny": {
+    "passed": true,
+    "source_files": 64,
+    "added_files": 1,
+    "manifest_sha256": "236135ff7d084686404e5b12475010a5ef1b3375b2d24aaa62a6e287af97245e",
+    "problems": []
+  },
+  "designs": {
+    "team_baseline": {
+      "passed": true,
+      "source_files": 182,
+      "adapted_files": 2,
+      "integration_helpers": 0,
+      "manifest_sha256": "0cdbfe0edb44bb5be53967de7e18aba056102b6681b785eddbd0e67670c152cb",
+      "problems": []
+    },
+    "output_stationary": {
+      "passed": true,
+      "source_files": 194,
+      "adapted_files": 2,
+      "integration_helpers": 0,
+      "manifest_sha256": "9c4870298567fb13de1d9cf6c3efcaa4549551167e91a5ab1e4d0fb317287f24",
+      "problems": []
+    },
+    "multicore": {
+      "passed": true,
+      "source_files": 191,
+      "adapted_files": 3,
+      "integration_helpers": 0,
+      "manifest_sha256": "9694b6f97141905b3b466bb6c38c0f69590b3a97760efe8960b6e4d8696436e5",
+      "problems": []
+    },
+    "differential": {
+      "passed": true,
+      "source_files": 190,
+      "adapted_files": 3,
+      "integration_helpers": 0,
+      "manifest_sha256": "f27aa96e8e4b7b1377cc8f0fc2c1f835b18189261e1139058690c1e49cb507c2",
+      "problems": []
+    }
+  },
+  "fpga_team": {
+    "passed": true,
+    "source_files": 601,
+    "adapted_files": 10,
+    "integration_helpers": 3,
+    "manifest_sha256": "2e04ea343dcaf33cd72a3082252856dde418efbe9e465b8051c80eefdef12501",
+    "problems": []
+  },
+  "simulations": {
+    "pipelined": {
+      "passed": true,
+      "prior_simulation_passed": true,
+      "summary": "Part3_Verification/pipelined/results/verify-20261205T042550Z-414a48/summary.json",
+      "summary_sha256": "6d6952ab1bc256ac2840940e573febdd260dc4bb96fee26773a52c6f1f6d8dad",
+      "case_count": 70,
+      "cases": {
+        "total": 70,
+        "all_expected": true,
+        "recorded_result": "ALL_EXPECTED"
+      },
+      "current_rtl_tb_files_checked": 15,
+      "mismatches": [],
+      "simulation_rerun": false
+    },
+    "ax7020_xsim": {
+      "passed": true,
+      "prior_simulation_passed": true,
+      "summary": "Part4_FPGA/ax7020/evidence/move-xs/summary.json",
+      "summary_sha256": "baa2d3e07f1704feceb78abda91784ddb5e848dfa7f805d135b3af549416b5b7",
+      "case_count": 14,
+      "cases": {
+        "xsim_base": 7,
+        "xsim_corrupt": 7
+      },
+      "current_rtl_tb_files_checked": 12,
+      "mismatches": [],
+      "simulation_rerun": false
+    },
+    "ax7020_icarus": {
+      "passed": true,
+      "prior_simulation_passed": true,
+      "summary": "Part4_FPGA/ax7020/evidence/move-iv/summary.json",
+      "summary_sha256": "54474c850979941c07f966c40423e922e8ffde2189fe51ff6a7b2b67e99846a2",
+      "case_count": 14,
+      "cases": {
+        "iverilog_base": 7,
+        "iverilog_corrupt": 7
+      },
+      "current_rtl_tb_files_checked": 12,
+      "mismatches": [],
+      "simulation_rerun": false
+    }
+  },
+  "passed": true,
+  "multicore_final_recheck": {
+    "reason": "Supplemental design document restored to original bytes; validates full imported source identity. Routine FPGA TB closure did not select this document.",
+    "source_repair_record": "docs/integration/work/project-audit-20261204/runtime/source-identity-repair.json",
+    "passed": true
+  }
+}

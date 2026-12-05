@@ -1,0 +1,52 @@
+usage: train.py [-h] [--config CONFIG] [--task TASK] [--groups GROUPS]
+                [--ffn_act FFN_ACT] [--bits BITS] [--init INIT]
+                [--teacher TEACHER] [--ce_weight CE_WEIGHT]
+                [--kd_logit KD_LOGIT] [--kd_temp KD_TEMP]
+                [--kd_hidden KD_HIDDEN] [--kd_attn KD_ATTN] [--epochs EPOCHS]
+                [--batch_size BATCH_SIZE] [--lr LR] [--step_lr STEP_LR]
+                [--weight_decay WEIGHT_DECAY] [--warmup_ratio WARMUP_RATIO]
+                [--dropout DROPOUT] [--seed SEED] [--max_length MAX_LENGTH]
+                [--calib_batches CALIB_BATCHES]
+                [--eval_batch_size EVAL_BATCH_SIZE]
+                [--op_error_sentences OP_ERROR_SENTENCES] [--device DEVICE]
+                [--out OUT]
+
+FP32 fine-tuning and W4A4 quantization-aware training of BERT-tiny.
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG       JSON file with option values
+  --task TASK           default: 'sst2'
+  --groups GROUPS       default: 'none'
+  --ffn_act FFN_ACT     default: 'relu'
+  --bits BITS           default: 4
+  --init INIT           default: 'pretrained'
+  --teacher TEACHER     default: ''
+  --ce_weight CE_WEIGHT
+                        default: 1.0
+  --kd_logit KD_LOGIT   default: 0.0
+  --kd_temp KD_TEMP     default: 1.0
+  --kd_hidden KD_HIDDEN
+                        default: 0.0
+  --kd_attn KD_ATTN     default: 0.0
+  --epochs EPOCHS       default: 4
+  --batch_size BATCH_SIZE
+                        default: 32
+  --lr LR               default: 0.0001
+  --step_lr STEP_LR     default: 0.001
+  --weight_decay WEIGHT_DECAY
+                        default: 0.01
+  --warmup_ratio WARMUP_RATIO
+                        default: 0.1
+  --dropout DROPOUT     default: 0.1
+  --seed SEED           default: 0
+  --max_length MAX_LENGTH
+                        default: 64
+  --calib_batches CALIB_BATCHES
+                        default: 16
+  --eval_batch_size EVAL_BATCH_SIZE
+                        default: 256
+  --op_error_sentences OP_ERROR_SENTENCES
+                        default: 100
+  --device DEVICE       default: 'cuda'
+  --out OUT             default: ''

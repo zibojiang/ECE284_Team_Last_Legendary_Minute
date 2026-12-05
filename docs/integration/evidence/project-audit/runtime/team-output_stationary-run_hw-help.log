@@ -1,0 +1,21 @@
+usage: run_hw.py [-h] --build-tag BUILD_TAG [--cable CABLE]
+                 [--vivado-bin VIVADO_BIN] --tag TAG
+
+Program the AX7020 over JTAG (volatile) with an output-stationary build and
+read the self-test through VIO, in the order of os_common.run_order: the
+automatic in-place case-0 run, cases 1..N-1 in place, cases 0..N-1 tap-wise,
+then case 0 in place again.
+
+Every row must match os_common.expected_row for the build's ROM images (base:
+all PASS with the schedule's core_tb.v checks and cycles; corrupt: the corrupted
+slot FAILs with the predicted mismatch count and first_fail), and BUILD_ID
+must match the build. Logs and summary.json go to evidence/<tag>/; Vivado's
+own log stays in work/<tag>/. Only the PL is configured.
+
+options:
+  -h, --help            show this help message and exit
+  --build-tag BUILD_TAG
+                        evidence/<build-tag>/summary.json of a full build
+  --cable CABLE         hw_target glob (AX7020 on-board Digilent JTAG)
+  --vivado-bin VIVADO_BIN
+  --tag TAG             short tag for evidence/<tag>/ and work/<tag>/

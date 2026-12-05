@@ -1,0 +1,31 @@
+usage: run_template_tb.py [-h] [--vectors VECTORS] [--vivado-bin VIVADO_BIN]
+                          [--samples [SAMPLES ...]] [--no-negative]
+                          [--work-root WORK_ROOT]
+                          [--evidence-root EVIDENCE_ROOT] [--no-evidence]
+
+Run the course-template testbench (Part3_Verification/core_tb.v) on template-format vectors.
+
+For each sample x naming scheme: copy the data files into <run>/datafiles, run the compiled
+XSim snapshot from <run>/sim (the TB reads ../datafiles/ like a submission), and require
+CORE_TB_PASS with no MISMATCH/FILE_ERROR/WATCHDOG lines. Positive cases run with
++check_intermediate (raw psum, accumulated and ReLU checks); one TA-style case per scheme runs
+without it. Negative cases (TA style, no plusargs) must print CORE_TB_FAIL: corrupted expected /
+weight (two kij) / activation files (each single-bit flip is first confirmed visible by an
+independent Python oracle), truncated expected file, another image's psum.txt dropped in,
+and two ambiguous-name folders. A drop-in of another image under the course README names
+(activation.txt, weight.txt, psum.txt) must PASS. The oracle must agree with every verdict.
+Icarus Verilog is used too when `iverilog`/`vvp` are on PATH.
+
+Writes work/template/run-*/ (git-ignored) and copies small logs + summary.json into
+Part3_Verification/evidence/template-tb-<stamp>/.
+
+options:
+  -h, --help            show this help message and exit
+  --vectors VECTORS
+  --vivado-bin VIVADO_BIN
+  --samples [SAMPLES ...]
+                        sample folder names (default: all)
+  --no-negative
+  --work-root WORK_ROOT
+  --evidence-root EVIDENCE_ROOT
+  --no-evidence

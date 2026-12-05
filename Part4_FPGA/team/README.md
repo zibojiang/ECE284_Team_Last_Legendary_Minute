@@ -2,7 +2,7 @@
 
 This is the active FPGA integration for the team's weight-stationary baseline, output-stationary and multicore designs, plus the differential corelet's Quartus flow. Core RTL and input vectors come from [Part2_RTL/designs](../../Part2_RTL/designs/README.md). Board sequencers, self-tests, constraints, build tools and archived implementation evidence live here.
 
-The original snapshots remain in `Team_Repo/` for provenance. Running these integrated tools does not require that snapshot tree, the external team clone, its Git objects or a network connection.
+The original snapshots remain in `archive/Team_Repo/` for provenance. Running these integrated tools does not require that snapshot tree, the external team clone, its Git objects or a network connection.
 
 ```text
 team/

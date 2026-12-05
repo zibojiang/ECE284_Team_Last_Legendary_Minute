@@ -44,6 +44,10 @@ $vivado = 'F:\Vivado\Vivado\2018.3\bin'
 
 [make_submission.py](make_submission.py) 从当前 RTL、TB 和向量生成 hardware/{verilog,datafiles,sim}，从生成包内验证正常数据通过、损坏 golden 失败、替换样本通过。新增团队设计不会自动进入该基线提交包。
 
+## 流水线与 padding-skip
+
+个人基线的流式阵列和 padding-skip 使用 [pipelined](pipelined/README.md) 下的 TB、完整回归及周期分析工具。其硬件 filelist 位于 Part2_RTL/designs/pipelined；Quartus 打包器位于 Part4_FPGA/pipelined。
+
 ## 团队架构验证
 
 ```powershell
@@ -68,7 +72,7 @@ python -B Part3_Verification/run_design.py --design differential --prepare-only
 
 每个输入角色必须恰好有一种合法命名。正常输入必须出现 CORE_TB_PASS 且 errors=0；错误输入必须按预期失败。仅模拟器退出码不能证明功能通过。完整检查包含 420 项，默认 TA 模式包含 64 项；统计窗口在日志中分别记录。
 
-[course_integer.py](model/course_integer.py) 提供独立整数卷积与打包逻辑，[tests](tests/) 覆盖输入身份、数据损坏和失败路径。流式性能比较使用 [Alpha2](../Part6_Alpha/Alpha2_PipelinedArray/README.md)。
+[course_integer.py](model/course_integer.py) 提供独立整数卷积与打包逻辑，[tests](tests/) 覆盖输入身份、数据损坏和失败路径。流式性能比较使用 [Alpha2](../docs/part6/alpha2/README.md)。
 
 ## 归档与来源
 

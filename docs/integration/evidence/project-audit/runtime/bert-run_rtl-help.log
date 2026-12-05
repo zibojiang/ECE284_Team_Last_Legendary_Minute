@@ -1,0 +1,14 @@
+usage: run_rtl.py [-h] --cases CASES --out OUT [--jobs JOBS]
+                  [--summary SUMMARY] [--force] [--trace] [--keep-program]
+
+Simulate primitive op cases on the unmodified RTL (Icarus Verilog).
+
+options:
+  -h, --help         show this help message and exit
+  --cases CASES      root directory of the op cases
+  --out OUT          root directory of the simulation results
+  --jobs JOBS
+  --summary SUMMARY  JSON file for the run summary
+  --force            simulate passed cases again
+  --trace            keep a per-cycle status trace
+  --keep-program     keep program.hex files

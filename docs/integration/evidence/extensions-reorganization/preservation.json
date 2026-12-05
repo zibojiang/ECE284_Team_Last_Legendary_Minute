@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "moved_files_found": 4268,
+  "missing": [],
+  "files_with_pre_move_sha256": 3031,
+  "unchanged_sha256": 3010,
+  "adapted_files": [
+    {
+      "old": "Team_Repo/README.md",
+      "new": "archive/Team_Repo/README.md",
+      "bytes": 13927,
+      "sha256": "5128276e7518375e61856baedbd0ffb7be5d0b6ff1fdc615dbedaedc781db668",
+      "current_sha256": "6cadeb4b04df9853b00d1ac1a400d121f5a72472b0e38a11d84fbb1eeb7eb5ae"
+    },
+    {
+      "old": "Team_Repo/sync_team_repo.py",
+      "new": "archive/Team_Repo/sync_team_repo.py",
+      "bytes": 11001,
+      "sha256": "d3ddc32cfb948ff4c57c66ed3fd92a1b450ff1762a73b82828b1544adb609889",
+      "current_sha256": "cb262c2e9fffe90989c0b77915fda8d7af88cbb0017b14250963d5246fa5d0b9"
+    },
+    {
+      "old": "Part6_Alpha/README.md",
+      "new": "docs/part6/README.md",
+      "bytes": 4878,
+      "sha256": "cdd32e05c077338caa25dd5fc815130b9ea61dfc1e099ab798d67bf264e3d5d8",
+      "current_sha256": "2bbb29827a5e356a1a72e8a20e1cc750fa097ffeb446ceda6f28db31db214787"
+    },
+    {
+      "old": "Part6_Alpha/Alpha1_PaddingSkip/README.md",
+      "new": "docs/part6/alpha1/README.md",
+      "bytes": 1343,
+      "sha256": "bbef7cb52fc6aab755341be48b7fddad0efddc448867f9191dababea6f448144",
+      "current_sha256": "f1239efafcfa2d4ca5d79ae45ffd2d7f051503cdc3cdc0c16f1a31cdb471d23a"
+    },
+    {
+      "old": "Part6_Alpha/Alpha2_PipelinedArray/DESIGN.md",
+      "new": "docs/part6/alpha2/DESIGN.md",
+      "bytes": 16306,
+      "sha256": "be1b769becd587d157a8cc4e954f4018f3e38c7dc15df627e591a5ed023fb13a",
+      "current_sha256": "77f91143b64ae7bd78401431443fd2724dd4db886338e15e1d7984063151fb8b"
+    },
+    {
+      "old": "Part6_Alpha/Alpha2_PipelinedArray/README.md",
+      "new": "docs/part6/alpha2/README.md",
+      "bytes": 6659,
+      "sha256": "676021f41a9186578b03e62c1842a98ca99414b43d70695e93138b2993bc2805",
+      "current_sha256": "5962db169eaafbd17b45ce9020065064f39f84e820bada2e582458d3f1142598"
+    },
+    {
+      "old": "Part6_Alpha/Alpha3_AX7020_OnBoard/README.md",
+      "new": "docs/part6/alpha3/README.md",
+      "bytes": 9847,
+      "sha256": "716a2faa32cb961a7b93ce54e9dca3db1f124d20c8ff06f627b26cfdf2122233",
+      "current_sha256": "52bae674600b302051ef91ef55648303426c2c434c53d782dab276b0b92c0296"
+    },
+    {
+      "old": "Part6_Alpha/Alpha4_OutputStationary/README.md",
+      "new": "docs/part6/alpha4/README.md",
+      "bytes": 3784,
+      "sha256": "4a09e9ced2537be4e85a6ae1dfee9e557fbb7514b2e66285dd327c6b09586e7c",
+      "current_sha256": "a36f177884c9ed4e3ede828218db70ee3539d8948ad1402cc2295e156a1c9bf3"
+    },
+    {
+      "old": "Part6_Alpha/Alpha5_ScalableMulticore/README.md",
+      "new": "docs/part6/alpha5/README.md",
+      "bytes": 4670,
+      "sha256": "576fdb8d1a97ed0b42f720cf3c8ec8d8638dd3d2d0141cc91717fcc0578bf403",
+      "current_sha256": "af24704c4b55b4fb5b56e700e0c93314a9fcdb6d225b03aecf0a2f213b16fb18"
+    },
+    {
+      "old": "Part6_Alpha/Alpha6_BertTiny_NLP/README.md",
+      "new": "docs/part6/alpha6/README.md",
+      "bytes": 4489,
+      "sha256": "05562dada722ca06d8067c4b84492492652fd5b88995971795f944dfb41a7f1d",
+      "current_sha256": "3d40745fc15a885aefc555c1c4bfe91a7bd42a1a4320e3164fe626317dddd979"
+    },
+    {
+      "old": "Part6_Alpha/Alpha2_PipelinedArray/filelists/core.f",
+      "new": "Part2_RTL/designs/pipelined/filelists/core.f",
+      "bytes": 517,
+      "sha256": "b852c9f881e830bf6a1e8e0c1fa1912fc552c5b6d411389bfe3424f9e07f1846",
+      "current_sha256": "78fff79f27a36d5be509e7a477a3f81493d94a10836c3bab74327f26772b88ca"
+    },
+    {
+      "old": "Part6_Alpha/Alpha2_PipelinedArray/filelists/corelet.f",
+      "new": "Part2_RTL/designs/pipelined/filelists/corelet.f",
+      "bytes": 333,
+      "sha256": "b6e1fdc9087cb94447b72270606b80ab3acd84fa080f9f69d5ddc65f076ebe19",
+      "current_sha256": "260fd5f7d5e77960d33128f8eca0d261bad1e3f4bba32be459af953216bfe1ca"
+    },
+    {
+      "old": "Part6_Alpha/Alpha2_PipelinedArray/scripts/plot_cycles.py",
+      "new": "Part3_Verification/pipelined/scripts/plot_cycles.py",
+      "bytes": 5757,
+      "sha256": "53076378257a751d65cecbb2e9b47e8619948632679c8069d9fe18554ef6c400",
+      "current_sha256": "58fe5d7d7db5637c02360bd63e779f6f4edb10c3a19b2f36af41857b9b1e8efd"
+    },
+    {
+      "old": "Part6_Alpha/Alpha2_PipelinedArray/scripts/prepare_quartus_alpha2.py",
+      "new": "Part4_FPGA/pipelined/scripts/prepare_quartus_alpha2.py",
+      "bytes": 2671,
+      "sha256": "aef879c52667c22c9ecfc8090ba942f851fbda87ff619b95e59b958ec4ca6169",
+      "current_sha256": "03f9be13cfb9c4d437c0ad3aa55c4e50d2071d94d4953cb40ea7facf3f9da4d0"
+    },
+    {
+      "old": "Part6_Alpha/Alpha2_PipelinedArray/scripts/run_alpha2.py",
+      "new": "Part3_Verification/pipelined/scripts/run_alpha2.py",
+      "bytes": 21900,
+      "sha256": "44ff0d98467c31f411f4b59f523c60ccbf977a4a69a963763937d52190e10962",
+      "current_sha256": "be5cf6b8f0ecdac9b41a2e0fd3d73850cac4b3353b2e3dacd32fcd5efc9e8086"
+    },
+    {
+      "old": "Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/a3_common.py",
+      "new": "Part4_FPGA/ax7020/scripts/a3_common.py",
+      "bytes": 3620,
+      "sha256": "716c9c821cb6661982087ac0d7dd8c0713d39f5e529449d1f5d1405c8b410051",
+      "current_sha256": "294abcd7b840c2ab8a954cb52039bb31a74ef7f300f8d765f1119f50d75545df"
+    },
+    {
+      "old": "Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/gen_mem.py",
+      "new": "Part4_FPGA/ax7020/scripts/gen_mem.py",
+      "bytes": 4369,
+      "sha256": "672b7bda065f1c4d9230b350b8e874eabeff68619db041187ebe6b2c9e1a5cd8",
+      "current_sha256": "2a252474f76315daa5e63adcffe7e5ca294688bda1c83a1f21f290513ef1c819"
+    },
+    {
+      "old": "Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/run_build.py",
+      "new": "Part4_FPGA/ax7020/scripts/run_build.py",
+      "bytes": 7778,
+      "sha256": "91123707c0844cd619d90ac7385e5c5c2e1d4767f2afff917c77c126ee561e33",
+      "current_sha256": "a843f8813889f84262ffbc1cd031e7bd10730852edee903344b276dd2cbdac9a"
+    },
+    {
+      "old": "Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/run_hw.py",
+      "new": "Part4_FPGA/ax7020/scripts/run_hw.py",
+      "bytes": 3832,
+      "sha256": "06bc2d6fdde15b835cd4f758956d190a282fa2e1a498fd985a967c65f6f57d57",
+      "current_sha256": "15e42e7247d3c8995d61b849c752161abc123af439f79716b17d91c72cefb446"
+    },
+    {
+      "old": "Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/run_sim.py",
+      "new": "Part4_FPGA/ax7020/scripts/run_sim.py",
+      "bytes": 4029,
+      "sha256": "e782a9b135f3b273e025db455fd9ac6c4f04a4834d7ccf1db22a80743f4e1b9f",
+      "current_sha256": "3badf223ee3b1aa5a53d36c37694f2791203d13737868b979b0d72eb38df7306"
+    },
+    {
+      "old": "Part8_Differential/README.md",
+      "new": "docs/part8/README.md",
+      "bytes": 4542,
+      "sha256": "2a374b95ee20185b5970f3db3f689cdfb589df11120085e435daee2efbbf07c7",
+      "current_sha256": "3024e59621d53cde21412ea19e4822b64a50c740d372fb41ff355db40ebe9663"
+    }
+  ],
+  "frozen_archive_files_unchanged": 2670,
+  "generated_files_without_pre_move_hash": 1237
+}

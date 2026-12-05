@@ -1,0 +1,18 @@
+usage: evaluate.py [-h] --checkpoint CHECKPOINT [--task TASK]
+                   [--max_length MAX_LENGTH]
+                   [--op_error_sentences OP_ERROR_SENTENCES]
+                   [--batch_size BATCH_SIZE] [--device DEVICE] [--out OUT]
+
+Re-evaluate a checkpoint in fake mode and in integer mode.
+
+options:
+  -h, --help            show this help message and exit
+  --checkpoint CHECKPOINT
+  --task TASK           default: the task stored in the checkpoint
+  --max_length MAX_LENGTH
+                        default: the value stored in the checkpoint
+  --op_error_sentences OP_ERROR_SENTENCES
+                        validation sentences of the op-by-op check (0 = all)
+  --batch_size BATCH_SIZE
+  --device DEVICE
+  --out OUT             optional JSON file for the result

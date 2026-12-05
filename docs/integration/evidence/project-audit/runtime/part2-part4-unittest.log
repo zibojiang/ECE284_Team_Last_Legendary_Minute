@@ -1,0 +1,29 @@
+test_ambiguous_documents_require_explicit_selection (Part2_RTL.tests.test_source_inputs.SourceInputsTest.test_ambiguous_documents_require_explicit_selection) ... ok
+test_current_requirements_filename (Part2_RTL.tests.test_source_inputs.SourceInputsTest.test_current_requirements_filename) ... ok
+test_legacy_requirements_filename (Part2_RTL.tests.test_source_inputs.SourceInputsTest.test_legacy_requirements_filename) ... ok
+test_lf_and_crlf_accept_same_content_but_keep_distinct_raw_hashes (Part2_RTL.tests.test_source_inputs.SourceInputsTest.test_lf_and_crlf_accept_same_content_but_keep_distinct_raw_hashes) ... ok
+test_missing_documents_fail_with_actionable_message (Part2_RTL.tests.test_source_inputs.SourceInputsTest.test_missing_documents_fail_with_actionable_message) ... ok
+test_mixed_lf_crlf_is_only_line_ending_change (Part2_RTL.tests.test_source_inputs.SourceInputsTest.test_mixed_lf_crlf_is_only_line_ending_change) ... ok
+test_normalization_does_not_hide_other_byte_changes (Part2_RTL.tests.test_source_inputs.SourceInputsTest.test_normalization_does_not_hide_other_byte_changes) ... ok
+test_provenance_digest_cannot_replace_the_pinned_source (Part2_RTL.tests.test_source_inputs.SourceInputsTest.test_provenance_digest_cannot_replace_the_pinned_source) ... ok
+test_real_logic_change_is_rejected (Part2_RTL.tests.test_source_inputs.SourceInputsTest.test_real_logic_change_is_rejected) ... ok
+test_clock_period_change_rejected (Part4_FPGA.tests.test_prepare_course_quartus.ConfigValidationTests.test_clock_period_change_rejected) ... ok
+test_missing_min_delay_rejected (Part4_FPGA.tests.test_prepare_course_quartus.ConfigValidationTests.test_missing_min_delay_rejected) ... ok
+test_missing_output_max_rejected (Part4_FPGA.tests.test_prepare_course_quartus.ConfigValidationTests.test_missing_output_max_rejected) ... ok
+test_part_suffix_substitution_rejected (Part4_FPGA.tests.test_prepare_course_quartus.ConfigValidationTests.test_part_suffix_substitution_rejected) ... ok
+test_repository_config_valid (Part4_FPGA.tests.test_prepare_course_quartus.ConfigValidationTests.test_repository_config_valid) ... ok
+test_thread_limit_enforced (Part4_FPGA.tests.test_prepare_course_quartus.ConfigValidationTests.test_thread_limit_enforced) ... ok
+test_version_gate_required (Part4_FPGA.tests.test_prepare_course_quartus.ConfigValidationTests.test_version_gate_required) ... ok
+test_wildcard_power_target_rejected (Part4_FPGA.tests.test_prepare_course_quartus.ConfigValidationTests.test_wildcard_power_target_rejected) ... ok
+test_package_contents_and_manifest (Part4_FPGA.tests.test_prepare_course_quartus.PackageTests.test_package_contents_and_manifest) ... ok
+test_classification_counts (Part4_FPGA.tests.test_prepare_course_quartus.PortDerivationTests.test_classification_counts) ... ok
+test_inout_and_missing_reset_rejected (Part4_FPGA.tests.test_prepare_course_quartus.PortDerivationTests.test_inout_and_missing_reset_rejected) ... ok
+test_new_rtl_port_appears_without_editing_config (Part4_FPGA.tests.test_prepare_course_quartus.PortDerivationTests.test_new_rtl_port_appears_without_editing_config) ... ok
+test_parameter_expression_widths (Part4_FPGA.tests.test_prepare_course_quartus.PortDerivationTests.test_parameter_expression_widths) ... ok
+test_ports_derived_from_rtl (Part4_FPGA.tests.test_prepare_course_quartus.PortDerivationTests.test_ports_derived_from_rtl) ... ok
+test_table_and_message_parsing (Part4_FPGA.tests.test_prepare_course_quartus.SummarizerTests.test_table_and_message_parsing) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.006s
+
+OK

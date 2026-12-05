@@ -1,0 +1,24 @@
+usage: run_build.py [-h] [--clk-div CLK_DIV] [--variant {base,corrupt}]
+                    [--core-filelist CORE_FILELIST] [--mode {synth,full}]
+                    [--vivado-bin VIVADO_BIN] [--tag TAG] [--resummarize]
+                    [--check-only]
+
+Build the Alpha3 AX7020 bitstream with Vivado 2018.3 (batch, non-project).
+
+Generates the ROM images (base or corrupt), writes the source list (core filelist
++ Alpha3 RTL + board top), runs build.tcl, copies reports/logs to
+evidence/<tag>/ and writes summary.json. Exit 0 only when the requested mode
+finished, every $readmemb file was read, and (full mode) timing is met and the
+bitstream + .ltx exist. Large outputs (.bit/.ltx/.dcp) stay in work/<tag>/.
+
+options:
+  -h, --help            show this help message and exit
+  --clk-div CLK_DIV     MMCM divide of 1000 MHz VCO: 20=50 MHz, 10=100 MHz
+  --variant {base,corrupt}
+  --core-filelist CORE_FILELIST
+  --mode {synth,full}
+  --vivado-bin VIVADO_BIN
+  --tag TAG
+  --resummarize         re-gate an existing work/<tag> without building
+  --check-only          Check source, ROM-input, constraint and Tcl paths
+                        without invoking Vivado or writing build outputs

@@ -1,0 +1,7 @@
+{
+  "manifest": "docs/integration/work/pre-verification-merge/frozen-inputs.json",
+  "files": 309,
+  "matched": 309,
+  "issues": [],
+  "passed": true
+}

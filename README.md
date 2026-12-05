@@ -6,7 +6,7 @@ Workload-specific control schedules map CNN and transformer matrix operations on
 
 Developed for ECE 284 by Team Last Legendary Minute. This portfolio integrates the maintained baseline and the team's extensions into functional directories, preserving source attribution and original experimental evidence. See [sources and contributions](docs/integration/SOURCES.md).
 
-中文导览：模型与 NLP 看 **Part1_Models**；基线、OS、多核和差分硬件看 **Part2_RTL**；仿真入口看 **Part3_Verification**；FPGA 工程看 **Part4_FPGA**。完整目录见 [README_STRUCTURE.md](README_STRUCTURE.md)。
+中文导览：模型与 NLP 看 **Part1_Models**；基线、流水线、OS、多核和差分硬件看 **Part2_RTL**；仿真入口看 **Part3_Verification**；综合与上板工程看 **Part4_FPGA**。完整目录见 [README_STRUCTURE.md](README_STRUCTURE.md)。
 
 ## Capabilities
 
@@ -24,18 +24,22 @@ Part1_Models/                         VGG16 software, notebook and exports
 Part2_RTL/
   rtl/                               maintained baseline (design A)
   designs/
+    pipelined/                      streaming array RTL and source lists (design A variant)
     team_baseline/hardware/          32-bit WS core used by BERT (design B)
     output_stationary/hardware/      OS array, IFIFO, core and testbenches
     multicore/hardware/              scalable_core and its verification
     differential/hardware/           frame deltas and reference-frame accumulation
 Part3_Verification/                  testbenches, golden models, vectors and unified runners
+  pipelined/                        streaming / padding-skip regression, profiler and results
 Part4_FPGA/                          baseline Quartus flow
+  pipelined/                        streaming-array Quartus packaging and archived results
+  ax7020/                           baseline A board RTL, ROMs, self-test and build tools
   team/                              team board/Quartus flows and evidence
-Part6_Alpha/                         streaming implementation and course extension index
-Part7_Presentation_Report/           report sources, drafts and team presentation material
-Part8_Differential/                  course-numbering index to the differential design
-Team_Repo/                          original upstream snapshots for provenance
-docs/                               requirements, source history and integration records
+Part5_Presentation_Report/           report sources, drafts and team presentation material
+docs/                               design guides, course indexes and integration records
+  part6/                            former Alpha1–6 explanations and reports
+  part8/                            differential-processing explanation
+archive/Team_Repo/                   original upstream snapshots for provenance
 ```
 
 The design directories contain actual source files, filelists, testbenches and required small inputs, with pinned source records. The integrated model and hardware entry points use these functional directories. The original snapshots remain available for comparison and historical evidence.
@@ -45,11 +49,11 @@ The design directories contain actual source files, filelists, testbenches and r
 These are **archived measurements**, not new measurements from the directory integration:
 
 - **VGG16:** 91.79% CIFAR-10 test accuracy and integer recovery error below 1e-5; see [model evidence](Part1_Models/README.md).
-- **Streaming and padding skip:** 8,256 → 921 → 653 cycles over stages 1–7, excluding verification readback; see [Alpha2](Part6_Alpha/Alpha2_PipelinedArray/README.md).
+- **Streaming and padding skip:** 8,256 → 921 → 653 cycles over stages 1–7, excluding verification readback; see [Alpha2](docs/part6/alpha2/README.md).
 - **Baseline A FPGA:** 98.16 MHz on Cyclone IV GX in the [archived run](Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md). The cleaned source has not been reimplemented for that figure.
 - **Team architectures:** OS 69.96 MHz; multicore configurations 1/2/4 cores at 62.09/58.99/55.01 MHz. Corelet and full multicore designs have different SRAM boundaries; see [FPGA evidence](Part4_FPGA/README.md).
 - **BERT-tiny:** SST-2 82.45%, AG News 93.03%; 220 RTL matrix calls from 10 sentences compared 921,280 results with zero mismatches; see [mapping and evidence](Part1_Models/bert_tiny/README.md).
-- **Differential frames:** four frames use 5 array passes instead of 8, with 118,896 → 75,402 scheduling cycles on the archived case; see [differential processing](Part8_Differential/README.md).
+- **Differential frames:** four frames use 5 array passes instead of 8, with 118,896 → 75,402 scheduling cycles on the archived case; see [differential processing](docs/part8/README.md).
 
 Baseline A and the team baseline B are different implementations. Team extensions compare against baseline B (67.91 MHz), not baseline A. Power estimates, timing, RTL cycle counts and board observations retain their original conditions and scopes.
 
@@ -74,6 +78,12 @@ python -B -m unittest Part2_RTL.tests.test_source_inputs Part4_FPGA.tests.test_p
 # Existing baseline A RTL suite: provide your Vivado bin directory
 python -B Part3_Verification/run.py --vivado-bin /path/to/Vivado/2018.3/bin
 
+# Streaming array and padding-skip regression (select your Icarus executables)
+python -B Part3_Verification/pipelined/scripts/run_alpha2.py --iverilog /path/to/iverilog --vvp /path/to/vvp
+
+# Check baseline A AX7020 build inputs without synthesis or board programming
+python -B Part4_FPGA/ax7020/scripts/run_build.py --check-only
+
 # BERT mapping, schedule and small RTL tests
 python -B -m unittest discover -s Part1_Models/bert_tiny/tests -v
 
@@ -86,9 +96,11 @@ See the [Part2](Part2_RTL/README.md), [Part3](Part3_Verification/README.md), [BE
 ## Reports and collaboration
 
 - [Directory and dependency guide](README_STRUCTURE.md)
+- [Project file audit and Part5 report relocation](docs/integration/PROJECT_FILE_AUDIT.md)
+- [Extension migration and validation](docs/integration/EXTENSIONS_REORGANIZATION.md)
 - [Integration record](docs/integration/REORGANIZATION.md) and [source attribution](docs/integration/SOURCES.md)
 - [Project status and historical acceptance records](PROJECT_STATUS.md)
-- [Report drafts](Part7_Presentation_Report/README.md): PDF/LaTeX and Word have different revision dates.
+- [Report drafts](Part5_Presentation_Report/README.md): PDF/LaTeX and Word have different revision dates.
 - [Original team repository](https://github.com/CreamPumpkinCat/ece284-final-project)
 
 This personal repository is maintained directly on `main`, as requested by its owner. Commit source, configuration, small inputs and selected evidence; keep datasets, checkpoints and generated EDA workspaces out of Git. Resume claims should identify the actual contribution and its corresponding evidence.

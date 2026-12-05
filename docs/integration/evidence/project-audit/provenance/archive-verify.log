@@ -1,0 +1,6 @@
+COMMAND: F:\Anaconda\python.exe -B F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\archive\Team_Repo\sync_team_repo.py --verify
+OK      onboard            alpha-nlp @ 4379cbc: 947 files match manifest.json
+OK      differential       part2-differential @ e426b92: 306 files match manifest.json
+OK      output_stationary  output_stationary @ 246b858: 304 files match manifest.json
+OK      multicore          alpha-scalable-multicore @ 68d3ad6: 295 files match manifest.json
+OK      multicore_tb       multicore-testbench @ 0dd7d0a: 294 files match manifest.json

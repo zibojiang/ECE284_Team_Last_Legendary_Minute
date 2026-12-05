@@ -16,7 +16,7 @@ commit, not merged into this branch. Only the summaries are committed here.
 ## Comparison with the baseline
 
 Baseline: `main`, run `run-20261122T223701Z-ae4aa5`
-([summary](../../docs/results/part5/run-20261122T223701Z-ae4aa5/summary.md)).
+([summary](../../../../archive/Team_Repo/onboard/docs/results/part5/run-20261122T223701Z-ae4aa5/summary.md)).
 All three runs use the same unchanged flow and settings (20 ns budget clock,
 power at 50 MHz with 20% input toggle, vectorless). Every number is copied
 from the runs' reports; the difference to the baseline is in parentheses.

@@ -1,0 +1,19 @@
+test_accumulator_width_and_overflow_rejection (test_qat.IntegerReferenceTests.test_accumulator_width_and_overflow_rejection) ... ok
+test_hand_computed_channel_reduction (test_qat.IntegerReferenceTests.test_hand_computed_channel_reduction) ... ok
+test_hand_computed_dilated_kernel (test_qat.IntegerReferenceTests.test_hand_computed_dilated_kernel) ... ok
+test_hand_computed_padding_and_stride (test_qat.IntegerReferenceTests.test_hand_computed_padding_and_stride) ... ok
+test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes (test_qat.QuantizationTests.test_float64_diagnostic_cannot_hide_float32_failure_or_different_codes) ... ok
+test_model_config_rejects_removed_training_modes (test_qat.QuantizationTests.test_model_config_rejects_removed_training_modes) ... ok
+test_native_checkpoint_export_and_vector_replay (test_qat.QuantizationTests.test_native_checkpoint_export_and_vector_replay) ... ok
+test_nonzero_integer_recovery_matches_real_next_prehook (test_qat.QuantizationTests.test_nonzero_integer_recovery_matches_real_next_prehook) ... ok
+test_signed_rgb_and_symmetric_weight_grids (test_qat.QuantizationTests.test_signed_rgb_and_symmetric_weight_grids) ... ok
+test_squeezed_architecture_has_no_target_batchnorm (test_qat.QuantizationTests.test_squeezed_architecture_has_no_target_batchnorm) ... ok
+test_ste_gradients_and_parameter_identity_survive_repeated_forward (test_qat.QuantizationTests.test_ste_gradients_and_parameter_identity_survive_repeated_forward) ... ok
+test_calibration_failure_disables_observers_and_restores_mode (test_training.CalibrationTests.test_calibration_failure_disables_observers_and_restores_mode) ... ok
+test_fresh_qat_uses_training_batchnorm_distribution (test_training.CalibrationTests.test_fresh_qat_uses_training_batchnorm_distribution) ... ok
+test_resume_repairs_best_checkpoint_after_interrupted_save (test_training.CalibrationTests.test_resume_repairs_best_checkpoint_after_interrupted_save) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 4.686s
+
+OK

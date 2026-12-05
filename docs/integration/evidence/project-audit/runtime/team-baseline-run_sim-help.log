@@ -1,0 +1,30 @@
+usage: run_sim.py [-h] [--sims SIMS] [--iverilog-bin IVERILOG_BIN]
+                  [--vivado-bin VIVADO_BIN] [--tag TAG] [--trained]
+
+Simulate the AX7020 board self-test before any build.
+
+1. Reference trace: compile hardware/tb/core_tb.v (unchanged) together with
+   sim/ax_tb_trace.v as a second top level (iverilog -s core_tb -s ax_tb_trace),
+   run the case list and record reset, inst_q, D_xmem_q, acc_clear_q,
+   sfu_relu_q and pmem_write_sel_q for every tick. The run must also print the
+   regression line "PASS: course core_tb cases=N checked_lanes=N*2976
+   mismatches=0 cycles=N*3430".
+2. For each ROM variant (base, corrupt) and simulator (iverilog, XSim):
+   compile the core closure + rtl/ax_seq.v + rtl/ax_selftest.v +
+   sim/tb_ax_selftest.v and run N+1 self-test runs (automatic case 0, cases
+   1..N-1, then case 0 again). Require every result row to match
+   common.expected_row (base: every case PASS with 2976 checks and 3430
+   cycles; corrupt: the corrupted slot FAILs with the predicted mismatch count
+   and first_fail, every other slot PASSes) and the board trace of runs 1..N to
+   equal the core_tb.v trace byte for byte.
+Exit 0 only if everything matches. Logs and summary.json go to evidence/<tag>/,
+traces and ROM images stay in work/<tag>/.
+
+options:
+  -h, --help            show this help message and exit
+  --sims SIMS
+  --iverilog-bin IVERILOG_BIN
+  --vivado-bin VIVADO_BIN
+  --tag TAG
+  --trained             add the real trained Part 4 case as slot 7 (see
+                        prep_trained.py)

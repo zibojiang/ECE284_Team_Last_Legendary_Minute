@@ -1,0 +1,28 @@
+usage: run_sim.py [-h] [--sims SIMS] [--iverilog-bin IVERILOG_BIN]
+                  [--vivado-bin VIVADO_BIN] --tag TAG [--trained]
+
+Simulate the output-stationary AX7020 board self-test before any build.
+
+1. Extract the pinned commit of branch output_stationary to work/<tag>/src/.
+2. Reference traces: compile the branch's hardware/tb/core_tb.v (unchanged)
+   with sim/os_tb_trace.v as a second top level and run every case in place
+   and tap-wise (+TAPWISE). Each run must print the branch's regression line,
+   e.g. "PASS: course core_tb schedule=in_place cases=N checked_lanes=N*256
+   mismatches=0 cycles=N*1056 check_cycles=N*96".
+3. For each ROM variant (base, corrupt) and simulator (iverilog, XSim): compile
+   the core closure + rtl/os_seq.v + rtl/os_selftest.v + sim/tb_os_selftest.v
+   and run the 2N+1 self-test runs of os_common.run_order. Every result row
+   must match os_common.expected_row, and the board traces of the in-place and
+   tap-wise runs must equal the core_tb.v traces byte for byte.
+The board sources use patched SRAM copies (explicit `wire` ports, see
+../../baseline/scripts/common.py); the core_tb.v reference uses the branch's
+files unchanged. Exit 0 only if everything matches. Logs and summary.json go
+to evidence/<tag>/, traces, sources and ROM images stay in work/<tag>/.
+
+options:
+  -h, --help            show this help message and exit
+  --sims SIMS
+  --iverilog-bin IVERILOG_BIN
+  --vivado-bin VIVADO_BIN
+  --tag TAG
+  --trained             add the real trained Part 4 case as slot 7

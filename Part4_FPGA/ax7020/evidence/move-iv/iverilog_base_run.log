@@ -1,0 +1,11 @@
+COMMAND: F:\iverilog\bin\vvp.exe -n F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_FPGA\ax7020\work\move-iv\iverilog_base\a3.vvp
+A3_SIM_RESULT run=1 sample=0 inter=1 done=1 pass=1 fail=0 mismatches=0 checks=420 cycles=9681 watchdog=0 first_fail=00000000
+A3_SIM_RESULT run=2 sample=0 inter=1 done=1 pass=1 fail=0 mismatches=0 checks=420 cycles=9681 watchdog=0 first_fail=00000000
+A3_SIM_RESULT run=3 sample=1 inter=1 done=1 pass=1 fail=0 mismatches=0 checks=420 cycles=9681 watchdog=0 first_fail=00000000
+A3_SIM_RESULT run=4 sample=2 inter=1 done=1 pass=1 fail=0 mismatches=0 checks=420 cycles=9681 watchdog=0 first_fail=00000000
+A3_SIM_RESULT run=5 sample=0 inter=0 done=1 pass=1 fail=0 mismatches=0 checks=64 cycles=8385 watchdog=0 first_fail=00000000
+A3_SIM_RESULT run=6 sample=1 inter=0 done=1 pass=1 fail=0 mismatches=0 checks=64 cycles=8385 watchdog=0 first_fail=00000000
+A3_SIM_RESULT run=7 sample=2 inter=0 done=1 pass=1 fail=0 mismatches=0 checks=64 cycles=8385 watchdog=0 first_fail=00000000
+A3_SIM_END runs=7
+
+EXIT_CODE: 0

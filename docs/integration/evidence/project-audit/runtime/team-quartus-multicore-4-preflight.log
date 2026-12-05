@@ -1,0 +1,2 @@
+PREPARE_INPUTS_OK top=mc_quartus_top cores=4 part=EP4CGX150DF31I7AD rtl=13 virtual=648 toggle20=97 inactive=1
+PREPARE_RTL_CLOSURE core.v corelet.v mac.v mac_tile.v mac_array.v fifo_sync.v l0.v ofifo.v sfu.v sram_32b_w2048.v sram_128b_w2048.v scalable_core.v mc_quartus_top.v

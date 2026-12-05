@@ -1,0 +1,17 @@
+usage: verify_course_numeric.py [-h] [--vivado-bin VIVADO_BIN]
+                                [--sim-timeout SIM_TIMEOUT]
+                                [--check-failure-paths]
+                                [--work-root WORK_ROOT]
+
+Exhaustive S4/U4 by S4 arithmetic and public-core numeric boundary checks.
+Synthetic directed verification of the current inst-bus core/corelet, not VGG
+accuracy or real-layer evidence. Standalone PE/SFU checks cover signed-32
+math; current corelet checks additionally cover signed-16 wrapping before
+ReLU.
+
+options:
+  -h, --help            show this help message and exit
+  --vivado-bin VIVADO_BIN
+  --sim-timeout SIM_TIMEOUT
+  --check-failure-paths
+  --work-root WORK_ROOT

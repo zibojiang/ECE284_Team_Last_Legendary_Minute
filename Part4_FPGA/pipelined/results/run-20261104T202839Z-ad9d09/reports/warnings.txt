@@ -1,0 +1,34 @@
+fit	Warning (292013): Feature LogicLock is only available with a valid subscription license. You can purchase a software subscription to gain full access to this feature.
+fit	Warning (15714): Some pins have incomplete I/O assignments. Refer to the I/O Assignment Warnings report for details
+fit	Critical Warning (169085): No exact pin location assignment(s) for 1 pins of 1 total pins. For the list of pins please refer to the I/O Assignment Warnings table in the fitter report.
+fit	Warning (169177): 1 pins must meet Intel FPGA requirements for 3.3-, 3.0-, and 2.5-V interfaces. For more information, refer to AN 447: Interfacing Cyclone IV GX Devices with 3.3/3.0/2.5-V LVTTL/LVCMOS I/O Systems.
+pow	Warning (215007): Toggle Rate Percentage assignments on certain nodes are ignored because a clock domain could not be identified for these nodes
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[3]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[4]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[5]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[7]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[8]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[9]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[10]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[11]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[12]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[13]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[14]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[15]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[16]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[18]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[19]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[20]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[21]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[22]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[23]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[24]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[25]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[26]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[27]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[28]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[29]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[30]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[31]" is ignored
+pow	Warning (215008): Toggle Rate Percentage assignment on "inst[32]" is ignored
+pow	Warning (215044): No board thermal model was selected.  Analyzing without board thermal modeling.

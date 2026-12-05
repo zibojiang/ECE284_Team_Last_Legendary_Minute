@@ -1,0 +1,97 @@
+{
+  "old_directory": "Part7_Presentation_Report",
+  "new_directory": "Part5_Presentation_Report",
+  "files_preserved": 11,
+  "frozen_material_files": 9,
+  "old_directory_absent": true,
+  "files": [
+    {
+      "old": "Part7_Presentation_Report/README.md",
+      "new": "Part5_Presentation_Report/README.md",
+      "sha256": "b230a82a0857f6f50f9e85aa8cffb1cb791e238d8bbe54daf15cd50bdf82f0e7",
+      "bytes": 3540,
+      "current_sha256": "463eed81e141d36f07568fcc90607f9b5f2a1f3b6fa591487cef87824dbd1c12",
+      "unchanged": false
+    },
+    {
+      "old": "Part7_Presentation_Report/report_draft/ECE284_Final_Report_draft.docx",
+      "new": "Part5_Presentation_Report/report_draft/ECE284_Final_Report_draft.docx",
+      "sha256": "e6f6fbfcec10d9b15df34f35892687bdc2b39b6f7c3034c2fd3b5ebf8a05e531",
+      "bytes": 288210,
+      "current_sha256": "e6f6fbfcec10d9b15df34f35892687bdc2b39b6f7c3034c2fd3b5ebf8a05e531",
+      "unchanged": true
+    },
+    {
+      "old": "Part7_Presentation_Report/report_draft/ECE284_Final_Report_draft.pdf",
+      "new": "Part5_Presentation_Report/report_draft/ECE284_Final_Report_draft.pdf",
+      "sha256": "2f3c9f5e342d764c82e04a9bfe3a9c7587191ae4017f40dbd76aef317cc1f7dd",
+      "bytes": 341043,
+      "current_sha256": "2f3c9f5e342d764c82e04a9bfe3a9c7587191ae4017f40dbd76aef317cc1f7dd",
+      "unchanged": true
+    },
+    {
+      "old": "Part7_Presentation_Report/report_draft/ECE284_Final_Report_overleaf.zip",
+      "new": "Part5_Presentation_Report/report_draft/ECE284_Final_Report_overleaf.zip",
+      "sha256": "fd7a97c45671fec5131042216f96921f06da4fc6aa8a718f13f871b3cca90ef8",
+      "bytes": 274680,
+      "current_sha256": "fd7a97c45671fec5131042216f96921f06da4fc6aa8a718f13f871b3cca90ef8",
+      "unchanged": true
+    },
+    {
+      "old": "Part7_Presentation_Report/report_draft/overleaf/figures/fig1_arch.png",
+      "new": "Part5_Presentation_Report/report_draft/overleaf/figures/fig1_arch.png",
+      "sha256": "283b2bd2b60712c5f99a7529e210a4edc8c3f6fb2dc5a3a7fd2fa21440fe120a",
+      "bytes": 118058,
+      "current_sha256": "283b2bd2b60712c5f99a7529e210a4edc8c3f6fb2dc5a3a7fd2fa21440fe120a",
+      "unchanged": true
+    },
+    {
+      "old": "Part7_Presentation_Report/report_draft/overleaf/figures/fig2_training.png",
+      "new": "Part5_Presentation_Report/report_draft/overleaf/figures/fig2_training.png",
+      "sha256": "27f3cfed253bdb91a03faf723931769d456ecadea26932438bf383954fc17b2e",
+      "bytes": 72194,
+      "current_sha256": "27f3cfed253bdb91a03faf723931769d456ecadea26932438bf383954fc17b2e",
+      "unchanged": true
+    },
+    {
+      "old": "Part7_Presentation_Report/report_draft/overleaf/figures/fig3_cycles.png",
+      "new": "Part5_Presentation_Report/report_draft/overleaf/figures/fig3_cycles.png",
+      "sha256": "27fb9a8ebf928ddcbcef9be753a78ba68e0b37abf68e0ac4bcc5d72ee235e60d",
+      "bytes": 94701,
+      "current_sha256": "27fb9a8ebf928ddcbcef9be753a78ba68e0b37abf68e0ac4bcc5d72ee235e60d",
+      "unchanged": true
+    },
+    {
+      "old": "Part7_Presentation_Report/report_draft/overleaf/main.tex",
+      "new": "Part5_Presentation_Report/report_draft/overleaf/main.tex",
+      "sha256": "9f0d4b6da28415fe9f5af01cd8dbd0271339f18ddec146e96ac249294645760c",
+      "bytes": 26321,
+      "current_sha256": "9f0d4b6da28415fe9f5af01cd8dbd0271339f18ddec146e96ac249294645760c",
+      "unchanged": true
+    },
+    {
+      "old": "Part7_Presentation_Report/team_materials/ECE284 Progress Report_Last Legendary Minute.docx",
+      "new": "Part5_Presentation_Report/team_materials/ECE284 Progress Report_Last Legendary Minute.docx",
+      "sha256": "a17b8b3b4b3a199858a640fb7375056f0f5593200e3e2071509b2010a59a2947",
+      "bytes": 12215,
+      "current_sha256": "a17b8b3b4b3a199858a640fb7375056f0f5593200e3e2071509b2010a59a2947",
+      "unchanged": true
+    },
+    {
+      "old": "Part7_Presentation_Report/team_materials/poster_tables.md",
+      "new": "Part5_Presentation_Report/team_materials/poster_tables.md",
+      "sha256": "9a43e9c42aac54a48b164fca75184b49e412824023e439689a833d41c08621b2",
+      "bytes": 3194,
+      "current_sha256": "9a43e9c42aac54a48b164fca75184b49e412824023e439689a833d41c08621b2",
+      "unchanged": true
+    },
+    {
+      "old": "Part7_Presentation_Report/team_materials/README.md",
+      "new": "Part5_Presentation_Report/team_materials/README.md",
+      "sha256": "447cd9b857f50bd1157c03551e9377e5732fed6a5087115a4a6117cac4d278c6",
+      "bytes": 1018,
+      "current_sha256": "5c61ef3f032d2ccaba7df29b1e26d1cbd4a6e9b351595bdc209c4d1d17c6f2d6",
+      "unchanged": false
+    }
+  ]
+}

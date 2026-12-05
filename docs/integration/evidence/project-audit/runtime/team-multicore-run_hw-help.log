@@ -1,0 +1,23 @@
+usage: run_hw.py [-h] --build-tag BUILD_TAG [--cable CABLE] [--cases CASES]
+                 [--vivado-bin VIVADO_BIN] --tag TAG
+
+Program the AX7020 over JTAG (volatile) with a multicore build and read the
+self-test through VIO: the automatic case-0 run after configuration, then cases
+1..N-1 and case 0 again (mc_common.run_order, the same order as run_sim.py).
+
+Every row must match mc_common.expected_row for the build's ROM images (base: all
+PASS with the testbench's cycles, commands, responses and lane checks; corrupt:
+the corrupted slot FAILs with the predicted mismatch, first_fail and
+first_cycle), and BUILD_ID must match the build.
+Logs and summary.json go to evidence/<tag>/; Vivado's own log stays in work/<tag>/.
+Only the PL is configured; flash, eMMC and SD are never written.
+
+options:
+  -h, --help            show this help message and exit
+  --build-tag BUILD_TAG
+                        evidence/<build-tag>/summary.json of a full build
+  --cable CABLE         hw_target glob (AX7020 on-board Digilent JTAG)
+  --cases CASES         slots started through VIO after the automatic run
+                        (default: 1..N-1, then 0)
+  --vivado-bin VIVADO_BIN
+  --tag TAG             short tag for evidence/<tag>/ and work/<tag>/

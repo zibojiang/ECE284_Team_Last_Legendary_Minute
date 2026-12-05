@@ -1,8 +1,0 @@
-setup_wns_ns=1.468
-setup_endpoint=u_selftest/mismatches_reg[13]/D
-hold_wns_ns=0.036
-hold_endpoint=u_selftest/u_core/u_corelet/u_ofifo/storage_reg_0_1_102_107/RAMA/I
-core_clock=clk_mmcm
-core_clock_period_ns=10.000
-unrouted_nets=0
-timing_met=1

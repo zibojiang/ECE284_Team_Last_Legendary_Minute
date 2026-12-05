@@ -1,0 +1,19 @@
+{
+  "Team_Repo": "archive/Team_Repo",
+  "Part6_Alpha/README.md": "docs/part6/README.md",
+  "Part6_Alpha/Alpha1_PaddingSkip": "docs/part6/alpha1",
+  "Part6_Alpha/Alpha4_OutputStationary": "docs/part6/alpha4",
+  "Part6_Alpha/Alpha5_ScalableMulticore": "docs/part6/alpha5",
+  "Part6_Alpha/Alpha6_BertTiny_NLP": "docs/part6/alpha6",
+  "Part6_Alpha/Alpha2_PipelinedArray": "Part3_Verification/pipelined",
+  "Part6_Alpha/Alpha2_PipelinedArray/rtl": "Part2_RTL/designs/pipelined/rtl",
+  "Part6_Alpha/Alpha2_PipelinedArray/filelists": "Part2_RTL/designs/pipelined/filelists",
+  "Part6_Alpha/Alpha2_PipelinedArray/scripts/prepare_quartus_alpha2.py": "Part4_FPGA/pipelined/scripts/prepare_quartus_alpha2.py",
+  "Part6_Alpha/Alpha2_PipelinedArray/results/quartus": "Part4_FPGA/pipelined/results",
+  "Part6_Alpha/Alpha2_PipelinedArray/work/quartus": "Part4_FPGA/pipelined/work/quartus",
+  "Part6_Alpha/Alpha2_PipelinedArray/README.md": "docs/part6/alpha2/README.md",
+  "Part6_Alpha/Alpha2_PipelinedArray/DESIGN.md": "docs/part6/alpha2/DESIGN.md",
+  "Part6_Alpha/Alpha3_AX7020_OnBoard": "Part4_FPGA/ax7020",
+  "Part6_Alpha/Alpha3_AX7020_OnBoard/README.md": "docs/part6/alpha3/README.md",
+  "Part8_Differential": "docs/part8"
+}

@@ -1,8 +1,10 @@
+> 本文为历史实验报告；当前目录和执行命令见 [现行入口](README.md)。历史数字与命令按原运行状态解读。
+
 # Part6 Alpha3 · AX7020 实板运行报告
 
 日期：2026-11-03 至 2026-11-04（本机 Windows，Vivado 2018.3，Python F:\Anaconda\python.exe，Icarus Verilog 10.1.1）
 分支：`part6-alpha3-ax7020`（未 push）
-代码与证据：[Part6_Alpha/Alpha3_AX7020_OnBoard/](../../../Part6_Alpha/Alpha3_AX7020_OnBoard/)（复现说明见其 [README](../../../Part6_Alpha/Alpha3_AX7020_OnBoard/README.md)）
+代码与证据：[Part6_Alpha/Alpha3_AX7020_OnBoard/](../../../Part4_FPGA/ax7020/)（复现说明见其 [README](README.md)）
 
 ## 结论
 
@@ -49,7 +51,7 @@ ALINX 资料位于 F:\projects\zynq_research\AX7020。没有整体解压任何�
 | PS7 预设 | ALINX `course_s2_sdk/05_ps_axi_gpio` 的 BD（DDR MT41J256M16 RE-125，32 bit） | 早期项目 `2D_Systolic_Array/scripts/m6_board.py` 的提取方法；Step B 才需要，本次未用 |
 | JTAG | `localhost:3121/xilinx_tcf/Digilent/210512180081`，器件 `arm_dap_0`、`xc7z020_1` | 本次只读扫描（未编程） |
 
-引脚复制到 [constraints/ax7020_a3.xdc](../../../Part6_Alpha/Alpha3_AX7020_OnBoard/constraints/ax7020_a3.xdc)。只约束 ALINX 文档列出的 U18、N15、N16、M14、M15、K16、J16。早期个人项目 `2D_Systolic_Array` 曾在同一块板上跑通 PS+AXI（M6.5），本次只读参考了它的脚本。
+引脚复制到 [constraints/ax7020_a3.xdc](../../../Part4_FPGA/ax7020/constraints/ax7020_a3.xdc)。只约束 ALINX 文档列出的 U18、N15、N16、M14、M15、K16、J16。早期个人项目 `2D_Systolic_Array` 曾在同一块板上跑通 PS+AXI（M6.5），本次只读参考了它的脚本。
 
 ## 3. 设计
 
@@ -62,12 +64,12 @@ a3_selftest: a3_seq (TB 步进序列) -> inst_q/relu_q/D_xmem_q 寄存级 -> cor
 LED1 PASS, LED2 FAIL, LED3 DONE, LED4 心跳；VIO 读计数、选样本、选模式、启动
 ```
 
-- **序列器（[a3_seq.v](../../../Part6_Alpha/Alpha3_AX7020_OnBoard/rtl/a3_seq.v)）。** 每拍复现 `core_tb.v` 的一个 `#0.5 clk=0; ...; #0.5 clk=1;` 步，阶段为：复位 13 → 激活写 37 → 9×kij{复位 13、权重写 9、L0 写 9、load 9、间隔 10、36×(l0_wr、execute、空拍、等待 ofifo_valid、OFIFO→psum、空拍)} → [raw 检查 324×4] → stage6 16×14+1 → stage7 16×5 → 回读 16×8。各步的 TB 级信号由状态组合产生；等待步还依赖 `ofifo_valid`，与 TB 在 negedge 的 while 循环一致。随后像 TB 的 `*_q` always 块那样寄存进 `inst`；`reset` 直接送入 core。等待超过 200 拍时 watchdog 计数加一，与 TB 的 `WAIT_LIMIT` 相同。
+- **序列器（[a3_seq.v](../../../Part4_FPGA/ax7020/rtl/a3_seq.v)）。** 每拍复现 `core_tb.v` 的一个 `#0.5 clk=0; ...; #0.5 clk=1;` 步，阶段为：复位 13 → 激活写 37 → 9×kij{复位 13、权重写 9、L0 写 9、load 9、间隔 10、36×(l0_wr、execute、空拍、等待 ofifo_valid、OFIFO→psum、空拍)} → [raw 检查 324×4] → stage6 16×14+1 → stage7 16×5 → 回读 16×8。各步的 TB 级信号由状态组合产生；等待步还依赖 `ofifo_valid`，与 TB 在 negedge 的 while 循环一致。随后像 TB 的 `*_q` always 块那样寄存进 `inst`；`reset` 直接送入 core。等待超过 200 拍时 watchdog 计数加一，与 TB 的 `WAIT_LIMIT` 相同。
 - **周期分解。** 由 TB 推导：`13 + 37 + 9×(50 + 36×(5+18)) + [324×4] + 225 + 80 + 128` = 9681 / 8385，每个向量的 OFIFO 等待为 18 拍。TB 各阶段计数差 1 是 `cycles` 读写竞争所致，总数不受影响。
 - **检查（与 TB 相同）。** raw 324 项（仅 inter）；stage6 共 16 项 `relu(sfp)==final`，inter 时另加 16 项 `sfp==acc`；stage7 16 项 `sfp==final`；回读 16×(`relu(sfp)==final`、[inter]`sfp==acc`、`sfp==final`)。总计 420 / 64 项。golden 字比请求早一拍读出，在 TB 比较的同一拍与 `sfp_out` 比较。只实现 TB 的 `expected_final=relu` 模式；`gen_mem.py` 遇到含负数的 psum.txt 会报错。
 - **与 TB 的有意差别。** 内核忽略的字段驱动为 0，而 TB 保留上次的粘滞值：`CEN_pmem=1` 时的 `A_pmem`；不读且非 `l0_wr` 时的 `A_xmem`；不写时的 `D_xmem`。
 - **SRAM 到 BRAM。** 没有使用 FPGA 包装。HW7 `sram_32b_w2048` 不改动就被 Vivado 推断为每 bank 2 个 RAMB36（真双口：A 口写 READ_FIRST，B 口带寄存读地址）；xmem 1 bank + pmem 4 bank，共 10 个 RAMB36。Vivado 给出地址冲突 INFO（Synth 8-6430）。本序列中 `Q` 的使用者（L0 捕获、SFU acc）只用紧邻上一条指令的读结果，中间没有写入，因此该冲突无影响，实板 PASS 也证实了这一点。（曾准备一个 NO_CHANGE BRAM 替代模型并仿真通过；确认不需要后已删除，未进入构建。）
-- **ROM 来源。** [gen_mem.py](../../../Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/gen_mem.py) 读取 `Part4_Verification/vectors/course-template-best/sample-0000{0,1,2}/v2026/` 中的 input、weight、acc_address、psum、psum_acc、psum_kij，去掉 `#` 行，生成 `$readmemb` 文件，源文件 SHA-256 记录在 `mem_manifest.json`。`--corrupt` 翻转 fin[样本0][onij 5] 的 bit0（4 项检查用到）和 kij[样本0][地址 100] 的 bit0（1 项，仅 inter）。
+- **ROM 来源。** [gen_mem.py](../../../Part4_FPGA/ax7020/scripts/gen_mem.py) 读取 `Part4_Verification/vectors/course-template-best/sample-0000{0,1,2}/v2026/` 中的 input、weight、acc_address、psum、psum_acc、psum_kij，去掉 `#` 行，生成 `$readmemb` 文件，源文件 SHA-256 记录在 `mem_manifest.json`。`--corrupt` 翻转 fin[样本0][onij 5] 的 bit0（4 项检查用到）和 kij[样本0][地址 100] 的 bit0（1 项，仅 inter）。
 - **可切换 RTL。** `run_sim.py` / `run_build.py` 的 `--core-filelist` 默认是 `Part2_RTL/filelists/core.f`；Alpha2 合并后改为其 filelist 即可。要求顶层模块仍为 `core`、端口相同；若周期改变，同步更新 `a3_common.py` 中的 `EXPECT_CYCLES`。
 
 ## 4. 命令与结果

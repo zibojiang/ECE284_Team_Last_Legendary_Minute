@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": {
+    "team_baseline": 182,
+    "output_stationary": 194,
+    "multicore": 191,
+    "differential": 190,
+    "Part1_Models/bert_tiny/INTEGRATION.json": "PASS",
+    "Part4_FPGA/team/provenance.json": "PASS"
+  }
+}

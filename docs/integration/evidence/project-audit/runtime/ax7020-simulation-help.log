@@ -1,0 +1,19 @@
+usage: run_sim.py [-h] [--core-filelist CORE_FILELIST] [--sims SIMS]
+                  [--iverilog-bin IVERILOG_BIN] [--vivado-bin VIVADO_BIN]
+                  [--tag TAG]
+
+Simulate the Alpha3 board self-test (iverilog and/or XSim) before any build.
+
+For each ROM variant (base, corrupt) and simulator: compile core filelist +
+Alpha3 RTL + tb_a3_selftest.v, run 7 self-test runs (auto-start + 3 samples x
+2 modes), and require: base -> all PASS with core_tb.v's cycles/checks;
+corrupt -> sample 0 FAIL with the predicted mismatch count, samples 1/2 PASS.
+Exit 0 only if every case meets its expectation.
+
+options:
+  -h, --help            show this help message and exit
+  --core-filelist CORE_FILELIST
+  --sims SIMS
+  --iverilog-bin IVERILOG_BIN
+  --vivado-bin VIVADO_BIN
+  --tag TAG

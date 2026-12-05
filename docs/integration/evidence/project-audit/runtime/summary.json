@@ -1,0 +1,747 @@
+{
+  "scope": "Active Part1-Part4 source syntax, filelists, source identity, command help, and lightweight existing tests; no simulation/training/synthesis.",
+  "checks": [
+    {
+      "name": "part1-vgg-unittest",
+      "command": [
+        "F:/Anaconda/envs/pytorch/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "verification/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part1_Models",
+      "returncode": 0,
+      "seconds": 14.53,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\part1-vgg-unittest.log"
+    },
+    {
+      "name": "part3-unittest",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Part3_Verification/tests",
+        "-v"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 1.66,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\part3-unittest.log"
+    },
+    {
+      "name": "part2-part4-unittest",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "Part2_RTL.tests.test_source_inputs",
+        "Part4_FPGA.tests.test_prepare_course_quartus",
+        "-v"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 1.33,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\part2-part4-unittest.log"
+    },
+    {
+      "name": "part2-run-checks-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part2_RTL/run_checks.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.24,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\part2-run-checks-help.log"
+    },
+    {
+      "name": "part3-template-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part3_Verification/run.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.33,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\part3-template-help.log"
+    },
+    {
+      "name": "part3-numeric-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part3_Verification/run.py",
+        "--numeric",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.33,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\part3-numeric-help.log"
+    },
+    {
+      "name": "part3-submission-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part3_Verification/make_submission.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.2,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\part3-submission-help.log"
+    },
+    {
+      "name": "pipelined-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part3_Verification/pipelined/scripts/run_alpha2.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\pipelined-help.log"
+    },
+    {
+      "name": "pipelined-plot-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part3_Verification/pipelined/scripts/plot_cycles.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.17,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\pipelined-plot-help.log"
+    },
+    {
+      "name": "baseline-quartus-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/scripts/prepare_course_quartus.py",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.2,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\baseline-quartus-preflight.log"
+    },
+    {
+      "name": "pipelined-quartus-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/pipelined/scripts/prepare_quartus_alpha2.py",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.2,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\pipelined-quartus-preflight.log"
+    },
+    {
+      "name": "ax7020-simulation-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/ax7020/scripts/run_sim.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\ax7020-simulation-help.log"
+    },
+    {
+      "name": "ax7020-build-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/ax7020/scripts/run_build.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\ax7020-build-help.log"
+    },
+    {
+      "name": "ax7020-hardware-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/ax7020/scripts/run_hw.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\ax7020-hardware-help.log"
+    },
+    {
+      "name": "ax7020-memory-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/ax7020/scripts/gen_mem.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.17,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\ax7020-memory-help.log"
+    },
+    {
+      "name": "design-team_baseline-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part3_Verification/run_design.py",
+        "--design",
+        "team_baseline",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.41,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\design-team_baseline-preflight.log"
+    },
+    {
+      "name": "design-output_stationary-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part3_Verification/run_design.py",
+        "--design",
+        "output_stationary",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.42,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\design-output_stationary-preflight.log"
+    },
+    {
+      "name": "design-multicore-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part3_Verification/run_design.py",
+        "--design",
+        "multicore",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.42,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\design-multicore-preflight.log"
+    },
+    {
+      "name": "design-differential-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part3_Verification/run_design.py",
+        "--design",
+        "differential",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.44,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\design-differential-preflight.log"
+    },
+    {
+      "name": "team-quartus-team_baseline-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/fpga/scripts/prepare_course_quartus.py",
+        "--design",
+        "team_baseline",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.22,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-quartus-team_baseline-preflight.log"
+    },
+    {
+      "name": "team-quartus-output_stationary-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/fpga/scripts/prepare_course_quartus.py",
+        "--design",
+        "output_stationary",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.23,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-quartus-output_stationary-preflight.log"
+    },
+    {
+      "name": "team-quartus-differential-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/fpga/scripts/prepare_course_quartus.py",
+        "--design",
+        "differential",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.22,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-quartus-differential-preflight.log"
+    },
+    {
+      "name": "team-quartus-multicore-1-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/quartus/multicore/scripts/prepare_mc_quartus.py",
+        "--cores",
+        "1",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 1.36,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-quartus-multicore-1-preflight.log"
+    },
+    {
+      "name": "team-quartus-multicore-2-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/quartus/multicore/scripts/prepare_mc_quartus.py",
+        "--cores",
+        "2",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 1.38,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-quartus-multicore-2-preflight.log"
+    },
+    {
+      "name": "team-quartus-multicore-4-preflight",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/quartus/multicore/scripts/prepare_mc_quartus.py",
+        "--cores",
+        "4",
+        "--check-only"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 1.44,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-quartus-multicore-4-preflight.log"
+    },
+    {
+      "name": "team-baseline-run_sim-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/ax7020/baseline/scripts/run_sim.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.22,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-baseline-run_sim-help.log"
+    },
+    {
+      "name": "team-baseline-run_build-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/ax7020/baseline/scripts/run_build.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-baseline-run_build-help.log"
+    },
+    {
+      "name": "team-baseline-run_hw-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/ax7020/baseline/scripts/run_hw.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-baseline-run_hw-help.log"
+    },
+    {
+      "name": "team-output_stationary-run_sim-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/ax7020/output_stationary/scripts/run_sim.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-output_stationary-run_sim-help.log"
+    },
+    {
+      "name": "team-output_stationary-run_build-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/ax7020/output_stationary/scripts/run_build.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-output_stationary-run_build-help.log"
+    },
+    {
+      "name": "team-output_stationary-run_hw-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/ax7020/output_stationary/scripts/run_hw.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-output_stationary-run_hw-help.log"
+    },
+    {
+      "name": "team-multicore-run_sim-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/ax7020/multicore/scripts/run_sim.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-multicore-run_sim-help.log"
+    },
+    {
+      "name": "team-multicore-run_build-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/ax7020/multicore/scripts/run_build.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-multicore-run_build-help.log"
+    },
+    {
+      "name": "team-multicore-run_hw-help",
+      "command": [
+        "F:/Anaconda/python.exe",
+        "-B",
+        "Part4_FPGA/team/alpha/ax7020/multicore/scripts/run_hw.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.19,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\team-multicore-run_hw-help.log"
+    },
+    {
+      "name": "bert-train-help",
+      "command": [
+        "F:/Anaconda/envs/pytorch/python.exe",
+        "-B",
+        "Part1_Models/bert_tiny/scripts/train.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 4.56,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\bert-train-help.log"
+    },
+    {
+      "name": "bert-evaluate-help",
+      "command": [
+        "F:/Anaconda/envs/pytorch/python.exe",
+        "-B",
+        "Part1_Models/bert_tiny/scripts/evaluate.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 4.42,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\bert-evaluate-help.log"
+    },
+    {
+      "name": "bert-export_cases-help",
+      "command": [
+        "F:/Anaconda/envs/pytorch/python.exe",
+        "-B",
+        "Part1_Models/bert_tiny/scripts/export_cases.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 4.73,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\bert-export_cases-help.log"
+    },
+    {
+      "name": "bert-run_rtl-help",
+      "command": [
+        "F:/Anaconda/envs/pytorch/python.exe",
+        "-B",
+        "Part1_Models/bert_tiny/scripts/run_rtl.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 0.45,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\bert-run_rtl-help.log"
+    },
+    {
+      "name": "bert-replay_from_rtl-help",
+      "command": [
+        "F:/Anaconda/envs/pytorch/python.exe",
+        "-B",
+        "Part1_Models/bert_tiny/scripts/replay_from_rtl.py",
+        "--help"
+      ],
+      "cwd": "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute",
+      "returncode": 0,
+      "seconds": 4.75,
+      "log": "docs\\integration\\work\\project-audit-20261204\\runtime\\bert-replay_from_rtl-help.log"
+    }
+  ],
+  "syntax": {
+    "passed": true,
+    "count": 117,
+    "files": [
+      "Part1_Models/software/__init__.py",
+      "Part1_Models/verification/__init__.py",
+      "Part1_Models/bert_tiny/nlpmap/coremodel.py",
+      "Part1_Models/bert_tiny/nlpmap/data.py",
+      "Part1_Models/bert_tiny/nlpmap/export.py",
+      "Part1_Models/bert_tiny/nlpmap/hwio.py",
+      "Part1_Models/bert_tiny/nlpmap/model.py",
+      "Part1_Models/bert_tiny/nlpmap/part5.py",
+      "Part1_Models/bert_tiny/nlpmap/paths.py",
+      "Part1_Models/bert_tiny/nlpmap/primitive.py",
+      "Part1_Models/bert_tiny/nlpmap/quant.py",
+      "Part1_Models/bert_tiny/nlpmap/rtlsim.py",
+      "Part1_Models/bert_tiny/nlpmap/schedule.py",
+      "Part1_Models/bert_tiny/nlpmap/train_lib.py",
+      "Part1_Models/bert_tiny/nlpmap/__init__.py",
+      "Part1_Models/bert_tiny/scripts/check_duplicates.py",
+      "Part1_Models/bert_tiny/scripts/collect_results.py",
+      "Part1_Models/bert_tiny/scripts/crosscheck_model_rtl.py",
+      "Part1_Models/bert_tiny/scripts/dataset_cycles.py",
+      "Part1_Models/bert_tiny/scripts/evaluate.py",
+      "Part1_Models/bert_tiny/scripts/export_cases.py",
+      "Part1_Models/bert_tiny/scripts/hw_report.py",
+      "Part1_Models/bert_tiny/scripts/mac_accounting.py",
+      "Part1_Models/bert_tiny/scripts/make_figures.py",
+      "Part1_Models/bert_tiny/scripts/replay_from_rtl.py",
+      "Part1_Models/bert_tiny/scripts/run_rtl.py",
+      "Part1_Models/bert_tiny/scripts/train.py",
+      "Part1_Models/bert_tiny/tests/test_export.py",
+      "Part1_Models/bert_tiny/tests/test_model.py",
+      "Part1_Models/bert_tiny/tests/test_primitive.py",
+      "Part1_Models/bert_tiny/tests/test_quant.py",
+      "Part1_Models/bert_tiny/tests/test_rtl.py",
+      "Part1_Models/bert_tiny/tests/test_schedule.py",
+      "Part1_Models/software/export/export_layer.py",
+      "Part1_Models/software/export/__init__.py",
+      "Part1_Models/software/models/vgg.py",
+      "Part1_Models/software/models/__init__.py",
+      "Part1_Models/software/quantization/uniform.py",
+      "Part1_Models/software/quantization/__init__.py",
+      "Part1_Models/software/training/common.py",
+      "Part1_Models/software/training/data.py",
+      "Part1_Models/software/training/evaluate.py",
+      "Part1_Models/software/training/train.py",
+      "Part1_Models/software/training/__init__.py",
+      "Part1_Models/verification/golden/integer_conv2d.py",
+      "Part1_Models/verification/golden/__init__.py",
+      "Part1_Models/verification/tests/test_qat.py",
+      "Part1_Models/verification/tests/test_training.py",
+      "Part2_RTL/run_checks.py",
+      "Part2_RTL/scripts/prepare_part1_vectors.py",
+      "Part2_RTL/tests/test_source_inputs.py",
+      "Part2_RTL/designs/differential/hardware/tb/generate_vectors.py",
+      "Part2_RTL/designs/differential/hardware/tb/prepare_differential_vectors.py",
+      "Part2_RTL/designs/differential/hardware/tb/prepare_trained_vectors.py",
+      "Part2_RTL/designs/differential/hardware/tb/run_sim.py",
+      "Part2_RTL/designs/multicore/hardware/tb/generate_vectors.py",
+      "Part2_RTL/designs/multicore/hardware/tb/prepare_trained_vectors.py",
+      "Part2_RTL/designs/multicore/hardware/tb/run_scalable.py",
+      "Part2_RTL/designs/multicore/hardware/tb/run_sim.py",
+      "Part2_RTL/designs/multicore/supplemental/hardware/tb/scalable_vectors.py",
+      "Part2_RTL/designs/output_stationary/hardware/tb/generate_vectors.py",
+      "Part2_RTL/designs/output_stationary/hardware/tb/prepare_trained_vectors.py",
+      "Part2_RTL/designs/output_stationary/hardware/tb/run_sim.py",
+      "Part2_RTL/designs/team_baseline/hardware/tb/generate_vectors.py",
+      "Part2_RTL/designs/team_baseline/hardware/tb/prepare_trained_vectors.py",
+      "Part2_RTL/designs/team_baseline/hardware/tb/run_sim.py",
+      "Part3_Verification/make_submission.py",
+      "Part3_Verification/run.py",
+      "Part3_Verification/run_design.py",
+      "Part3_Verification/sim_tools.py",
+      "Part3_Verification/__init__.py",
+      "Part3_Verification/model/course_integer.py",
+      "Part3_Verification/model/__init__.py",
+      "Part3_Verification/scripts/export_course_vgg.py",
+      "Part3_Verification/scripts/gen_template_vectors.py",
+      "Part3_Verification/scripts/run_template_tb.py",
+      "Part3_Verification/scripts/verify_course_numeric.py",
+      "Part3_Verification/scripts/__init__.py",
+      "Part3_Verification/tests/test_course_integer.py",
+      "Part3_Verification/tests/test_course_quartus_inputs.py",
+      "Part3_Verification/tests/test_template_gate.py",
+      "Part3_Verification/tests/__init__.py",
+      "Part3_Verification/pipelined/scripts/plot_cycles.py",
+      "Part3_Verification/pipelined/scripts/run_alpha2.py",
+      "Part4_FPGA/scripts/prepare_course_quartus.py",
+      "Part4_FPGA/scripts/summarize_quartus.py",
+      "Part4_FPGA/team/integration_sources.py",
+      "Part4_FPGA/tests/test_prepare_course_quartus.py",
+      "Part4_FPGA/ax7020/scripts/a3_common.py",
+      "Part4_FPGA/ax7020/scripts/gen_mem.py",
+      "Part4_FPGA/ax7020/scripts/run_build.py",
+      "Part4_FPGA/ax7020/scripts/run_hw.py",
+      "Part4_FPGA/ax7020/scripts/run_sim.py",
+      "Part4_FPGA/pipelined/scripts/prepare_quartus_alpha2.py",
+      "Part4_FPGA/team/fpga/__init__.py",
+      "Part4_FPGA/team/alpha/ax7020/baseline/scripts/common.py",
+      "Part4_FPGA/team/alpha/ax7020/baseline/scripts/gen_mem.py",
+      "Part4_FPGA/team/alpha/ax7020/baseline/scripts/prep_trained.py",
+      "Part4_FPGA/team/alpha/ax7020/baseline/scripts/run_build.py",
+      "Part4_FPGA/team/alpha/ax7020/baseline/scripts/run_hw.py",
+      "Part4_FPGA/team/alpha/ax7020/baseline/scripts/run_sim.py",
+      "Part4_FPGA/team/alpha/ax7020/multicore/scripts/gen_mem.py",
+      "Part4_FPGA/team/alpha/ax7020/multicore/scripts/mc_common.py",
+      "Part4_FPGA/team/alpha/ax7020/multicore/scripts/mc_program.py",
+      "Part4_FPGA/team/alpha/ax7020/multicore/scripts/run_build.py",
+      "Part4_FPGA/team/alpha/ax7020/multicore/scripts/run_hw.py",
+      "Part4_FPGA/team/alpha/ax7020/multicore/scripts/run_sim.py",
+      "Part4_FPGA/team/alpha/ax7020/output_stationary/scripts/gen_mem.py",
+      "Part4_FPGA/team/alpha/ax7020/output_stationary/scripts/os_common.py",
+      "Part4_FPGA/team/alpha/ax7020/output_stationary/scripts/prep_trained.py",
+      "Part4_FPGA/team/alpha/ax7020/output_stationary/scripts/run_build.py",
+      "Part4_FPGA/team/alpha/ax7020/output_stationary/scripts/run_hw.py",
+      "Part4_FPGA/team/alpha/ax7020/output_stationary/scripts/run_sim.py",
+      "Part4_FPGA/team/alpha/quartus/multicore/scripts/prepare_mc_quartus.py",
+      "Part4_FPGA/team/fpga/scripts/prepare_course_quartus.py",
+      "Part4_FPGA/team/fpga/scripts/summarize_quartus.py",
+      "Part4_FPGA/team/fpga/scripts/__init__.py"
+    ]
+  },
+  "filelists": {
+    "passed": true,
+    "count": 14,
+    "references": 146,
+    "items": [
+      {
+        "filelist": "Part2_RTL/filelists/core.f",
+        "base": ".",
+        "source_count": 9
+      },
+      {
+        "filelist": "Part2_RTL/filelists/corelet.f",
+        "base": ".",
+        "source_count": 6
+      },
+      {
+        "filelist": "Part2_RTL/designs/differential/hardware/filelists/core.f",
+        "base": "Part2_RTL/designs/differential",
+        "source_count": 13
+      },
+      {
+        "filelist": "Part2_RTL/designs/differential/hardware/filelists/corelet.f",
+        "base": "Part2_RTL/designs/differential",
+        "source_count": 9
+      },
+      {
+        "filelist": "Part2_RTL/designs/multicore/hardware/filelists/core.f",
+        "base": "Part2_RTL/designs/multicore",
+        "source_count": 13
+      },
+      {
+        "filelist": "Part2_RTL/designs/multicore/hardware/filelists/corelet.f",
+        "base": "Part2_RTL/designs/multicore",
+        "source_count": 9
+      },
+      {
+        "filelist": "Part2_RTL/designs/multicore/hardware/filelists/scalable_core.f",
+        "base": "Part2_RTL/designs/multicore",
+        "source_count": 12
+      },
+      {
+        "filelist": "Part2_RTL/designs/output_stationary/hardware/filelists/core.f",
+        "base": "Part2_RTL/designs/output_stationary",
+        "source_count": 16
+      },
+      {
+        "filelist": "Part2_RTL/designs/output_stationary/hardware/filelists/corelet.f",
+        "base": "Part2_RTL/designs/output_stationary",
+        "source_count": 12
+      },
+      {
+        "filelist": "Part2_RTL/designs/pipelined/filelists/core.f",
+        "base": ".",
+        "source_count": 9
+      },
+      {
+        "filelist": "Part2_RTL/designs/pipelined/filelists/corelet.f",
+        "base": ".",
+        "source_count": 6
+      },
+      {
+        "filelist": "Part2_RTL/designs/team_baseline/hardware/filelists/core.f",
+        "base": "Part2_RTL/designs/team_baseline",
+        "source_count": 13
+      },
+      {
+        "filelist": "Part2_RTL/designs/team_baseline/hardware/filelists/corelet.f",
+        "base": "Part2_RTL/designs/team_baseline",
+        "source_count": 9
+      },
+      {
+        "filelist": "Part3_Verification/filelists/course_numeric.f",
+        "base": ".",
+        "source_count": 10
+      }
+    ]
+  },
+  "passed": true
+}

@@ -1,0 +1,15 @@
+{
+  "dataset_archive": {
+    "path": "Part1_Models/data/cifar-10-python.tar.gz",
+    "ok": false,
+    "error": "Compressed file ended before the end-of-stream marker was reached",
+    "ignored_local_resource": true
+  },
+  "overleaf_expanded_matches_zip": {
+    "figures/fig1_arch.png": true,
+    "figures/fig2_training.png": true,
+    "figures/fig3_cycles.png": true,
+    "main.tex": true
+  },
+  "duplicate_groups_with_multiple_active_copies": []
+}

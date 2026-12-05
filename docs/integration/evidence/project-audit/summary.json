@@ -1,0 +1,41 @@
+{
+  "status": "PASS_WITH_LOCAL_ARCHIVE_FINDING",
+  "date": "2026-12-04",
+  "timezone": "America/Los_Angeles",
+  "branch": "main",
+  "commit_or_push_performed": false,
+  "report_files_preserved": 11,
+  "frozen_material_files_unchanged": 9,
+  "active_python_files": 117,
+  "filelists": 14,
+  "filelist_source_references": 146,
+  "check_commands": 39,
+  "unit_tests_passed": 62,
+  "previous_simulation_cases_source_hash_matched": 98,
+  "archived_snapshot_files_verified": 2146,
+  "local_asset_finding": {
+    "file": "Part1_Models/data/cifar-10-python.tar.gz",
+    "issue": "Truncated gzip/tar archive",
+    "action": "Preserved, already Git-ignored",
+    "extracted_dataset_md5": "7/7 PASS",
+    "project_data_loading": "45000/5000/10000 train/validation/test; no tar reads or downloads"
+  },
+  "source_identity_document_repair": "runtime/source-identity-repair.json",
+  "limitations": [
+    "No new model training or accuracy evaluation",
+    "No repeated RTL simulation, FPGA synthesis or physical board run",
+    "Historical source documents and old records retain original layout references"
+  ],
+  "git_diff_check": "PASS",
+  "numbered_top_level_directories": [
+    "Part1_Models",
+    "Part2_RTL",
+    "Part3_Verification",
+    "Part4_FPGA",
+    "Part5_Presentation_Report"
+  ],
+  "active_document_files": 47,
+  "active_document_local_links": 496,
+  "active_document_broken_links": 0,
+  "historical_document_broken_links_preserved": 48
+}

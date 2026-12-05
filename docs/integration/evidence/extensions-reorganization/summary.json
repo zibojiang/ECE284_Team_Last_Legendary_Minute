@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "date": "2026-12-04",
+  "timezone": "America/Los_Angeles",
+  "branch": "main",
+  "committed_or_pushed_this_task": false,
+  "alpha2_cases": 70,
+  "ax7020_selftest_runs": 28,
+  "quartus_package": "PASS, no synthesis",
+  "team_snapshot_files_verified": 2146,
+  "frozen_archive_files_unchanged": 2670,
+  "moved_files_found": 4268,
+  "sources": {
+    "team_baseline": 182,
+    "output_stationary": 194,
+    "multicore": 191,
+    "differential": 190,
+    "Part1_Models/bert_tiny/INTEGRATION.json": "PASS",
+    "Part4_FPGA/team/provenance.json": "PASS"
+  },
+  "old_top_level_directories_absent": true,
+  "alpha2_results": "Part3_Verification/pipelined/results/verify-20261205T042550Z-414a48/summary.json",
+  "ax7020_results": [
+    "Part4_FPGA/ax7020/evidence/move-xs/summary.json",
+    "Part4_FPGA/ax7020/evidence/move-iv/summary.json"
+  ],
+  "limits": [
+    "No Vivado synthesis, implementation or bitstream rebuild",
+    "No JTAG programming or board observation",
+    "Self-test simulation excludes MMCM/VIO; build check-only validates paths and input hashes",
+    "No new model training or team architecture synthesis"
+  ],
+  "document_files": 39,
+  "local_links": 422,
+  "git_diff_check": "PASS"
+}

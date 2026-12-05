@@ -1,0 +1,10 @@
+{
+  "issue": "A supplemental source document was adapted, but the FPGA source resolver deliberately accepts only original blobs or explicitly recorded Python adapters.",
+  "scope": "Restored the original documentation bytes and removed the Markdown adapter; source verification rules unchanged.",
+  "file": "Part2_RTL/designs/multicore/supplemental/docs/design/scalable_alpha.md",
+  "source": "archive/Team_Repo/multicore_tb/docs/design/scalable_alpha.md",
+  "expected_git_blob": "1c5ede99787558b9649e0f273b006653eeaea6f0",
+  "before_sha256": "0446cf55b55975acbbb6db3f32bf27527e123d4e0c9acdd80b10a40a03032383",
+  "after_sha256": "10d6c3d3f6fc1fabc3e7e2a0b102fe434e41bcc590df227ebedf00857f9f1912",
+  "note": "The actual multicore TB_PATHS did not select this document, so the normal core-count package checks were already passing; the complete imported source closure now also satisfies the pinned identity contract."
+}

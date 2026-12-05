@@ -2,7 +2,7 @@
 
 项目名称：**Versatile and Scalable Systolic Array Accelerator**。
 
-2026-12-04 按模型、硬件架构、验证和 FPGA 实现整合。课程 Part 编号继续保留，新增功能的源码已经进入对应功能目录。
+2026-12-04 按模型、硬件架构、验证和 FPGA 实现整合。原 Alpha2、Alpha3 已进入 Part2–4；课程 Part6、Part8 的说明归入 docs，团队快照归入 archive。
 
 ## 模型与映射：Part1_Models
 
@@ -19,12 +19,13 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 ## 硬件：Part2_RTL
 
 - `rtl/`：现有基线 A 的九个 Verilog 源文件；`filelists/core.f` 和 `corelet.f` 是编译入口。
+- `designs/pipelined/rtl/`、`filelists/`：基线 A 的流式阵列、OFIFO 和 corelet 替换模块，原 Alpha2。
 - `designs/team_baseline/hardware/`：团队 32-bit psum 的 WS 基线 B，供 BERT 使用。
 - `designs/output_stationary/hardware/`：OS 阵列、PE、IFIFO、core/corelet。
 - `designs/multicore/hardware/`：多核 wrapper 及它依赖的完整 core。
 - `designs/differential/hardware/`：差分帧所需 signed activation、SFU 和参考帧存储扩展。
 
-每个新设计保留 `hardware/{rtl,tb,filelists}` 的自包含结构，另有必要小型输入和来源清单。这样可以按功能找到实际代码，并保留 runner 的相对路径约定。每次只使用一个设计的 filelist；不能递归收集全仓库 Verilog 文件一起编译。
+四个团队设计保留 `hardware/{rtl,tb,filelists}` 的自包含结构，另有必要小型输入和来源清单。原 Alpha2 的硬件、验证和综合入口分别放在 Part2、Part3、Part4 的 pipelined 目录。每次只使用一个设计的 filelist；不能递归收集全仓库 Verilog 文件一起编译。
 
 ## 验证：Part3_Verification
 
@@ -35,6 +36,7 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 - `Part3_Verification/make_submission.py`：按当前 filelist 生成课程提交包。
 - `Part3_Verification/model/`、`scripts/`、`tests/`：独立整数 golden、向量转换和输入/结果检查。
 - `Part3_Verification/vectors/course-template-best/`：原基线三图向量；`v2025`、`v2026` 是文件命名格式。
+- `Part3_Verification/pipelined/`：原 Alpha2 的 TB、70 例回归、周期分析与仿真归档，包含 Alpha1 padding-skip 模式。
 
 原主线：`VGG16 导出 → 独立 golden → Part3 testbench → Part2 基线 A → 结果检查`。
 
@@ -46,21 +48,29 @@ NLP：`BERT 整数矩阵调用 → nlpmap 分块/调度 → nlp_matmul_tb → �
 
 - `config/`、`scripts/`、`tests/`：原基线 A 的 Quartus corelet 流程。
 - `results/`：原始 Quartus 归档结果。
+- `pipelined/`：原 Alpha2 的 Quartus 打包器和综合归档，计算 RTL 来自 Part2。
+- `ax7020/`：原 Alpha3 的板级 RTL、约束、ROM 生成、仿真、构建和硬件操作工具及证据。
 - `team/`：团队 Quartus 与 AX7020 工程、板级控制器、约束、脚本和归档证据；计算核心引用 Part2 的独立设计。
 
 综合、仿真和上板是三个不同检查范围。目录迁移与打包通过不构成新的 Fmax、功耗或实板测量。
 
-## 扩展索引与交付材料
+## 报告与展示：Part5_Presentation_Report
 
-- `Part6_Alpha/Alpha1_PaddingSkip/`：padding skip 说明；执行在 Alpha2。
-- `Part6_Alpha/Alpha2_PipelinedArray/`：已有流式 RTL 与回归，继续复用基线 A。
-- `Part6_Alpha/Alpha3_AX7020_OnBoard/`：已有基线 A 板级自检。
-- `Part6_Alpha/Alpha4–6`：课程编号入口，分别指向 Part2 的 OS、多核和 Part1 的 BERT。
-- `Part8_Differential/`：课程新版 Part 2 的交叉索引，源码位于 Part2 的 differential 设计。
-- `Part7_Presentation_Report/report_draft/`：PDF、DOCX、LaTeX；Word 是较早版本。
-- `Part7_Presentation_Report/team_materials/`：团队新增报告与最新海报表格；同名但内容不同的个人报告另行保留。
+原 `Part7_Presentation_Report/` 整体改名为 `Part5_Presentation_Report/`，项目主目录现按 `Part1_Models → Part2_RTL → Part3_Verification → Part4_FPGA → Part5_Presentation_Report` 排列。
+
+- `report_draft/`：PDF、DOCX、LaTeX 与 Overleaf ZIP；Word 是较早版本，PDF 与 LaTeX 属于后续版本。
+- `team_materials/`：团队新增报告与最新海报表格；同名但内容不同的个人报告另行保留。
+
+本轮改名保留报告正文和二进制内容。全项目文件检查见 [检查记录](docs/integration/PROJECT_FILE_AUDIT.md)。
+
+## 课程索引与归档
+
+- `docs/part6/alpha1/`：padding skip 说明；执行在 Alpha2。
+- `docs/part6/alpha2/`、`alpha3/`：流式阵列和板级自检的设计说明与历史报告，实际工程在上述 Part2–4。
+- `docs/part6/alpha4/`、`alpha5/`、`alpha6/`：课程编号入口，分别指向 Part2 的 OS、多核和 Part1 的 BERT。
+- `docs/part8/`：课程新版 Part 2 的交叉索引，源码位于 Part2 的 differential 设计。
 - `docs/integration/`：本次整合、来源与验证范围。
-- `Team_Repo/`：原始团队快照，用于归档、对照和历史证据，原 manifest 不变。
+- `archive/Team_Repo/`：原始团队快照，用于归档、对照和历史证据，原 manifest 不变。
 
 ## 文件保留边界
 

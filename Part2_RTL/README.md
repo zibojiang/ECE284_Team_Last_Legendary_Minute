@@ -2,9 +2,11 @@
 
 原有基线使用 core / corelet 和课程 inst[33:0] 指令总线，另有 inst_relu 控制 SFU ReLU。Part3 testbench 安排每拍操作；这套基线的旧命令接口及其专用测试、编译清单已经退役。
 
-团队新增的硬件现已实质集成到 [designs/](designs/README.md)：`team_baseline`、`output_stationary`、`multicore`、`differential` 各含 RTL、独立 filelist、TB、输入及来源记录。统一运行入口为 [Part3_Verification/run_design.py](../Part3_Verification/run_design.py)，这些设计无需读取 `Team_Repo/`。原有基线和团队基线的位宽、接口及模块实现不同，使用各自的编译清单，不能混编。
+团队新增的硬件现已实质集成到 [designs/](designs/README.md)：`team_baseline`、`output_stationary`、`multicore`、`differential` 各含 RTL、独立 filelist、TB、输入及来源记录。统一运行入口为 [Part3_Verification/run_design.py](../Part3_Verification/run_design.py)，这些设计无需读取 `archive/Team_Repo/`。原有基线和团队基线的位宽、接口及模块实现不同，使用各自的编译清单，不能混编。
 
 ## 模块与边界
+
+个人基线的流水线优化现位于 [designs/pipelined](designs/pipelined/README.md)，使用独立 filelist 选择流式阵列和 OFIFO。原 Alpha2 验证与 padding-skip 位于 Part3，综合流程位于 Part4。
 
 - [core.v](rtl/core.v)：完整核心，连接 corelet、保存输入/权重的 xmem、保存部分和的 pmem。
 - [corelet.v](rtl/corelet.v)：计算核心，连接 L0、8×8 PE 阵列、OFIFO 和 SFU；Part4_FPGA 基线流程的综合顶层。

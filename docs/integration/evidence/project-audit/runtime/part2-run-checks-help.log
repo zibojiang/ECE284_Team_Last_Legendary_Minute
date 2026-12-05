@@ -1,0 +1,16 @@
+usage: run_checks.py [-h] [--vivado-bin VIVADO_BIN] [--vectors VECTORS]
+                     [--requirements REQUIREMENTS]
+
+Compile/elaborate Part2 and run bounded SRAM, core, and current-model checks.
+Uses the existing team's Windows Job Object process helper and
+integer/reference validators. No training, synthesis, Quartus, remote access,
+or Git mutations.
+
+options:
+  -h, --help            show this help message and exit
+  --vivado-bin VIVADO_BIN
+                        Vivado bin directory containing xvlog/xelab/xsim
+  --vectors VECTORS     Current course-template vectors; all samples and both
+                        naming schemes
+  --requirements REQUIREMENTS
+                        Explicit requirements DOCX

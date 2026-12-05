@@ -1,0 +1,74 @@
+{
+  "requires_attention": [
+    {
+      "path": "Part1_Models/data/cifar-10-python.tar.gz",
+      "issue": "Truncated local gzip/tar archive",
+      "evidence": "Compressed file ended before the end-of-stream marker was reached",
+      "effectively_ignored": true,
+      "action_taken": "none",
+      "scope": "Compressed archive only. All 7 extracted files declared by installed torchvision CIFAR10 match their MD5; the project train/validation/test input pipeline loads directly from them with no archive access or downloads."
+    }
+  ],
+  "reasonable_to_retain": [
+    {
+      "kind": "Numbered top-level structure",
+      "detail": "Only Part1_Models, Part2_RTL, Part3_Verification, Part4_FPGA, Part5_Presentation_Report remain as numbered project directories; docs/archive and ignored local references are separate."
+    },
+    {
+      "kind": "Git boundary",
+      "detail": "No generated-cache candidates are Git-visible and no currently tracked files match ignore rules in this audit. Models/data and EDA work are ignored."
+    },
+    {
+      "kind": "Temporary files",
+      "detail": "Root Word lock/recovery files and editor backups in local course references are ignored; no deletion performed."
+    },
+    {
+      "kind": "Duplicate code and evidence",
+      "detail": "Exact duplicates are attributable to pinned source archives, separate RTL design closures, verification fixtures, preserved run evidence, or scoped .gitignore files. No obvious unnecessary active duplicate was identified."
+    },
+    {
+      "kind": "Report formats",
+      "detail": "PDF/DOCX/ZIP containers open correctly; Overleaf zip and expanded source match. Root and team progress reports are distinct files, documented as personal/team variants."
+    }
+  ],
+  "temporary_count": 59,
+  "all_temporary_files_ignored": true,
+  "report_containers_checked": 8,
+  "report_containers_ok": true,
+  "no_report_body_extraction": true,
+  "largest_visible_file": {
+    "path": "ECE 284 Final Project Requirements.docx",
+    "bytes": 2060678,
+    "extension": ".docx",
+    "top": "(root)",
+    "tracked": true,
+    "ignore_rule_matches": false,
+    "effectively_ignored": false,
+    "generated_candidate": false,
+    "temporary_candidate": false,
+    "archived_or_input_evidence": false
+  },
+  "largest_ignored_file": {
+    "path": "Part1_Models/artifacts/runs/vgg16_qat_w4a4_20261031_011045/last.pt",
+    "bytes": 71189549,
+    "extension": ".pt",
+    "top": "Part1_Models",
+    "tracked": false,
+    "ignore_rule_matches": true,
+    "effectively_ignored": true,
+    "generated_candidate": false,
+    "temporary_candidate": false,
+    "archived_or_input_evidence": false
+  },
+  "data_files_present": [
+    "batches.meta",
+    "data_batch_1",
+    "data_batch_2",
+    "data_batch_3",
+    "data_batch_4",
+    "data_batch_5",
+    "readme.html",
+    "test_batch"
+  ],
+  "cifar_extracted_followup": "cifar-extracted-check.json"
+}

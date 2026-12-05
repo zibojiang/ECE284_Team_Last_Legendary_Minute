@@ -394,7 +394,8 @@
   },
   "notes": [
     "RTL is copied byte-for-byte from the pinned snapshot. Git blob IDs allow CRLF-to-LF normalization for text checkout.",
-    "Adapted Python runners and input handling are listed separately; the original blob identity remains recorded."
+    "Adapted Python runners and input handling are listed separately; the original blob identity remains recorded.",
+    "Supplemental design documentation retains its original upstream bytes and historical commands. Use the current design README.md for available integrated entry points and runner options."
   ],
   "supplemental_sources": {
     "multicore_tb": {
