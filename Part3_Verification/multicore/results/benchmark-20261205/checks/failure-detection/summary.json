@@ -1,0 +1,26 @@
+{
+  "benchmark": "Part3_Verification/multicore/results/benchmark-20261205/summary.json",
+  "executable_sha256": "d4e918d7b240ac0e84ffb2ffb7fa38a7c6cc32314d49787611dd6c7771c218d0",
+  "ok": true,
+  "probes": [
+    {
+      "after": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff83",
+      "before": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff82",
+      "detected": true,
+      "expected_failure": "FAIL multicore_perf_tb: relu=0 tile=0 pixel=0 lane=0",
+      "fault": "golden first word, lane 0, bit 0",
+      "returncode": 1,
+      "stage": "raw"
+    },
+    {
+      "after": "000000000000009a0000000000000000000000000000005e0000000000000001",
+      "before": "000000000000009a0000000000000000000000000000005e0000000000000000",
+      "detected": true,
+      "expected_failure": "FAIL multicore_perf_tb: relu=1 tile=0 pixel=0 lane=0",
+      "fault": "golden first word, lane 0, bit 0",
+      "returncode": 1,
+      "stage": "relu"
+    }
+  ],
+  "testbench_sha256": "e4dfb75995a672735510909d54319d2fd5c961442fd60d94338efa72019919b3"
+}

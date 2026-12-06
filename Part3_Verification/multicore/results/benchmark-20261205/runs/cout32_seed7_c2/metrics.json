@@ -1,0 +1,131 @@
+{
+  "correctness": {
+    "raw": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "fe8aee794a3eb3197888a9eb49f27e4df04d5c06bf53fe6eb6ee337174bf4211",
+      "lanes": 512,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "f26a35a0511f4742b16e01076c32655da63e78939be0772f450f0dcccb82cdc6",
+      "reordered_sha256": "fe8aee794a3eb3197888a9eb49f27e4df04d5c06bf53fe6eb6ee337174bf4211"
+    },
+    "relu": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "78eb05835461573f88d1efff9ce4a155abdf846045f1a23cc75036bc33a4577b",
+      "lanes": 512,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "91436a383c9e48e6f312151d756471ef0bd5237f6eb8bfa9b927dd2aaeefe5f5",
+      "reordered_sha256": "78eb05835461573f88d1efff9ce4a155abdf846045f1a23cc75036bc33a4577b"
+    }
+  },
+  "derived": {
+    "array_busy_fraction": 0.24369747899159663,
+    "command_issue_fraction": 0.9355742296918768,
+    "dense_conv_macs_per_cycle": 4.302521008403361,
+    "issued_array_macs_per_cycle": 9.680672268907562,
+    "nonpadding_macs_per_cycle": 2.987861811391223,
+    "parallel_efficiency": 0.5317460317460317,
+    "speedup": 1.0634920634920635
+  },
+  "directory": "Part3_Verification/multicore/results/benchmark-20261205/runs/cout32_seed7_c2",
+  "fixture_sha256": "3667eafe3007248a43a70c6dfb741bd40eb63eeb04966f4cc4145ac23badf161",
+  "metrics": {
+    "per_core": [
+      {
+        "allocated_cycles": 8562,
+        "busy_cycles": 2088,
+        "core": 0,
+        "execute_commands": 648
+      },
+      {
+        "allocated_cycles": 8562,
+        "busy_cycles": 2088,
+        "core": 1,
+        "execute_commands": 648
+      }
+    ],
+    "phases": [
+      {
+        "array_busy_core_cycles": 0,
+        "commands": 0,
+        "cycles": 12,
+        "name": "lifecycle"
+      },
+      {
+        "array_busy_core_cycles": 0,
+        "commands": 144,
+        "cycles": 144,
+        "name": "input_load"
+      },
+      {
+        "array_busy_core_cycles": 0,
+        "commands": 288,
+        "cycles": 288,
+        "name": "weight_load"
+      },
+      {
+        "array_busy_core_cycles": 1080,
+        "commands": 864,
+        "cycles": 1134,
+        "name": "weight_prepare"
+      },
+      {
+        "array_busy_core_cycles": 0,
+        "commands": 2592,
+        "cycles": 2592,
+        "name": "activation_prepare"
+      },
+      {
+        "array_busy_core_cycles": 3096,
+        "commands": 1296,
+        "cycles": 1566,
+        "name": "execute"
+      },
+      {
+        "array_busy_core_cycles": 0,
+        "commands": 1296,
+        "cycles": 1296,
+        "name": "partial_writeback"
+      },
+      {
+        "array_busy_core_cycles": 0,
+        "commands": 1472,
+        "cycles": 1472,
+        "name": "sfu"
+      },
+      {
+        "array_busy_core_cycles": 0,
+        "commands": 64,
+        "cycles": 64,
+        "name": "output_readback"
+      }
+    ],
+    "totals": {
+      "all_array_busy_cycles": 2052,
+      "alloc_commands": 4,
+      "allocated_core_cycles": 17124,
+      "any_array_busy_cycles": 2124,
+      "array_busy_core_cycles": 4176,
+      "busy_idle_cycles": 540,
+      "commands": 8016,
+      "cores": 2,
+      "cycles": 8568,
+      "execute_commands": 1296,
+      "idle_cycles": 544,
+      "l0_push_commands": 1584,
+      "multi_array_busy_cycles": 2052,
+      "ofifo_pop_commands": 1296,
+      "raw_lanes": 512,
+      "release_commands": 4,
+      "relu_lanes": 512,
+      "responses": 704,
+      "tiles": 4,
+      "waves": 2,
+      "weight_load_commands": 288
+    }
+  },
+  "ok": true,
+  "output_channels": 32,
+  "seed": 7
+}

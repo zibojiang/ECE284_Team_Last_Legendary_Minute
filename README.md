@@ -31,6 +31,7 @@ Part2_RTL/
     differential/hardware/           frame deltas and reference-frame accumulation
 Part3_Verification/                  testbenches, golden models, vectors and unified runners
   pipelined/                        streaming / padding-skip regression, profiler and results
+  multicore/                        equal-workload 1/2/4-core benchmark and bottleneck analysis
 Part4_FPGA/                          baseline Quartus flow
   pipelined/                        streaming-array Quartus packaging and archived results
   ax7020/                           baseline A board RTL, ROMs, self-test and build tools
@@ -46,12 +47,13 @@ The design directories contain actual source files, filelists, testbenches and r
 
 ## Evidence highlights
 
-These are **archived measurements**, not new measurements from the directory integration:
+Results retain the source and measurement scope linked below. The 2026-12-05 multicore scaling experiment is a new RTL benchmark; the other entries preserve historical evidence.
 
 - **VGG16:** 91.79% CIFAR-10 test accuracy and integer recovery error below 1e-5; see [model evidence](Part1_Models/README.md).
 - **Streaming and padding skip:** 8,256 → 921 → 653 cycles over stages 1–7, excluding verification readback; see [Alpha2](docs/part6/alpha2/README.md).
 - **Baseline A FPGA:** 98.16 MHz on Cyclone IV GX in the [archived run](Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md). The cleaned source has not been reimplemented for that figure.
 - **Team architectures:** OS 69.96 MHz; multicore configurations 1/2/4 cores at 62.09/58.99/55.01 MHz. Corelet and full multicore designs have different SRAM boundaries; see [FPGA evidence](Part4_FPGA/README.md).
+- **Multicore scaling (2026-12-05):** identical 32-output-channel convolution takes 9,112 / 8,568 / 8,296 cycles on 1/2/4 cores; four-core speedup is 1.098× and parallel efficiency is 27.46%. All 18 runs pass. The shared command port limits scaling; see the [benchmark and analysis](Part3_Verification/multicore/PERFORMANCE_REPORT.md).
 - **BERT-tiny:** SST-2 82.45%, AG News 93.03%; 220 RTL matrix calls from 10 sentences compared 921,280 results with zero mismatches; see [mapping and evidence](Part1_Models/bert_tiny/README.md).
 - **Differential frames:** four frames use 5 array passes instead of 8, with 118,896 → 75,402 scheduling cycles on the archived case; see [differential processing](docs/part8/README.md).
 
@@ -67,6 +69,9 @@ python -B Part3_Verification/run_design.py --design team_baseline --check-only
 
 # Run one architecture; also supports output_stationary and multicore
 python -B Part3_Verification/run_design.py --design team_baseline
+
+# Measure 1/2/4-core scaling on identical convolution workloads
+python -B Part3_Verification/multicore/run_perf.py
 
 # Prepare differential vectors and compile/check its testbench
 python -B Part3_Verification/run_design.py --design differential --prepare-only

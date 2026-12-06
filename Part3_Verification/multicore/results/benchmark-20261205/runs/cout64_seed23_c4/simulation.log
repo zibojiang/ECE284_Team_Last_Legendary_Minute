@@ -1,0 +1,18 @@
+["F:\\iverilog\\bin\\vvp.exe", "-N", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\work\\multicore_performance\\benchmark-20261205\\cout64_c4.vvp", "+VECTOR_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/benchmark-20261205/fixtures/cout64_seed23", "+OUTPUT_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/benchmark-20261205/runs/cout64_seed23_c4"]
+MC_PERF_RESULT cores=4 tiles=8 waves=2 cycles=16592 commands=16032 responses=1408 raw_lanes=1024 relu_lanes=1024 array_busy_core_cycles=14400 any_array_busy_cycles=3708 multi_array_busy_cycles=3636 allocated_core_cycles=66328 execute_commands=2592 alloc_commands=8 release_commands=8 idle_cycles=544 l0_push_commands=3168 weight_load_commands=576 ofifo_pop_commands=2592 all_array_busy_cycles=3492 busy_idle_cycles=540
+MC_PERF_CORE core=0 busy_cycles=3600 allocated_cycles=16582 execute_commands=648
+MC_PERF_CORE core=1 busy_cycles=3600 allocated_cycles=16582 execute_commands=648
+MC_PERF_CORE core=2 busy_cycles=3600 allocated_cycles=16582 execute_commands=648
+MC_PERF_CORE core=3 busy_cycles=3600 allocated_cycles=16582 execute_commands=648
+MC_PERF_PHASE name=lifecycle cycles=20 commands=0 array_busy_core_cycles=0
+MC_PERF_PHASE name=input_load cycles=288 commands=288 array_busy_core_cycles=0
+MC_PERF_PHASE name=weight_load cycles=576 commands=576 array_busy_core_cycles=0
+MC_PERF_PHASE name=weight_prepare cycles=1998 commands=1728 array_busy_core_cycles=3168
+MC_PERF_PHASE name=activation_prepare cycles=5184 commands=5184 array_busy_core_cycles=0
+MC_PERF_PHASE name=execute cycles=2862 commands=2592 array_busy_core_cycles=11232
+MC_PERF_PHASE name=partial_writeback cycles=2592 commands=2592 array_busy_core_cycles=0
+MC_PERF_PHASE name=sfu cycles=2944 commands=2944 array_busy_core_cycles=0
+MC_PERF_PHASE name=output_readback cycles=128 commands=128 array_busy_core_cycles=0
+PASS multicore_perf_tb
+
+EXIT_CODE: 0

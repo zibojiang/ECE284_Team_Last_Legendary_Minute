@@ -1,0 +1,4 @@
+["F:\\iverilog\\bin\\vvp.exe", "-N", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\work\\multicore_performance\\benchmark-20261205\\cout32_c1.vvp", "+VECTOR_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/multicore_performance/benchmark-20261205/failure-detection/relu/vectors", "+OUTPUT_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/multicore_performance/benchmark-20261205/failure-detection/relu/output"]
+FAIL multicore_perf_tb: relu=1 tile=0 pixel=0 lane=0 actual=0 expected=1
+
+EXIT_CODE: 1

@@ -1,0 +1,68 @@
+# 1 / 2 / 4 核同负载性能基准
+
+本基准比较同一份 W4A4 卷积在 **1、2、4 个 8×8 核**上的执行周期、加速比和并行效率。基准使用团队基线 B 的多核实现，独立于个人基线 A 的流水化实验；不把不同基线的周期拼接比较。
+
+2026-12-05 实测：18 组 RTL 仿真全部通过，27,648 个 raw/ReLU 数值比较无差异。32 输出通道的 1/2/4 核总周期为 **9,112 / 8,568 / 8,296**；四核加速 **1.098×**、并行效率 **27.46%**。64 输出通道周期加倍，加速比相同。详见 [性能分析](PERFORMANCE_REPORT.md)、[完整 JSON](results/benchmark-20261205/summary.json)、[CSV](results/benchmark-20261205/summary.csv) 和 [图表](results/benchmark-20261205/scaling.svg)。
+
+## 运行与检查
+
+从项目根目录运行，Python 3.10+；仿真入口仅依赖 Python 标准库和 Icarus Verilog：
+
+```powershell
+# 默认：Cout=32,64 × seed=7,23,284 × cores=1,2,4，共 18 组。
+python -B Part3_Verification/multicore/run_perf.py
+
+# 快速复现一个负载；保留 1/2/4 核的公平比较。
+python -B Part3_Verification/multicore/run_perf.py --output-channels 32 --seeds 7
+
+# 工具不在 PATH 时指定目录；每次使用新的 tag，禁止覆盖证据。
+python -B Part3_Verification/multicore/run_perf.py --iverilog-bin F:/iverilog/bin --tag my-comparison
+
+# 数值参考、fixture 身份和错误读回检查。
+python -B -m unittest discover -s Part3_Verification/multicore/tests -v
+
+# 基准完成后，对其编译结果做 raw/ReLU 单比特 golden 错误检测。
+# 将路径换成新运行结果；需要保留对应的 work 编译目录。
+python -B Part3_Verification/multicore/check_failure_detection.py Part3_Verification/multicore/results/my-comparison/summary.json
+
+# 可选图表：使用装有 matplotlib 的 Python。
+python -B Part3_Verification/multicore/plot_results.py Part3_Verification/multicore/results/my-comparison/summary.json
+```
+
+可重建源副本和编译文件写入 `Part3_Verification/work/multicore_performance/<tag>`（Git 忽略）；输入、日志、读回、hash 和指标写入本目录 `results/<tag>`。失败返回非零状态，并保留失败原因。`--cores` 必须包含单核基线；本版仅支持已验证的 32/64 输出通道任务。
+
+本机受限执行环境曾使 32-bit Icarus 启动报 Windows DLL 重定位错误；同一工具在正常执行环境中可运行，不需要改动 RTL 或工具安装。正式结果使用 Icarus Verilog 10.1。
+
+## 实验边界
+
+- 固定输入通道 8、输出特征图 4×4、3×3 卷积、padding=1、无 bias，随后执行 ReLU。
+- 主工作负载为 32、64 个输出通道，分别对应 4、8 个完整的八输出通道分块。所有核配置使用相同的输入、权重、整数 golden 和分块策略。
+- 使用可重复的合成整数数据，激活为 unsigned 4-bit、权重为 signed 4-bit、部分和为 signed 32-bit。这是受控卷积基准，不是完整 VGG16/BERT 推理，也不声称这些随机权重是训练模型的权重。
+- 三种配置都通过同一个 `scalable_core` 顶层，每拍最多接受一条 `tile_cmd`。没有增加指令广播、DMA、共享输入存储或每核自主控制器。
+- 每个逻辑分块都加载一次输入，每个 kernel tap 都加载对应权重；不让某一种核配置独享跨分块输入驻留优化。
+- 采用相同的阶段式调度规则。允许多个阵列内部流水同时推进，但加载、L0 准备、执行发射、部分和写回、SFU 和最终输出阶段依次推进。这不是各配置可达到的最优调度证明。
+
+## 计时与正确性
+
+计时从第一次分块分配开始，覆盖输入/权重加载、内部数据搬运、执行、部分和写回、SFU 累加、ReLU、最终结果读回、分块释放与末尾复位排空。初始 reset、Python 数据生成、模拟器启动、文件读写的宿主机耗时不计入 RTL 周期。
+
+原功能 testbench 的逐 tap 调试读回、重复/非法请求等负向协议检查不进入性能计划。原始累加结果需要被 PMEM 读取后才能执行 ReLU，TB 在这次必要读取时顺便检查 raw 输出，不新增调试读命令；最终 ReLU 结果通过正常顶层接口读取。Python 再独立重组所有 tag/pixel/lane，并与直接整数卷积核对。
+
+所有仿真使用相同 RTL 文件及相同补丁。源码从个人项目的受来源校验的 Part2 副本生成到 work，复用已有 AX7020 流程的 release-reset 寄存修复和 SRAM 端口声明修复，记录补丁前后 hash。导入的原始 RTL、历史证据及外部团队仓库均不改写。
+
+## 指标解释
+
+- `total_cycles`：上述接口范围内的总周期，不是模拟器墙钟时间，也不包含实际 PS/DDR/DMA 系统。
+- `speedup`：同一数据/输出通道配置下，单核总周期除以当前配置总周期。
+- `parallel_efficiency`：`speedup / NUM_CORES`。核数增加同时增加了 PE 数量：1/2/4 核对应 64/128/256 PE。
+- 命令占用率：被接受的命令数除以总周期；分配、释放和空拍分别核算。
+- 阶段周期：互斥的调度阶段，其和必须等于总周期。阶段内部可有不同核同时忙碌，不能把阶段周期与 busy-core-cycles 再相加。
+- `array_busy` 统计包含权重传播及流水排空，只说明阵列中存在在途工作，**不等于有效 MAC 数或 PE 利用率**。
+
+主比较只使用周期数，等价于在共同频率下比较执行时间。仿真时钟不是 FPGA 时序收敛的证据。本次实验不重新综合、不重新估计功耗、不上板；历史 [Quartus 1/2/4 核实现结果](../../Part4_FPGA/team/alpha/quartus/multicore/README.md) 可以作为资源代价的背景，但不当作本轮测量。
+
+## 分析方式
+
+首先检查全部输出一致、各核配置执行相同数量的命令与计算分块，再比较核数增加后哪些阶段缩短。若总命令数不变且命令入口接近每拍满载，增加阵列只能减少有限的等待时间；这时应把瓶颈归因于当前指令计划和共享入口，而不能把四核的理论 PE 峰值当作实际四倍加速。
+
+同样需要区分两种问题：这里回答“增加到四倍 PE 后的扩展收益”；四个 8×8 与一个 16×16 的同 PE 数量对比，需要另外实现并验证 16×16 阵列，不在本基准范围内。

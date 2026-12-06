@@ -50,6 +50,10 @@ $vivado = 'F:\Vivado\Vivado\2018.3\bin'
 
 ## 团队架构验证
 
+### 多核同负载性能
+
+[multicore](multicore/README.md) 提供独立的 1/2/4 个 8×8 核性能基准：统一卷积数据、整数 golden、阶段周期、加速比和并行效率。入口为 `python -B Part3_Verification/multicore/run_perf.py`；[2026-12-05 性能报告](multicore/PERFORMANCE_REPORT.md) 包含 18 组实测结果和共享命令入口瓶颈分析。
+
 ```powershell
 python -B Part3_Verification/run_design.py --design team_baseline --check-only
 python -B Part3_Verification/run_design.py --design team_baseline
