@@ -39,6 +39,7 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 - `Part3_Verification/vectors/course-template-best/`：原基线三图向量；`v2025`、`v2026` 是文件命名格式。
 - `Part3_Verification/pipelined/`：原 Alpha2 的 TB、70 例回归、周期分析与仿真归档，包含 Alpha1 padding-skip 模式。
 - `Part3_Verification/multicore/`：同负载 1/2/4 核性能基准、独立整数参考、阶段计数、扩展性图表和瓶颈分析。
+- [`Part3_Verification/dataflow/`](Part3_Verification/dataflow/README.md)：单个 8×8 阵列的 WS、OS in-place、OS tap-wise 公平基准；统一精度、有效计算量及包含加载/读回的计时范围，保存阶段瓶颈与正确性证据。
 - [`Part3_Verification/multicore/run_autonomous.py`](Part3_Verification/multicore/run_autonomous.py)：每核自主控制版本的同负载对比入口；原 `run_perf.py` 继续作为逐拍命令供给基准。[优化报告](Part3_Verification/multicore/AUTONOMOUS_REPORT.md) 分别列出新旧架构的周期和加速比。
 
 原主线：`VGG16 导出 → 独立 golden → Part3 testbench → Part2 基线 A → 结果检查`。

@@ -1,0 +1,69 @@
+{
+  "benchmark": "Part3_Verification/dataflow/results/ws-os-20261206/summary.json",
+  "checker_sha256": "5d34ef37e35f0add6fbc3308cf0d944fe89bcd7415dafa1abf80b276ee1a95ee",
+  "ok": true,
+  "original_fixture_unchanged": true,
+  "probes": [
+    {
+      "after": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff83",
+      "before": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff82",
+      "detected": true,
+      "executable_sha256": "9309dbb0346975a872e6b64339eeec366475d0475acf4f92701b52381a07b4c4",
+      "expected_failure": "FAIL dataflow_perf_tb: relu=0 tile=0 pixel=0 lane=0",
+      "returncode": 1,
+      "stage": "raw",
+      "variant": "ws"
+    },
+    {
+      "after": "000000000000009a0000000000000000000000000000005e0000000000000001",
+      "before": "000000000000009a0000000000000000000000000000005e0000000000000000",
+      "detected": true,
+      "executable_sha256": "9309dbb0346975a872e6b64339eeec366475d0475acf4f92701b52381a07b4c4",
+      "expected_failure": "FAIL dataflow_perf_tb: relu=1 tile=0 pixel=0 lane=0",
+      "returncode": 1,
+      "stage": "relu",
+      "variant": "ws"
+    },
+    {
+      "after": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff83",
+      "before": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff82",
+      "detected": true,
+      "executable_sha256": "2ec46a2c40cf2e654de1d24e159d38d5dd8e4aad5f245d6098afa32d4d1a93fb",
+      "expected_failure": "FAIL dataflow_perf_tb: relu=0 tile=0 pixel=0 lane=0",
+      "returncode": 1,
+      "stage": "raw",
+      "variant": "os_inplace"
+    },
+    {
+      "after": "000000000000009a0000000000000000000000000000005e0000000000000001",
+      "before": "000000000000009a0000000000000000000000000000005e0000000000000000",
+      "detected": true,
+      "executable_sha256": "2ec46a2c40cf2e654de1d24e159d38d5dd8e4aad5f245d6098afa32d4d1a93fb",
+      "expected_failure": "FAIL dataflow_perf_tb: relu=1 tile=0 pixel=0 lane=0",
+      "returncode": 1,
+      "stage": "relu",
+      "variant": "os_inplace"
+    },
+    {
+      "after": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff83",
+      "before": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff82",
+      "detected": true,
+      "executable_sha256": "2ec46a2c40cf2e654de1d24e159d38d5dd8e4aad5f245d6098afa32d4d1a93fb",
+      "expected_failure": "FAIL dataflow_perf_tb: relu=0 tile=0 pixel=0 lane=0",
+      "returncode": 1,
+      "stage": "raw",
+      "variant": "os_tapwise"
+    },
+    {
+      "after": "000000000000009a0000000000000000000000000000005e0000000000000001",
+      "before": "000000000000009a0000000000000000000000000000005e0000000000000000",
+      "detected": true,
+      "executable_sha256": "2ec46a2c40cf2e654de1d24e159d38d5dd8e4aad5f245d6098afa32d4d1a93fb",
+      "expected_failure": "FAIL dataflow_perf_tb: relu=1 tile=0 pixel=0 lane=0",
+      "returncode": 1,
+      "stage": "relu",
+      "variant": "os_tapwise"
+    }
+  ],
+  "testbench_sha256": "7d0f08976773d818bd9b1333273a65b80b2af512ee7040c774f990fe1db6b5e8"
+}

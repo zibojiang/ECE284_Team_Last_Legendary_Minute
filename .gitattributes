@@ -30,3 +30,6 @@
 /Part3_Verification/multicore/*.py -text
 /Part3_Verification/multicore/tb/autonomous_perf_tb.v -text
 /Part3_Verification/multicore/synthesis_check.tcl -text
+
+# Single-array dataflow comparison stores byte-hashed fixtures and logs.
+/Part3_Verification/dataflow/** -text

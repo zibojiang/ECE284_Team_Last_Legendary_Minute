@@ -1,0 +1,19 @@
+test_absent_duplicated_or_fake_pass_and_explicit_failure_are_rejected (test_dataflow.DataflowMetricTests.test_absent_duplicated_or_fake_pass_and_explicit_failure_are_rejected) ... ok
+test_every_missing_total_field_and_missing_phase_field_are_rejected (test_dataflow.DataflowMetricTests.test_every_missing_total_field_and_missing_phase_field_are_rejected) ... ok
+test_missing_duplicate_unknown_and_malformed_records_are_rejected (test_dataflow.DataflowMetricTests.test_missing_duplicate_unknown_and_malformed_records_are_rejected) ... ok
+test_phase_conservation_negative_and_excess_activity_are_rejected (test_dataflow.DataflowMetricTests.test_phase_conservation_negative_and_excess_activity_are_rejected) ... ok
+test_real_smoke_counters_and_reordered_phases_are_accepted (test_dataflow.DataflowMetricTests.test_real_smoke_counters_and_reordered_phases_are_accepted) ... ok
+test_single_port_capacity_is_checked_after_cycle_conservation (test_dataflow.DataflowMetricTests.test_single_port_capacity_is_checked_after_cycle_conservation) ... ok
+test_unknown_or_mismatched_variant_and_invalid_tile_count_are_rejected (test_dataflow.DataflowMetricTests.test_unknown_or_mismatched_variant_and_invalid_tile_count_are_rejected) ... ok
+test_wrong_work_counters_and_tile_counts_are_rejected (test_dataflow.DataflowMetricTests.test_wrong_work_counters_and_tile_counts_are_rejected) ... ok
+test_center_tap_pixel_lanes_and_signed_weight_extrema (test_dataflow.OutputStationaryLayoutTests.test_center_tap_pixel_lanes_and_signed_weight_extrema) ... ok
+test_changed_input_weight_and_output_are_rejected (test_dataflow.OutputStationaryLayoutTests.test_changed_input_weight_and_output_are_rejected) ... ok
+test_generated_fixture_matches_independent_convolution_and_file_hashes (test_dataflow.OutputStationaryLayoutTests.test_generated_fixture_matches_independent_convolution_and_file_hashes) ... ok
+test_opposite_corner_impulses_with_asymmetric_kernel (test_dataflow.OutputStationaryLayoutTests.test_opposite_corner_impulses_with_asymmetric_kernel) ... ok
+test_output_channel_tiles_are_distinct_and_ordered (test_dataflow.OutputStationaryLayoutTests.test_output_channel_tiles_are_distinct_and_ordered) ... ok
+test_wrong_image_lengths_are_rejected (test_dataflow.OutputStationaryLayoutTests.test_wrong_image_lengths_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.109s
+
+OK

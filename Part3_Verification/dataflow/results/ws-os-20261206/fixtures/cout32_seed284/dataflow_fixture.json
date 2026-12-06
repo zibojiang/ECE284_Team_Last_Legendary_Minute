@@ -1,0 +1,67 @@
+{
+  "canonical_fixture_sha256": "b7bd5b9fdd3a91f04c1e64582457457d52402c38a027fbe3ce708f6c08e8870f",
+  "dense_convolution_macs": 36864,
+  "files": {
+    "acc_addr.hex": {
+      "sha256": "ae47b4d23d8e4bb8a6f3e45c00f553db4d988bf44c27a2b95d37c1d01be63f98",
+      "width_bits": 11,
+      "words": 144
+    },
+    "input.hex": {
+      "sha256": "b68cd758671bdc104d58d4e58d5bc4a00b44ca4328ea5b2df6fc1a68640bf44f",
+      "width_bits": 32,
+      "words": 36
+    },
+    "os_input.hex": {
+      "sha256": "046fe6ac318bb4c03a0f79648221633c66ee1afb3b35cb54b4eed1c5894d452f",
+      "width_bits": 32,
+      "words": 144
+    },
+    "os_weight.hex": {
+      "sha256": "f7b550f83cd151684c4b8054978e144ca8fcf4a3b00323a24c00d35f5d496845",
+      "width_bits": 32,
+      "words": 288
+    },
+    "raw.hex": {
+      "sha256": "c9a903d46834343c9472745aa6bf5f957ca15449ad27fa69bdcb919004807ced",
+      "width_bits": 256,
+      "words": 64
+    },
+    "relu.hex": {
+      "sha256": "35b74e0303b84a63c5047180170fd625214893a2de68c354ca2ba6c3d036671a",
+      "width_bits": 256,
+      "words": 64
+    },
+    "tensors.json": {
+      "sha256": "7cd6f1e5a2d87a6f9b67420e0452f761b74b936e9259bf5ddc4e723de785b4e7"
+    },
+    "weight.hex": {
+      "sha256": "9915ef2823b6584172ae2cda4fd014138cda914435eb0755b864c5ff93e3a926",
+      "width_bits": 32,
+      "words": 288
+    }
+  },
+  "fixture_sha256": "f22f9eddec216e9dccaf245ee712a193e274d8301d337e003b965d3104db79b9",
+  "input_words_per_tile": {
+    "os": 144,
+    "ws": 36
+  },
+  "issued_array_macs": 36864,
+  "layout": "WS lanes=input channels; OS activation lanes=output pixels, weight lanes=output channels",
+  "nonpadding_convolution_macs": 25600,
+  "os_layout_crosscheck": true,
+  "scope": "Each channel tile reloads inputs and weights; all transfers counted. CPU packing time excluded for both.",
+  "seed": 284,
+  "shape": {
+    "height": 4,
+    "input_channels": 8,
+    "kernel": 3,
+    "output_channels": 32,
+    "output_channels_per_tile": 8,
+    "padding": 1,
+    "stride": 1,
+    "width": 4
+  },
+  "tiles": 4,
+  "weight_words_per_tile": 72
+}

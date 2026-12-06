@@ -1,0 +1,4 @@
+["F:\\iverilog\\bin\\vvp.exe", "-N", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\work\\dataflow\\ws-os-20261206\\ws_cout32.vvp", "+VECTOR_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dataflow/ws-os-20261206/failure-detection/ws_raw", "+OUTPUT_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dataflow/ws-os-20261206/failure-detection/ws_raw/output", "+TAPWISE=0"]
+FAIL dataflow_perf_tb: relu=0 tile=0 pixel=0 lane=0 got=-126 expected=-125 variant=ws tag=1 cycle=1165
+
+EXIT_CODE: 1

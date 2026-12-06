@@ -1,0 +1,16 @@
+["F:\\iverilog\\bin\\vvp.exe", "-N", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\work\\dataflow\\ws-os-20261206\\ws_cout32.vvp", "+VECTOR_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/dataflow/results/ws-os-20261206/fixtures/cout32_seed284", "+OUTPUT_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/dataflow/results/ws-os-20261206/runs/cout32_seed284_ws", "+TAPWISE=0"]
+DATAFLOW_RESULT variant=ws tiles=4 cycles=4916 xmem_writes=432 xmem_reads=864 input_writes=144 weight_writes=288 pmem_reads=704 pmem_writes=704 l0_pushes=864 ififo_pushes=0 weight_loads=288 executes=576 shifts=0 ofifo_pops=576 acc_commands=576 relu_commands=64 raw_lanes=512 relu_lanes=512 array_busy_cycles=1944 idle_cycles=4
+DATAFLOW_PHASE name=input_load cycles=144
+DATAFLOW_PHASE name=weight_load cycles=288
+DATAFLOW_PHASE name=weight_prepare cycles=612
+DATAFLOW_PHASE name=activation_prepare cycles=612
+DATAFLOW_PHASE name=execute cycles=576
+DATAFLOW_PHASE name=drain cycles=1080
+DATAFLOW_PHASE name=partial_writeback cycles=576
+DATAFLOW_PHASE name=sfu cycles=768
+DATAFLOW_PHASE name=relu cycles=192
+DATAFLOW_PHASE name=output_readback cycles=64
+DATAFLOW_PHASE name=lifecycle cycles=4
+PASS dataflow_perf_tb
+
+EXIT_CODE: 0

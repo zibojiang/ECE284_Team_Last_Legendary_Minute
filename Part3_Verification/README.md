@@ -50,6 +50,10 @@ $vivado = 'F:\Vivado\Vivado\2018.3\bin'
 
 ## 团队架构验证
 
+### 单阵列 WS / OS 数据流性能
+
+[dataflow](dataflow/README.md) 使用同一卷积张量比较单个 8×8 阵列的 WS、OS in-place 与 OS tap-wise。入口为 `python -B Part3_Verification/dataflow/run_compare.py`。32 输出通道任务分别为 4,916 / 3,244 / 5,996 周期；[性能报告](dataflow/PERFORMANCE_REPORT.md) 解释原位部分和累加的收益、展开输入的成本和各阶段瓶颈。三者有相同有效 MAC 数及计时边界；这是独立于多核实验的新匹配基准，不测实际 FPGA 频率。
+
 ### 多核同负载性能
 
 [multicore](multicore/README.md) 提供独立的 1/2/4 个 8×8 核性能基准：统一卷积数据、整数 golden、阶段周期、加速比和并行效率。入口为 `python -B Part3_Verification/multicore/run_perf.py`；[2026-12-05 性能报告](multicore/PERFORMANCE_REPORT.md) 包含 18 组实测结果和共享命令入口瓶颈分析。
