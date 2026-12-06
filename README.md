@@ -13,6 +13,7 @@ Developed for ECE 284 by Team Last Legendary Minute. This portfolio integrates t
 - **Quantized CNN:** VGG16 W4A4 training, integer layer export, and independent reference checking on CIFAR-10.
 - **Transformer mapping:** all 22 BERT-tiny matrix products mapped onto an unchanged 8×8 WS core through tiling, signed-input correction and generated instruction schedules. Embeddings, normalization, softmax and other host operations remain in software.
 - **Hardware variants:** a maintained 16-bit-psum baseline, a separate 32-bit-psum team baseline, an OS array, a parameterized multicore wrapper, and differential video-frame processing.
+- **Autonomous multicore control:** one RTL sequencer per 8×8 core executes a complete fixed-size convolution tile after START, while payload writes and final reads retain a single shared host interface.
 - **Scheduling:** streamed execution and padding-zero skipping, compared using common inputs and reference results.
 - **Verification and implementation:** integer golden models, positive/negative RTL tests, Quartus reports and AX7020 board self-tests.
 
@@ -28,6 +29,7 @@ Part2_RTL/
     team_baseline/hardware/          32-bit WS core used by BERT (design B)
     output_stationary/hardware/      OS array, IFIFO, core and testbenches
     multicore/hardware/              scalable_core and its verification
+    multicore/autonomous/            per-core RTL sequencers and shared host-transaction wrapper
     differential/hardware/           frame deltas and reference-frame accumulation
 Part3_Verification/                  testbenches, golden models, vectors and unified runners
   pipelined/                        streaming / padding-skip regression, profiler and results
@@ -47,17 +49,20 @@ The design directories contain actual source files, filelists, testbenches and r
 
 ## Evidence highlights
 
-Results retain the source and measurement scope linked below. The 2026-12-05 multicore scaling experiment is a new RTL benchmark; the other entries preserve historical evidence.
+Results retain the source and measurement scope linked below. The 2026-12-05 multicore experiments compare the original command-fed wrapper and the new autonomous RTL variant; the other entries preserve historical evidence.
 
 - **VGG16:** 91.79% CIFAR-10 test accuracy and integer recovery error below 1e-5; see [model evidence](Part1_Models/README.md).
 - **Streaming and padding skip:** 8,256 → 921 → 653 cycles over stages 1–7, excluding verification readback; see [Alpha2](docs/part6/alpha2/README.md).
 - **Baseline A FPGA:** 98.16 MHz on Cyclone IV GX in the [archived run](Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md). The cleaned source has not been reimplemented for that figure.
 - **Team architectures:** OS 69.96 MHz; multicore configurations 1/2/4 cores at 62.09/58.99/55.01 MHz. Corelet and full multicore designs have different SRAM boundaries; see [FPGA evidence](Part4_FPGA/README.md).
 - **Multicore scaling (2026-12-05):** identical 32-output-channel convolution takes 9,112 / 8,568 / 8,296 cycles on 1/2/4 cores; four-core speedup is 1.098× and parallel efficiency is 27.46%. All 18 runs pass. The shared command port limits scaling; see the [benchmark and analysis](Part3_Verification/multicore/PERFORMANCE_REPORT.md).
+- **Autonomous multicore scaling:** the same 32-output-channel task takes 9,120 / 4,818 / 2,667 cycles on 1/2/4 cores, giving 3.4196× four-core speedup relative to the autonomous one-core baseline and 85.49% parallel efficiency. See the [new RTL design](Part2_RTL/designs/multicore/autonomous/README.md) and [comparison report](Part3_Verification/multicore/AUTONOMOUS_REPORT.md). These are RTL cycle comparisons at a common assumed frequency; the new variant has single-core out-of-context synthesis only, without place-and-route, board validation, or a measured Fmax.
 - **BERT-tiny:** SST-2 82.45%, AG News 93.03%; 220 RTL matrix calls from 10 sentences compared 921,280 results with zero mismatches; see [mapping and evidence](Part1_Models/bert_tiny/README.md).
 - **Differential frames:** four frames use 5 array passes instead of 8, with 118,896 → 75,402 scheduling cycles on the archived case; see [differential processing](docs/part8/README.md).
 
 Baseline A and the team baseline B are different implementations. Team extensions compare against baseline B (67.91 MHz), not baseline A. Power estimates, timing, RTL cycle counts and board observations retain their original conditions and scopes.
+
+The historical AX7020 100 MHz result and Quartus frequencies belong to the original designs. They do not establish the operating frequency or power of the new autonomous sequencers.
 
 ## Run locally
 
@@ -72,6 +77,9 @@ python -B Part3_Verification/run_design.py --design team_baseline
 
 # Measure 1/2/4-core scaling on identical convolution workloads
 python -B Part3_Verification/multicore/run_perf.py
+
+# Repeat the same workloads with autonomous per-core RTL control
+python -B Part3_Verification/multicore/run_autonomous.py
 
 # Prepare differential vectors and compile/check its testbench
 python -B Part3_Verification/run_design.py --design differential --prepare-only

@@ -1,5 +1,7 @@
 # 多核同负载性能结果与瓶颈
 
+本报告记录**优化前的直接命令实现**，作为固定历史基准。随后新增每核 RTL 自主控制，四核扩展加速由 1.0984× 提高至 3.4196×；新结果及其验证范围见 [自主控制报告](AUTONOMOUS_REPORT.md)。下文原始测量保持不变。
+
 运行日期：2026-12-05（America/Los_Angeles）。记录：[summary.json](results/benchmark-20261205/summary.json)、[summary.csv](results/benchmark-20261205/summary.csv)。实验方法与命令见 [README](README.md)。
 
 ## 结论

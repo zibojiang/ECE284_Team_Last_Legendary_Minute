@@ -1,5 +1,29 @@
 # 1 / 2 / 4 核同负载性能基准
 
+## 新增：每核 RTL 自主控制
+
+为解除逐拍共享命令供给瓶颈，新增 [每核本地控制器](../../Part2_RTL/designs/multicore/autonomous/README.md) 和独立测试入口。主机仍只有一个事务入口，计算核保持原样，输入/权重加载和最终读回均纳入计时。
+
+32 输出通道任务的新 1/2/4 核周期为 **9,120 / 4,818 / 2,667**，双核/四核加速为 **1.8929× / 3.4196×**，四核并行效率 **85.49%**。64 输出通道为 **18,240 / 9,636 / 5,334**，扩展比相同。新单核比原单核只多 8 拍。完整比较、协议检查、单核 OOC 综合和适用范围见 [自主控制性能报告](AUTONOMOUS_REPORT.md)。这是 RTL 周期结果，尚无新架构的布局布线、上板或频率测量。
+
+```powershell
+# 从仓库根目录运行；默认 Cout=32,64 × seeds=7,23,284 × cores=1,2,4。
+python -B Part3_Verification/multicore/run_autonomous.py --tag my-autonomous
+
+# 主机停顿、非法请求和并发读回检查；单独记录为 validation。
+python -B Part3_Verification/multicore/run_autonomous.py --tag my-protocol --output-channels 32 --seeds 7 --cores 1,4 --host-gap 2 --protocol-check
+
+# 可选图表，需 matplotlib；raw/ReLU 故障注入也支持新的 summary。
+python -B Part3_Verification/multicore/plot_autonomous.py Part3_Verification/multicore/results/my-autonomous/summary.json
+python -B Part3_Verification/multicore/check_failure_detection.py Part3_Verification/multicore/results/my-protocol/summary.json
+```
+
+新入口将工作副本写入 `Part3_Verification/work/multicore_autonomous/<tag>`，结果写入本目录 `results/<tag>`。它逐组核对旧基准的输入和计算核来源；`--baseline` 可指定另一份匹配的已通过基准，默认使用 `results/benchmark-20261205/summary.json`。每次使用新 tag，避免覆盖证据。
+
+以下部分保留**优化前的直接命令基准**及其测量范围，供前后比较。
+
+## 原始直接命令基准
+
 本基准比较同一份 W4A4 卷积在 **1、2、4 个 8×8 核**上的执行周期、加速比和并行效率。基准使用团队基线 B 的多核实现，独立于个人基线 A 的流水化实验；不把不同基线的周期拼接比较。
 
 2026-12-05 实测：18 组 RTL 仿真全部通过，27,648 个 raw/ReLU 数值比较无差异。32 输出通道的 1/2/4 核总周期为 **9,112 / 8,568 / 8,296**；四核加速 **1.098×**、并行效率 **27.46%**。64 输出通道周期加倍，加速比相同。详见 [性能分析](PERFORMANCE_REPORT.md)、[完整 JSON](results/benchmark-20261205/summary.json)、[CSV](results/benchmark-20261205/summary.csv) 和 [图表](results/benchmark-20261205/scaling.svg)。

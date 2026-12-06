@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "scope": "Vivado 2018.3 one-core out-of-context synthesis; no placement, routing, achieved-frequency, power, or board validation",
+  "cores": 1,
+  "part": "xc7z020clg400-2",
+  "synthesis": {
+    "vivado_version": "2018.3",
+    "part": "xc7z020clg400-2",
+    "top": "autonomous_multicore",
+    "cores": 1,
+    "out_of_context_synthesis_completed": true,
+    "latch_cells": 0,
+    "black_boxes": 0,
+    "lutlp1_violations": 0,
+    "placed_or_routed": false
+  },
+  "current_personal_rtl_matches_frozen_inputs": {
+    "Part2_RTL/designs/multicore/autonomous/rtl/tile_sequencer.v": true,
+    "Part2_RTL/designs/multicore/autonomous/rtl/autonomous_multicore.v": true
+  },
+  "source_and_command": "source-and-command.json",
+  "script": "Part3_Verification/multicore/synthesis_check.tcl",
+  "script_sha256": "911f07ac1b3151cb513a72169db8df26de7fe8a3290917ca4f42dbd14ec9620b",
+  "reports": {
+    "check_timing.rpt": "d9b0ee0b078fd53af4da843559f4783ef788938e686fcb956b5f9ff380f361a4",
+    "combinational_loops.rpt": "795c3721f1f19885ace5fb0b99a19bb4cb0a62bf6b8c7fd4c6ee8446a3253ad2",
+    "source-and-command.json": "2f4b23f71da44d7175c5fd4f8df560ee81ef3b9ab3aa041b0e6f10a335487a83",
+    "synthesis_metrics.json": "bd3d5df06582e8b5c453f60c7b15052fa4d5c8112c0fe55d6b71a4934a6b7cc5",
+    "utilization.rpt": "7c71240c832cdd762fb2649aaf31b8751afd5a001162d92066457e7bc5be3a2b",
+    "vivado-sandbox-attempt.log": "af3856e5e1dd8f3151517c573c4e24933af5c3ff763e09244a16677fafed7b89",
+    "vivado.log": "ed1808021c2af7cdd18dc1da02a99c2e75c1e5f3be54b5d0817f88cfbaa8a339"
+  },
+  "limitations": [
+    "56 host-input ports and output ports have no external timing delays; this is a structural synthesis check.",
+    "Vivado warns that HD.CLK_SRC is unspecified for the out-of-context clock; no clock skew or Fmax claim is made.",
+    "Only NUM_CORES=1 was synthesized; multi-core correctness is assessed by separate RTL simulation."
+  ],
+  "sandbox_retry": "First sandbox launch failed before synthesis; original log is preserved in vivado-sandbox-attempt.log."
+}

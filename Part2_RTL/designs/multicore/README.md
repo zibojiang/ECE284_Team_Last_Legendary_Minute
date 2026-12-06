@@ -15,3 +15,11 @@
 这里保留原 `scalable_core.v`，其历史板级组合环路修复由 FPGA 打包脚本在生成工程中应用；软件回归源码与上板修复后的版本应分别记录。`supplemental/docs/results/` 是导入的历史记录，不能作为本次集成后复跑的证据。
 
 新增的 [1/2/4 核同负载性能基准](../../../Part3_Verification/multicore/README.md) 位于 Part3，使用与已有板级流程相同的修复后工作副本，不改动这里的来源 RTL。[性能报告](../../../Part3_Verification/multicore/PERFORMANCE_REPORT.md) 记录总周期、加速比、并行效率及单命令入口瓶颈，区别于历史功能测试和 PPA 结果。
+
+## 每核自主控制扩展
+
+新增的 [autonomous](autonomous/README.md) 保留原核心算术 RTL，在每个 8×8 核旁加入可综合的本地状态机；host 仍使用单一入口分配分块、写入数据、发出 START、读取最终结果和释放核心。START 后，各核独立完成权重装载、激活读取、执行、部分和写回与 SFU 累加/ReLU，减少对全局逐拍命令供给的依赖。此扩展面向当前 Cin=8、4×4 输出、3×3、padding=1 的固定卷积分块。
+
+新入口为 [run_autonomous.py](../../../Part3_Verification/multicore/run_autonomous.py)，原 `run_perf.py` 和此目录的团队来源文件保持独立。[优化报告](../../../Part3_Verification/multicore/AUTONOMOUS_REPORT.md) 记录：32 输出通道的 1/2/4 核分别为 9,120 / 4,818 / 2,667 周期，64 通道为 18,240 / 9,636 / 5,334 周期；四核相对自主控制单核的周期加速为 3.4196×，并行效率 85.49%。
+
+这是同频比较的 RTL 仿真结果。新控制器仅做单核 OOC 综合，未完成新版本布局布线或上板，历史多核 100 MHz 与 Quartus PPA 不适用于新版本。

@@ -1,0 +1,6 @@
+["F:\\iverilog\\bin\\vvp.exe", "-N", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\work\\multicore_autonomous\\autonomous-20261205\\cout32_c1.vvp", "+VECTOR_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/autonomous-20261205/fixtures/cout32_seed284", "+OUTPUT_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/autonomous-20261205/runs/cout32_seed284_c1", "+HOST_GAP=0", "+PROTOCOL_CHECK=0"]
+AUTON_PERF_RESULT cores=1 tiles=4 waves=4 cycles=9120 host_transactions=508 alloc_commands=4 write_commands=432 input_writes=144 weight_writes=288 start_commands=4 read_commands=64 release_commands=4 idle_cycles=8612 host_backpressure_cycles=8 host_gap_cycles=0 wait_done_cycles=8600 responses=64 raw_lanes=512 relu_lanes=512 local_commands=7520 execute_commands=1296 busy_core_cycles=8600 array_busy_core_cycles=2664 allocated_core_cycles=9112 any_local_issue_cycles=7520 multi_local_issue_cycles=0 all_local_issue_cycles=7520 peak_local_issue=1 host_gap=0 protocol_checks=0 overlapping_host_read_with_local_pmem_reads=0 early_read_commands=0
+AUTON_PERF_CORE core=0 busy_cycles=8600 array_busy_cycles=2664 allocated_cycles=9112 local_commands=7520 execute_commands=1296
+PASS autonomous_perf_tb
+
+EXIT_CODE: 0

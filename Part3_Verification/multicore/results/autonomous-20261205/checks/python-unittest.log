@@ -1,0 +1,11 @@
+test_corrupt_counters_and_false_success_are_rejected (test_autonomous.AutonomousEvidenceTests.test_corrupt_counters_and_false_success_are_rejected) ... ok
+test_valid_measured_concurrency (test_autonomous.AutonomousEvidenceTests.test_valid_measured_concurrency) ... ok
+test_analytic_padding_and_negative_extrema (test_perf.PerformanceEvidenceTests.test_analytic_padding_and_negative_extrema) ... ok
+test_fixture_identity_and_changed_input_detection (test_perf.PerformanceEvidenceTests.test_fixture_identity_and_changed_input_detection) ... ok
+test_generated_outputs_match_existing_independent_oracle (test_perf.PerformanceEvidenceTests.test_generated_outputs_match_existing_independent_oracle) ... ok
+test_tag_reordering_and_bad_readbacks (test_perf.PerformanceEvidenceTests.test_tag_reordering_and_bad_readbacks) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.401s
+
+OK

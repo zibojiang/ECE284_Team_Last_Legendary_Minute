@@ -54,6 +54,8 @@ $vivado = 'F:\Vivado\Vivado\2018.3\bin'
 
 [multicore](multicore/README.md) 提供独立的 1/2/4 个 8×8 核性能基准：统一卷积数据、整数 golden、阶段周期、加速比和并行效率。入口为 `python -B Part3_Verification/multicore/run_perf.py`；[2026-12-05 性能报告](multicore/PERFORMANCE_REPORT.md) 包含 18 组实测结果和共享命令入口瓶颈分析。
 
+新增的 [autonomous RTL](../Part2_RTL/designs/multicore/autonomous/README.md) 在每个核内实现真实控制状态机，START 后独立生成逐拍控制，外部数据仍经过同一个 host 入口。使用 `python -B Part3_Verification/multicore/run_autonomous.py` 重跑相同输入与权重；[自主控制版本报告](multicore/AUTONOMOUS_REPORT.md) 记录新旧架构的对比、主机间隔与协议验证。32 输出通道任务的 1/2/4 核为 9,120 / 4,818 / 2,667 周期，四核相对该版本单核加速 3.4196×、并行效率 85.49%。这些是同频假设下的 RTL 周期结果；新增设计仅有单核 OOC 综合，尚无布局布线或上板频率数据。
+
 ```powershell
 python -B Part3_Verification/run_design.py --design team_baseline --check-only
 python -B Part3_Verification/run_design.py --design team_baseline

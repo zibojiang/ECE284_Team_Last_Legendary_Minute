@@ -1,0 +1,89 @@
+{
+  "correctness": {
+    "raw": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "ea7220589bd636cdf45b6a81be92b7c7b4242de36948ef1cfce4e1cd45ca5282",
+      "lanes": 1024,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "f1b40b8d07940307a8b6880a135b8953849d88b89b87d6d64f3409a23d60bd5d",
+      "reordered_sha256": "ea7220589bd636cdf45b6a81be92b7c7b4242de36948ef1cfce4e1cd45ca5282"
+    },
+    "relu": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "eda43bf046c1280be15e84a976b47cbf45b967fbc76a246fc04e233568dfe484",
+      "lanes": 1024,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "6e404653fcec74d90f87a1f41422518802f05e6fc38d21a0f8e14e76d81d7d1c",
+      "reordered_sha256": "eda43bf046c1280be15e84a976b47cbf45b967fbc76a246fc04e233568dfe484"
+    }
+  },
+  "derived": {
+    "host_port_fraction": 0.10543794105437941,
+    "local_commands_per_cycle": 1.5608136156081363,
+    "parallel_efficiency": 0.9464508094645081,
+    "speedup": 1.8929016189290162,
+    "vs_legacy_same_cores": 1.7783312577833126,
+    "vs_legacy_single_core": 1.8912411789124117
+  },
+  "directory": "Part3_Verification/multicore/results/autonomous-20261205/runs/cout64_seed7_c2",
+  "fixture_sha256": "0407b7365d24d1f2b419c644a5e81076b5f2e7c300b2f04cb75d5cf8d8a842fd",
+  "metrics": {
+    "per_core": [
+      {
+        "allocated_cycles": 9556,
+        "array_busy_cycles": 2664,
+        "busy_cycles": 8600,
+        "core": 0,
+        "execute_commands": 1296,
+        "local_commands": 7520
+      },
+      {
+        "allocated_cycles": 9184,
+        "array_busy_cycles": 2664,
+        "busy_cycles": 8600,
+        "core": 1,
+        "execute_commands": 1296,
+        "local_commands": 7520
+      }
+    ],
+    "totals": {
+      "all_local_issue_cycles": 6164,
+      "alloc_commands": 8,
+      "allocated_core_cycles": 18740,
+      "any_local_issue_cycles": 8876,
+      "array_busy_core_cycles": 5328,
+      "busy_core_cycles": 17200,
+      "cores": 2,
+      "cycles": 9636,
+      "early_read_commands": 0,
+      "execute_commands": 2592,
+      "host_backpressure_cycles": 16,
+      "host_gap": 0,
+      "host_gap_cycles": 0,
+      "host_transactions": 1016,
+      "idle_cycles": 8620,
+      "input_writes": 288,
+      "local_commands": 15040,
+      "multi_local_issue_cycles": 6164,
+      "overlapping_host_read_with_local_pmem_reads": 0,
+      "peak_local_issue": 2,
+      "protocol_checks": 0,
+      "raw_lanes": 1024,
+      "read_commands": 128,
+      "release_commands": 8,
+      "relu_lanes": 1024,
+      "responses": 128,
+      "start_commands": 8,
+      "tiles": 8,
+      "wait_done_cycles": 8600,
+      "waves": 4,
+      "weight_writes": 576,
+      "write_commands": 864
+    }
+  },
+  "ok": true,
+  "output_channels": 64,
+  "seed": 7
+}

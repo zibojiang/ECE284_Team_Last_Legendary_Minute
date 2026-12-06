@@ -23,6 +23,7 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 - `designs/team_baseline/hardware/`：团队 32-bit psum 的 WS 基线 B，供 BERT 使用。
 - `designs/output_stationary/hardware/`：OS 阵列、PE、IFIFO、core/corelet。
 - `designs/multicore/hardware/`：多核 wrapper 及它依赖的完整 core。
+- [`designs/multicore/autonomous/`](Part2_RTL/designs/multicore/autonomous/README.md)：新增的每核 RTL 控制器与单 host 事务入口；START 后各核独立执行固定卷积分块，复用原 core 算术逻辑。
 - `designs/differential/hardware/`：差分帧所需 signed activation、SFU 和参考帧存储扩展。
 
 四个团队设计保留 `hardware/{rtl,tb,filelists}` 的自包含结构，另有必要小型输入和来源清单。原 Alpha2 的硬件、验证和综合入口分别放在 Part2、Part3、Part4 的 pipelined 目录。每次只使用一个设计的 filelist；不能递归收集全仓库 Verilog 文件一起编译。
@@ -38,6 +39,7 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 - `Part3_Verification/vectors/course-template-best/`：原基线三图向量；`v2025`、`v2026` 是文件命名格式。
 - `Part3_Verification/pipelined/`：原 Alpha2 的 TB、70 例回归、周期分析与仿真归档，包含 Alpha1 padding-skip 模式。
 - `Part3_Verification/multicore/`：同负载 1/2/4 核性能基准、独立整数参考、阶段计数、扩展性图表和瓶颈分析。
+- [`Part3_Verification/multicore/run_autonomous.py`](Part3_Verification/multicore/run_autonomous.py)：每核自主控制版本的同负载对比入口；原 `run_perf.py` 继续作为逐拍命令供给基准。[优化报告](Part3_Verification/multicore/AUTONOMOUS_REPORT.md) 分别列出新旧架构的周期和加速比。
 
 原主线：`VGG16 导出 → 独立 golden → Part3 testbench → Part2 基线 A → 结果检查`。
 
@@ -54,6 +56,8 @@ NLP：`BERT 整数矩阵调用 → nlpmap 分块/调度 → nlp_matmul_tb → �
 - `team/`：团队 Quartus 与 AX7020 工程、板级控制器、约束、脚本和归档证据；计算核心引用 Part2 的独立设计。
 
 综合、仿真和上板是三个不同检查范围。目录迁移与打包通过不构成新的 Fmax、功耗或实板测量。
+
+新增 autonomous 版本的证据范围是 RTL 周期比较及单核 OOC 综合，尚无布局布线、上板或新 Fmax 结果；不能套用历史原始多核版本的 100 MHz 上板结果或 Quartus 频率。
 
 ## 报告与展示：Part5_Presentation_Report
 

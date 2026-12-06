@@ -1,0 +1,81 @@
+{
+  "correctness": {
+    "raw": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "fe8aee794a3eb3197888a9eb49f27e4df04d5c06bf53fe6eb6ee337174bf4211",
+      "lanes": 512,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "9f08bc65634a740768ddeae626e3d4c3309bfb760f98768432683d82d94c12cf",
+      "reordered_sha256": "fe8aee794a3eb3197888a9eb49f27e4df04d5c06bf53fe6eb6ee337174bf4211"
+    },
+    "relu": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "78eb05835461573f88d1efff9ce4a155abdf846045f1a23cc75036bc33a4577b",
+      "lanes": 512,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "fba14f56759f4127f3f41a1776d320bdfb03de9572d989289473b5c3e11b7740",
+      "reordered_sha256": "78eb05835461573f88d1efff9ce4a155abdf846045f1a23cc75036bc33a4577b"
+    }
+  },
+  "derived": {
+    "host_port_fraction": 0.05570175438596491,
+    "local_commands_per_cycle": 0.8245614035087719,
+    "parallel_efficiency": 1.0,
+    "speedup": 1.0,
+    "vs_legacy_same_cores": 0.9991228070175439,
+    "vs_legacy_single_core": 0.9991228070175439
+  },
+  "directory": "Part3_Verification/multicore/results/autonomous-20261205/runs/cout32_seed7_c1",
+  "fixture_sha256": "3667eafe3007248a43a70c6dfb741bd40eb63eeb04966f4cc4145ac23badf161",
+  "metrics": {
+    "per_core": [
+      {
+        "allocated_cycles": 9112,
+        "array_busy_cycles": 2664,
+        "busy_cycles": 8600,
+        "core": 0,
+        "execute_commands": 1296,
+        "local_commands": 7520
+      }
+    ],
+    "totals": {
+      "all_local_issue_cycles": 7520,
+      "alloc_commands": 4,
+      "allocated_core_cycles": 9112,
+      "any_local_issue_cycles": 7520,
+      "array_busy_core_cycles": 2664,
+      "busy_core_cycles": 8600,
+      "cores": 1,
+      "cycles": 9120,
+      "early_read_commands": 0,
+      "execute_commands": 1296,
+      "host_backpressure_cycles": 8,
+      "host_gap": 0,
+      "host_gap_cycles": 0,
+      "host_transactions": 508,
+      "idle_cycles": 8612,
+      "input_writes": 144,
+      "local_commands": 7520,
+      "multi_local_issue_cycles": 0,
+      "overlapping_host_read_with_local_pmem_reads": 0,
+      "peak_local_issue": 1,
+      "protocol_checks": 0,
+      "raw_lanes": 512,
+      "read_commands": 64,
+      "release_commands": 4,
+      "relu_lanes": 512,
+      "responses": 64,
+      "start_commands": 4,
+      "tiles": 4,
+      "wait_done_cycles": 8600,
+      "waves": 4,
+      "weight_writes": 288,
+      "write_commands": 432
+    }
+  },
+  "ok": true,
+  "output_channels": 32,
+  "seed": 7
+}

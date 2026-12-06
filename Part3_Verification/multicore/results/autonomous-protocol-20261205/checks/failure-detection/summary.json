@@ -1,0 +1,28 @@
+{
+  "benchmark": "Part3_Verification/multicore/results/autonomous-protocol-20261205/summary.json",
+  "checker_sha256": "ecd40655542f96234ba9f6346999eaa26e4827a72f24d67387af98a5b1bc8c93",
+  "executable_sha256": "1adbbef7092e58cbc42c963f3753fe30ae8f84cd2d28ef97606f9e402deeb2bc",
+  "ok": true,
+  "probes": [
+    {
+      "after": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff83",
+      "before": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff82",
+      "detected": true,
+      "expected_failure": "FAIL autonomous_perf_tb: relu=0 tile=0 pixel=0 lane=0",
+      "fault": "golden first word, lane 0, bit 0",
+      "returncode": 1,
+      "stage": "raw"
+    },
+    {
+      "after": "000000000000009a0000000000000000000000000000005e0000000000000001",
+      "before": "000000000000009a0000000000000000000000000000005e0000000000000000",
+      "detected": true,
+      "expected_failure": "FAIL autonomous_perf_tb: relu=1 tile=0 pixel=0 lane=0",
+      "fault": "golden first word, lane 0, bit 0",
+      "returncode": 1,
+      "stage": "relu"
+    }
+  ],
+  "testbench_sha256": "f7aa3d0e74a606b1111f014c3aae555cd095c4dfff62a4611914cef0ab8df39e",
+  "top": "autonomous_perf_tb"
+}

@@ -24,7 +24,12 @@ def main():
     summary = json.loads(args.summary.read_text(encoding="utf-8"))
     if not summary.get("ok"):
         parser.error("Requires a successful benchmark summary")
-    if perf.sha256(perf.TB) != summary["source"]["testbench_sha256"]:
+    autonomous = summary.get("variant", "").startswith("per-core hardware sequencers")
+    tb = perf.HERE / "tb/autonomous_perf_tb.v" if autonomous else perf.TB
+    tb_hash = (summary["source"]["personal_source_sha256"][perf.relative(tb)] if autonomous
+               else summary["source"]["testbench_sha256"])
+    top = "autonomous_perf_tb" if autonomous else "multicore_perf_tb"
+    if perf.sha256(tb) != tb_hash:
         parser.error("Testbench has changed since the measured run; rerun the benchmark first")
     if not args.tag or Path(args.tag).name != args.tag or args.tag in {".", ".."}:
         parser.error("--tag must be a simple directory name")
@@ -42,7 +47,8 @@ def main():
     evidence.mkdir(parents=True)
     scratch.mkdir()
     report = {"benchmark": perf.relative(args.summary),
-              "testbench_sha256": summary["source"]["testbench_sha256"],
+              "testbench_sha256": tb_hash, "top": top,
+              "checker_sha256": perf.sha256(Path(__file__)),
               "executable_sha256": perf.sha256(executable), "probes": [], "ok": False}
     for relu_flag, stage in enumerate(("raw", "relu")):
         perf.verify_fixture(fixture, first)
@@ -61,8 +67,8 @@ def main():
                                 stderr=subprocess.STDOUT, timeout=args.timeout)
         (evidence / f"{stage}.log").write_text(json.dumps(command) + "\n" + result.stdout +
                                                f"\nEXIT_CODE: {result.returncode}\n", encoding="utf-8")
-        expected = f"FAIL multicore_perf_tb: relu={relu_flag} tile=0 pixel=0 lane=0"
-        passed = result.returncode != 0 and expected in result.stdout and "PASS multicore_perf_tb" not in result.stdout
+        expected = f"FAIL {top}: relu={relu_flag} tile=0 pixel=0 lane=0"
+        passed = result.returncode != 0 and expected in result.stdout and f"PASS {top}" not in result.stdout
         report["probes"].append({"stage": stage, "fault": "golden first word, lane 0, bit 0",
                                   "before": before, "after": words[0], "returncode": result.returncode,
                                   "expected_failure": expected, "detected": passed})
