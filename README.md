@@ -63,11 +63,12 @@ The design directories contain actual source files, filelists, testbenches and r
 
 ## Evidence highlights
 
-Results retain the source and measurement scope linked below. The 2026-12-05 multicore experiments compare control architectures; the 2026-12-06 dataflow experiment compares matched single-array schedules; the 2026-12-08 experiment replaces the per-core schedule. Other entries preserve historical evidence.
+Results retain the source and measurement scope linked below. The baseline A FPGA and AX7020 entries use the current 32-bit-psum source (2026-12-21 and 2026-12-22). The 2026-12-05 multicore experiments compare control architectures; the 2026-12-06 dataflow experiment compares matched single-array schedules; the 2026-12-08 experiment replaces the per-core schedule. Other entries preserve historical evidence.
 
 - **VGG16:** 91.79% CIFAR-10 test accuracy and integer recovery error below 1e-5; see [model evidence](Part1_Models/README.md).
-- **Streaming and padding skip:** 8,256 → 921 → 653 cycles over stages 1–7, excluding verification readback; see [Alpha2](docs/part6/alpha2/README.md).
-- **Baseline A FPGA:** 98.16 MHz on Cyclone IV GX in the [archived run](Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md). That run used the earlier 16-bit-psum source; the current 32-bit-psum source has not been compiled yet.
+- **Streaming and padding skip:** 8,256 → 921 → 653 cycles over stages 1–7, excluding verification readback; see [Alpha2](docs/part6/alpha2/README.md). The counts are the same with 32-bit psums ([2026-12-21 regression](Part3_Verification/pipelined/results/verify-20261222T060604Z-993fa9/summary.md)).
+- **Baseline A FPGA (32-bit psums):** 96.79 MHz and 170.89 mW on Cyclone IV GX ([run](Part4_FPGA/results/run-20261222T205234Z-4ab797/summary.md)); the streaming variant reaches 92.63 MHz and 178.41 mW ([run](Part4_FPGA/pipelined/results/run-20261222T205235Z-4b2388/summary.md)). The earlier 16-bit-psum versions reached 98.16 MHz ([archived run](Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md)) and 99.03 MHz ([archived run](Part4_FPGA/pipelined/results/run-20261104T202839Z-ad9d09/summary.md)).
+- **Baseline A on the AX7020 board (32-bit psums):** timing is met at 50 and 100 MHz (WNS 8.849 and 1.461 ns), and all seven self-test runs pass at both clocks with zero mismatches. A build with corrupted reference data fails on sample 0 only, as intended; see [board evidence](Part4_FPGA/ax7020/README.md).
 - **Team architectures:** OS 69.96 MHz; multicore configurations 1/2/4 cores at 62.09/58.99/55.01 MHz. Corelet and full multicore designs have different SRAM boundaries; see [FPGA evidence](Part4_FPGA/README.md).
 - **Multicore scaling (2026-12-05):** identical 32-output-channel convolution takes 9,112 / 8,568 / 8,296 cycles on 1/2/4 cores; four-core speedup is 1.098× and parallel efficiency is 27.46%. All 18 runs pass. The shared command port limits scaling; see the [benchmark and analysis](Part3_Verification/multicore/PERFORMANCE_REPORT.md).
 - **Autonomous multicore scaling:** the same 32-output-channel task takes 9,120 / 4,818 / 2,667 cycles on 1/2/4 cores, giving 3.4196× four-core speedup relative to the autonomous one-core baseline and 85.49% parallel efficiency. See the [new RTL design](Part2_RTL/designs/multicore/autonomous/README.md) and [comparison report](Part3_Verification/multicore/AUTONOMOUS_REPORT.md). These are RTL cycle comparisons at a common assumed frequency; the new variant has single-core out-of-context synthesis only, without place-and-route, board validation, or a measured Fmax.
@@ -78,7 +79,7 @@ Results retain the source and measurement scope linked below. The 2026-12-05 mul
 
 Baseline A and the team baseline B are different implementations. Team extensions compare against baseline B (67.91 MHz), not baseline A. Power estimates, timing, RTL cycle counts and board observations retain their original conditions and scopes.
 
-The historical AX7020 100 MHz result and Quartus frequencies belong to the original designs. They do not establish the operating frequency or power of the autonomous or fused sequencers.
+The AX7020 results and Quartus frequencies belong to the designs named in each entry. They do not establish the operating frequency or power of the autonomous or fused sequencers.
 
 ## Run locally
 

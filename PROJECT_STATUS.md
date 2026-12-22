@@ -4,9 +4,38 @@
 
 当前向量是 [course-template-psum32](Part3_Verification/vectors/course-template-psum32/)，数值与原 16-bit 向量逐个相等。原向量保留在 `course-template-best/`，历史证据仍指向它。
 
-已在 Icarus 11.0 上通过：课程模板 22 例、流水线回归 70 例、数值边界、单元测试和 AX7020 自检仿真。各阶段周期数与 16-bit 版本相同。**XSim、Quartus、Vivado 构建和实板都还没有重跑。**
+全部回归先在 Icarus 11.0 上通过，随后在本机用 Vivado 2018.3 XSim 和 Icarus 10.1 重跑并归档。各阶段周期数与 16-bit 版本相同。到 2026-12-22，Quartus、AX7020 构建和实板也都用 32-bit 源码重新跑过：
 
-本仓库归档的基线 A 与流水线版综合数字（98.16 / 99.03 MHz、163.87 / 168.44 mW、4,743 / 5,269 LE）以及 AX7020 布线和实板结果，都属于 16-bit 版本，不能用来描述当前源码。
+| 项目 | 结果 | 证据 |
+| --- | --- | --- |
+| XSim 总验收 | 通过；课程模板 22 例在 XSim 和 Icarus 上都符合预期 | [run-20261222T060240Z-dcfd3d](Part2_RTL/results/run-20261222T060240Z-dcfd3d/summary.json) |
+| 流水线回归（Icarus 10.1） | 70 例全部符合预期；阶段 1–7 为 8,256（基线）、921（流水线）、653（流水线加 `+skip=2`）周期 | [verify-20261222T060604Z-993fa9](Part3_Verification/pipelined/results/verify-20261222T060604Z-993fa9/summary.md) |
+| AX7020 自检仿真 | base 和 corrupt 两种 ROM 在 Icarus 和 XSim 上都符合预期（corrupt 版应在 sample 0 上失败） | [p32sim](Part4_FPGA/ax7020/evidence/p32sim/summary.json) |
+| Quartus 19.1 | 基线和流水线版都编译成功，0 errors | [基线](Part4_FPGA/results/run-20261222T205234Z-4ab797/summary.md) · [流水线](Part4_FPGA/pipelined/results/run-20261222T205235Z-4b2388/summary.md) |
+| AX7020 构建 | 50 MHz 和 100 MHz 时序都收敛 | [p32b50](Part4_FPGA/ax7020/evidence/p32b50/summary.json) · [p32b100](Part4_FPGA/ax7020/evidence/p32b100/summary.json) · [p32c50](Part4_FPGA/ax7020/evidence/p32c50/summary.json) |
+| AX7020 实板 | base 版在 50 MHz 和 100 MHz 下各跑 7 次自检，0 失配；corrupt 版（50 MHz）在 sample 0 上按预期失败，其余样本通过 | [p32hw50](Part4_FPGA/ax7020/evidence/p32hw50/summary.json) · [p32hw100](Part4_FPGA/ax7020/evidence/p32hw100/summary.json) · [p32hwc50](Part4_FPGA/ax7020/evidence/p32hwc50/summary.json) |
+
+Quartus 对比（corelet，EP4CGX150DF31I7AD，Slow 1200mV 100C，20% 输入活动率）：
+
+| | 基线，16-bit | 基线，32-bit | 流水线，16-bit | 流水线，32-bit |
+| --- | --- | --- | --- | --- |
+| Fmax | 98.16 MHz | 96.79 MHz | 99.03 MHz | 92.63 MHz |
+| 总功耗 | 163.87 mW | 170.89 mW | 168.44 mW | 178.41 mW |
+| LE | 4,743 | 5,749 | 5,269 | 6,928 |
+| 寄存器 | 2,259 | 2,917 | 2,806 | 4,132 |
+
+16-bit 时流水线版的 Fmax 略高于基线，32-bit 时低于基线。流水线版现在的最差路径是 `sfp` 寄存器到输出 `pmem_d`，其中包含 2 ns 的外部 I/O 预算。
+
+AX7020 对比（基线 A 加自检工程，Vivado 2018.3 布线后）：
+
+| | 50 MHz，16-bit | 50 MHz，32-bit | 100 MHz，16-bit | 100 MHz，32-bit |
+| --- | --- | --- | --- | --- |
+| WNS | 10.513 ns | 8.849 ns | 1.468 ns | 1.461 ns |
+| LUT | 4,057 | 4,599 | 4,053 | 4,670 |
+| FF | 4,213 | 4,345 | 4,213 | 4,420 |
+| BRAM Tile | 16.5 | 30.5 | 16.5 | 26.5 |
+
+两张表里的 16-bit 数字来自 2026-11 的归档运行，只描述当时的源码，不能用来描述当前源码。
 
 # 2026-12-04 · 简历项目目录整合
 

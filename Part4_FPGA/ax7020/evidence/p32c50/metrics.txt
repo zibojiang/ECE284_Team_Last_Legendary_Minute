@@ -1,0 +1,8 @@
+setup_wns_ns=8.849
+setup_endpoint=u_selftest/u_core/u_corelet/u_l0/weights_reg[2][21]/R
+hold_wns_ns=0.049
+hold_endpoint=dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_0_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gdm.dm_gen.dm/RAM_reg_0_15_12_15/RAMA/I
+core_clock=clk_mmcm
+core_clock_period_ns=20.000
+unrouted_nets=0
+timing_met=1
