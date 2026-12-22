@@ -38,11 +38,11 @@ Alpha4、Alpha5 和 Alpha6 是团队在团队基线 RTL 上完成的，当前代
 
 ## 归档结果与报告边界
 
-Alpha2 的[归档仿真](../../Part3_Verification/pipelined/results/verify-20261104T204101Z-4e4d7d/summary.md)记录阶段 1–7 从 8256 降到 921 cycles，叠加 skip=2 为 653 cycles。该窗口排除验证读回等开销，不能与 TB 的 total 混用。
+Alpha2 的[归档仿真](../../Part3_Verification/pipelined/results/verify-20261104T204101Z-4e4d7d/summary.md)记录阶段 1–7 从 8256 降到 921 cycles，叠加 skip=2 为 653 cycles。该窗口排除验证读回等开销，不能与 TB 的 total 混用。[32-bit psum 版的回归](../../Part3_Verification/pipelined/results/verify-20261222T060604Z-993fa9/summary.md)周期数相同。
 
-[归档 Quartus 结果](../../Part4_FPGA/pipelined/results/run-20261104T202839Z-ad9d09/summary.md)为 Slow 1200mV 100C 下 99.03 MHz、5,269 LE、168.44 mW；功耗对应 50 MHz、20% 输入活动率的 vectorless 估算。当前清理没有重新综合，这些数字仍对应归档源码。
+Alpha2 当前源码（32-bit psum）的 [Quartus 结果](../../Part4_FPGA/pipelined/results/run-20261222T205235Z-4b2388/summary.md)为 Slow 1200mV 100C 下 92.63 MHz、6,928 LE、178.41 mW；同一流程下的 [32-bit 基线](../../Part4_FPGA/results/run-20261222T205234Z-4ab797/summary.md)为 96.79 MHz、5,749 LE、170.89 mW。[16-bit 版的归档结果](../../Part4_FPGA/pipelined/results/run-20261104T202839Z-ad9d09/summary.md)为 99.03 MHz、5,269 LE、168.44 mW，只对应当时的源码。功耗都是 50 MHz、20% 输入活动率下的 vectorless 估算。
 
-Alpha3 的[历史实板报告](alpha3/ALPHA3_REPORT.md)记录基线在 AX7020 上以 50/100 MHz 完成三图自检，以及损坏 golden 后按预期失败。实板功能验证、Vivado 估算功耗和 Part5 Cyclone IV corelet 结果须分别说明；没有板级实测功耗。
+Alpha3 的[历史实板报告](alpha3/ALPHA3_REPORT.md)记录 16-bit psum 版基线在 AX7020 上以 50/100 MHz 完成三图自检，以及损坏 golden 后按预期失败；32-bit 版的构建和实板结果见 [Part4 AX7020](../../Part4_FPGA/ax7020/README.md)。实板功能验证、Vivado 估算功耗和 Part5 Cyclone IV corelet 结果须分别说明；没有板级实测功耗。
 
 [2026-11-08 GUI 实板记录](../../Part4_FPGA/ax7020/evidence/gui-20261108-base50/summary.md)另存本轮 50 MHz 实现报告和用户的 sample 0/1、inter=1 截图；这两组均为 420 checks、9681 cycles、0 mismatches。其余样本/模式、100 MHz 和负向测试没有计入本轮确认范围。
 

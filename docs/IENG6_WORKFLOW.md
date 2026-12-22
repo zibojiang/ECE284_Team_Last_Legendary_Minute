@@ -104,4 +104,6 @@ tail -n 20 compile.log
 
 ## 当前证据边界
 
-历史 Part5 的 98.16 MHz / 163.87 mW 对应 `run-20261104T041133Z-41eec2`。当前改名和清理后的源码仍需新的 Quartus 结果。[AX7020 本轮 GUI 记录](../Part4_FPGA/ax7020/evidence/gui-20261108-base50/summary.md)属于 Xilinx 实板功能验证，不能替代课程要求的 Intel Part5 分析。
+当前源码（32-bit psum）的 Part5 结果是 96.79 MHz / 170.89 mW，来自 2026-12-22 的 [run-20261222T205234Z-4ab797](../Part4_FPGA/results/run-20261222T205234Z-4ab797/summary.md)，编译的是提交 `29c660a`。历史的 98.16 MHz / 163.87 mW 来自 [run-20261104T041133Z-41eec2](../Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md)，属于 16-bit psum 版本。
+
+[AX7020 的构建和实板结果](../Part4_FPGA/ax7020/README.md)以及 [2026-11-08 的 GUI 记录](../Part4_FPGA/ax7020/evidence/gui-20261108-base50/summary.md)属于 Xilinx 实板功能验证，不能替代课程要求的 Intel Part5 分析。

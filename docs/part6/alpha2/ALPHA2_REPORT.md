@@ -1,4 +1,6 @@
 > 本文为历史实验报告；当前目录和执行命令见 [现行入口](README.md)。历史数字与命令按原运行状态解读。
+>
+> 文中的频率、功耗、资源以及由它们推导的 latency 和能量都属于 16-bit psum 版本，不能用来描述当前的 32-bit 源码。32-bit 结果（2026-12-22）见 [现行入口](README.md)。周期数在两种位宽下相同。
 
 # Part6 Alpha2 报告：流水化（streaming）脉动阵列 · 2026-11-03/04（ieng6）
 
@@ -166,6 +168,8 @@ v1→最终的唯一变化是OFIFO结构（见第2节 #10）。最终版官方�
 能量用50 MHz是因为Quartus功耗分析在SDC的50 MHz时钟下进行，功耗与latency取同一频率才自洽。
 
 ## 9. English text for the final report (ready to paste)
+
+> 下面的英文文字和表格描述 16-bit psum 版本。要描述当前的 32-bit 源码，请改用 [README](README.md) 里的数字。
 
 **Alpha2 – pipelined (streaming) systolic array.** In the baseline, the 8×8 weight-stationary array accepts a
 new activation vector only when idle and the testbench waits for the OFIFO before issuing the next one, so each

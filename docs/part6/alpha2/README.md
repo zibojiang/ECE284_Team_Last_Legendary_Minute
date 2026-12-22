@@ -8,7 +8,34 @@ and the `inst[33:0]` encoding are unchanged (no extra control bit). The testbenc
 only its kij-loop schedule changes. Design: [DESIGN.md](DESIGN.md) · Chinese report with every command:
 [ALPHA2_REPORT.md](ALPHA2_REPORT.md).
 
-## Result (measured, 2026-11-04, ieng6)
+## Result: 32-bit psums (current source, measured 2026-12-21 and 2026-12-22)
+
+| | Baseline | Alpha2 | Alpha2 + skip=2 |
+| --- | ---: | ---: | ---: |
+| Cycles, stages 1–5 | 7951 | **616** | 392 |
+| Cycles per layer (stages 1–7) | 8256 | **921** (8.96× fewer) | 653 (12.64× fewer) |
+| Fmax, Slow 1200mV 100C (official, with 2 ns I/O budget) | **96.79 MHz** | 92.63 MHz | same RTL as Alpha2 |
+| Fmax register-to-register, Slow 1200mV 100C | 102.13 MHz | 109.67 MHz | same |
+| Latency per layer at Fmax (derived) | 85.30 µs | **9.94 µs** (8.58×) | 7.05 µs (12.10×) |
+| Total power, 20% input toggle, 50 MHz, vectorless | 170.89 mW | 178.41 mW (+4.4 %) | same |
+| Energy per layer at 50 MHz (derived = power × cycles × 20 ns) | 28.22 µJ | **3.29 µJ** (8.59× less) | 2.33 µJ |
+| Logic elements / registers / memory bits | 5,749 / 2,917 / 0 | 6,928 / 4,132 / 0 (+21 % / +42 %) | same |
+| MAC utilization, stages 1–5 | 4.1 % | 52.6 % | 25.5 % (of fewer, useful MACs) |
+| Functional result | zero mismatches | zero mismatches, bit-identical psums | zero mismatches |
+
+At this width Alpha2 clocks slightly lower than the baseline, so its latency gain comes entirely from the cycle
+count. Its worst path runs from the SFU register `sfp[128]` to the output `pmem_d[128]` and includes the 2 ns I/O
+budget. Accuracy is unchanged (Part1 W4A4 test accuracy 91.79 %): every raw, accumulated and ReLU value is
+bit-identical to the baseline golden.
+
+Regression: [verify-20261222T060604Z-993fa9](../../../Part3_Verification/pipelined/results/verify-20261222T060604Z-993fa9/summary.md)
+(70 cases, all expected, Icarus Verilog 10.1). Quartus:
+[baseline run-20261222T205234Z-4ab797](../../../Part4_FPGA/results/run-20261222T205234Z-4ab797/summary.md) and
+[Alpha2 run-20261222T205235Z-4b2388](../../../Part4_FPGA/pipelined/results/run-20261222T205235Z-4b2388/summary.md).
+
+## Earlier result: 16-bit psums (measured, 2026-11-04, ieng6)
+
+These numbers belong to the source before `psum_bw` changed from 16 to 32 on 2026-12-21.
 
 | | Baseline (Part2–5, frozen) | Alpha2 | Alpha2 + skip=2 |
 | --- | ---: | ---: | ---: |
@@ -23,12 +50,13 @@ only its kij-loop schedule changes. Design: [DESIGN.md](DESIGN.md) · Chinese re
 | MAC utilization, stages 1–5 | 4.1 % | 52.6 % | 25.5 % (of fewer, useful MACs) |
 | Functional result | zero mismatches | zero mismatches, bit-identical psums | zero mismatches |
 
-Accuracy is unchanged (Part1 W4A4 test accuracy 91.79 %): every raw, accumulated and ReLU value is
-bit-identical to the baseline golden. Regression: [results/verify-20261104T204101Z-4e4d7d](../../../Part3_Verification/pipelined/results/verify-20261104T204101Z-4e4d7d/summary.md)
+Regression: [results/verify-20261104T204101Z-4e4d7d](../../../Part3_Verification/pipelined/results/verify-20261104T204101Z-4e4d7d/summary.md)
 (70 cases, all expected; logs in `logs/`);
 Quartus: [results/quartus/run-20261104T202839Z-ad9d09](../../../Part4_FPGA/pipelined/results/run-20261104T202839Z-ad9d09/summary.md)
 (first iteration, superseded: [run-20261104T073111Z-ccc3b7](../../../Part4_FPGA/pipelined/results/run-20261104T073111Z-ccc3b7/summary.md),
 82.56 MHz because of a 4:1 FIFO read mux on the `pmem_d` output path).
+
+Cycles per stage in this run; the 32-bit regression gives the same counts:
 
 ![Cycles per stage](../../../Part3_Verification/pipelined/results/verify-20261104T204101Z-4e4d7d/cycles_per_stage.png)
 
@@ -88,7 +116,8 @@ cd - && $PY -B -m Part4_FPGA.scripts.summarize_quartus Part4_FPGA/pipelined/work
 
 - Power is Quartus vectorless at 20 % input toggle (confidence Low), like Part5; it cannot see that Alpha2 keeps
   the PEs busy ~13× more often, so Alpha2's real dynamic power would be higher than reported. Static power
-  (118.9 mW) dominates both designs, so energy per layer still scales mainly with the cycle count.
+  (about 119 mW at both psum widths) dominates both designs, so energy per layer still scales mainly with the
+  cycle count.
 - The TB must not issue `load` while vectors are in flight (weights shift through the PEs); the schedule waits
   for the last pop of the previous kij. Stage 6/7 (305 cycles) are unchanged and now dominate.
 - `+skip=2` relies on za = zw = 0 and no bias (padding contributes exactly 0), like Alpha1.
