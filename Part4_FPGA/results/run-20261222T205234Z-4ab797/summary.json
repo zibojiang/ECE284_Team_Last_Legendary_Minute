@@ -1,0 +1,568 @@
+{
+  "schema": "part5-quartus-summary-v1",
+  "run_id": "run-20261222T205234Z-4ab797",
+  "quartus_version": "19.1.0 Build 670 09/22/2019 SJ Lite Edition",
+  "flow_status": "Successful - Tue Dec 22 12:54:57 2026",
+  "fitter_status": "Successful - Tue Dec 22 12:54:25 2026",
+  "device": {
+    "family": "Cyclone IV GX",
+    "device": "EP4CGX150DF31I7AD",
+    "timing_models": "Final",
+    "top": "corelet"
+  },
+  "resources": {
+    "Total logic elements": "5,749 / 149,760 ( 4 % )",
+    "Total combinational functions": "5,428 / 149,760 ( 4 % )",
+    "Dedicated logic registers": "2,917 / 149,760 ( 2 % )",
+    "Total registers": "2917",
+    "Total pins": "1 / 508 ( < 1 % )",
+    "Total virtual pins": "837",
+    "Total memory bits": "0 / 6,635,520 ( 0 % )",
+    "Embedded Multiplier 9-bit elements": "0 / 720 ( 0 % )",
+    "Total PLLs": "0 / 8 ( 0 % )"
+  },
+  "timing": {
+    "clock_constraint": [
+      "corelet_clk",
+      "Base",
+      "20.000",
+      "50.0 MHz",
+      "0.000",
+      "10.000",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "{ clk }"
+    ],
+    "models": [
+      {
+        "model": "Slow 1200mV 100C Model",
+        "fmax": "96.79 MHz",
+        "restricted_fmax": "96.79 MHz",
+        "fmax_note": null,
+        "fmax_clock": "corelet_clk",
+        "setup_slack_ns": "9.668",
+        "setup_tns": "0.000",
+        "hold_slack_ns": "0.396",
+        "hold_tns": "0.000",
+        "recovery_slack_ns": null,
+        "recovery_tns": null,
+        "removal_slack_ns": null,
+        "removal_tns": null,
+        "minimum_pulse_width_slack_ns": "9.733",
+        "minimum_pulse_width_tns": "0.000"
+      },
+      {
+        "model": "Slow 1200mV -40C Model",
+        "fmax": "107.15 MHz",
+        "restricted_fmax": "107.15 MHz",
+        "fmax_note": null,
+        "fmax_clock": "corelet_clk",
+        "setup_slack_ns": "10.667",
+        "setup_tns": "0.000",
+        "hold_slack_ns": "0.325",
+        "hold_tns": "0.000",
+        "recovery_slack_ns": null,
+        "recovery_tns": null,
+        "removal_slack_ns": null,
+        "removal_tns": null,
+        "minimum_pulse_width_slack_ns": "9.725",
+        "minimum_pulse_width_tns": "0.000"
+      },
+      {
+        "model": "Fast 1200mV -40C Model",
+        "fmax": null,
+        "restricted_fmax": null,
+        "fmax_note": null,
+        "fmax_clock": null,
+        "setup_slack_ns": "13.585",
+        "setup_tns": "0.000",
+        "hold_slack_ns": "0.167",
+        "hold_tns": "0.000",
+        "recovery_slack_ns": null,
+        "recovery_tns": null,
+        "removal_slack_ns": null,
+        "removal_tns": null,
+        "minimum_pulse_width_slack_ns": "9.484",
+        "minimum_pulse_width_tns": "0.000"
+      }
+    ],
+    "slowest_model": "Slow 1200mV 100C Model",
+    "slowest_fmax": "96.79 MHz",
+    "slowest_restricted_fmax": "96.79 MHz",
+    "multicorner_summary": [
+      [
+        "Clock",
+        "Setup",
+        "Hold",
+        "Recovery",
+        "Removal",
+        "Minimum Pulse Width"
+      ],
+      [
+        "Worst-case Slack",
+        "9.668",
+        "0.167",
+        "N/A",
+        "N/A",
+        "9.484"
+      ],
+      [
+        "corelet_clk",
+        "9.668",
+        "0.167",
+        "N/A",
+        "N/A",
+        "9.484"
+      ],
+      [
+        "Design-wide TNS",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0"
+      ],
+      [
+        "corelet_clk",
+        "0.000",
+        "0.000",
+        "N/A",
+        "N/A",
+        "0.000"
+      ]
+    ],
+    "unconstrained_paths": {
+      "Illegal Clocks": "0",
+      "Unconstrained Clocks": "0",
+      "Unconstrained Input Ports": "0",
+      "Unconstrained Input Port Paths": "0",
+      "Unconstrained Output Ports": "0",
+      "Unconstrained Output Port Paths": "0"
+    },
+    "worst_setup_paths": {
+      "Slow 1200mV 100C Model": {
+        "Slack": "9.668",
+        "From Node": "ofifo:u_ofifo|read_ptr",
+        "To Node": "pmem_d[251]",
+        "Launch Clock": "corelet_clk",
+        "Latch Clock": "corelet_clk",
+        "Relationship": "20.000",
+        "Clock Skew": "-3.462",
+        "Data Delay": "4.850"
+      },
+      "Slow 1200mV -40C Model": {
+        "Slack": "10.667",
+        "From Node": "ofifo:u_ofifo|read_ptr",
+        "To Node": "pmem_d[251]",
+        "Launch Clock": "corelet_clk",
+        "Latch Clock": "corelet_clk",
+        "Relationship": "20.000",
+        "Clock Skew": "-3.020",
+        "Data Delay": "4.293"
+      },
+      "Fast 1200mV -40C Model": {
+        "Slack": "13.585",
+        "From Node": "inst[6]",
+        "To Node": "pmem_d[222]",
+        "Launch Clock": "corelet_clk",
+        "Latch Clock": "corelet_clk",
+        "Relationship": "20.000",
+        "Clock Skew": "0.000",
+        "Data Delay": "2.395"
+      }
+    },
+    "supplementary_reg2reg_io_paths_cut": [
+      {
+        "model": "Fast 1200mV -40C Model",
+        "fmax": "219.15 MHz",
+        "restricted_fmax": "219.15 MHz",
+        "worst_setup_path": {
+          "slack_ns": "15.437",
+          "from": "ws_array:u_array|ws_pe:rows[6].cols[4].pe|act_out[1]",
+          "to": "ws_array:u_array|ws_pe:rows[6].cols[5].pe|psum_out[31]"
+        },
+        "source": "reg2reg/Fast_1200mV_-40C_Model.fmax.txt"
+      },
+      {
+        "model": "Slow 1200mV -40C Model",
+        "fmax": "115.87 MHz",
+        "restricted_fmax": "115.87 MHz",
+        "worst_setup_path": {
+          "slack_ns": "11.370",
+          "from": "ws_array:u_array|ws_pe:rows[6].cols[4].pe|act_out[2]",
+          "to": "ws_array:u_array|ws_pe:rows[6].cols[5].pe|psum_out[31]"
+        },
+        "source": "reg2reg/Slow_1200mV_-40C_Model.fmax.txt"
+      },
+      {
+        "model": "Slow 1200mV 100C Model",
+        "fmax": "102.13 MHz",
+        "restricted_fmax": "102.13 MHz",
+        "worst_setup_path": {
+          "slack_ns": "10.209",
+          "from": "ws_array:u_array|ws_pe:rows[6].cols[4].pe|act_out[2]",
+          "to": "ws_array:u_array|ws_pe:rows[6].cols[5].pe|psum_out[31]"
+        },
+        "source": "reg2reg/Slow_1200mV_100C_Model.fmax.txt"
+      }
+    ]
+  },
+  "power": {
+    "total_thermal": "170.89 mW",
+    "core_dynamic_thermal": "41.93 mW",
+    "core_static_thermal": "118.92 mW",
+    "io_thermal": "10.04 mW",
+    "confidence": "Low: user provided insufficient toggle rate data",
+    "power_models": "Final",
+    "settings": {
+      "Default Power Input I/O Toggle Rate": "20.0%",
+      "Default Power Toggle Rate": "12.5%",
+      "Use vectorless estimation": "On",
+      "Use Input Files": "Off",
+      "Device Power Characteristics": "TYPICAL",
+      "Automatically Compute Junction Temperature": "On",
+      "Specified Junction Temperature": "25",
+      "Ambient Temperature": "25",
+      "Board thermal model": null
+    },
+    "operating_conditions": {
+      "Device power characteristics": "Typical",
+      "": "",
+      "Voltages": "",
+      "VCCINT": "1.20 V",
+      "VCCA": "2.50 V",
+      "VCCD_PLL": "1.20 V",
+      "VCC_CLKIN": "2.50 V",
+      "VCCA_GXB": "0.00 V",
+      "VCCH_GXB": "2.50 V",
+      "VCCL_GXB": "0.00 V",
+      "2.5 V I/O Standard": "2.5 V",
+      "Auto computed junction temperature": "25.9 degrees Celsius",
+      "Ambient temperature": "25.0 degrees Celsius",
+      "Junction-to-Case thermal resistance": "3.10 degrees Celsius/Watt",
+      "Case-to-Heat Sink thermal resistance": "0.10 degrees Celsius/Watt",
+      "Heat Sink-to-Ambient thermal resistance": "2.10 degrees Celsius/Watt",
+      "Board model used": "None"
+    },
+    "input_activity": {
+      "toggle_input_bits_assigned": 323,
+      "toggle_input_bits_in_signal_activities": 295,
+      "toggle_input_bits_with_node_assignment_source": 295,
+      "toggle_input_bits_absent_from_netlist": [
+        "inst[3]",
+        "inst[4]",
+        "inst[5]",
+        "inst[7]",
+        "inst[8]",
+        "inst[9]",
+        "inst[10]",
+        "inst[11]",
+        "inst[12]",
+        "inst[13]",
+        "inst[14]",
+        "inst[15]",
+        "inst[16]",
+        "inst[18]",
+        "inst[19]",
+        "inst[20]",
+        "inst[21]",
+        "inst[22]",
+        "inst[23]",
+        "inst[24]",
+        "inst[25]",
+        "inst[26]",
+        "inst[27]",
+        "inst[28]",
+        "inst[29]",
+        "inst[30]",
+        "inst[31]",
+        "inst[32]"
+      ],
+      "toggle_rates_mtps_seen": [
+        "10.000"
+      ],
+      "static_probabilities_seen": [
+        "0.500"
+      ],
+      "inactive_inputs": {
+        "reset": [
+          "0.000",
+          "0.000",
+          "Node assignment"
+        ]
+      },
+      "clk": [
+        "Input Pin",
+        "100.000",
+        "Node assignment",
+        "0.500",
+        "Node assignment"
+      ]
+    },
+    "confidence_metric_rows": [
+      [
+        "Data Source",
+        "Total",
+        "Pin",
+        "Registered",
+        "Combinational"
+      ],
+      [
+        "Simulation (from file)",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "-- Number of signals with Toggle Rate from Simulation",
+        "0 (0.0%)",
+        "0 (0.0%)",
+        "0 (0.0%)",
+        "0 (0.0%)"
+      ],
+      [
+        "-- Number of signals with Static Probability from Simulation",
+        "0 (0.0%)",
+        "0 (0.0%)",
+        "0 (0.0%)",
+        "0 (0.0%)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Node, entity or clock assignment",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "-- Number of signals with Toggle Rate from Node, entity or clock assignment",
+        "297 (2.8%)",
+        "1 (16.7%)",
+        "0 (0.0%)",
+        "296 (3.8%)"
+      ],
+      [
+        "-- Number of signals with Zero toggle rate, from Node, entity or clock assignment",
+        "1 (0.0%)",
+        "0 (0.0%)",
+        "0 (0.0%)",
+        "1 (0.0%)"
+      ],
+      [
+        "-- Number of signals with Static Probability from Node, entity or clock assignment",
+        "297 (2.8%)",
+        "1 (16.7%)",
+        "0 (0.0%)",
+        "296 (3.8%)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Vectorless estimation",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "-- Number of signals with Toggle Rate from Vectorless estimation",
+        "10340 (97.2%)",
+        "2 (33.3%)",
+        "2917 (100.0%)",
+        "7421 (96.2%)"
+      ],
+      [
+        "-- Number of signals with Zero toggle rate, from Vectorless estimation",
+        "4 (0.0%)",
+        "2 (33.3%)",
+        "0 (0.0%)",
+        "2 (0.0%)"
+      ],
+      [
+        "-- Number of signals with Static Probability from Vectorless estimation",
+        "10340 (97.2%)",
+        "2 (33.3%)",
+        "2917 (100.0%)",
+        "7421 (96.2%)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Default assignment",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "-- Number of signals with Toggle Rate from Default assignment",
+        "0 (0.0%)",
+        "0 (0.0%)",
+        "0 (0.0%)",
+        "0 (0.0%)"
+      ],
+      [
+        "-- Number of signals with Static Probability from Default assignment",
+        "3 (0.0%)",
+        "3 (50.0%)",
+        "0 (0.0%)",
+        "0 (0.0%)"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Assumed 0",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "-- Number of signals with Toggle Rate assumed 0",
+        "3 (0.0%)",
+        "3 (50.0%)",
+        "0 (0.0%)",
+        "0 (0.0%)"
+      ]
+    ]
+  },
+  "messages": {
+    "errors": 0,
+    "by_id": {
+      "Warning (292013)": {
+        "stages": [
+          "fit"
+        ],
+        "count": 1,
+        "first": "Feature LogicLock is only available with a valid subscription license. You can purchase a software subscription to gain full access to this feature."
+      },
+      "Warning (15714)": {
+        "stages": [
+          "fit"
+        ],
+        "count": 1,
+        "first": "Some pins have incomplete I/O assignments. Refer to the I/O Assignment Warnings report for details"
+      },
+      "Critical Warning (169085)": {
+        "stages": [
+          "fit"
+        ],
+        "count": 1,
+        "first": "No exact pin location assignment(s) for 1 pins of 1 total pins. For the list of pins please refer to the I/O Assignment Warnings table in the fitter report."
+      },
+      "Warning (169177)": {
+        "stages": [
+          "fit"
+        ],
+        "count": 1,
+        "first": "1 pins must meet Intel FPGA requirements for 3.3-, 3.0-, and 2.5-V interfaces. For more information, refer to AN 447: Interfacing Cyclone IV GX Devices with 3.3/3.0/2.5-V LVTTL/LVCMOS I/O Systems."
+      },
+      "Warning (215007)": {
+        "stages": [
+          "pow"
+        ],
+        "count": 1,
+        "first": "Toggle Rate Percentage assignments on certain nodes are ignored because a clock domain could not be identified for these nodes"
+      },
+      "Warning (215008)": {
+        "stages": [
+          "pow"
+        ],
+        "count": 28,
+        "first": "Toggle Rate Percentage assignment on \"inst[3]\" is ignored"
+      },
+      "Warning (215044)": {
+        "stages": [
+          "pow"
+        ],
+        "count": 1,
+        "first": "No board thermal model was selected.  Analyzing without board thermal modeling."
+      }
+    }
+  },
+  "package": {
+    "git": {
+      "head": "29c660ac1b1f7d193aa68edae4b40d644d0ae6e0",
+      "dirty": false
+    },
+    "counts": {
+      "virtual_pin_bits": 837,
+      "toggle_20pct_input_bits": 323,
+      "inactive_input_bits": 1,
+      "output_bits": 513
+    },
+    "clock": {
+      "port": "clk",
+      "name": "corelet_clk",
+      "period_ns": 20.0
+    },
+    "toggle_rate_semantics": "POWER_TOGGLE_RATE_PERCENTAGE 20 per input bit = 0.2 transitions per corelet_clk period; static probability 0.5; reset 0/0; clk from SDC"
+  },
+  "sources": {
+    "flow": "course_corelet.flow.rpt (in work/run-20261222T205234Z-4ab797; not committed)",
+    "map": "course_corelet.map.rpt (in work/run-20261222T205234Z-4ab797; not committed)",
+    "fit": "course_corelet.fit.rpt (in work/run-20261222T205234Z-4ab797; not committed)",
+    "sta": "course_corelet.sta.rpt (in work/run-20261222T205234Z-4ab797; not committed)",
+    "pow": "course_corelet.pow.rpt (in work/run-20261222T205234Z-4ab797; not committed)"
+  },
+  "copied_files_sha256": {
+    "compile.exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "compile.finished-utc.txt": "80096897ac119ecef32b55b273081dc526dc40e72de6a0b80b5b96e032d9090f",
+    "compile.log": "2800ac9eb368848fa8e67e49053004f96b14b168e1541f0e95e99e7598cddd7b",
+    "compile.started-utc.txt": "9c9b48ec59cb6eeef69e1d30a37cb0aae49b279363e0db037b53f877f9ac9b7a",
+    "compile.tcl": "ebd7a9e890cc67b5072fd1550d6982dee57bfaf204d088d84f2b1ec8f1b575d1",
+    "corelet.sdc": "3662ddd31f48e34efdaccedf524987024e57df102a7ba5fcc0f4ba242cfd9b88",
+    "course_corelet.fit.summary": "8fcb3eac6f94c1a8da816fe81cf114567f1910ad3b0c874a967d6b4e66347c82",
+    "course_corelet.flow.rpt": "a5a59799f8f7aaccb4d54d0c1d56b9f8bf1b128b492b9f676f6ab54c41e4ce9d",
+    "course_corelet.map.summary": "3824ba2af252c37e4653c5228bd529f340a9e359fef4a6504950196477ff8262",
+    "course_corelet.pow.summary": "339b5757abf1ec1219325dc2fe77251fab02b859853356c6b362130c2eaceff3",
+    "course_corelet.sta.summary": "e4c7e62b9d6c7e0f2be5f4d0fc8fe1ee89517f724ebc31e58c7320472dc2ec21",
+    "manifest.json": "2afb8bc26f9955d1e28f6a6bf437d7f999d8aeb3352d370f6344915fee8ddd0d",
+    "ports.tcl": "be877ed360a3a6cb8a00931567b6e54dbd12f732701ef18f02e93c0b0b6fb907",
+    "reg2reg/Fast_1200mV_-40C_Model.fmax.txt": "3e1753815b60265d37d13fba4010064564036204237ac4e2355e155e4c0415d7",
+    "reg2reg/Fast_1200mV_-40C_Model.hold.txt": "1c49ed96648d287ac2368de24bb6836a7350eac1fe178bf7b26fa0ddacfa6b13",
+    "reg2reg/Fast_1200mV_-40C_Model.setup.txt": "0cc356266011d2ba1c8a32da3976e2998007efc1d0e9761386c8a7dafc6dfb5d",
+    "reg2reg/Slow_1200mV_-40C_Model.fmax.txt": "f6a6424d251bb30a9645b58ad873983a89e1f6527c463b21d4887c08294afe5c",
+    "reg2reg/Slow_1200mV_-40C_Model.hold.txt": "f819b084fe981b4d2009f22f8c93891a6e77f79a1729bd16e2d36f104bf93fa4",
+    "reg2reg/Slow_1200mV_-40C_Model.setup.txt": "8e4435bef521db617520c3b9971b6e62c442227b5f2e4a69b647173070a8cf65",
+    "reg2reg/Slow_1200mV_100C_Model.fmax.txt": "edd164085d81a2022b026c0c8e37e884c8fad6c63c21355134f8ce2f9985516e",
+    "reg2reg/Slow_1200mV_100C_Model.hold.txt": "970b0e1f2e6d54d0743ba2245e31845c3eed8a7a4139c88da20a6cc28b95f7f6",
+    "reg2reg/Slow_1200mV_100C_Model.setup.txt": "6950b206dfbf02c8449bb0cc5f4ce7d5e2f12af2b1da0beb23d2aba581c07815",
+    "reg2reg.exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reg2reg.log": "2bdf747fb2aec02a9ed4644cf9f6fbe824822e785480fc2c6fb4d74f9dce1587",
+    "reg2reg_sta.tcl": "3047381fa1f5a134bbef318b52f46ffc7d8662e8a8f0e782889dadb019fb6ace",
+    "report_excerpts.txt": "260dc1a1320c38d5e7415f8c76580771dd735c9e5d13f7afecd08c678a40f87a",
+    "warnings.txt": "b9b23d7bb213e9b0b306207f53dbc864547628a627701f6b592dad22f7b17a5e"
+  }
+}

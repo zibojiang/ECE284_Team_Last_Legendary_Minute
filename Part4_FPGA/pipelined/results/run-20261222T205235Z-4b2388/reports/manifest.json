@@ -1,0 +1,114 @@
+{
+  "top": "corelet",
+  "part": "EP4CGX150DF31I7AD",
+  "quartus": "19.1",
+  "clock": {
+    "port": "clk",
+    "name": "corelet_clk",
+    "period_ns": 20.0
+  },
+  "parameters": {
+    "bw": 4,
+    "psum_bw": 32,
+    "col": 8,
+    "row": 8,
+    "ACT_UNSIGNED": 1
+  },
+  "ports": [
+    {
+      "name": "clk",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "reset",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "inst",
+      "direction": "input",
+      "msb": 33,
+      "lsb": 0,
+      "width": 34
+    },
+    {
+      "name": "inst_relu",
+      "direction": "input",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "xmem_q",
+      "direction": "input",
+      "msb": 31,
+      "lsb": 0,
+      "width": 32
+    },
+    {
+      "name": "pmem_q",
+      "direction": "input",
+      "msb": 255,
+      "lsb": 0,
+      "width": 256
+    },
+    {
+      "name": "pmem_d",
+      "direction": "output",
+      "msb": 255,
+      "lsb": 0,
+      "width": 256
+    },
+    {
+      "name": "ofifo_valid",
+      "direction": "output",
+      "msb": 0,
+      "lsb": 0,
+      "width": 1
+    },
+    {
+      "name": "sfp_out",
+      "direction": "output",
+      "msb": 255,
+      "lsb": 0,
+      "width": 256
+    }
+  ],
+  "counts": {
+    "virtual_pin_bits": 837,
+    "toggle_20pct_input_bits": 323,
+    "inactive_input_bits": 1,
+    "output_bits": 513
+  },
+  "toggle_rate_semantics": "POWER_TOGGLE_RATE_PERCENTAGE 20 per input bit = 0.2 transitions per corelet_clk period; static probability 0.5; reset 0/0; clk from SDC",
+  "variant": "Pipelined array (filelist Part2_RTL/designs/pipelined/filelists/corelet.f)",
+  "created_utc": "2026-12-22T20:52:35.138095+00:00",
+  "git": {
+    "head": "29c660ac1b1f7d193aa68edae4b40d644d0ae6e0",
+    "dirty": false
+  },
+  "sha256": {
+    "compile.tcl": "ebd7a9e890cc67b5072fd1550d6982dee57bfaf204d088d84f2b1ec8f1b575d1",
+    "corelet.sdc": "3662ddd31f48e34efdaccedf524987024e57df102a7ba5fcc0f4ba242cfd9b88",
+    "ports.tcl": "f25e170723a2d4e4f60053e0572e5e00c9b63e1b30436413bd8561979f1f5493",
+    "rtl/corelet.v": "5082965ff0b39148e0501315e59fb0bb74cc478d847f3c30752888c83296026e",
+    "rtl/l0.v": "fa90d3486b39c662de217060b128e9969b63c651ead60e9b7c58103a6240dfce",
+    "rtl/ofifo_stream.v": "0779d93f141597062091a90d3b524c8e35ca6f8e810e4d7d8cf8d9018e0062b9",
+    "rtl/sfu.v": "3ea8ef6f55c0660f2b186043bfe5ea98e24bd44817c969f17e221654c7b33b34",
+    "rtl/ws_array_stream.v": "9cb7e34596e88d367d6a112bd01457f855b471508b2f6a9a55c50babf9fe14f5",
+    "rtl/ws_pe.v": "6bc83833c35dde5f46e974efef9567d93c33d6510b787c0fec5eea10f5eea978"
+  },
+  "rtl_sources": {
+    "ws_pe.v": "Part2_RTL/rtl/ws_pe.v",
+    "ws_array_stream.v": "Part2_RTL/designs/pipelined/rtl/ws_array_stream.v",
+    "l0.v": "Part2_RTL/rtl/l0.v",
+    "ofifo_stream.v": "Part2_RTL/designs/pipelined/rtl/ofifo_stream.v",
+    "sfu.v": "Part2_RTL/rtl/sfu.v",
+    "corelet.v": "Part2_RTL/designs/pipelined/rtl/corelet.v"
+  }
+}
