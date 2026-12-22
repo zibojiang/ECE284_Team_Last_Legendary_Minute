@@ -1,4 +1,6 @@
 > 本文为历史实验报告；当前目录和执行命令见 [现行入口](README.md)。历史数字与命令按原运行状态解读。
+>
+> 文中的时序、资源和功耗都属于 16-bit psum 版本，不能用来描述当前的 32-bit 源码。32-bit 版的构建（2026-12-21）和实板结果（2026-12-22）见 [现行入口](README.md)。周期数、检查数和预期失败的位置在两种位宽下相同。
 
 # Part6 Alpha3 · AX7020 实板运行报告
 
@@ -163,6 +165,8 @@ $py -B Part6_Alpha/Alpha3_AX7020_OnBoard/scripts/run_hw.py --build-tag <build> -
 4. 通过 xsct 执行 `fpga -file`、`ps7_init`、`dow`、`con`，全部经 JTAG，不写 flash；在 `work/` 下建 venv 安装 pyserial，抓取 COM 口输出。
 
 ## 7. 可直接贴入最终报告（English）
+
+> 下面的英文文字和表格描述 16-bit psum 版本。要描述当前的 32-bit 源码，请改用 [README](README.md) 里的数字；32-bit 的损坏 golden 版本只在 50 MHz 上验证过。
 
 **On-board validation (Alpha3).** We ran the unmodified Part2 accelerator core on an ALINX AX7020 board (Zynq XC7Z020-2CLG400I), using the programmable logic only. A hardware sequencer replays the Part3 template testbench one TB step per clock. It drives the core with stimulus ROMs generated from the Part4 vectors, and on-chip compare logic performs the testbench's 420 checks (64 without intermediate checks) against golden ROMs. The design is programmed over JTAG; LEDs show PASS/FAIL, and the counts are read back through a Vivado VIO. Vivado mapped the HW7 SRAM models directly to block RAM. At both 50 MHz and 100 MHz, all three samples passed with zero mismatches. The cycle counts measured on the board (9681 and 8385) equal the Part3 simulation exactly. A negative build with two golden bits flipped reported FAIL on the board, with exactly the predicted number of mismatches (5 and 4); the unaffected samples still passed.
 
