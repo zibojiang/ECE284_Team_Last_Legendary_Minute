@@ -1,3 +1,13 @@
+# 2026-12-21 · 基线 A 的部分和改为 32 位
+
+`Part2_RTL/rtl` 的 `psum_bw` 默认值由 16 改为 32。流水线版、两个 testbench、数值边界检查、课程向量、Quartus 输入检查和 AX7020 自检工程同步修改。PE 的算术没有变；psum SRAM 由 4 个 bank（32 KiB）变为 8 个（64 KiB），写入时不再截位。
+
+当前向量是 [course-template-psum32](Part3_Verification/vectors/course-template-psum32/)，数值与原 16-bit 向量逐个相等。原向量保留在 `course-template-best/`，历史证据仍指向它。
+
+已在 Icarus 11.0 上通过：课程模板 22 例、流水线回归 70 例、数值边界、单元测试和 AX7020 自检仿真。各阶段周期数与 16-bit 版本相同。**XSim、Quartus、Vivado 构建和实板都还没有重跑。**
+
+本仓库归档的基线 A 与流水线版综合数字（98.16 / 99.03 MHz、163.87 / 168.44 mW、4,743 / 5,269 LE）以及 AX7020 布线和实板结果，都属于 16-bit 版本，不能用来描述当前源码。
+
 # 2026-12-04 · 简历项目目录整合
 
 报告目录已从 Part7_Presentation_Report 改为 [Part5_Presentation_Report](Part5_Presentation_Report/README.md)，顶层五个功能目录连续编号。当前目录、文件完整性及运行入口的全项目检查见 [PROJECT_FILE_AUDIT.md](docs/integration/PROJECT_FILE_AUDIT.md)。

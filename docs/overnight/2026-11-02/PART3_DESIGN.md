@@ -1,5 +1,8 @@
 # Part3 design note — template-compatible core (2026-11-02)
 
+> 2026-12-21: the default is now `psum_bw=32` (psum SRAM: 8 banks). This note describes the original 16-bit default;
+> interface, timing, memory map and cycle counts are unchanged.
+
 Goal: run the course `core_tb.v` template (2025 `ece284fa25-main/project/core_tb.v`) unchanged in
 interface, with the testbench as the controller, reusing the verified Part2 blocks.
 

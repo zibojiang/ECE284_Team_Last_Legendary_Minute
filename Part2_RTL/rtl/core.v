@@ -3,12 +3,12 @@
 // core_tb.v template (clk, reset, inst[33:0], D_xmem, ofifo_valid, sfp_out) plus
 // one extra control bit, inst_relu (SFU ReLU select, stage 7).
 //   xmem (L1, activations at 0.., weights at 1024..): one 2048 x 32 HW7 bank.
-//   pmem (psum): psum_bw*col bits = 128 -> four 2048 x 32 HW7 banks (psum_bw=16).
+//   pmem (psum): psum_bw*col bits = 256 -> eight 2048 x 32 HW7 banks (psum_bw=32).
 // The SRAM controls come straight from inst; corelet supplies pmem write data.
 // Plain Verilog-2001. Design note: docs/overnight/2026-11-02/PART3_DESIGN.md
 module core #(
     parameter integer bw = 4,
-    parameter integer psum_bw = 16,
+    parameter integer psum_bw = 32,
     parameter integer col = 8,
     parameter integer row = 8,
     parameter integer ACT_UNSIGNED = 1

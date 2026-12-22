@@ -24,6 +24,7 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 - `designs/output_stationary/hardware/`：OS 阵列、PE、IFIFO、core/corelet。
 - `designs/multicore/hardware/`：多核 wrapper 及它依赖的完整 core。
 - [`designs/multicore/autonomous/`](Part2_RTL/designs/multicore/autonomous/README.md)：新增的每核 RTL 控制器与单 host 事务入口；START 后各核独立执行固定卷积分块，复用原 core 算术逻辑。
+- [`designs/multicore/fused/`](Part2_RTL/designs/multicore/fused/README.md)：融合调度的每核时序器，替换 autonomous 的时序器文件；wrapper、主机协议和计算核不变。
 - `designs/differential/hardware/`：差分帧所需 signed activation、SFU 和参考帧存储扩展。
 
 四个团队设计保留 `hardware/{rtl,tb,filelists}` 的自包含结构，另有必要小型输入和来源清单。原 Alpha2 的硬件、验证和综合入口分别放在 Part2、Part3、Part4 的 pipelined 目录。每次只使用一个设计的 filelist；不能递归收集全仓库 Verilog 文件一起编译。
@@ -36,11 +37,12 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 - `Part3_Verification/run_design.py`：新增硬件设计的统一运行入口。
 - `Part3_Verification/make_submission.py`：按当前 filelist 生成课程提交包。
 - `Part3_Verification/model/`、`scripts/`、`tests/`：独立整数 golden、向量转换和输入/结果检查。
-- `Part3_Verification/vectors/course-template-best/`：原基线三图向量；`v2025`、`v2026` 是文件命名格式。
+- `Part3_Verification/vectors/course-template-psum32/`：基线 A 当前使用的三图向量（32-bit psum）；`course-template-best/` 是改位宽之前的 16-bit 版本，留作追溯。`v2025`、`v2026` 是文件命名格式。
 - `Part3_Verification/pipelined/`：原 Alpha2 的 TB、70 例回归、周期分析与仿真归档，包含 Alpha1 padding-skip 模式。
 - `Part3_Verification/multicore/`：同负载 1/2/4 核性能基准、独立整数参考、阶段计数、扩展性图表和瓶颈分析。
 - [`Part3_Verification/dataflow/`](Part3_Verification/dataflow/README.md)：单个 8×8 阵列的 WS、OS in-place、OS tap-wise 公平基准；统一精度、有效计算量及包含加载/读回的计时范围，保存阶段瓶颈与正确性证据。
 - [`Part3_Verification/multicore/run_autonomous.py`](Part3_Verification/multicore/run_autonomous.py)：每核自主控制版本的同负载对比入口；原 `run_perf.py` 继续作为逐拍命令供给基准。[优化报告](Part3_Verification/multicore/AUTONOMOUS_REPORT.md) 分别列出新旧架构的周期和加速比。
+- [`Part3_Verification/multicore/run_fused.py`](Part3_Verification/multicore/run_fused.py)：融合调度的同负载对比入口，使用参数化测试平台 `tb/fused_perf_tb.v`，可选新旧时序器和两种主机顺序；配套的故障注入、综合和图表脚本在同一目录。[融合调度报告](Part3_Verification/multicore/FUSED_REPORT.md) 记录周期、瓶颈和综合结果。
 
 原主线：`VGG16 导出 → 独立 golden → Part3 testbench → Part2 基线 A → 结果检查`。
 
@@ -58,7 +60,7 @@ NLP：`BERT 整数矩阵调用 → nlpmap 分块/调度 → nlp_matmul_tb → �
 
 综合、仿真和上板是三个不同检查范围。目录迁移与打包通过不构成新的 Fmax、功耗或实板测量。
 
-新增 autonomous 版本的证据范围是 RTL 周期比较及单核 OOC 综合，尚无布局布线、上板或新 Fmax 结果；不能套用历史原始多核版本的 100 MHz 上板结果或 Quartus 频率。
+新增 autonomous 版本的证据范围是 RTL 周期比较及单核 OOC 综合，尚无布局布线、上板或新 Fmax 结果；不能套用历史原始多核版本的 100 MHz 上板结果或 Quartus 频率。fused 版本的证据范围相同；另外，2 核和 4 核的 OOC 综合发现 autonomous wrapper 与计算核之间的一个组合环告警（LUTLP-1，两种时序器都有），修复前多核配置不能进入布局布线。
 
 ## 报告与展示：Part5_Presentation_Report
 

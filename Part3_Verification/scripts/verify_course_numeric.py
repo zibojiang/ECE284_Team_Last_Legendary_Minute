@@ -2,7 +2,7 @@
 
 Synthetic directed verification of the current inst-bus core/corelet, not VGG
 accuracy or real-layer evidence. Standalone PE/SFU checks cover signed-32 math;
-current corelet checks additionally cover signed-16 wrapping before ReLU.
+current corelet checks additionally cover signed-32 wrapping before ReLU.
 """
 
 import argparse
@@ -21,7 +21,7 @@ BASES = (0, 1, -1, 2147483647, -2147483648, 2147483600, -2147483600)
 WEIGHTS = (-8, -1, 0, 1, 7, -7, 3, -3)
 SFU_SOURCE = (2147483647, -2147483648, 0, -1, 1, 2147483646, -2147483647, 12345678)
 SFU_DESTINATION = (1, -1, 0, 1, -1, 2, -2, -12345678)
-WRAP_SOURCE = (32767, -32768, 32760, -32760, -10, 10, 0, 123)
+WRAP_SOURCE = (2147483647, -2147483648, 2147483640, -2147483640, -10, 10, 0, 123)
 WRAP_DESTINATION = (1, -1, 20, -20, 5, -20, 0, -123)
 
 
@@ -84,7 +84,7 @@ def check_core(path):
                                               kind="comparison")
     return {"public_core_modes": 2, "activation_encodings": 16, "read_vectors_per_mode": len(rows),
             "core_interface": "inst[33:0], inst_relu, D_xmem, ofifo_valid, sfp_out",
-            "core_psum_bits": 16,
+            "core_psum_bits": 32,
             "core_scalar_results": len(rows) * 8 * 2,
             "stages": ["L1", "L0", "array", "OFIFO", "psum SRAM", "SFU accumulation", "SFU ReLU"]}
 
@@ -108,13 +108,13 @@ def check_wrap(path):
     for index, row in enumerate(rows):
         phase, lane = divmod(index, 8)
         if tuple(map(int, row[:2])) != (phase, lane):
-            raise VerificationFailure(f"16-bit trace order mismatch at {index}", kind="comparison")
-        expected = signed(WRAP_SOURCE[lane] + (WRAP_DESTINATION[lane] if phase else 0), 16)
+            raise VerificationFailure(f"32-bit trace order mismatch at {index}", kind="comparison")
+        expected = signed(WRAP_SOURCE[lane] + (WRAP_DESTINATION[lane] if phase else 0), 32)
         if phase == 2:
             expected = max(0, expected)
-        if signed(hex_value(row[2], 4), 16) != expected:
+        if signed(hex_value(row[2], 8), 32) != expected:
             raise VerificationFailure(f"corelet wrap/ReLU mismatch phase={phase}, lane={lane}", kind="comparison")
-    return {"corelet_wrap16_scalar_results": len(rows), "corelet_wrap16_phases":
+    return {"corelet_wrap32_scalar_results": len(rows), "corelet_wrap32_phases":
             ["signed_input", "wrapping_add", "wrap_then_relu"]}
 
 

@@ -68,7 +68,7 @@ def verify_hw7_source(path, record_path=HW7_SOURCE_RECORD):
         "content_matches_2026_source": True,
         "byte_identical_to_observed_2026_checkout":
             hashlib.sha256(raw).hexdigest() == record["reference"]["observed_checkout_raw_sha256"],
-        "instances": {"core": {"xmem": 1, "pmem": 4}},
+        "instances": {"core": {"xmem": 1, "pmem": 8}},
     }
 
 

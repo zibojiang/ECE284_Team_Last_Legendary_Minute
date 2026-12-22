@@ -9,7 +9,7 @@
 - [multicore](multicore/README.md)：Alpha5 的可扩展多核与扩展 testbench。
 - [differential](differential/README.md)：新版课程 Part 2（本仓库 Part8）的差分处理。
 
-原有 16-bit psum 基线仍在 [Part2_RTL/rtl](../rtl/)，Alpha2 的流式替换模块仍由其独立 filelist 引用。不同设计重复定义 `core`、`corelet`、`l0` 等模块；**一次编译只使用一个设计的 filelist**，不能递归收集全部 `.v`。
+个人基线仍在 [Part2_RTL/rtl](../rtl/)（2026-12-21 起 psum 也是 32-bit），Alpha2 的流式替换模块仍由其独立 filelist 引用。不同设计重复定义 `core`、`corelet`、`l0` 等模块；**一次编译只使用一个设计的 filelist**，不能递归收集全部 `.v`。
 
 从仓库根目录执行：
 

@@ -30,7 +30,8 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-DEFAULT_VECTORS = ROOT / "Part3_Verification/vectors/course-template-best"
+DEFAULT_VECTORS = ROOT / "Part3_Verification/vectors/course-template-psum32"
+PSUM_BW = 32   # psum lane width of the vectors, core_tb.v and the RTL default
 TB = ROOT / "Part3_Verification/core_tb.v"
 FILELIST = ROOT / "Part2_RTL/filelists/core.f"
 BAD_MARKERS = ("CORE_TB_FAIL", "MISMATCH", "FILE_ERROR", "WATCHDOG", "Data ERROR", "PARAMETER_ERROR")
@@ -72,7 +73,7 @@ def preflight(vectors: Path, selected=None) -> tuple[dict, list[str], dict]:
     if manifest.get("schema") != "course-template-vectors-v1" or set(manifest.get("samples", {})) != required:
         raise ValueError("Expected the complete three-sample course-template manifest")
     if (manifest.get("checkpoint_sha256") != EXPECTED_CHECKPOINT_SHA or
-            [manifest.get(k) for k in ("psum_bw", "len_nij", "len_kij", "len_onij")] != [16, 36, 9, 16]):
+            [manifest.get(k) for k in ("psum_bw", "len_nij", "len_kij", "len_onij")] != [PSUM_BW, 36, 9, 16]):
         raise ValueError("Unexpected checkpoint or template geometry")
     samples = sorted(required) if selected is None else list(selected)
     if not samples or len(samples) != len(set(samples)) or not set(samples) <= required:
@@ -132,9 +133,9 @@ def preflight(vectors: Path, selected=None) -> tuple[dict, list[str], dict]:
             "input.txt": [pack(row, 4, False) for row in pad],
             "weight.txt": [pack([wgt[(oc * 8 + ic) * 9 + kij] for ic in range(8)], 4, True)
                            for kij in range(9) for oc in range(8)],
-            "psum.txt": [pack(row, 16, True) for row in relu],
-            "psum_acc.txt": [pack(row, 16, True) for row in acc],
-            "psum_kij.txt": [pack(row, 16, True) for plane in raw for row in plane],
+            "psum.txt": [pack(row, PSUM_BW, True) for row in relu],
+            "psum_acc.txt": [pack(row, PSUM_BW, True) for row in acc],
+            "psum_kij.txt": [pack(row, PSUM_BW, True) for plane in raw for row in plane],
             "acc_address.txt": [format(a, "011b") for a in addresses],
         }
         for filename, payload in expected_payload.items():
@@ -203,7 +204,7 @@ def _signed(v: int, bits: int) -> int:
     return v - (1 << bits) if v >> (bits - 1) else v
 
 
-def oracle_consistent(d: Path, psum_bw: int = 16) -> bool | None:
+def oracle_consistent(d: Path, psum_bw: int = PSUM_BW) -> bool | None:
     """True if expected == ReLU(conv(activation, weight)) for the files the TB would pick;
     None if the folder is not a valid single-choice set (the TB must FAIL on it)."""
     acts = [d / n for n in ("input.txt", "activation.txt", "activation_tile0.txt") if (d / n).exists()]

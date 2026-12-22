@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT))
 from Part3_Verification.scripts.run_template_tb import classify
 
 FILELIST = ROOT / "Part2_RTL/filelists/core.f"
-VECTORS = ROOT / "Part3_Verification/vectors/course-template-best"
+VECTORS = ROOT / "Part3_Verification/vectors/course-template-psum32"
 
 
 def tool(bin_dir, name):

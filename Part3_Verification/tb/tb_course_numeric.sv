@@ -38,7 +38,7 @@ module tb_course_numeric;
     reg inst_relu = 0;
     reg [31:0] xmem_data = 0;
     wire ofifo_s, ofifo_u;
-    wire [127:0] sfp_s, sfp_u;
+    wire [255:0] sfp_s, sfp_u;
     core #(.ACT_UNSIGNED(0)) core_signed (
         .clk(clk), .reset(core_reset), .inst(inst), .inst_relu(inst_relu),
         .D_xmem(xmem_data), .ofifo_valid(ofifo_s), .sfp_out(sfp_s)
@@ -48,12 +48,12 @@ module tb_course_numeric;
         .D_xmem(xmem_data), .ofifo_valid(ofifo_u), .sfp_out(sfp_u)
     );
 
-    // Isolated current corelet exercises the 16-bit boundary with arbitrary
+    // Isolated current corelet exercises the 32-bit boundary with arbitrary
     // external SRAM read words, including values not produced by this small layer.
     reg boundary_reset = 1, boundary_relu = 0;
     reg [33:0] boundary_inst = IDLE;
-    reg [127:0] boundary_q = 0;
-    wire [127:0] boundary_sfp;
+    reg [255:0] boundary_q = 0;
+    wire [255:0] boundary_sfp;
     corelet boundary (
         .clk(clk), .reset(boundary_reset), .inst(boundary_inst), .inst_relu(boundary_relu),
         .xmem_q(32'b0), .pmem_q(boundary_q), .pmem_d(), .ofifo_valid(), .sfp_out(boundary_sfp)
@@ -72,7 +72,7 @@ module tb_course_numeric;
     reg [31:0] weight_word;
     reg [255:0] expected_vector_s, expected_vector_u, observed_s, observed_u;
     reg [33:0] instruction;
-    reg signed [15:0] wrapped;
+    reg signed [31:0] wrapped;
 
     task automatic tick(input reg [33:0] word, input reg [31:0] data, input reg relu);
         begin
@@ -139,8 +139,8 @@ module tb_course_numeric;
                 end
                 expected_vector_s[32*c +: 32] = val_s;
                 expected_vector_u[32*c +: 32] = val_u;
-                observed_s[32*c +: 32] = {{16{sfp_s[16*c+15]}}, sfp_s[16*c +: 16]};
-                observed_u[32*c +: 32] = {{16{sfp_u[16*c+15]}}, sfp_u[16*c +: 16]};
+                observed_s[32*c +: 32] = sfp_s[32*c +: 32];
+                observed_u[32*c +: 32] = sfp_u[32*c +: 32];
             end
             if (observed_s !== expected_vector_s || observed_u !== expected_vector_u)
                 $fatal(1, "NUMERIC_CORE_MISMATCH activation=%0d phase=%0d", activation_code, result_phase);
@@ -170,7 +170,7 @@ module tb_course_numeric;
         src[4]=1; src[5]=2147483646; src[6]=-2147483647; src[7]=12345678;
         dst[0]=1; dst[1]=-1; dst[2]=0; dst[3]=1;
         dst[4]=-1; dst[5]=2; dst[6]=-2; dst[7]=-12345678;
-        wrap_src[0]=32767; wrap_src[1]=-32768; wrap_src[2]=32760; wrap_src[3]=-32760;
+        wrap_src[0]=32'sh7fffffff; wrap_src[1]=32'sh80000000; wrap_src[2]=2147483640; wrap_src[3]=-2147483640;
         wrap_src[4]=-10; wrap_src[5]=10; wrap_src[6]=0; wrap_src[7]=123;
         wrap_dst[0]=1; wrap_dst[1]=-1; wrap_dst[2]=20; wrap_dst[3]=-20;
         wrap_dst[4]=5; wrap_dst[5]=-20; wrap_dst[6]=0; wrap_dst[7]=-123;
@@ -278,27 +278,27 @@ module tb_course_numeric;
             tick(IDLE, 0, 0);
         end
 
-        // 16-bit corelet contract: sign extend inputs, add, wrap to 16 bits,
+        // 32-bit corelet contract: add the psum lanes, wrap to 32 bits,
         // THEN apply ReLU. Independent lane pairs cover both overflow directions.
         for (phase=0; phase<3; phase=phase+1) begin
             @(negedge clk); boundary_reset=1; boundary_inst=IDLE;
             @(posedge clk); #1;
             @(negedge clk); boundary_reset=0;
-            for (lane=0; lane<8; lane=lane+1) boundary_q[16*lane +: 16]=wrap_src[lane];
+            for (lane=0; lane<8; lane=lane+1) boundary_q[32*lane +: 32]=wrap_src[lane];
             boundary_inst=IDLE; boundary_inst[33]=1; boundary_relu=0;
             @(posedge clk); #1;
             if (phase != 0) begin
                 @(negedge clk);
-                for (lane=0; lane<8; lane=lane+1) boundary_q[16*lane +: 16]=wrap_dst[lane];
+                for (lane=0; lane<8; lane=lane+1) boundary_q[32*lane +: 32]=wrap_dst[lane];
                 boundary_relu=(phase == 2);
                 @(posedge clk); #1;
             end
             for (lane=0; lane<8; lane=lane+1) begin
                 wrapped=wrap_src[lane] + ((phase == 0) ? 0 : wrap_dst[lane]);
                 if (phase == 2 && wrapped < 0) wrapped=0;
-                if (boundary_sfp[16*lane +: 16] !== wrapped)
-                    $fatal(1, "NUMERIC_WRAP16_MISMATCH phase=%0d lane=%0d", phase, lane);
-                $fdisplay(wrap_file, "%0d %0d %04h", phase, lane, boundary_sfp[16*lane +: 16]);
+                if (boundary_sfp[32*lane +: 32] !== wrapped)
+                    $fatal(1, "NUMERIC_WRAP32_MISMATCH phase=%0d lane=%0d", phase, lane);
+                $fdisplay(wrap_file, "%0d %0d %08h", phase, lane, boundary_sfp[32*lane +: 32]);
                 wrap_values=wrap_values+1;
             end
         end

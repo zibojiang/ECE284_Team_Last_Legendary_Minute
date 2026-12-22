@@ -1,0 +1,4 @@
+COMMAND: F:\Anaconda\python.exe -I F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_FPGA\ax7020\scripts\gen_mem.py --out F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_FPGA\ax7020\work\p32sim\mem\corrupt --corrupt
+GEN_MEM_OK out=F:\projects\zynq_research\ECE284_Team_Last_Legendary_Minute\Part4_FPGA\ax7020\work\p32sim\mem\corrupt corrupt=1
+
+EXIT_CODE: 0

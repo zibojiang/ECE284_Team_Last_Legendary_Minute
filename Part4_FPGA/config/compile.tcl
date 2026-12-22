@@ -79,7 +79,7 @@ if {[catch {
     # Shared server: at most 4 threads.
     course_apply_setting set_global_assignment -name NUM_PARALLEL_PROCESSORS 4
     course_apply_setting set_global_assignment -name TIMING_ANALYZER_MULTICORNER_ANALYSIS ON
-    # corelet's wide SRAM/instruction buses would need ~450 package pins; they are virtual pins.
+    # corelet's wide SRAM/instruction buses would need ~840 package pins; they are virtual pins.
     # Only the clock is a physical pin. This is a corelet-only fit, not a board pinout.
     foreach port $course_virtual_ports {
         course_apply_setting set_instance_assignment -name VIRTUAL_PIN ON -to $port

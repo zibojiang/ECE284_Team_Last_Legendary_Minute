@@ -8,12 +8,21 @@ Developed for ECE 284 by Team Last Legendary Minute. This portfolio integrates t
 
 中文导览：模型与 NLP 看 **Part1_Models**；基线、流水线、OS、多核和差分硬件看 **Part2_RTL**；仿真入口看 **Part3_Verification**；综合与上板工程看 **Part4_FPGA**。完整目录见 [README_STRUCTURE.md](README_STRUCTURE.md)。
 
+## CPU, GPU and FPGA comparison
+
+See the [platform report](Part3_Verification/multicore/PLATFORM_REPORT.md) and [interactive latency calculator](Part3_Verification/multicore/results/platforms-v1/index.html). The eight-core design takes 3,842 cycles with a full weight load and 2,245 cycles with resident weights for a 512-channel convolution. Its 100 MHz OOC result projects to 38.42 µs and 22.45 µs respectively. The CPU and GPU medians are measured on the host. Board integration and transfer overhead remain unmeasured.
+
+## Four-core convolution results
+
+The [local accumulation benchmark](Part3_Verification/multicore/LOCAL_ACCUM_REPORT.md) measures **18.65×** equal-clock RTL speedup over the original single-core direct-command controller for a 64-output convolution (18,224 → 977 cycles). Holding the four cores, host schedule and resident inputs fixed, local accumulation reduces latency from 1,365 to 977 cycles. For a single 512-channel VGG16 convolution, the matched four-core pair takes 8,673 and 6,241 cycles. These results exclude board I/O and full-network inference.
+
 ## Capabilities
 
 - **Quantized CNN:** VGG16 W4A4 training, integer layer export, and independent reference checking on CIFAR-10.
 - **Transformer mapping:** all 22 BERT-tiny matrix products mapped onto an unchanged 8×8 WS core through tiling, signed-input correction and generated instruction schedules. Embeddings, normalization, softmax and other host operations remain in software.
-- **Hardware variants:** a maintained 16-bit-psum baseline, a separate 32-bit-psum team baseline, an OS array, a parameterized multicore wrapper, and differential video-frame processing.
+- **Hardware variants:** a maintained baseline and a separate team baseline (both with 32-bit psums), an OS array, a parameterized multicore wrapper, and differential video-frame processing.
 - **Autonomous multicore control:** one RTL sequencer per 8×8 core executes a complete fixed-size convolution tile after START, while payload writes and final reads retain a single shared host interface.
+- **Fused per-core schedule:** a drop-in sequencer overlaps operand reads, array launches and partial-sum writeback, and launches only the vectors whose results are read, on the unchanged arithmetic core and host interface.
 - **Scheduling:** streamed execution and padding-zero skipping, compared using common inputs and reference results.
 - **Verification and implementation:** integer golden models, positive/negative RTL tests, Quartus reports and AX7020 board self-tests.
 
@@ -30,6 +39,10 @@ Part2_RTL/
     output_stationary/hardware/      OS array, IFIFO, core and testbenches
     multicore/hardware/              scalable_core and its verification
     multicore/autonomous/            per-core RTL sequencers and shared host-transaction wrapper
+    multicore/fused/                 fused-schedule replacement for the per-core sequencer
+    multicore/broadcast/             multicast host writes and independent grant logic
+    multicore/local_accum/           in-place pixel sums on output FIFO pops
+    multicore/packed_weights/        paired weight writes and reusable per-core storage
     differential/hardware/           frame deltas and reference-frame accumulation
 Part3_Verification/                  testbenches, golden models, vectors and unified runners
   pipelined/                        streaming / padding-skip regression, profiler and results
@@ -50,21 +63,22 @@ The design directories contain actual source files, filelists, testbenches and r
 
 ## Evidence highlights
 
-Results retain the source and measurement scope linked below. The 2026-12-05 multicore experiments compare control architectures; the 2026-12-06 dataflow experiment compares matched single-array schedules. Other entries preserve historical evidence.
+Results retain the source and measurement scope linked below. The 2026-12-05 multicore experiments compare control architectures; the 2026-12-06 dataflow experiment compares matched single-array schedules; the 2026-12-08 experiment replaces the per-core schedule. Other entries preserve historical evidence.
 
 - **VGG16:** 91.79% CIFAR-10 test accuracy and integer recovery error below 1e-5; see [model evidence](Part1_Models/README.md).
 - **Streaming and padding skip:** 8,256 → 921 → 653 cycles over stages 1–7, excluding verification readback; see [Alpha2](docs/part6/alpha2/README.md).
-- **Baseline A FPGA:** 98.16 MHz on Cyclone IV GX in the [archived run](Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md). The cleaned source has not been reimplemented for that figure.
+- **Baseline A FPGA:** 98.16 MHz on Cyclone IV GX in the [archived run](Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md). That run used the earlier 16-bit-psum source; the current 32-bit-psum source has not been compiled yet.
 - **Team architectures:** OS 69.96 MHz; multicore configurations 1/2/4 cores at 62.09/58.99/55.01 MHz. Corelet and full multicore designs have different SRAM boundaries; see [FPGA evidence](Part4_FPGA/README.md).
 - **Multicore scaling (2026-12-05):** identical 32-output-channel convolution takes 9,112 / 8,568 / 8,296 cycles on 1/2/4 cores; four-core speedup is 1.098× and parallel efficiency is 27.46%. All 18 runs pass. The shared command port limits scaling; see the [benchmark and analysis](Part3_Verification/multicore/PERFORMANCE_REPORT.md).
 - **Autonomous multicore scaling:** the same 32-output-channel task takes 9,120 / 4,818 / 2,667 cycles on 1/2/4 cores, giving 3.4196× four-core speedup relative to the autonomous one-core baseline and 85.49% parallel efficiency. See the [new RTL design](Part2_RTL/designs/multicore/autonomous/README.md) and [comparison report](Part3_Verification/multicore/AUTONOMOUS_REPORT.md). These are RTL cycle comparisons at a common assumed frequency; the new variant has single-core out-of-context synthesis only, without place-and-route, board validation, or a measured Fmax.
+- **Fused per-core schedule (2026-12-08):** with only the per-core sequencer replaced, the same task takes 2,232 / 1,374 / 945 cycles on 1/2/4 cores, which is 4.08× / 6.63× / 9.64× over the original one-core run of 9,112 cycles; the one-core gain uses no additional PEs. Letting the host read and refill finished cores without a wave barrier gives 891 cycles (10.23×), and 12.10× on the 64-output-channel task, with identical hardware and transactions. All 36 runs are bit-exact. See the [RTL design](Part2_RTL/designs/multicore/fused/README.md) and [report](Part3_Verification/multicore/FUSED_REPORT.md). These are RTL cycles at a common assumed frequency: one-core out-of-context synthesis passes with essentially unchanged area, while two- and four-core synthesis reports a combinational-loop alert in the shared wrapper, present with the earlier sequencer as well, that must be removed before place-and-route.
 - **BERT-tiny:** SST-2 82.45%, AG News 93.03%; 220 RTL matrix calls from 10 sentences compared 921,280 results with zero mismatches; see [mapping and evidence](Part1_Models/bert_tiny/README.md).
 - **Single-array dataflow comparison (2026-12-06):** one 8×8 W4A4 array takes 4,916 / 3,244 / 5,996 cycles for WS / OS in-place / OS tap-wise on the same 32-output-channel convolution. OS in-place reaches 1.5154× relative to the matched WS schedule; OS tap-wise takes 21.97% more cycles. All packed-data writes and final reads are included. See the [dataflow report](Part3_Verification/dataflow/PERFORMANCE_REPORT.md) for scheduling and measurement boundaries; these cycles use a separate baseline from the multicore experiment.
 - **Differential frames:** four frames use 5 array passes instead of 8, with 118,896 → 75,402 scheduling cycles on the archived case; see [differential processing](docs/part8/README.md).
 
 Baseline A and the team baseline B are different implementations. Team extensions compare against baseline B (67.91 MHz), not baseline A. Power estimates, timing, RTL cycle counts and board observations retain their original conditions and scopes.
 
-The historical AX7020 100 MHz result and Quartus frequencies belong to the original designs. They do not establish the operating frequency or power of the new autonomous sequencers.
+The historical AX7020 100 MHz result and Quartus frequencies belong to the original designs. They do not establish the operating frequency or power of the autonomous or fused sequencers.
 
 ## Run locally
 
@@ -82,6 +96,9 @@ python -B Part3_Verification/multicore/run_perf.py
 
 # Repeat the same workloads with autonomous per-core RTL control
 python -B Part3_Verification/multicore/run_autonomous.py
+
+# Repeat them with the fused per-core schedule
+python -B Part3_Verification/multicore/run_fused.py
 
 # Compare WS and both OS schedules on one 8x8 array
 python -B Part3_Verification/dataflow/run_compare.py

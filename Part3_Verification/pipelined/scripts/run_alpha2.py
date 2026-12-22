@@ -29,7 +29,8 @@ import uuid
 
 HERE = Path(__file__).resolve().parents[1]          # Part3_Verification/pipelined
 ROOT = HERE.parents[1]                              # repository root
-VEC = ROOT / "Part3_Verification/vectors/course-template-best"
+VEC = ROOT / "Part3_Verification/vectors/course-template-psum32"
+PSUM_BW = 32                                        # psum lane width of the vectors, both TBs and the RTL default
 SAMPLES = ["sample-00000", "sample-00001", "sample-00002"]
 BASE_F = ROOT / "Part2_RTL/filelists/core.f"
 ALPHA_F = ROOT / "Part2_RTL/designs/pipelined/filelists/core.f"
@@ -56,9 +57,9 @@ def s4(v):
     return v - 16 if v & 8 else v
 
 
-def wrap16(v):
-    v &= 0xFFFF
-    return v - 0x10000 if v & 0x8000 else v
+def wrap_psum(v):
+    v &= (1 << PSUM_BW) - 1
+    return v - (1 << PSUM_BW) if v >> (PSUM_BW - 1) else v
 
 
 def load_case(dd, naming):
@@ -89,13 +90,13 @@ def golden(a, w):
                     n = (oi + ki) * 6 + (oj + kj)
                     for c in range(8):
                         v[c] += raw[(ki * 3 + kj) * 36 + n][c]
-            acc.append([wrap16(x) for x in v])
+            acc.append([wrap_psum(x) for x in v])
     relu = [[max(0, x) for x in v] for v in acc]
-    return [[wrap16(x) for x in v] for v in raw], acc, relu
+    return [[wrap_psum(x) for x in v] for v in raw], acc, relu
 
 
 def vec_to_line(v):
-    return "".join(format(x & 0xFFFF, "016b") for x in reversed(v))
+    return "".join(format(x & ((1 << PSUM_BW) - 1), f"0{PSUM_BW}b") for x in reversed(v))
 
 
 def golden_selfcheck(dd):

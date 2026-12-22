@@ -29,6 +29,16 @@ class TemplateGateTests(unittest.TestCase):
         self.assertEqual(len(audit["part1_crosscheck"]), 3)
         self.assertTrue(audit["complete_sample_selection"])
 
+    def test_psum_width_matches_rtl_testbenches_and_fixture(self):
+        pattern = rf"parameter (?:integer )?psum_bw = {runner.PSUM_BW}\b"
+        for rel in ("Part2_RTL/rtl/core.v", "Part2_RTL/rtl/corelet.v", "Part3_Verification/core_tb.v",
+                    "Part2_RTL/designs/pipelined/rtl/corelet.v",
+                    "Part3_Verification/pipelined/tb/core_tb_pipelined.v"):
+            with self.subTest(source=rel):
+                self.assertRegex((runner.ROOT / rel).read_text(encoding="utf-8"), pattern)
+        with self.assertRaisesRegex(ValueError, "template geometry"):   # archived 16-bit fixture
+            runner.preflight(runner.ROOT / "Part3_Verification/vectors/course-template-best")
+
     def test_current_and_legacy_source_paths_verify_the_same_exports(self):
         dest = self.fixture()
         manifest_path = dest / "manifest.json"

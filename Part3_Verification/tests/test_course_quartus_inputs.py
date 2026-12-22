@@ -22,8 +22,8 @@ class CourseQuartusInputTests(unittest.TestCase):
     def test_real_local_contract(self):
         _, generated, result = pcq.build()
         self.assertEqual(result["top"], "corelet")
-        self.assertEqual(result["counts"]["toggle_20pct_input_bits"], 195)
-        self.assertEqual(result["counts"]["virtual_pin_bits"], 453)
+        self.assertEqual(result["counts"]["toggle_20pct_input_bits"], 323)
+        self.assertEqual(result["counts"]["virtual_pin_bits"], 837)
         self.assertNotIn("@CORELET_", generated["corelet.sdc"])
 
     def test_missing_min_delay_rejected(self):

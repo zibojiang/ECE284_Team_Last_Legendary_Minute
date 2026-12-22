@@ -62,7 +62,7 @@ uses the course flow in a fresh `sim/` + `datafiles/` folder: `/usr/bin/iverilog
 `vvp compiled [+check_intermediate] [+skip=N]`. A single manual Alpha2 run:
 
 ```bash
-mkdir -p /tmp/a2/sim /tmp/a2/datafiles && cp Part3_Verification/vectors/course-template-best/sample-00000/v2026/* /tmp/a2/datafiles/
+mkdir -p /tmp/a2/sim /tmp/a2/datafiles && cp Part3_Verification/vectors/course-template-psum32/sample-00000/v2026/* /tmp/a2/datafiles/
 (grep -v '^#' Part2_RTL/designs/pipelined/filelists/core.f | sed "s#^#$PWD/#"; echo $PWD/Part3_Verification/pipelined/tb/core_tb_pipelined.v) > /tmp/a2/sim/filelist
 cd /tmp/a2/sim && /usr/bin/iverilog -o compiled -c filelist && vvp compiled +check_intermediate
 ```

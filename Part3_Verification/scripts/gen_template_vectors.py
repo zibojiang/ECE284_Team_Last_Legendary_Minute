@@ -27,7 +27,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED_CHECKPOINT_SHA = "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160"
 DEFAULT_SOURCE = ROOT / "Part1_Models/artifacts/notebook_runs/20261031"
-DEFAULT_OUT = ROOT / "Part3_Verification/vectors/course-template-best"
+DEFAULT_OUT = ROOT / "Part3_Verification/vectors/course-template-psum32"
 C = 8            # input = output channels = array rows = columns
 H = W = 4        # output and unpadded input size
 K = 3            # kernel
@@ -201,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source-dir", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--psum-bw", type=int, default=16)
+    parser.add_argument("--psum-bw", type=int, default=32)
     args = parser.parse_args(argv)
     source = args.source_dir.resolve()
     out = args.out.resolve()

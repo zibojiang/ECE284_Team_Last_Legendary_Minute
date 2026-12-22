@@ -32,7 +32,8 @@
 module core_tb;
 
 parameter bw = 4;
-parameter psum_bw = 16;
+parameter psum_bw = 32;  // team 2026-12-21: 32-bit psums (template default 16). For 16-bit psum files
+                         // override it, e.g. iverilog -Pcore_tb.psum_bw=16 ...
 parameter len_kij = 9;
 parameter len_onij = 16;
 parameter col = 8;

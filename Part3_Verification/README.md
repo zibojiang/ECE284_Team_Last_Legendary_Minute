@@ -60,6 +60,8 @@ $vivado = 'F:\Vivado\Vivado\2018.3\bin'
 
 新增的 [autonomous RTL](../Part2_RTL/designs/multicore/autonomous/README.md) 在每个核内实现真实控制状态机，START 后独立生成逐拍控制，外部数据仍经过同一个 host 入口。使用 `python -B Part3_Verification/multicore/run_autonomous.py` 重跑相同输入与权重；[自主控制版本报告](multicore/AUTONOMOUS_REPORT.md) 记录新旧架构的对比、主机间隔与协议验证。32 输出通道任务的 1/2/4 核为 9,120 / 4,818 / 2,667 周期，四核相对该版本单核加速 3.4196×、并行效率 85.49%。这些是同频假设下的 RTL 周期结果；新增设计仅有单核 OOC 综合，尚无布局布线或上板频率数据。
 
+[fused RTL](../Part2_RTL/designs/multicore/fused/README.md) 在此基础上只替换每核时序器，把读、发射和写回重叠执行，并且只发射会被读取的向量。使用 `python -B Part3_Verification/multicore/run_fused.py` 重跑相同输入与权重；[融合调度报告](multicore/FUSED_REPORT.md) 记录三代设计的对比、两种主机顺序、故障注入和综合结果。32 输出通道任务的 1/2/4 核为 2,232 / 1,374 / 945 周期，相对原始直接命令单核为 4.08× / 6.63× / 9.64×；主机改用连续顺序后四核为 891 周期（10.23×）。同样是 RTL 周期结果：单核 OOC 综合通过，2/4 核综合发现共享 wrapper 的一个组合环告警（autonomous 版本同样存在），尚未修复。
+
 ```powershell
 python -B Part3_Verification/run_design.py --design team_baseline --check-only
 python -B Part3_Verification/run_design.py --design team_baseline
@@ -74,11 +76,13 @@ python -B Part3_Verification/run_design.py --design differential --prepare-only
 
 [gen_template_vectors.py](scripts/gen_template_vectors.py) 校验 Part1 导出 manifest/hash，用独立整数循环生成 golden，并逐值核对中间与最终输出。已有向量的 RTL 验证无需 checkpoint、CIFAR 数据集或 PyTorch。
 
-[course-template-best](vectors/course-template-best/) 保存三图，每图有 v2026 与 v2025 两种命名格式。默认 psum_bw=16；重新生成应写入新工作目录：
+[course-template-psum32](vectors/course-template-psum32/) 保存三图，每图有 v2026 与 v2025 两种命名格式，psum 每 lane 32 bit、每行 256 位。默认 psum_bw=32；重新生成应写入新工作目录：
 
 ```powershell
 & $py -B Part3_Verification/scripts/gen_template_vectors.py --out Part3_Verification/work/new-template-vectors
 ```
+
+改位宽之前的 16-bit 向量保留在 [course-template-best](vectors/course-template-best/)，历史证据仍指向它。课程模板的 psum 默认是 16 bit；要用 16-bit 格式的 psum 文件，编译时覆盖 testbench 参数，RTL 会一起切换：`iverilog -Pcore_tb.psum_bw=16 …`。
 
 每个输入角色必须恰好有一种合法命名。正常输入必须出现 CORE_TB_PASS 且 errors=0；错误输入必须按预期失败。仅模拟器退出码不能证明功能通过。完整检查包含 420 项，默认 TA 模式包含 64 项；统计窗口在日志中分别记录。
 

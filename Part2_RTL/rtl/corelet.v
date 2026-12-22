@@ -21,7 +21,7 @@
 //  - reset clears decode, counters, L0, PEs, OFIFO and sfp; SRAM data survives.
 module corelet #(
     parameter integer bw = 4,
-    parameter integer psum_bw = 16,
+    parameter integer psum_bw = 32,
     parameter integer col = 8,
     parameter integer row = 8,
     parameter integer ACT_UNSIGNED = 1
@@ -100,7 +100,8 @@ module corelet #(
             assign sfp_next[psum_bw*lane +: psum_bw] =
                 inst_relu ? relu_result[32*lane +: psum_bw] : sum_lane;
             // pmem write data: OFIFO front (stage 5) or SFU register (stages 6/7).
-            // Truncation of the signed-32 array result is lossless here (see note).
+            // psum_bw=32 stores the signed-32 array result unchanged; a smaller psum_bw
+            // keeps only its low bits (see note).
             assign pmem_d[psum_bw*lane +: psum_bw] =
                 ofifo_rd ? fifo_front[32*lane +: psum_bw] : sfp_lane;
         end

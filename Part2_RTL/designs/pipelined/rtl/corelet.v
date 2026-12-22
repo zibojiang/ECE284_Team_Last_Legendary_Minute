@@ -35,7 +35,7 @@
 //  - reset clears decode, counters, L0, PEs, OFIFO and sfp; SRAM data survives.
 module corelet #(
     parameter integer bw = 4,
-    parameter integer psum_bw = 16,
+    parameter integer psum_bw = 32,
     parameter integer col = 8,
     parameter integer row = 8,
     parameter integer ACT_UNSIGNED = 1

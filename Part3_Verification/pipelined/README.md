@@ -1,6 +1,6 @@
 # Pipelined array verification
 
-`tb/` 保存流式 testbench 和周期 profiler；`scripts/` 维护三图回归及周期图生成。RTL 取自 [Part2 的 pipelined 设计](../../Part2_RTL/designs/pipelined/README.md)，向量复用 `Part3_Verification/vectors/course-template-best`。
+`tb/` 保存流式 testbench 和周期 profiler；`scripts/` 维护三图回归及周期图生成。RTL 取自 [Part2 的 pipelined 设计](../../Part2_RTL/designs/pipelined/README.md)，向量复用 `Part3_Verification/vectors/course-template-psum32`。
 
 在仓库根目录运行（工具路径按本机修改）：
 

@@ -1,6 +1,6 @@
 # 团队 weight-stationary 基线
 
-来自 `alpha-nlp` @ `4379cbc` 的硬件部分，来源见 [provenance.json](provenance.json)。这是 32-bit psum 的团队基线，与 `Part2_RTL/rtl` 中原有 16-bit psum 基线分别维护；BERT-tiny 与团队 FPGA 流程使用这里的源码。
+来自 `alpha-nlp` @ `4379cbc` 的硬件部分，来源见 [provenance.json](provenance.json)。这是 32-bit psum 的团队基线，与 `Part2_RTL/rtl` 中的个人基线分别维护；BERT-tiny 与团队 FPGA 流程使用这里的源码。
 
 - `hardware/rtl/`：`mac`、`mac_tile`、`mac_array`、FIFO、SFU、core/corelet 与 SRAM。
 - `hardware/filelists/core.f`、`corelet.f`：相对于本目录的独立编译清单。

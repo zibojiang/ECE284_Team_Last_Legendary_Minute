@@ -44,12 +44,12 @@ class Sandbox:
 class PortDerivationTests(unittest.TestCase):
     def test_ports_derived_from_rtl(self):
         params, ports = pcq.read_ports(ROOT / "Part2_RTL/rtl/corelet.v")
-        self.assertEqual(params, {"bw": 4, "psum_bw": 16, "col": 8, "row": 8, "ACT_UNSIGNED": 1})
+        self.assertEqual(params, {"bw": 4, "psum_bw": 32, "col": 8, "row": 8, "ACT_UNSIGNED": 1})
         got = [(p["name"], p["direction"], p["width"]) for p in ports]
         self.assertEqual(got, [("clk", "input", 1), ("reset", "input", 1), ("inst", "input", 34),
-                               ("inst_relu", "input", 1), ("xmem_q", "input", 32), ("pmem_q", "input", 128),
-                               ("pmem_d", "output", 128), ("ofifo_valid", "output", 1),
-                               ("sfp_out", "output", 128)])
+                               ("inst_relu", "input", 1), ("xmem_q", "input", 32), ("pmem_q", "input", 256),
+                               ("pmem_d", "output", 256), ("ofifo_valid", "output", 1),
+                               ("sfp_out", "output", 256)])
 
     def test_parameter_expression_widths(self):
         params = {"bw": 4, "row": 8, "psum_bw": 16, "col": 8}
@@ -63,8 +63,8 @@ class PortDerivationTests(unittest.TestCase):
     def test_classification_counts(self):
         _, ports = pcq.read_ports(ROOT / "Part2_RTL/rtl/corelet.v")
         cls = pcq.classify(ports)
-        self.assertEqual(len(cls["virtual"]), 1 + 34 + 1 + 32 + 128 + 128 + 1 + 128)
-        self.assertEqual(len(cls["toggle"]), 34 + 1 + 32 + 128)
+        self.assertEqual(len(cls["virtual"]), 1 + 34 + 1 + 32 + 256 + 256 + 1 + 256)
+        self.assertEqual(len(cls["toggle"]), 34 + 1 + 32 + 256)
         self.assertEqual(cls["inactive"], ["reset"])
         self.assertNotIn("clk", cls["virtual"])
         self.assertTrue(all("*" not in b for b in cls["virtual"] + cls["toggle"]))
@@ -77,7 +77,7 @@ class PortDerivationTests(unittest.TestCase):
             _, generated, summary = sb.build()
             self.assertIn("dbg_in[7]", generated["ports.tcl"])
             self.assertIn("dbg_in[*]", generated["corelet.sdc"])
-            self.assertEqual(summary["counts"]["toggle_20pct_input_bits"], 195 + 8)
+            self.assertEqual(summary["counts"]["toggle_20pct_input_bits"], 323 + 8)
         finally:
             sb.close()
 
@@ -153,7 +153,7 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(json.loads((out / "manifest.json").read_text())["counts"], manifest["counts"])
             ports_tcl = (out / "ports.tcl").read_text()
             toggle = re.search(r"set course_toggle_inputs \{([^}]*)\}", ports_tcl).group(1).split()
-            self.assertEqual(len(toggle), 195)
+            self.assertEqual(len(toggle), 323)
             self.assertNotIn("reset", toggle)
             with self.assertRaisesRegex(ValueError, "Refusing to reuse"):
                 pcq.write_package(out, files, generated, summary)

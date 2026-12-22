@@ -3,10 +3,10 @@
 // Column c of a vector leaves the array c cycles after column 0, so lane c is
 // delayed by (7-c) register stages; all eight lanes are then aligned with
 // column 7 and one complete vector is pushed per cycle (col_valid[7]).
-// Lanes are kept LANE_W (= psum_bw) bits wide: the baseline truncates the
-// signed-32 array lanes to psum_bw at the psum SRAM write, so truncating here
-// gives the same psum SRAM contents (lossless for this layer, see
-// docs/overnight/2026-11-02/PART3_DESIGN.md section 6).
+// Lanes are kept LANE_W (= psum_bw) bits wide. At the default 32 the signed-32
+// array lanes are kept whole; a smaller psum_bw truncates them here, which gives
+// the same psum SRAM contents as the baseline's truncation at the SRAM write
+// (docs/overnight/2026-11-02/PART3_DESIGN.md section 6).
 // FIFO: 2^DEPTH_LOG2 entries, shift style: entry 0 is always the head, so
 // front_data comes straight from a register (no read multiplexer on the
 // corelet -> pmem_d output path). A pop shifts the entries toward the head.
@@ -18,7 +18,7 @@
 // M9K shift-tap RAM, which the baseline does not use).
 // Plain Verilog-2001.
 module ofifo_stream #(
-    parameter integer LANE_W = 16,
+    parameter integer LANE_W = 32,
     parameter integer DEPTH_LOG2 = 2
 ) (
     input wire clk, rst,

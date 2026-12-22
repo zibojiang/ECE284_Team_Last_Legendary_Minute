@@ -20,6 +20,10 @@ the renamed source has not been rerun through Quartus. The Quartus project name
 
 ## Result (2026-11-03, ieng6, Quartus Prime 19.1.0 Build 670 Lite)
 
+**This result is for 16-bit psums.** On 2026-12-21 the default `psum_bw` became 32. The generated package now has
+837 virtual pins and 323 toggling input bits, against the 453 and 195 described below, and it has not been compiled
+yet. Run the flow again before quoting a frequency, power or area for the current source.
+
 Run `run-20261104T041133Z-41eec2` (UTC run ID; local date 2026-11-03), source = Part2_RTL at branch
 `part5/ieng6-2026-11-03` (no RTL change). Details: [summary.md](results/run-20261104T041133Z-41eec2/summary.md) ·
 [summary.json](results/run-20261104T041133Z-41eec2/summary.json) · [report copies](results/run-20261104T041133Z-41eec2/reports/).

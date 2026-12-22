@@ -36,9 +36,9 @@ module a3_selftest #(
     // ---------------- ROMs ----------------
     reg [31:0]  xin_rom [0:383];
     reg [10:0]  aad_rom [0:767];
-    reg [127:0] fin_rom [0:63];
-    reg [127:0] acc_rom [0:63];
-    reg [127:0] kij_rom [0:1023];
+    reg [255:0] fin_rom [0:63];
+    reg [255:0] acc_rom [0:63];
+    reg [255:0] kij_rom [0:1023];
     initial begin
         $readmemb({MEM_DIR, "xin.mem"}, xin_rom);
         $readmemb({MEM_DIR, "aad.mem"}, aad_rom);
@@ -74,7 +74,7 @@ module a3_selftest #(
     wire k_raw, k_finr, k_fin, k_acc, wd_err;
     wire [8:0] k_idx;
     wire ofifo_valid;
-    wire [127:0] sfp_out;
+    wire [255:0] sfp_out;
 
     a3_seq u_seq (
         .clk(clk), .rst(rst), .start(go), .inter_in(inter_in), .ofifo_valid(ofifo_valid),
@@ -106,7 +106,7 @@ module a3_selftest #(
         dx_q <= xin_rom[{sample, t_xidx}];
     end
 
-    core #(.bw(4), .psum_bw(16), .col(8), .row(8)) u_core (
+    core #(.bw(4), .psum_bw(32), .col(8), .row(8)) u_core (
         .clk(clk), .reset(rst | t_rst), .inst(inst_q), .inst_relu(relu_q),
         .D_xmem(dx_q), .ofifo_valid(ofifo_valid), .sfp_out(sfp_out)
     );
@@ -115,7 +115,7 @@ module a3_selftest #(
     // Golden words are read with the request (registered ROM read) and compared
     // with sfp_out in the next cycle, which is the cycle core_tb.v compares in.
     wire [9:0] kij_base = {sample, 8'd0} + {sample, 6'd0} + {sample, 2'd0};  // sample*324
-    reg [127:0] kij_q, fin_q, acc_q;
+    reg [255:0] kij_q, fin_q, acc_q;
     reg c_raw, c_finr, c_fin, c_acc;
     reg [8:0] c_idx;
     always @(posedge clk) begin
@@ -130,11 +130,11 @@ module a3_selftest #(
         end
     end
 
-    wire [127:0] sfp_relu;
+    wire [255:0] sfp_relu;
     genvar lane;
     generate
         for (lane = 0; lane < 8; lane = lane + 1) begin: g_relu
-            assign sfp_relu[16*lane +: 16] = sfp_out[16*lane + 15] ? 16'd0 : sfp_out[16*lane +: 16];
+            assign sfp_relu[32*lane +: 32] = sfp_out[32*lane + 31] ? 32'd0 : sfp_out[32*lane +: 32];
         end
     endgenerate
     wire e_raw  = c_raw  && (sfp_out  != kij_q);

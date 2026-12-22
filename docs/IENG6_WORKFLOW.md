@@ -55,7 +55,7 @@ QUARTUS=/software/quartus-lite/quartus/bin
 "$PY" -B -m Part4_FPGA.scripts.prepare_course_quartus --check-only
 ```
 
-应看到输入预检：`PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=6 virtual=453 toggle20=195 inactive=1`。这一步只验证输入和配置，不能当成 Quartus 编译成功。
+应看到输入预检：`PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=6 virtual=837 toggle20=323 inactive=1`（32-bit psum；2026-12-21 之前的 16-bit 版本为 453 / 195）。这一步只验证输入和配置，不能当成 Quartus 编译成功。
 
 `Part2_RTL/run_checks.py`、`Part3_Verification/run.py` 的默认流程和 `Part3_Verification/make_submission.py` 需要 XSim；它们不会在只有 Icarus 的环境自动退化为 Icarus-only。完整 XSim 验证在配有 Vivado 的环境运行。Alpha2 的独立 runner 可以显式使用 Linux Icarus：
 

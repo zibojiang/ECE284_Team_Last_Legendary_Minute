@@ -2,7 +2,7 @@
 
 原有基线使用 core / corelet 和课程 inst[33:0] 指令总线，另有 inst_relu 控制 SFU ReLU。Part3 testbench 安排每拍操作；这套基线的旧命令接口及其专用测试、编译清单已经退役。
 
-团队新增的硬件现已实质集成到 [designs/](designs/README.md)：`team_baseline`、`output_stationary`、`multicore`、`differential` 各含 RTL、独立 filelist、TB、输入及来源记录。统一运行入口为 [Part3_Verification/run_design.py](../Part3_Verification/run_design.py)，这些设计无需读取 `archive/Team_Repo/`。原有基线和团队基线的位宽、接口及模块实现不同，使用各自的编译清单，不能混编。
+团队新增的硬件现已实质集成到 [designs/](designs/README.md)：`team_baseline`、`output_stationary`、`multicore`、`differential` 各含 RTL、独立 filelist、TB、输入及来源记录。统一运行入口为 [Part3_Verification/run_design.py](../Part3_Verification/run_design.py)，这些设计无需读取 `archive/Team_Repo/`。原有基线和团队基线都是 32-bit psum，但接口及模块实现不同，使用各自的编译清单，不能混编。
 
 ## 模块与边界
 
@@ -20,11 +20,11 @@
 
 ## 数值与时序
 
-默认 bw=4、row=8、col=8、psum_bw=16、ACT_UNSIGNED=1。当前 Part1 使用 U4 activation（0..15）和 S4 weight（硬件 -8..7，导出权重 -7..7）。PE 也支持有符号 activation。
+默认 bw=4、row=8、col=8、psum_bw=32、ACT_UNSIGNED=1（2026-12-21 之前 psum_bw=16）。当前 Part1 使用 U4 activation（0..15）和 S4 weight（硬件 -8..7，导出权重 -7..7）。PE 也支持有符号 activation。
 
-xmem 每字 32 bit，装八个 4-bit lane；pmem 默认每字 128 bit，装八个 signed-16 lane。lane 0 位于低位。内部阵列/OFIFO 每 lane 为 signed-32；核心边界截取 psum_bw 位，SFU 按该宽度回绕后执行可选 ReLU。所有测试向量必须满足所选位宽。
+xmem 每字 32 bit，装八个 4-bit lane；pmem 默认每字 256 bit，装八个 signed-32 lane。lane 0 位于低位。内部阵列/OFIFO 每 lane 也是 signed-32，默认位宽下写 pmem 不截位；psum_bw 设得更小时，核心边界只保留低 psum_bw 位。SFU 按 psum_bw 回绕后执行可选 ReLU。所有测试向量必须满足所选位宽。
 
-地址为 11-bit **字地址**，范围 0..2047。默认 xmem 用一个 SRAM bank（8 KiB），pmem 用四个 bank（32 KiB）。一次阵列执行产生一个空间位置、一个 kernel offset 的八通道结果；3×3 卷积的各 offset 由 SFU 累加后执行 ReLU。
+地址为 11-bit **字地址**，范围 0..2047。默认 xmem 用一个 SRAM bank（8 KiB），pmem 用八个 bank（64 KiB）。一次阵列执行产生一个空间位置、一个 kernel offset 的八通道结果；3×3 卷积的各 offset 由 SFU 累加后执行 ReLU。
 
 l0_wr/load/execute 经过一拍译码寄存器；acc/ofifo_rd 按指令在下一上升沿作用。详细接口及存储映射见[设计说明](../docs/overnight/2026-11-02/PART3_DESIGN.md)（历史模块前缀对应当前短名称）。
 

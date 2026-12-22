@@ -1,0 +1,25 @@
+COMMAND ["F:\\Vivado\\Vivado\\2018.3\\bin\\xelab.bat", "work.corelet", "-s", "corelet_sim", "--debug", "typical", "--mt", "off"]
+Vivado Simulator 2018.3
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: F:/Vivado/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe work.corelet -s corelet_sim --debug typical --mt off 
+Turned off multi-threading.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.l0
+Compiling module work.ws_pe(ACT_UNSIGNED=1)
+Compiling module work.ws_array(ACT_UNSIGNED=1)
+Compiling module work.ofifo
+Compiling module work.sfu
+Compiling module work.corelet
+Built simulation snapshot corelet_sim
+
+****** Webtalk v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/work/run-20261222T060240Z-dcfd3d/corelet/xsim.dir/corelet_sim/webtalk/xsim_webtalk.tcl -notrace
+INFO: [Common 17-206] Exiting Webtalk at Mon Dec 21 22:03:02 2026...
