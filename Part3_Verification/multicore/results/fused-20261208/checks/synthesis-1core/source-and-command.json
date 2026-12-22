@@ -1,0 +1,113 @@
+{
+  "command": [
+    "F:\\Vivado\\Vivado\\2018.3\\bin\\vivado.bat",
+    "-mode",
+    "batch",
+    "-nojournal",
+    "-nolog",
+    "-notrace",
+    "-source",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/synthesis_check.tcl",
+    "-tclargs",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-1core/sources.txt",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/fused-20261208/checks/synthesis-1core",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-1core",
+    "1"
+  ],
+  "exit_code": 0,
+  "source": {
+    "compile_order": [
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/core.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/corelet.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/pe/mac.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/pe/mac_tile.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/array/mac_array.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/buffers/fifo_sync.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/buffers/l0.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/buffers/ofifo.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/sfu/sfu.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/rtl_fix/sram_32b_w2048.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/rtl_fix/sram_128b_w2048.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/personal/tile_sequencer.v",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/personal/autonomous_multicore.v"
+    ],
+    "compiled_rtl_sha256": {
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/personal/autonomous_multicore.v": "7eab6905be82a38aa4dd5ba32e26e90da2a0e49c2cb27c5cb31f6a645603c737",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/personal/tile_sequencer.v": "82bdb5ff595f7d74ca8f0c385e51372f289aab516580328c2574cc744638ec98",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/rtl_fix/sram_128b_w2048.v": "52aa4d71d19f4aef451de82a3d98b7326499eb18cf3c542af4dcaeb893dfadb3",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/rtl_fix/sram_32b_w2048.v": "0bb8e33c45b74fa7238fee2f642fed3367a26a26c80aa67f72c8653ef9746454",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/array/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/buffers/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/buffers/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/buffers/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/core.v": "66caaa8ada0d57f0be1f18bb35a9d63b82319e8605ff5630378940da33cdedf5",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/pe/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/pe/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+      "Part3_Verification/work/fused_synthesis/fused-20261208-1core/src/hardware/rtl/sfu/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f"
+    },
+    "fixture_and_checker_sha256": "9fad0e07ae8cc2a5f625e458552a0f283e8c4e008111f229e391aa64bde0b24e",
+    "helper_sha256": {
+      "Part4_FPGA/team/alpha/ax7020/baseline/scripts/common.py": "a42dc8d42f040ab53d1bbbe226f6a1cd4154fae3f31a08d1fda01f503317a3e3",
+      "Part4_FPGA/team/alpha/ax7020/multicore/scripts/mc_common.py": "8ff754aced473e1f06f0172020da2f6c50e321c9fb6c7a2ebbad46fba6c97f4c",
+      "Part4_FPGA/team/integration_sources.py": "17a34b15271d632ba059bc176bd14c84ad1869ae53d9c8239df5bd7e0486521b"
+    },
+    "imported_design": {
+      "commit": "68d3ad6aa78e2198ff92455ca0bfdd6a51f987a6",
+      "design": "multicore",
+      "manifest": "Part2_RTL/designs/multicore/provenance.json",
+      "paths": [
+        "hardware/rtl/core.v",
+        "hardware/rtl/corelet.v",
+        "hardware/rtl/pe/mac.v",
+        "hardware/rtl/pe/mac_tile.v",
+        "hardware/rtl/array/mac_array.v",
+        "hardware/rtl/buffers/fifo_sync.v",
+        "hardware/rtl/buffers/l0.v",
+        "hardware/rtl/buffers/ofifo.v",
+        "hardware/rtl/sfu/sfu.v",
+        "hardware/rtl/memory/sram_32b_w2048.v",
+        "hardware/rtl/memory/sram_128b_w2048.v"
+      ],
+      "python_adapters": {},
+      "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+      "sha256": {
+        "hardware/rtl/array/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+        "hardware/rtl/buffers/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+        "hardware/rtl/buffers/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+        "hardware/rtl/buffers/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+        "hardware/rtl/core.v": "66caaa8ada0d57f0be1f18bb35a9d63b82319e8605ff5630378940da33cdedf5",
+        "hardware/rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+        "hardware/rtl/memory/sram_128b_w2048.v": "0f2f1236e91a2cd816f429421f8d00f485e53f0eb740e65179eb033bc4da2cf9",
+        "hardware/rtl/memory/sram_32b_w2048.v": "4bb9dcfcd969c5e909ea8039a82321c616df879356eb929ec8b0a72ee67c371a",
+        "hardware/rtl/pe/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+        "hardware/rtl/pe/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+        "hardware/rtl/sfu/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f"
+      },
+      "source_prefix": "",
+      "verification": "Each file matches its recorded Git blob or an explicitly recorded Python adapter; RTL always matches its original blob. Staged text uses LF."
+    },
+    "original_wrapper_used": false,
+    "personal_source_sha256": {
+      "Part2_RTL/designs/multicore/autonomous/rtl/autonomous_multicore.v": "7eab6905be82a38aa4dd5ba32e26e90da2a0e49c2cb27c5cb31f6a645603c737",
+      "Part2_RTL/designs/multicore/fused/rtl/tile_sequencer.v": "82bdb5ff595f7d74ca8f0c385e51372f289aab516580328c2574cc744638ec98",
+      "Part3_Verification/multicore/tb/fused_perf_tb.v": "25d0b0ba083e92d812aa393eb9a0752271ba4b772c2c671b857df7f55cd8d561"
+    },
+    "runner_sha256": "33037e872cbcf256eebe7a6ab9a4e7e4b587cc0b3b1ffadfec749f284a120390",
+    "sram_port_fixes": {
+      "hardware/rtl/memory/sram_128b_w2048.v": {
+        "original_sha256": "0f2f1236e91a2cd816f429421f8d00f485e53f0eb740e65179eb033bc4da2cf9",
+        "patched": "../../Part3_Verification/work/fused_synthesis/fused-20261208-1core/rtl_fix/sram_128b_w2048.v",
+        "patched_sha256": "52aa4d71d19f4aef451de82a3d98b7326499eb18cf3c542af4dcaeb893dfadb3",
+        "ports_patched": 6
+      },
+      "hardware/rtl/memory/sram_32b_w2048.v": {
+        "original_sha256": "4bb9dcfcd969c5e909ea8039a82321c616df879356eb929ec8b0a72ee67c371a",
+        "patched": "../../Part3_Verification/work/fused_synthesis/fused-20261208-1core/rtl_fix/sram_32b_w2048.v",
+        "patched_sha256": "0bb8e33c45b74fa7238fee2f642fed3367a26a26c80aa67f72c8653ef9746454",
+        "ports_patched": 6
+      }
+    },
+    "staged_testbench": "Part3_Verification/work/fused_synthesis/fused-20261208-1core/personal/fused_perf_tb.v"
+  }
+}

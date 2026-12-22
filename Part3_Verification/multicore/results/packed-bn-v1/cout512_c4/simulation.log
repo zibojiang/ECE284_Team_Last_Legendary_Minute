@@ -1,0 +1,6 @@
+["F:\\iverilog\\bin\\vvp.exe", "-N", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\work\\packed_weights\\packed-bn-v1\\cout512_c4.vvp", "+INPUTS=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/packed_weights/packed-bn-v1/512", "+OUTPUTS=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/packed-bn-v1/cout512_c4"]
+PACKED_RESULT job=0 tiles=64 cycles=4885 transactions=3556 stalls=185 waits=1144 inputs=36 packets=2304 reads=1024 executes=9216 updates=9216 loads=4608 xreads=13824 busy=14976 raw_output=1
+PACKED_RESULT job=1 tiles=64 cycles=4201 transactions=1252 stalls=185 waits=2764 inputs=36 packets=0 reads=1024 executes=9216 updates=9216 loads=4608 xreads=13824 busy=14976 raw_output=1
+PASS packed_perf_tb rejected=10
+
+EXIT_CODE: 0

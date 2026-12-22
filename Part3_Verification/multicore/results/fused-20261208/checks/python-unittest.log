@@ -1,0 +1,17 @@
+test_corrupt_counters_and_false_success_are_rejected (test_autonomous.AutonomousEvidenceTests.test_corrupt_counters_and_false_success_are_rejected) ... ok
+test_valid_measured_concurrency (test_autonomous.AutonomousEvidenceTests.test_valid_measured_concurrency) ... ok
+test_corrupt_counters_and_false_success_are_rejected (test_fused.FusedEvidenceTests.test_corrupt_counters_and_false_success_are_rejected) ... ok
+test_each_record_is_accepted_only_as_what_it_is (test_fused.FusedEvidenceTests.test_each_record_is_accepted_only_as_what_it_is) ... ok
+test_harness_equivalence_requires_every_archived_item (test_fused.FusedEvidenceTests.test_harness_equivalence_requires_every_archived_item) ... ok
+test_measured_fused_wave_is_accepted (test_fused.FusedEvidenceTests.test_measured_fused_wave_is_accepted) ... ok
+test_pinned_schedules_follow_from_the_fixed_workload (test_fused.FusedEvidenceTests.test_pinned_schedules_follow_from_the_fixed_workload) ... ok
+test_netlist_size_and_loop_findings_are_read_from_the_reports (test_fused.SynthesisReportTests.test_netlist_size_and_loop_findings_are_read_from_the_reports) ... ok
+test_analytic_padding_and_negative_extrema (test_perf.PerformanceEvidenceTests.test_analytic_padding_and_negative_extrema) ... ok
+test_fixture_identity_and_changed_input_detection (test_perf.PerformanceEvidenceTests.test_fixture_identity_and_changed_input_detection) ... ok
+test_generated_outputs_match_existing_independent_oracle (test_perf.PerformanceEvidenceTests.test_generated_outputs_match_existing_independent_oracle) ... ok
+test_tag_reordering_and_bad_readbacks (test_perf.PerformanceEvidenceTests.test_tag_reordering_and_bad_readbacks) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.373s
+
+OK

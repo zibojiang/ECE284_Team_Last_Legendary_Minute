@@ -1,0 +1,32 @@
+Block RAM: Final Mapping  Report
++--------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name   | RTL Object | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++--------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|unified_tile: | xmem_reg   | 2 K x 32(READ_FIRST)   | W |   | 2 K x 32(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
++--------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+
+Distributed RAM: Final Mapping  Report
++-----------------+-----------------------------------------------+----------------+----------------------+------------------+
+|Module Name      | RTL Object                                    | Inference      | Size (Depth x Width) | Primitives       | 
++-----------------+-----------------------------------------------+----------------+----------------------+------------------+
+|unified_tile:/dp | input_buffer/vector_fifo/storage_reg          | Implied        | 64 x 32              | RAM64M x 11      | 
+|unified_tile:/dp | output_buffer/g_lane[0].lane_fifo/storage_reg | Implied        | 64 x 32              | RAM64M x 11      | 
+|unified_tile:/dp | output_buffer/g_lane[1].lane_fifo/storage_reg | Implied        | 64 x 32              | RAM64M x 11      | 
+|unified_tile:/dp | output_buffer/g_lane[2].lane_fifo/storage_reg | Implied        | 64 x 32              | RAM64M x 11      | 
+|unified_tile:/dp | output_buffer/g_lane[3].lane_fifo/storage_reg | Implied        | 64 x 32              | RAM64M x 11      | 
+|unified_tile:/dp | output_buffer/g_lane[4].lane_fifo/storage_reg | Implied        | 64 x 32              | RAM64M x 11      | 
+|unified_tile:/dp | output_buffer/g_lane[5].lane_fifo/storage_reg | Implied        | 64 x 32              | RAM64M x 11      | 
+|unified_tile:/dp | output_buffer/g_lane[6].lane_fifo/storage_reg | Implied        | 64 x 32              | RAM64M x 11      | 
+|unified_tile:/dp | output_buffer/g_lane[7].lane_fifo/storage_reg | Implied        | 64 x 32              | RAM64M x 11      | 
+|unified_tile:    | sums_reg                                      | User Attribute | 16 x 256             | RAM16X1D x 256   | 
++-----------------+-----------------------------------------------+----------------+----------------------+------------------+
+
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+WARNING: [Route 35-197] Clock port "clk" does not have an associated HD.CLK_SRC. Without this constraint, timing analysis may not be accurate and upstream checks cannot be done to ensure correct clock placement.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+UNIFIED_ROUTE_COMPLETED
+WARNING: [Route 35-198] Port "host_addr[10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "host_addr[10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[30]
+WARNING: [Synth 8-6014] Unused sequential element g_row[1].g_skewed.col_q_reg[0] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part2_RTL/designs/multicore/hardware/rtl/array/mac_array.v:79]

@@ -1,0 +1,4 @@
+["F:\\iverilog\\bin\\vvp.exe", "-N", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\work\\multicore_fused\\fused-20261208\\fault-detection\\pop_one_clock_early\\sim.vvp", "+VECTOR_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/fused-20261208/fixtures/cout32_seed7", "+OUTPUT_DIR=F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/multicore_fused/fused-20261208/fault-detection/pop_one_clock_early/output", "+HOST_GAP=0", "+PROTOCOL_CHECK=0", "+HOST_POLICY=0"]
+FAIL fused_perf_tb: core or sequencer control error cycle=113
+
+EXIT_CODE: 1

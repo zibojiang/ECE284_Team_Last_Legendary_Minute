@@ -1,0 +1,46 @@
+{
+  "case_sha256": "741061db34d75538d0b7277ed26c529899c6474cdf5350249fdc89726c47eac9",
+  "files": {
+    "bias.hex": {
+      "sha256": "22c7f845e0c5134ffe4010189473d9891c290fd793334f19660be334625f0f1c",
+      "width_bits": 32,
+      "words": 512
+    },
+    "host.hex": {
+      "sha256": "663f63d034feb7ac2eb1d3f716eded0da8dabc94cde93d59f3c8ea54100c57a5",
+      "width_bits": 256,
+      "words": 1024
+    },
+    "input.hex": {
+      "sha256": "7295a4c1203c09daff5aeede9c8c14ef15f711123b46fb5ed2836f9bb1ca0d85",
+      "width_bits": 32,
+      "words": 256
+    },
+    "raw.hex": {
+      "sha256": "890ab91f375eb0ededbc5777d6296e488552f52e1c68f7e1e45a0697f283fb29",
+      "width_bits": 256,
+      "words": 1024
+    },
+    "weight.hex": {
+      "sha256": "795d18f263a91cbc18ea1a5767350ef88e6e331bda9d2664f7b0d1c84f647e58",
+      "width_bits": 32,
+      "words": 8192
+    }
+  },
+  "op": {
+    "d_in": 128,
+    "d_out": 512,
+    "kind": "linear",
+    "meta": {
+      "order": 8,
+      "scale": 0.011685764417052269,
+      "sentence": 130,
+      "split": "val",
+      "task": "sst2"
+    },
+    "name": "L0.ffn1",
+    "positions": 16,
+    "relu": true
+  },
+  "source_id": "sst2/s0130/08_L0.ffn1"
+}

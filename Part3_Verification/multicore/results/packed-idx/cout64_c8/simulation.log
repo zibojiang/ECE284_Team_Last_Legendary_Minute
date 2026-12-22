@@ -1,0 +1,6 @@
+["F:\\iverilog\\bin\\vvp.exe", "-N", "C:\\Users\\Admin\\.codex\\visualizations\\2026\\12\\13\\01a26e2c-b3ae-77c2-b9b5-37b465e204d3\\lab\\Part3_Verification\\work\\packed_weights\\packed-idx\\cout64_c8.vvp", "+INPUTS=C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/Part3_Verification/work/packed_weights/packed-idx/64", "+OUTPUTS=C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/Part3_Verification/multicore/results/packed-idx/cout64_c8"]
+PACKED_RESULT job=0 tiles=8 cycles=594 transactions=476 stalls=9 waits=109 inputs=36 packets=288 reads=128 executes=1152 updates=1152 loads=576 xreads=1728 busy=1872 raw_output=0
+PACKED_RESULT job=1 tiles=8 cycles=425 transactions=188 stalls=9 waits=228 inputs=36 packets=0 reads=128 executes=1152 updates=1152 loads=576 xreads=1728 busy=1872 raw_output=0
+PASS packed_perf_tb rejected=10
+
+EXIT_CODE: 0

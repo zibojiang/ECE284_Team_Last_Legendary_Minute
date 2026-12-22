@@ -1,0 +1,123 @@
+{
+  "benchmark": "Part3_Verification/multicore/results/fused-20261208/summary.json",
+  "case": {
+    "cores": 1,
+    "host_policy": "barrier",
+    "output_channels": 32,
+    "seed": 7
+  },
+  "checker_sha256": "13b0821302eef486b432062b89c388aeedcba1339896775978cf1b8b6fa95a04",
+  "control": {
+    "cycles": 2232,
+    "measured_cycles": 2232,
+    "passed": true,
+    "returncode": 0,
+    "source_sha256": "82bdb5ff595f7d74ca8f0c385e51372f289aab516580328c2574cc744638ec98"
+  },
+  "executable_sha256": "d91dbbd84949e5e2ea704d5683f2372d48e52fb7a167f5c622e0608d912da470",
+  "frozen_sequencer_sha256": "82bdb5ff595f7d74ca8f0c385e51372f289aab516580328c2574cc744638ec98",
+  "golden_probes": [
+    {
+      "after": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff83",
+      "before": "fffffe7b0000009affffff20ffffff99fffffefd0000005effffffcdffffff82",
+      "detected": true,
+      "expected_failure": "relu=0 tile=0 pixel=0 lane=0",
+      "fault": "golden first word, lane 0, bit 0",
+      "reported": "FAIL fused_perf_tb: relu=0 tile=0 pixel=0 lane=0 actual=-126 expected=-125",
+      "returncode": 1,
+      "stage": "raw"
+    },
+    {
+      "after": "000000000000009a0000000000000000000000000000005e0000000000000001",
+      "before": "000000000000009a0000000000000000000000000000005e0000000000000000",
+      "detected": true,
+      "expected_failure": "relu=1 tile=0 pixel=0 lane=0",
+      "fault": "golden first word, lane 0, bit 0",
+      "reported": "FAIL fused_perf_tb: relu=1 tile=0 pixel=0 lane=0 actual=0 expected=1",
+      "returncode": 1,
+      "stage": "relu"
+    }
+  ],
+  "mutant_probes": [
+    {
+      "detected": true,
+      "expect": "relu=0 tile=0 pixel=0",
+      "meaning": "activation row offset taken from kx instead of ky: operands of the wrong pixel",
+      "name": "activation_row_uses_kx",
+      "new": "{rd_token[4], rd_token[2]} + rd_kx;",
+      "old": "{rd_token[4], rd_token[2]} + rd_ky;",
+      "reported": "FAIL fused_perf_tb: relu=0 tile=0 pixel=0 lane=0 actual=-589 expected=-126",
+      "returncode": 1,
+      "source_sha256": "a976acbae668237a96128f394fa30a3c32af820502e298935f617d43d48a28af"
+    },
+    {
+      "detected": true,
+      "expect": "relu=0 tile=0 pixel=0",
+      "meaning": "weight words fetched for a neighbouring tap: activations paired with the wrong kernel",
+      "name": "weights_of_neighbour_tap",
+      "new": "{1'b1, 3'b000, rd_tap ^ 4'd1, rd_token[2:0]};",
+      "old": "{1'b1, 3'b000, rd_tap, rd_token[2:0]};",
+      "reported": "FAIL fused_perf_tb: relu=0 tile=0 pixel=0 lane=0 actual=x expected=-126",
+      "returncode": 1,
+      "source_sha256": "1a8ec0d6d0c4538319a73d3c123fa94dcde491ca529e2b1c452e685f861dcb86"
+    },
+    {
+      "detected": true,
+      "expect": "core or sequencer control error",
+      "meaning": "L0 pop issued in the push clock instead of one clock later: pipeline stage skipped",
+      "name": "pop_one_clock_early",
+      "new": "pop_valid <= rd_active;",
+      "old": "pop_valid <= push_valid;",
+      "reported": "FAIL fused_perf_tb: core or sequencer control error cycle=113",
+      "returncode": 1,
+      "source_sha256": "a2e897ffa87cb2dd403b6c1c01d06f6cf5a51fb154d104da14a97e3bf0dca876"
+    },
+    {
+      "detected": true,
+      "expect": "relu=0 tile=0 pixel=15",
+      "meaning": "partial writeback stops one vector short: the last tap of the last pixel is lost",
+      "name": "one_vector_never_stored",
+      "new": "localparam [7:0] STORES = 8'd143;",
+      "old": "localparam [7:0] STORES = 8'd144;",
+      "reported": "FAIL fused_perf_tb: relu=0 tile=0 pixel=15 lane=0 actual=x expected=-158",
+      "returncode": 1,
+      "source_sha256": "aa1d0f5af618ef66f1752e9817297430ff5fcccf88063ce3568fbb896d4480ad"
+    },
+    {
+      "detected": true,
+      "expect": "relu=0 tile=0 pixel=0",
+      "meaning": "neighbouring partial sums stored in each other's PMEM word",
+      "name": "partials_stored_swapped",
+      "new": "inst[30:20] = {3'd0, store_count ^ 8'd1};",
+      "old": "inst[30:20] = {3'd0, store_count};",
+      "reported": "FAIL fused_perf_tb: relu=0 tile=0 pixel=0 lane=0 actual=-181 expected=-126",
+      "returncode": 1,
+      "source_sha256": "3868382e9a0dc272d6696a3aa023af3b8e863a66803b6c71b2bcd2d5a78b2bea"
+    },
+    {
+      "detected": true,
+      "expect": "relu=0 tile=0 pixel=0",
+      "meaning": "ninth SFU add dropped: eight of nine taps summed",
+      "name": "last_tap_not_accumulated",
+      "new": "4'd9: begin\n                            inst[33] = 1'b0;",
+      "old": "4'd9: begin\n                            inst[33] = 1'b1;",
+      "reported": "FAIL fused_perf_tb: relu=0 tile=0 pixel=0 lane=0 actual=24 expected=-126",
+      "returncode": 1,
+      "source_sha256": "2891dd62562eac3d1ee7d9ab78fc0b7102b3b0dd811658ebd27f2c8a8646ea2a"
+    },
+    {
+      "detected": true,
+      "expect": "relu=1 tile=0 pixel=0",
+      "meaning": "ReLU value written to the current instead of the previous pixel: raw sums are right, but the host reads unrectified outputs",
+      "name": "relu_stored_to_wrong_word",
+      "new": "inst[30:20] = output_address;",
+      "old": "inst[30:20] = previous_output_address;",
+      "reported": "FAIL fused_perf_tb: relu=1 tile=0 pixel=0 lane=0 actual=-126 expected=0",
+      "returncode": 1,
+      "source_sha256": "f1921b33452854609ddc749842734b42a3c11e201f3d958aefeeb216164dabc9"
+    }
+  ],
+  "ok": true,
+  "testbench_sha256": "25d0b0ba083e92d812aa393eb9a0752271ba4b772c2c671b857df7f55cd8d561",
+  "top": "fused_perf_tb"
+}

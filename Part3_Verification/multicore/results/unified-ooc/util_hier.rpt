@@ -1,0 +1,41 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Tue Dec 15 23:00:19 2026
+| Host         : ZiboJiang running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 2 -file util_hier.rpt
+| Design       : unified_cluster
+| Device       : 7z020clg400-2
+| Design State : Fully Placed
+--------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------+----------------+------------+------------+---------+------+-------+--------+--------+--------------+
+|       Instance      |     Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP48 Blocks |
++---------------------+----------------+------------+------------+---------+------+-------+--------+--------+--------------+
+| unified_cluster     |          (top) |      13999 |      11711 |    2224 |   64 | 10086 |      8 |      0 |            0 |
+|   (unified_cluster) |          (top) |        110 |        110 |       0 |    0 |   190 |      0 |      0 |            0 |
+|   tiles[0].tile     |   unified_tile |       3334 |       2762 |     556 |   16 |  2474 |      2 |      0 |            0 |
+|     (tiles[0].tile) |   unified_tile |        494 |        238 |     256 |    0 |   568 |      2 |      0 |            0 |
+|     dp              |    corelet_412 |       2841 |       2525 |     300 |   16 |  1906 |      0 |      0 |            0 |
+|   tiles[1].tile     | unified_tile_0 |       3616 |       3044 |     556 |   16 |  2474 |      2 |      0 |            0 |
+|     (tiles[1].tile) | unified_tile_0 |        784 |        528 |     256 |    0 |   568 |      2 |      0 |            0 |
+|     dp              |    corelet_271 |       2833 |       2517 |     300 |   16 |  1906 |      0 |      0 |            0 |
+|   tiles[2].tile     | unified_tile_1 |       3630 |       3058 |     556 |   16 |  2474 |      2 |      0 |            0 |
+|     (tiles[2].tile) | unified_tile_1 |        795 |        539 |     256 |    0 |   568 |      2 |      0 |            0 |
+|     dp              |    corelet_130 |       2835 |       2519 |     300 |   16 |  1906 |      0 |      0 |            0 |
+|   tiles[3].tile     | unified_tile_2 |       3327 |       2755 |     556 |   16 |  2474 |      2 |      0 |            0 |
+|     (tiles[3].tile) | unified_tile_2 |        497 |        241 |     256 |    0 |   568 |      2 |      0 |            0 |
+|     dp              |        corelet |       2831 |       2515 |     300 |   16 |  1906 |      0 |      0 |            0 |
++---------------------+----------------+------------+------------+---------+------+-------+--------+--------+--------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

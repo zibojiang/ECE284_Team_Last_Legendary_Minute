@@ -1,0 +1,25 @@
+{
+  "checkpoint": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+  "torch": "2.14.0+cu130",
+  "samples": [
+    {
+      "index": 0,
+      "host_sha256": "6f98b1ec0a7dcc75fbd1fe390704b6df9543e1b66f2162e82691c47a606478fe",
+      "raw_max_abs": 1.1920928955078125e-07,
+      "bn_relu_max_abs": 4.76837158203125e-07,
+      "logits_max_abs": 0.0,
+      "top1": 3,
+      "expected_top1": 3
+    },
+    {
+      "index": 1,
+      "host_sha256": "2bac3951b3a41677f28b33b2f1986c91cf2bc11c49b6cef92ad94f60328647a9",
+      "raw_max_abs": 1.4901161193847656e-07,
+      "bn_relu_max_abs": 9.5367431640625e-07,
+      "logits_max_abs": 0.0,
+      "top1": 6,
+      "expected_top1": 6
+    }
+  ],
+  "scope": "RTL convolution raw host response, CPU BN, ReLU and remaining classifier"
+}

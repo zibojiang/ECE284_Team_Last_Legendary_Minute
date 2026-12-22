@@ -1,0 +1,10 @@
+version=2018.3
+clock_period_ns=10.000
+max.SLACK=0.028
+max.STARTPOINT_PIN=owner_tiles_reg[33]/C
+max.ENDPOINT_PIN=g_core[7].tile_core/sums_reg_0_15_184_184/DP/WE
+max.DATAPATH_DELAY=9.463
+min.SLACK=0.066
+min.STARTPOINT_PIN=g_core[6].tile_core/datapath/output_buffer/g_lane[6].lane_fifo/write_ptr_reg[5]/C
+min.ENDPOINT_PIN=g_core[6].tile_core/datapath/output_buffer/g_lane[6].lane_fifo/storage_reg_0_63_27_29/RAMA/WADR5
+min.DATAPATH_DELAY=0.256

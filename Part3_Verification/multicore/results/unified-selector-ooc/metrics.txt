@@ -1,0 +1,10 @@
+version=2018.3
+clock_period_ns=10.000
+max.SLACK=5.261
+max.STARTPOINT_PIN=run_length_reg[0]/C
+max.ENDPOINT_PIN=peak_reg[0]/CE
+max.DATAPATH_DELAY=4.497
+min.SLACK=0.130
+min.STARTPOINT_PIN=run_length_reg[8]/C
+min.ENDPOINT_PIN=run_length_reg[5]/D
+min.DATAPATH_DELAY=0.272

@@ -1,0 +1,57 @@
+[
+  {
+    "path": "rtl/core.v",
+    "source": "independent_addr/core.v",
+    "sha256": "f580d7536777a2acd25a3c341ef41b12b729263298c922acb24bcb0037f76fc4"
+  },
+  {
+    "path": "rtl/corelet.v",
+    "source": "lab/w/a64/src/hardware/rtl/corelet.v",
+    "sha256": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae"
+  },
+  {
+    "path": "rtl/mac.v",
+    "source": "lab/w/a64/src/hardware/rtl/pe/mac.v",
+    "sha256": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3"
+  },
+  {
+    "path": "rtl/mac_tile.v",
+    "source": "lab/w/a64/src/hardware/rtl/pe/mac_tile.v",
+    "sha256": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b"
+  },
+  {
+    "path": "rtl/mac_array.v",
+    "source": "lab/w/a64/src/hardware/rtl/array/mac_array.v",
+    "sha256": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58"
+  },
+  {
+    "path": "rtl/fifo_sync.v",
+    "source": "lab/w/a64/src/hardware/rtl/buffers/fifo_sync.v",
+    "sha256": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457"
+  },
+  {
+    "path": "rtl/l0.v",
+    "source": "lab/w/a64/src/hardware/rtl/buffers/l0.v",
+    "sha256": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816"
+  },
+  {
+    "path": "rtl/ofifo.v",
+    "source": "lab/w/a64/src/hardware/rtl/buffers/ofifo.v",
+    "sha256": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e"
+  },
+  {
+    "path": "rtl/sfu.v",
+    "source": "lab/w/a64/src/hardware/rtl/sfu/sfu.v",
+    "sha256": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f"
+  },
+  {
+    "path": "rtl/tile_sequencer.v",
+    "source": "lab/Part2_RTL/designs/multicore/local_accum/rtl/tile_sequencer.v",
+    "sha256": "bc91c2062fa761aadff6cf92cbeaa27e3c8e637adb7088f0b03cc8730d0e8402"
+  },
+  {
+    "path": "rtl/autonomous_multicore.v",
+    "source": "lab/Part2_RTL/designs/multicore/packed_weights/rtl/autonomous_multicore.v",
+    "sha256": "d9d145b4d112c683549db50c626ab64ead6c631c01866486b9c70b631723e617"
+  }
+]

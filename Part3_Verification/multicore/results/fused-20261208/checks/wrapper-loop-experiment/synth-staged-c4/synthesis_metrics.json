@@ -1,0 +1,11 @@
+{
+  "vivado_version": "2018.3",
+  "part": "xc7z020clg400-2",
+  "top": "autonomous_multicore",
+  "cores": 4,
+  "out_of_context_synthesis_completed": true,
+  "latch_cells": 0,
+  "black_boxes": 0,
+  "lutlp1_violations": 4,
+  "placed_or_routed": false
+}

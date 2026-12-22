@@ -1,0 +1,165 @@
+{
+  "checked_lanes": 81920,
+  "checks": {
+    "ffn1high-2/host1.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "663f63d034feb7ac2eb1d3f716eded0da8dabc94cde93d59f3c8ea54100c57a5",
+      "lanes": 8192,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "41668d90808ec326a91f10b8349e0123823936c97bc4b81b00c0771d49d3d4e3",
+      "reordered_sha256": "663f63d034feb7ac2eb1d3f716eded0da8dabc94cde93d59f3c8ea54100c57a5"
+    },
+    "ffn1high-2/raw1.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "890ab91f375eb0ededbc5777d6296e488552f52e1c68f7e1e45a0697f283fb29",
+      "lanes": 8192,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "1eb4f840acdb4fea60119dae2bfee11d2c5b295b498642e6e7cd2f5dffce791e",
+      "reordered_sha256": "890ab91f375eb0ededbc5777d6296e488552f52e1c68f7e1e45a0697f283fb29"
+    },
+    "ffn1high-4/host1.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "663f63d034feb7ac2eb1d3f716eded0da8dabc94cde93d59f3c8ea54100c57a5",
+      "lanes": 8192,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "41668d90808ec326a91f10b8349e0123823936c97bc4b81b00c0771d49d3d4e3",
+      "reordered_sha256": "663f63d034feb7ac2eb1d3f716eded0da8dabc94cde93d59f3c8ea54100c57a5"
+    },
+    "ffn1high-4/raw1.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "890ab91f375eb0ededbc5777d6296e488552f52e1c68f7e1e45a0697f283fb29",
+      "lanes": 8192,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "1eb4f840acdb4fea60119dae2bfee11d2c5b295b498642e6e7cd2f5dffce791e",
+      "reordered_sha256": "890ab91f375eb0ededbc5777d6296e488552f52e1c68f7e1e45a0697f283fb29"
+    },
+    "ffn1low-2/host1.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "663f63d034feb7ac2eb1d3f716eded0da8dabc94cde93d59f3c8ea54100c57a5",
+      "lanes": 8192,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "41668d90808ec326a91f10b8349e0123823936c97bc4b81b00c0771d49d3d4e3",
+      "reordered_sha256": "663f63d034feb7ac2eb1d3f716eded0da8dabc94cde93d59f3c8ea54100c57a5"
+    },
+    "ffn1low-2/raw1.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "890ab91f375eb0ededbc5777d6296e488552f52e1c68f7e1e45a0697f283fb29",
+      "lanes": 8192,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "1eb4f840acdb4fea60119dae2bfee11d2c5b295b498642e6e7cd2f5dffce791e",
+      "reordered_sha256": "890ab91f375eb0ededbc5777d6296e488552f52e1c68f7e1e45a0697f283fb29"
+    },
+    "ffn1low-4/host1.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "663f63d034feb7ac2eb1d3f716eded0da8dabc94cde93d59f3c8ea54100c57a5",
+      "lanes": 8192,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "41668d90808ec326a91f10b8349e0123823936c97bc4b81b00c0771d49d3d4e3",
+      "reordered_sha256": "663f63d034feb7ac2eb1d3f716eded0da8dabc94cde93d59f3c8ea54100c57a5"
+    },
+    "ffn1low-4/raw1.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "890ab91f375eb0ededbc5777d6296e488552f52e1c68f7e1e45a0697f283fb29",
+      "lanes": 8192,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "1eb4f840acdb4fea60119dae2bfee11d2c5b295b498642e6e7cd2f5dffce791e",
+      "reordered_sha256": "890ab91f375eb0ededbc5777d6296e488552f52e1c68f7e1e45a0697f283fb29"
+    },
+    "ffn2high-2/host2.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe",
+      "lanes": 2048,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "24ada90e1a358b36bcfe6769cb9900cc7371bd42a46116105dcd1407b892b4b6",
+      "reordered_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe"
+    },
+    "ffn2high-2/raw2.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe",
+      "lanes": 2048,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "24ada90e1a358b36bcfe6769cb9900cc7371bd42a46116105dcd1407b892b4b6",
+      "reordered_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe"
+    },
+    "ffn2high-4/host2.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe",
+      "lanes": 2048,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "24ada90e1a358b36bcfe6769cb9900cc7371bd42a46116105dcd1407b892b4b6",
+      "reordered_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe"
+    },
+    "ffn2high-4/raw2.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe",
+      "lanes": 2048,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "24ada90e1a358b36bcfe6769cb9900cc7371bd42a46116105dcd1407b892b4b6",
+      "reordered_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe"
+    },
+    "ffn2low-2/host2.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe",
+      "lanes": 2048,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "24ada90e1a358b36bcfe6769cb9900cc7371bd42a46116105dcd1407b892b4b6",
+      "reordered_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe"
+    },
+    "ffn2low-2/raw2.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe",
+      "lanes": 2048,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "24ada90e1a358b36bcfe6769cb9900cc7371bd42a46116105dcd1407b892b4b6",
+      "reordered_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe"
+    },
+    "ffn2low-4/host2.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe",
+      "lanes": 2048,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "24ada90e1a358b36bcfe6769cb9900cc7371bd42a46116105dcd1407b892b4b6",
+      "reordered_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe"
+    },
+    "ffn2low-4/raw2.txt": {
+      "byte_identical_after_tag_reordering": true,
+      "expected_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe",
+      "lanes": 2048,
+      "maximum_absolute_integer_error": 0,
+      "mismatches": 0,
+      "readback_sha256": "24ada90e1a358b36bcfe6769cb9900cc7371bd42a46116105dcd1407b892b4b6",
+      "reordered_sha256": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe"
+    }
+  },
+  "jobs": 8,
+  "log_and_setup_sha256": {
+    "build.log": "26ddd8bf4605feb13e5e5622d758f7afe4a6a3784009bf67e52a259988552229",
+    "ffn1high-2/vvp.log": "f4efdfeeabff6cf2c527f398d83acb249d6f8454c9edc3d8135abdd002bc31bf",
+    "ffn1high-4/vvp.log": "f34b7dd3b5c0ef4128f03cad058d36f88b725bfc3bb0a0e8f6824aa177a52113",
+    "ffn1low-2/vvp.log": "7dbdc4ea346c80b4320a6dc2fc82bc702719f48af06812884da8d7739f6b328f",
+    "ffn1low-4/vvp.log": "5411012db38e6234598ca152c80e60b619d7427b14061eee7466deb9152d71ae",
+    "ffn2high-2/vvp.log": "1ae7bc684809ec5119d25ab8430edfef569e7d124cfc31231742d0a4b9077c34",
+    "ffn2high-4/vvp.log": "6c0db6592a5c71892e69798c64fd8638c4d25c7b4efe775b84a74f78a08f8eb3",
+    "ffn2low-2/vvp.log": "50194a26e3583b8341d6d07b6698a2d669dd7e64b4ca5e1562d67d3573754ce9",
+    "ffn2low-4/vvp.log": "77fb385bbf6b04523154b404c0d14a13a101eac547b2deb0bbf8ce423f533eeb",
+    "launcher.txt": "2da409619a824752fec95003f65fd1034b81d36e64e31918271105bf52f8e66d",
+    "run.json": "56f96b462a7b48ef0b34353c27875ab39e418c80a3b304b2715bcc3bd76e8f5c"
+  },
+  "tag": "unified-edge",
+  "timings_sha256": "b09b90be6926e864a8089cf809bede2422f452ff4910bce330299316b9ac9d20"
+}

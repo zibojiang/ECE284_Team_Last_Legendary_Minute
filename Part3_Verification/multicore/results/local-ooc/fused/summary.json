@@ -1,0 +1,81 @@
+{
+  "design": "autonomous_multicore",
+  "variant": "broadcast wrapper and fused sequencer",
+  "part": "xc7z020clg400-2",
+  "cores": 4,
+  "flow": "Vivado 2018.3 synth_design OOC, opt_design, place_design, route_design",
+  "scope": "Standalone OOC internal paths. No board shell, I/O timing budget, physical input clock, self-test, software, bitstream or board measurements.",
+  "source_hashes_verified_after_run": true,
+  "measured_paths": {
+    "version": "2018.3",
+    "clock_period_ns": "10.000",
+    "max.SLACK": "0.314",
+    "max.STARTPOINT_PIN": "owner_tiles_reg[19]/C",
+    "max.ENDPOINT_PIN": "core_reset_q_reg[2]/D",
+    "max.DATAPATH_DELAY": "9.641",
+    "min.SLACK": "0.055",
+    "min.STARTPOINT_PIN": "g_core[3].tile_core/datapath/output_buffer/g_lane[6].lane_fifo/write_ptr_reg[3]/C",
+    "min.ENDPOINT_PIN": "g_core[3].tile_core/datapath/output_buffer/g_lane[6].lane_fifo/storage_reg_0_63_0_2/RAMA/WADR3",
+    "min.DATAPATH_DELAY": "0.315"
+  },
+  "log_completion_marker": true,
+  "reports": {
+    "checks.rpt": "9a10f845ee08f4a7a23edb0c9b91ba5a2d2ac299de0120842285d4a94dc7c4d6",
+    "clk.xdc": "23631270fc4b6dbd54cf42a726b8a93e9a91d9cdcfe4e908fff0108728145419",
+    "clocks.rpt": "db6fa1bfdad46a1761fc9f5bcbc3c74034912836bbbf2196bb5ecef2155942ed",
+    "drc.rpt": "d26d71b66f22667bec52171efa325f724d1690724363cafcaef286da2c7eefb7",
+    "loops.rpt": "ee40ce256ef04c617985049da06453ca4719bbd51155957542e14f5433c9f6dd",
+    "manifest.json": "4fa5b584883aa10943b76af7e3f31d0917a157d77747555b242c89bcb6588abd",
+    "metrics.txt": "82fa959b5e9495fbe19d25dcf29753ad3241a8f225257297f5f4b40de7f0714c",
+    "replay.ps1": "a7d8003c62a04b3f3193fe8c1a760705dd304717cf70888f831fc4d92ecc8d41",
+    "route_status.rpt": "ef83b69fb153cdfa1c6f8d8fbe328293c363cc8a21abf488fb7d99d19f26bc20",
+    "run.log": "d4189f5ff1261c4819c5cdc8f69cc13339ece99b93d6c8735d0c603e8d4b323d",
+    "run.tcl": "a0a42076f8f75f298b525fe141c15fe10f274b816df401d1046a9417b8d617d1",
+    "sources.txt": "f2dae742c6b38612cdee4da3ad6058035aa2dfe2f925b4697ccdb33a7afc521f",
+    "synth_loops.rpt": "b26727b60a64ead7ee0d5e87a74804ab1ae4a3a86c525a738714968345e3bb99",
+    "synth_util.rpt": "d6ed669e0f3908a6355c34070824a20f39d510edba7f354f5699cb0d8cddbc61",
+    "timing.rpt": "bb022958650a367beda8b4227523d463097de3efbe5a7e0b4576b3c2b7e6f8cb",
+    "util.rpt": "d4db93e3f54be8ac56ce457e7cb3ee6c986f32c24817c04d1396d259af25b859",
+    "util_hier.rpt": "78fe5be0f43a04c5c110b082429c24b54a43f17ef1d5976a0e8361d9523bcec3"
+  },
+  "vivado_process_exit": 0,
+  "sha256_algorithm": "sha256",
+  "utilization": {
+    "Slice LUTs": 13325,
+    "Slice Registers": 11052,
+    "Block RAM Tile": 68,
+    "DSPs": 0
+  },
+  "routing": {
+    "routable nets": 21131,
+    "fully routed nets": 21131,
+    "nets with routing errors": 0
+  },
+  "timing_ns": {
+    "period": 10.0,
+    "wns": 0.314,
+    "whs": 0.055,
+    "tns": 0,
+    "ths": 0,
+    "setup_worst_path_logic_ns": 1.954,
+    "setup_worst_path_routing_ns": 7.687,
+    "setup_worst_path_logic_levels": 15
+  },
+  "coverage": {
+    "unconstrained_internal_endpoints": 0,
+    "inputs_without_delay": 56,
+    "outputs_without_delay": 1397,
+    "clock_source_bound": false,
+    "partition_pins_assigned": false
+  },
+  "lutlp1": 0,
+  "drc_warnings": [
+    "RTSTAT-10 no routable loads",
+    "ZPS7-1 PS7 block required"
+  ],
+  "cautions": [
+    "HD.CLK_SRC and HD.PARTPIN_LOCS absent. Integrated clock delay, skew and external I/O timing remain unverified.",
+    "This single run at a 10 ns constraint does not establish a maximum frequency or operation on AX7020.",
+    "At startup Common 17-741 reported the local Tcl store was not writable. Vivado used its installation area."
+  ]
+}

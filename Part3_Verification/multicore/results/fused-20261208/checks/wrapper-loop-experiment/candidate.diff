@@ -1,0 +1,56 @@
+--- Part2_RTL/designs/multicore/autonomous/rtl/autonomous_multicore.v
++++ autonomous_multicore_candidate.v
+@@ -115,27 +115,36 @@
+         end
+     end
+ 
++    // EXPERIMENT (not a design file): accept terms of the three operations
++    // that drive a core. Each repeats its host_ready case, so it equals
++    // host_fire && host_op == OP_x, but none of them sees RELEASE's array
++    // status. No path then leads from a core's combinational status back to
++    // the controls of that core.
++    wire owner_idle = !reset && owner_found && !core_reset_q[owner_index] &&
++                      !seq_busy[owner_index];
++    wire write_fire = host_valid && host_op == OP_WRITE && owner_idle &&
++                      !seq_done[owner_index] &&
++                      ((host_addr <= 11'd35) ||
++                       ((host_addr >= 11'd1024) && (host_addr <= 11'd1095)));
++    wire start_fire = host_valid && host_op == OP_START && owner_idle &&
++                      !seq_done[owner_index];
++    wire read_fire = host_valid && host_op == OP_READ && owner_idle &&
++                     seq_done[owner_index] &&
++                     (host_addr >= 11'd512) && (host_addr <= 11'd527);
++
+     always @* begin
+         core_inst=local_inst;
+         core_data=0;
+         start_bus=0;
+-        if (host_fire) begin
+-            case (host_op)
+-                OP_WRITE: begin
+-                    // Override memory controls only. Compute/FIFO controls
+-                    // remain solely local, avoiding a host-ready feedback
+-                    // cone through combinational array status.
+-                    core_inst[owner_index*34+19 -: 2]=2'b00;
+-                    core_inst[owner_index*34+17 -: 11]=host_addr;
+-                    core_data[owner_index*32 +: 32]=host_data;
+-                end
+-                OP_START: start_bus[owner_index]=1;
+-                OP_READ: begin
+-                    core_inst[owner_index*34+32 -: 2]=2'b01;
+-                    core_inst[owner_index*34+30 -: 11]=host_addr;
+-                end
+-                default: begin end
+-            endcase
++        if (write_fire) begin
++            core_inst[owner_index*34+19 -: 2]=2'b00;
++            core_inst[owner_index*34+17 -: 11]=host_addr;
++            core_data[owner_index*32 +: 32]=host_data;
++        end
++        if (start_fire) start_bus[owner_index]=1;
++        if (read_fire) begin
++            core_inst[owner_index*34+32 -: 2]=2'b01;
++            core_inst[owner_index*34+30 -: 11]=host_addr;
+         end
+     end
+ 

@@ -1,0 +1,133 @@
+{
+  "cores": 1,
+  "current_personal_rtl_matches_frozen_inputs": {
+    "Part2_RTL/designs/multicore/autonomous/rtl/autonomous_multicore.v": true,
+    "Part2_RTL/designs/multicore/fused/rtl/tile_sequencer.v": true
+  },
+  "errors": [],
+  "evidence": "Part3_Verification/multicore/results/fused-20261208/checks/synthesis-1core",
+  "finished_utc": "2026-12-08T22:58:55.944935+00:00",
+  "limitations": [
+    "Host input and output ports have no external timing delays; only register-to-register paths are timed.",
+    "Timing is estimated on an unplaced, unrouted netlist without clock skew: an indicator for comparing controllers under one script, not an achieved Fmax.",
+    "This run synthesized NUM_CORES=1 only; behaviour at every core count is assessed by RTL simulation.",
+    "The sequencer cost includes its 261 diagnostic raw-observation registers."
+  ],
+  "ok": true,
+  "part": "xc7z020clg400-2",
+  "post_synthesis_timing_estimate": {
+    "clock_period_ns": 10.0,
+    "design_state": "synthesized, unplaced, unrouted",
+    "sequencer_registers": 305,
+    "vivado_version": "2018.3",
+    "worst_setup_path": {
+      "datapath_delay_ns": 6.248,
+      "endpoint": "g_core[0].tile_core/xmem/memory_reg_0/ADDRARDADDR[10]",
+      "estimated_fmax_mhz": 146.7997651203758,
+      "logic_levels": 9,
+      "slack_ns": 3.188,
+      "startpoint": "g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/count_reg[1]/C"
+    },
+    "worst_setup_path_from_sequencer": {
+      "datapath_delay_ns": 6.0,
+      "endpoint": "g_core[0].tile_core/xmem/memory_reg_0/ADDRARDADDR[10]",
+      "estimated_fmax_mhz": 152.34613040828762,
+      "logic_levels": 8,
+      "slack_ns": 3.436,
+      "startpoint": "g_core[0].sequencer/state_reg[0]/C"
+    },
+    "worst_setup_path_to_sequencer": {
+      "datapath_delay_ns": 4.651,
+      "endpoint": "g_core[0].sequencer/stall_reg[0]/CE",
+      "estimated_fmax_mhz": 205.67667626491155,
+      "logic_levels": 6,
+      "slack_ns": 5.138,
+      "startpoint": "g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/count_reg[1]/C"
+    }
+  },
+  "report_command": [
+    "F:\\Vivado\\Vivado\\2018.3\\bin\\vivado.bat",
+    "-mode",
+    "batch",
+    "-nojournal",
+    "-nolog",
+    "-notrace",
+    "-source",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/synthesis_reports.tcl",
+    "-tclargs",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-1core/synthesis.dcp",
+    "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/fused-20261208/checks/synthesis-1core"
+  ],
+  "reports": {
+    "check_timing.rpt": "94decb9510fc034dad913dd6a7ea6e06f92b88289febc5af286426298d7c9fc1",
+    "combinational_loops.rpt": "46b3888c5a8570991dd10a5b5fb9e46ba33a2ce8d16af5fb256cf80564d5fca9",
+    "source-and-command.json": "93f16abbd46a47b4bd4b88c2204b8562c21c189f88349aaa05a2658b458f6b8b",
+    "synthesis_metrics.json": "bd3d5df06582e8b5c453f60c7b15052fa4d5c8112c0fe55d6b71a4934a6b7cc5",
+    "timing_metrics.json": "9bb90101ba0a8ad0481a1bc091fa398afb1add567171efbcfcf743611fd6cc9a",
+    "timing_summary_post_synthesis.rpt": "05226371067d4a8deb0060214d8ea4dd54c2d69b53e5dbb628a7df2edc0bbf1b",
+    "utilization.rpt": "48dceed9f4d8605d5e09484f4106586bbe0bf3e91fe3d1ef57c0cd88ddce8236",
+    "utilization_hierarchical.rpt": "88ce27f2486ac5c8d36034fc97b979df5e6f53df44eeeb70684be36807a658ea",
+    "vivado-reports.log": "b7ea6d342b83dec5b0a6aab70f4eea91de8f84a572a8b475b8e56c7583d71e43",
+    "vivado.log": "cc2fcba0174eb402c43a91ef67f0b498a2f90c64193e2abcdbf661c630265091",
+    "worst_path_from_sequencer.rpt": "38c519bac1b7ddb0c744cf1782e72015e788353c2ca82a61b7dc5acdb98ad1fa",
+    "worst_path_overall.rpt": "0ad9d8d8b853d57455e6838ba4a5f44add1d47d536a11c174e62cb73f42cbd14",
+    "worst_path_to_sequencer.rpt": "38f61ce6c22710d7c67c406bdca5f6c1a1d4ef50017afb30af1ef84debe6da19"
+  },
+  "scope": "Vivado out-of-context synthesis; no placement, routing, achieved-frequency, power, or board validation",
+  "scripts": {
+    "Part3_Verification/multicore/run_fused_synthesis.py": "f056ef49f9ce04d530f011f16e3f75497532ddf17968430ec885a4b654ef488d",
+    "Part3_Verification/multicore/synthesis_check.tcl": "911f07ac1b3151cb513a72169db8df26de7fe8a3290917ca4f42dbd14ec9620b",
+    "Part3_Verification/multicore/synthesis_reports.tcl": "314c51c29f5ca2a0efd199079dbfe184e805edf5ba6d9f37796091117c6a9737"
+  },
+  "sequencer": "fused",
+  "started_utc": "2026-12-08T22:57:48.225691+00:00",
+  "synthesis": {
+    "black_boxes": 0,
+    "cores": 1,
+    "latch_cells": 0,
+    "lutlp1_violations": 0,
+    "out_of_context_synthesis_completed": true,
+    "part": "xc7z020clg400-2",
+    "placed_or_routed": false,
+    "top": "autonomous_multicore",
+    "vivado_version": "2018.3"
+  },
+  "utilization": {
+    "sequencers": [
+      {
+        "dsp48_blocks": 0,
+        "ffs": 305,
+        "instance": "g_core[0].sequencer",
+        "logic_luts": 172,
+        "lutrams": 0,
+        "module": "tile_sequencer",
+        "ramb18": 0,
+        "ramb36": 0,
+        "srls": 0,
+        "total_luts": 172
+      }
+    ],
+    "top": {
+      "dsp48_blocks": 0,
+      "ffs": 2777,
+      "instance": "autonomous_multicore",
+      "logic_luts": 2968,
+      "lutrams": 300,
+      "module": "(top)",
+      "ramb18": 2,
+      "ramb36": 16,
+      "srls": 16,
+      "total_luts": 3284
+    },
+    "total": {
+      "block_ram_tiles": 17,
+      "dsps": 0,
+      "lut_as_logic": 2968,
+      "lut_as_memory": 316,
+      "register_as_latch": 0,
+      "slice_luts": 3284,
+      "slice_registers": 2777
+    }
+  },
+  "work": "Part3_Verification/work/fused_synthesis/fused-20261208-1core"
+}

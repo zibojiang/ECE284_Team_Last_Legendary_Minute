@@ -1,0 +1,80 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Tue Dec  8 14:58:55 2026
+| Host         : ZiboJiang running 64-bit major release  (build 9200)
+| Command      : report_timing -setup -max_paths 1 -nworst 1 -file F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/fused-20261208/checks/synthesis-1core/worst_path_overall.rpt
+| Design       : autonomous_multicore
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.11 2014-09-11
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             3.188ns  (required time - arrival time)
+  Source:                 g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/count_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            g_core[0].tile_core/xmem/memory_reg_0/ADDRARDADDR[10]
+                            (rising edge-triggered cell RAMB36E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.248ns  (logic 1.525ns (24.409%)  route 4.723ns (75.591%))
+  Logic Levels:           9  (LUT4=2 LUT6=7)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 10.748 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=3128, unset)         0.787     0.787    g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/clk
+                         FDRE                                         r  g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/count_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.433     1.220 f  g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/count_reg[1]/Q
+                         net (fo=4, unplaced)         0.623     1.843    g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/Q[1]
+                         LUT4 (Prop_lut4_I1_O)        0.252     2.095 r  g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/write_ptr[5]_i_3__7/O
+                         net (fo=4, unplaced)         0.606     2.701    g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/write_ptr[5]_i_3__7_n_0
+                         LUT6 (Prop_lut6_I3_O)        0.105     2.806 r  g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/array_busy_mask[0]_INST_0_i_25/O
+                         net (fo=1, unplaced)         0.582     3.388    g_core[0].tile_core/datapath/output_buffer/g_lane[6].lane_fifo/read_ptr_reg[0]_4
+                         LUT6 (Prop_lut6_I2_O)        0.105     3.493 r  g_core[0].tile_core/datapath/output_buffer/g_lane[6].lane_fifo/array_busy_mask[0]_INST_0_i_9/O
+                         net (fo=1, unplaced)         0.347     3.840    g_core[0].tile_core/datapath/output_buffer/g_lane[6].lane_fifo/array_busy_mask[0]_INST_0_i_9_n_0
+                         LUT6 (Prop_lut6_I5_O)        0.105     3.945 f  g_core[0].tile_core/datapath/output_buffer/g_lane[6].lane_fifo/array_busy_mask[0]_INST_0_i_1/O
+                         net (fo=19, unplaced)        0.406     4.351    g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/p_2_in
+                         LUT6 (Prop_lut6_I0_O)        0.105     4.456 f  g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/array_busy_mask[0]_INST_0/O
+                         net (fo=1, unplaced)         0.347     4.803    g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/array_busy_mask[0]
+                         LUT6 (Prop_lut6_I0_O)        0.105     4.908 f  g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/host_ready_INST_0_i_3/O
+                         net (fo=2, unplaced)         0.358     5.266    g_core[0].tile_core/datapath/output_buffer/g_lane[1].lane_fifo/owner_valid_reg[0]
+                         LUT6 (Prop_lut6_I1_O)        0.105     5.371 f  g_core[0].tile_core/datapath/output_buffer/g_lane[1].lane_fifo/rsp_tile[7]_i_2/O
+                         net (fo=6, unplaced)         0.379     5.750    g_core[0].tile_core/datapath/output_buffer/g_lane[1].lane_fifo/host_op_2_sn_1
+                         LUT4 (Prop_lut4_I2_O)        0.105     5.855 f  g_core[0].tile_core/datapath/output_buffer/g_lane[1].lane_fifo/memory_reg_0_i_37/O
+                         net (fo=49, unplaced)        0.429     6.284    g_core[0].sequencer/memory_reg_0[0]
+                         LUT6 (Prop_lut6_I0_O)        0.105     6.389 r  g_core[0].sequencer/memory_reg_0_i_3/O
+                         net (fo=3, unplaced)         0.646     7.035    g_core[0].tile_core/xmem/memory_reg_1_0[6]
+                         RAMB36E1                                     r  g_core[0].tile_core/xmem/memory_reg_0/ADDRARDADDR[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=3128, unset)         0.748    10.748    g_core[0].tile_core/xmem/clk
+                         RAMB36E1                                     r  g_core[0].tile_core/xmem/memory_reg_0/CLKARDCLK
+                         clock pessimism              0.000    10.748    
+                         clock uncertainty           -0.035    10.712    
+                         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_ADDRARDADDR[10])
+                                                     -0.490    10.222    g_core[0].tile_core/xmem/memory_reg_0
+  -------------------------------------------------------------------
+                         required time                         10.222    
+                         arrival time                          -7.035    
+  -------------------------------------------------------------------
+                         slack                                  3.188    
+
+
+
+

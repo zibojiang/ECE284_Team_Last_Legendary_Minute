@@ -1,0 +1,28 @@
+{
+  "checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+  "files": {
+    "input.hex": {
+      "sha256": "5719fd513768a793d5df2c7fe280246dd61303715b22f49322b30958c1d36fc0",
+      "width_bits": 32,
+      "words": 36
+    },
+    "raw.hex": {
+      "sha256": "4d2c4c0906b79b55e9df5e046ea12fc0e2cb36ac8d4bfdf37bc2ab2a8f0f698c",
+      "width_bits": 256,
+      "words": 1024
+    },
+    "relu.hex": {
+      "sha256": "6c5320036d74cf60c262f8ac4db00edf06512afcfbc1270771ed809473359935",
+      "width_bits": 256,
+      "words": 1024
+    },
+    "weight.hex": {
+      "sha256": "65d73a264a39abeaac3970b2bfde23b95f1b620f5e735a05ee38b073930bb94d",
+      "width_bits": 32,
+      "words": 4608
+    }
+  },
+  "layer": "features.30",
+  "sample": 1,
+  "source_sha256": "8dd602c51e37cc9ad12b041d77bbe3464fd97ec69fc5d4d84b3e572649b9547b"
+}

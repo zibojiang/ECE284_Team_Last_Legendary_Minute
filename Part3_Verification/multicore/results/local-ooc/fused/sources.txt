@@ -1,0 +1,13 @@
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/src/hardware/rtl/core.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/src/hardware/rtl/corelet.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/src/hardware/rtl/pe/mac.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/src/hardware/rtl/pe/mac_tile.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/src/hardware/rtl/array/mac_array.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/src/hardware/rtl/buffers/fifo_sync.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/src/hardware/rtl/buffers/l0.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/src/hardware/rtl/buffers/ofifo.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/src/hardware/rtl/sfu/sfu.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/rtl_fix/sram_32b_w2048.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/rtl_fix/sram_128b_w2048.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/personal/tile_sequencer.v
+C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/w/a64/personal/autonomous_multicore.v

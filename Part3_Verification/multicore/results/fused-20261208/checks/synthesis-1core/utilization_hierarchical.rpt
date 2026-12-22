@@ -1,0 +1,243 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Tue Dec  8 14:58:54 2026
+| Host         : ZiboJiang running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/fused-20261208/checks/synthesis-1core/utilization_hierarchical.rpt
+| Design       : autonomous_multicore
+| Device       : 7z020clg400-2
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------+-----------------------------+------------+------------+---------+------+------+--------+--------+--------------+
+|               Instance               |            Module           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP48 Blocks |
++--------------------------------------+-----------------------------+------------+------------+---------+------+------+--------+--------+--------------+
+| autonomous_multicore                 |                       (top) |       3284 |       2968 |     300 |   16 | 2777 |     16 |      2 |            0 |
+|   (autonomous_multicore)             |                       (top) |          0 |          0 |       0 |    0 |   53 |      0 |      0 |            0 |
+|   g_core[0].sequencer                |              tile_sequencer |        172 |        172 |       0 |    0 |  305 |      0 |      0 |            0 |
+|   g_core[0].tile_core                |                        core |       3112 |       2796 |     300 |   16 | 2419 |     16 |      2 |            0 |
+|     datapath                         |                     corelet |       2975 |       2659 |     300 |   16 | 2419 |      0 |      0 |            0 |
+|       (datapath)                     |                     corelet |          8 |          8 |       0 |    0 |   13 |      0 |      0 |            0 |
+|       array                          |                   mac_array |       1900 |       1884 |       0 |   16 | 1723 |      0 |      0 |            0 |
+|         (array)                      |                   mac_array |         24 |          8 |       0 |   16 |   85 |      0 |      0 |            0 |
+|         g_row[0].g_col[0].u_tile     |                    mac_tile |         30 |         30 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           (g_row[0].g_col[0].u_tile) |                    mac_tile |         10 |         10 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_127 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[0].g_col[1].u_tile     |    mac_tile__parameterized0 |         27 |         27 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           (g_row[0].g_col[1].u_tile) |    mac_tile__parameterized0 |         11 |         11 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_126 |         16 |         16 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[0].g_col[2].u_tile     |    mac_tile__parameterized1 |         25 |         25 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           (g_row[0].g_col[2].u_tile) |    mac_tile__parameterized1 |          9 |          9 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_125 |         16 |         16 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[0].g_col[3].u_tile     |    mac_tile__parameterized2 |         25 |         25 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           (g_row[0].g_col[3].u_tile) |    mac_tile__parameterized2 |          9 |          9 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_124 |         16 |         16 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[0].g_col[4].u_tile     |    mac_tile__parameterized3 |         25 |         25 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           (g_row[0].g_col[4].u_tile) |    mac_tile__parameterized3 |          9 |          9 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_123 |         16 |         16 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[0].g_col[5].u_tile     |    mac_tile__parameterized4 |         25 |         25 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           (g_row[0].g_col[5].u_tile) |    mac_tile__parameterized4 |          9 |          9 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_122 |         16 |         16 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[0].g_col[6].u_tile     |    mac_tile__parameterized5 |         26 |         26 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           (g_row[0].g_col[6].u_tile) |    mac_tile__parameterized5 |         10 |         10 |       0 |    0 |   22 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_121 |         16 |         16 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[0].g_col[7].u_tile     |    mac_tile__parameterized6 |         22 |         22 |       0 |    0 |   14 |      0 |      0 |            0 |
+|           (g_row[0].g_col[7].u_tile) |    mac_tile__parameterized6 |          9 |          9 |       0 |    0 |   14 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_120 |         13 |         13 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[1].g_col[0].u_tile     |                  mac_tile_9 |         38 |         38 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           (g_row[1].g_col[0].u_tile) |                  mac_tile_9 |         14 |         14 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_119 |         24 |         24 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[1].g_col[1].u_tile     | mac_tile__parameterized0_10 |         30 |         30 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           (g_row[1].g_col[1].u_tile) | mac_tile__parameterized0_10 |         10 |         10 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_118 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[1].g_col[2].u_tile     | mac_tile__parameterized1_11 |         30 |         30 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           (g_row[1].g_col[2].u_tile) | mac_tile__parameterized1_11 |         10 |         10 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_117 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[1].g_col[3].u_tile     | mac_tile__parameterized2_12 |         32 |         32 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           (g_row[1].g_col[3].u_tile) | mac_tile__parameterized2_12 |         12 |         12 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_116 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[1].g_col[4].u_tile     | mac_tile__parameterized3_13 |         30 |         30 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           (g_row[1].g_col[4].u_tile) | mac_tile__parameterized3_13 |         10 |         10 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_115 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[1].g_col[5].u_tile     | mac_tile__parameterized4_14 |         30 |         30 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           (g_row[1].g_col[5].u_tile) | mac_tile__parameterized4_14 |         10 |         10 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_114 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[1].g_col[6].u_tile     | mac_tile__parameterized5_15 |         30 |         30 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           (g_row[1].g_col[6].u_tile) | mac_tile__parameterized5_15 |         10 |         10 |       0 |    0 |   24 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_113 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[1].g_col[7].u_tile     | mac_tile__parameterized6_16 |         24 |         24 |       0 |    0 |   16 |      0 |      0 |            0 |
+|           (g_row[1].g_col[7].u_tile) | mac_tile__parameterized6_16 |         10 |         10 |       0 |    0 |   16 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_112 |         14 |         14 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[2].g_col[0].u_tile     |                 mac_tile_17 |         39 |         39 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           (g_row[2].g_col[0].u_tile) |                 mac_tile_17 |         15 |         15 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_111 |         24 |         24 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[2].g_col[1].u_tile     | mac_tile__parameterized0_18 |         31 |         31 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           (g_row[2].g_col[1].u_tile) | mac_tile__parameterized0_18 |         11 |         11 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_110 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[2].g_col[2].u_tile     | mac_tile__parameterized1_19 |         31 |         31 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           (g_row[2].g_col[2].u_tile) | mac_tile__parameterized1_19 |         11 |         11 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_109 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[2].g_col[3].u_tile     | mac_tile__parameterized2_20 |         31 |         31 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           (g_row[2].g_col[3].u_tile) | mac_tile__parameterized2_20 |         11 |         11 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_108 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[2].g_col[4].u_tile     | mac_tile__parameterized3_21 |         31 |         31 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           (g_row[2].g_col[4].u_tile) | mac_tile__parameterized3_21 |         11 |         11 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_107 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[2].g_col[5].u_tile     | mac_tile__parameterized4_22 |         31 |         31 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           (g_row[2].g_col[5].u_tile) | mac_tile__parameterized4_22 |         11 |         11 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_106 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[2].g_col[6].u_tile     | mac_tile__parameterized5_23 |         33 |         33 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           (g_row[2].g_col[6].u_tile) | mac_tile__parameterized5_23 |         13 |         13 |       0 |    0 |   25 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_105 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[2].g_col[7].u_tile     | mac_tile__parameterized6_24 |         25 |         25 |       0 |    0 |   17 |      0 |      0 |            0 |
+|           (g_row[2].g_col[7].u_tile) | mac_tile__parameterized6_24 |         11 |         11 |       0 |    0 |   17 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_104 |         14 |         14 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[3].g_col[0].u_tile     |                 mac_tile_25 |         40 |         40 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           (g_row[3].g_col[0].u_tile) |                 mac_tile_25 |         16 |         16 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_103 |         24 |         24 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[3].g_col[1].u_tile     | mac_tile__parameterized0_26 |         32 |         32 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           (g_row[3].g_col[1].u_tile) | mac_tile__parameterized0_26 |         12 |         12 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_102 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[3].g_col[2].u_tile     | mac_tile__parameterized1_27 |         32 |         32 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           (g_row[3].g_col[2].u_tile) | mac_tile__parameterized1_27 |         12 |         12 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_101 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[3].g_col[3].u_tile     | mac_tile__parameterized2_28 |         33 |         33 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           (g_row[3].g_col[3].u_tile) | mac_tile__parameterized2_28 |         13 |         13 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           u_mac                      |                     mac_100 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[3].g_col[4].u_tile     | mac_tile__parameterized3_29 |         32 |         32 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           (g_row[3].g_col[4].u_tile) | mac_tile__parameterized3_29 |         12 |         12 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_99 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[3].g_col[5].u_tile     | mac_tile__parameterized4_30 |         32 |         32 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           (g_row[3].g_col[5].u_tile) | mac_tile__parameterized4_30 |         12 |         12 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_98 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[3].g_col[6].u_tile     | mac_tile__parameterized5_31 |         32 |         32 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           (g_row[3].g_col[6].u_tile) | mac_tile__parameterized5_31 |         12 |         12 |       0 |    0 |   26 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_97 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[3].g_col[7].u_tile     | mac_tile__parameterized6_32 |         26 |         26 |       0 |    0 |   18 |      0 |      0 |            0 |
+|           (g_row[3].g_col[7].u_tile) | mac_tile__parameterized6_32 |         12 |         12 |       0 |    0 |   18 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_96 |         14 |         14 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[4].g_col[0].u_tile     |                 mac_tile_33 |         42 |         42 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           (g_row[4].g_col[0].u_tile) |                 mac_tile_33 |         18 |         18 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_95 |         24 |         24 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[4].g_col[1].u_tile     | mac_tile__parameterized0_34 |         33 |         33 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           (g_row[4].g_col[1].u_tile) | mac_tile__parameterized0_34 |         13 |         13 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_94 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[4].g_col[2].u_tile     | mac_tile__parameterized1_35 |         33 |         33 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           (g_row[4].g_col[2].u_tile) | mac_tile__parameterized1_35 |         13 |         13 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_93 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[4].g_col[3].u_tile     | mac_tile__parameterized2_36 |         33 |         33 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           (g_row[4].g_col[3].u_tile) | mac_tile__parameterized2_36 |         13 |         13 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_92 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[4].g_col[4].u_tile     | mac_tile__parameterized3_37 |         33 |         33 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           (g_row[4].g_col[4].u_tile) | mac_tile__parameterized3_37 |         13 |         13 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_91 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[4].g_col[5].u_tile     | mac_tile__parameterized4_38 |         33 |         33 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           (g_row[4].g_col[5].u_tile) | mac_tile__parameterized4_38 |         13 |         13 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_90 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[4].g_col[6].u_tile     | mac_tile__parameterized5_39 |         34 |         34 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           (g_row[4].g_col[6].u_tile) | mac_tile__parameterized5_39 |         14 |         14 |       0 |    0 |   27 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_89 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[4].g_col[7].u_tile     | mac_tile__parameterized6_40 |         27 |         27 |       0 |    0 |   19 |      0 |      0 |            0 |
+|           (g_row[4].g_col[7].u_tile) | mac_tile__parameterized6_40 |         13 |         13 |       0 |    0 |   19 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_88 |         14 |         14 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[5].g_col[0].u_tile     |                 mac_tile_41 |         44 |         44 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           (g_row[5].g_col[0].u_tile) |                 mac_tile_41 |         20 |         20 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_87 |         24 |         24 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[5].g_col[1].u_tile     | mac_tile__parameterized0_42 |         34 |         34 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           (g_row[5].g_col[1].u_tile) | mac_tile__parameterized0_42 |         14 |         14 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_86 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[5].g_col[2].u_tile     | mac_tile__parameterized1_43 |         34 |         34 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           (g_row[5].g_col[2].u_tile) | mac_tile__parameterized1_43 |         14 |         14 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_85 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[5].g_col[3].u_tile     | mac_tile__parameterized2_44 |         35 |         35 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           (g_row[5].g_col[3].u_tile) | mac_tile__parameterized2_44 |         15 |         15 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_84 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[5].g_col[4].u_tile     | mac_tile__parameterized3_45 |         34 |         34 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           (g_row[5].g_col[4].u_tile) | mac_tile__parameterized3_45 |         14 |         14 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_83 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[5].g_col[5].u_tile     | mac_tile__parameterized4_46 |         34 |         34 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           (g_row[5].g_col[5].u_tile) | mac_tile__parameterized4_46 |         14 |         14 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_82 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[5].g_col[6].u_tile     | mac_tile__parameterized5_47 |         34 |         34 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           (g_row[5].g_col[6].u_tile) | mac_tile__parameterized5_47 |         14 |         14 |       0 |    0 |   28 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_81 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[5].g_col[7].u_tile     | mac_tile__parameterized6_48 |         28 |         28 |       0 |    0 |   20 |      0 |      0 |            0 |
+|           (g_row[5].g_col[7].u_tile) | mac_tile__parameterized6_48 |         14 |         14 |       0 |    0 |   20 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_80 |         14 |         14 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[6].g_col[0].u_tile     |                 mac_tile_49 |         47 |         47 |       0 |    0 |   30 |      0 |      0 |            0 |
+|           (g_row[6].g_col[0].u_tile) |                 mac_tile_49 |         23 |         23 |       0 |    0 |   30 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_79 |         24 |         24 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[6].g_col[1].u_tile     | mac_tile__parameterized0_50 |         35 |         35 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           (g_row[6].g_col[1].u_tile) | mac_tile__parameterized0_50 |         15 |         15 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_78 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[6].g_col[2].u_tile     | mac_tile__parameterized1_51 |         35 |         35 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           (g_row[6].g_col[2].u_tile) | mac_tile__parameterized1_51 |         15 |         15 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_77 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[6].g_col[3].u_tile     | mac_tile__parameterized2_52 |         35 |         35 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           (g_row[6].g_col[3].u_tile) | mac_tile__parameterized2_52 |         15 |         15 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_76 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[6].g_col[4].u_tile     | mac_tile__parameterized3_53 |         35 |         35 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           (g_row[6].g_col[4].u_tile) | mac_tile__parameterized3_53 |         15 |         15 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_75 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[6].g_col[5].u_tile     | mac_tile__parameterized4_54 |         35 |         35 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           (g_row[6].g_col[5].u_tile) | mac_tile__parameterized4_54 |         15 |         15 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_74 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[6].g_col[6].u_tile     | mac_tile__parameterized5_55 |         35 |         35 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           (g_row[6].g_col[6].u_tile) | mac_tile__parameterized5_55 |         15 |         15 |       0 |    0 |   29 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_73 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[6].g_col[7].u_tile     | mac_tile__parameterized6_56 |         28 |         28 |       0 |    0 |   21 |      0 |      0 |            0 |
+|           (g_row[6].g_col[7].u_tile) | mac_tile__parameterized6_56 |         14 |         14 |       0 |    0 |   21 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_72 |         14 |         14 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[7].g_col[0].u_tile     |                 mac_tile_57 |         28 |         28 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           (g_row[7].g_col[0].u_tile) |                 mac_tile_57 |          4 |          4 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_71 |         24 |         24 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[7].g_col[1].u_tile     | mac_tile__parameterized0_58 |         24 |         24 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           (g_row[7].g_col[1].u_tile) | mac_tile__parameterized0_58 |          4 |          4 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_70 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[7].g_col[2].u_tile     | mac_tile__parameterized1_59 |         23 |         23 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           (g_row[7].g_col[2].u_tile) | mac_tile__parameterized1_59 |          3 |          3 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_69 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[7].g_col[3].u_tile     | mac_tile__parameterized2_60 |         23 |         23 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           (g_row[7].g_col[3].u_tile) | mac_tile__parameterized2_60 |          3 |          3 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_68 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[7].g_col[4].u_tile     | mac_tile__parameterized3_61 |         23 |         23 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           (g_row[7].g_col[4].u_tile) | mac_tile__parameterized3_61 |          3 |          3 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_67 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[7].g_col[5].u_tile     | mac_tile__parameterized4_62 |         22 |         22 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           (g_row[7].g_col[5].u_tile) | mac_tile__parameterized4_62 |          2 |          2 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_66 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[7].g_col[6].u_tile     | mac_tile__parameterized5_63 |         24 |         24 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           (g_row[7].g_col[6].u_tile) | mac_tile__parameterized5_63 |          4 |          4 |       0 |    0 |   31 |      0 |      0 |            0 |
+|           u_mac                      |                      mac_65 |         20 |         20 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_row[7].g_col[7].u_tile     | mac_tile__parameterized6_64 |         17 |         17 |       0 |    0 |   23 |      0 |      0 |            0 |
+|           (g_row[7].g_col[7].u_tile) | mac_tile__parameterized6_64 |          3 |          3 |       0 |    0 |   23 |      0 |      0 |            0 |
+|           u_mac                      |                         mac |         14 |         14 |       0 |    0 |    0 |      0 |      0 |            0 |
+|       input_buffer                   |                          l0 |         84 |         40 |      44 |    0 |   19 |      0 |      0 |            0 |
+|         (input_buffer)               |                          l0 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         vector_fifo                  |                 fifo_sync_8 |         84 |         40 |      44 |    0 |   19 |      0 |      0 |            0 |
+|       output_buffer                  |                       ofifo |        523 |        267 |     256 |    0 |  152 |      0 |      0 |            0 |
+|         (output_buffer)              |                       ofifo |          0 |          0 |       0 |    0 |    0 |      0 |      0 |            0 |
+|         g_lane[0].lane_fifo          |                   fifo_sync |         60 |         28 |      32 |    0 |   19 |      0 |      0 |            0 |
+|         g_lane[1].lane_fifo          |                 fifo_sync_1 |        100 |         68 |      32 |    0 |   19 |      0 |      0 |            0 |
+|         g_lane[2].lane_fifo          |                 fifo_sync_2 |         61 |         29 |      32 |    0 |   19 |      0 |      0 |            0 |
+|         g_lane[3].lane_fifo          |                 fifo_sync_3 |         62 |         30 |      32 |    0 |   19 |      0 |      0 |            0 |
+|         g_lane[4].lane_fifo          |                 fifo_sync_4 |         56 |         24 |      32 |    0 |   19 |      0 |      0 |            0 |
+|         g_lane[5].lane_fifo          |                 fifo_sync_5 |         61 |         29 |      32 |    0 |   19 |      0 |      0 |            0 |
+|         g_lane[6].lane_fifo          |                 fifo_sync_6 |         64 |         32 |      32 |    0 |   19 |      0 |      0 |            0 |
+|         g_lane[7].lane_fifo          |                 fifo_sync_7 |         59 |         27 |      32 |    0 |   19 |      0 |      0 |            0 |
+|       special_function_unit          |                         sfu |        461 |        461 |       0 |    0 |  512 |      0 |      0 |            0 |
+|     g_pmem[0].memory                 |             sram_128b_w2048 |         69 |         69 |       0 |    0 |    0 |      7 |      1 |            0 |
+|     g_pmem[1].memory                 |           sram_128b_w2048_0 |         68 |         68 |       0 |    0 |    0 |      7 |      1 |            0 |
+|     xmem                             |              sram_32b_w2048 |          0 |          0 |       0 |    0 |    0 |      2 |      0 |            0 |
++--------------------------------------+-----------------------------+------------+------------+---------+------+------+--------+--------+--------------+
+
+

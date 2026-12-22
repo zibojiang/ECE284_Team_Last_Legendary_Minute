@@ -1,0 +1,127 @@
+{
+  "args": {
+    "channels": [
+      32
+    ],
+    "cores": [
+      4
+    ],
+    "iverilog_bin": null,
+    "jobs": 2,
+    "raw_output": true,
+    "seed": 7,
+    "tag": "packed-raw-v1"
+  },
+  "fixtures": {
+    "32": {
+      "0/input.hex": "f34598a10e957115378148f44c95df02a89b715d7a71a792f0359ab87baa6cc0",
+      "0/raw.hex": "fe8aee794a3eb3197888a9eb49f27e4df04d5c06bf53fe6eb6ee337174bf4211",
+      "0/relu.hex": "78eb05835461573f88d1efff9ce4a155abdf846045f1a23cc75036bc33a4577b",
+      "0/weight.hex": "c5b1958b8bbb166dafba6d6838a2d072451158dff9324a078ce3308628fcaee1",
+      "1/input.hex": "c1fce0713df4c2e664abd57a9d3e9782d3998042c3857dfd25f42884a7c34a3a",
+      "1/raw.hex": "d91a866a469285b631167913010037d83c8ec251df95a0c2ecab8b4da5bebb80",
+      "1/relu.hex": "3476513dfa31abc7d0d5b12064a1ed16585c8e40e75545b74f14a7ed2a20811d",
+      "1/weight.hex": "c5b1958b8bbb166dafba6d6838a2d072451158dff9324a078ce3308628fcaee1",
+      "weight.hex": "c5b1958b8bbb166dafba6d6838a2d072451158dff9324a078ce3308628fcaee1"
+    }
+  },
+  "ok": true,
+  "rtl": {
+    "autonomous_multicore.v": "d9d145b4d112c683549db50c626ab64ead6c631c01866486b9c70b631723e617",
+    "core.v": "276d2afd2c72ff09141c9085cc34b851dcf1103e94cac40252252f60d6f7b645",
+    "corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+    "fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+    "l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+    "mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+    "mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+    "mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+    "ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+    "sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f",
+    "tile_sequencer.v": "bc91c2062fa761aadff6cf92cbeaa27e3c8e637adb7088f0b03cc8730d0e8402"
+  },
+  "runner_sha256": "7d4794f4caef8a158d7542ef71d3db35b8fc39a80f814a65ffdf96a90bd87fc5",
+  "runs": [
+    {
+      "channels": 32,
+      "cold": {
+        "busy": 936,
+        "checks": {
+          "host": {
+            "byte_identical_after_tag_reordering": true,
+            "expected_sha256": "fe8aee794a3eb3197888a9eb49f27e4df04d5c06bf53fe6eb6ee337174bf4211",
+            "lanes": 512,
+            "maximum_absolute_integer_error": 0,
+            "mismatches": 0,
+            "readback_sha256": "9f08bc65634a740768ddeae626e3d4c3309bfb760f98768432683d82d94c12cf",
+            "reordered_sha256": "fe8aee794a3eb3197888a9eb49f27e4df04d5c06bf53fe6eb6ee337174bf4211"
+          },
+          "raw": {
+            "byte_identical_after_tag_reordering": true,
+            "expected_sha256": "fe8aee794a3eb3197888a9eb49f27e4df04d5c06bf53fe6eb6ee337174bf4211",
+            "lanes": 512,
+            "maximum_absolute_integer_error": 0,
+            "mismatches": 0,
+            "readback_sha256": "9f08bc65634a740768ddeae626e3d4c3309bfb760f98768432683d82d94c12cf",
+            "reordered_sha256": "fe8aee794a3eb3197888a9eb49f27e4df04d5c06bf53fe6eb6ee337174bf4211"
+          }
+        },
+        "cycles": 442,
+        "executes": 576,
+        "inputs": 36,
+        "job": 0,
+        "loads": 288,
+        "packets": 144,
+        "raw_output": 1,
+        "reads": 64,
+        "stalls": 5,
+        "tiles": 4,
+        "transactions": 256,
+        "updates": 576,
+        "waits": 181,
+        "xreads": 864
+      },
+      "cores": 4,
+      "directory": "Part3_Verification/multicore/results/packed-raw-v1/cout32_c4",
+      "warm": {
+        "busy": 936,
+        "checks": {
+          "host": {
+            "byte_identical_after_tag_reordering": true,
+            "expected_sha256": "d91a866a469285b631167913010037d83c8ec251df95a0c2ecab8b4da5bebb80",
+            "lanes": 512,
+            "maximum_absolute_integer_error": 0,
+            "mismatches": 0,
+            "readback_sha256": "1ea066454e3484af1855e79f45c9a675472235ba91d91dac0fa8313188a931fa",
+            "reordered_sha256": "d91a866a469285b631167913010037d83c8ec251df95a0c2ecab8b4da5bebb80"
+          },
+          "raw": {
+            "byte_identical_after_tag_reordering": true,
+            "expected_sha256": "d91a866a469285b631167913010037d83c8ec251df95a0c2ecab8b4da5bebb80",
+            "lanes": 512,
+            "maximum_absolute_integer_error": 0,
+            "mismatches": 0,
+            "readback_sha256": "bd2df5b0e9422d7cd618316180c8cfac87f4a1a81cf07a124ae2b0e7b34f6b22",
+            "reordered_sha256": "d91a866a469285b631167913010037d83c8ec251df95a0c2ecab8b4da5bebb80"
+          }
+        },
+        "cycles": 349,
+        "executes": 576,
+        "inputs": 36,
+        "job": 1,
+        "loads": 288,
+        "packets": 0,
+        "raw_output": 1,
+        "reads": 64,
+        "stalls": 5,
+        "tiles": 4,
+        "transactions": 112,
+        "updates": 576,
+        "waits": 232,
+        "xreads": 864
+      }
+    }
+  ],
+  "scope": "ALLOC to RELEASE drain. Cold loads all weights, warm reuses them. Both reload input.",
+  "tb_sha256": "ab3895da8fab754db17fea0e880c66d49d60218e8cd4dee837d949e0b0c20676",
+  "version": "Icarus Verilog version 10.1 (stable) (v10_1_1)"
+}

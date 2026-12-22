@@ -1,0 +1,18 @@
+version=2018.3
+clock_period_ns=10.000
+max.SLACK=0.596
+max.STARTPOINT_PIN=tiles[2].tile/dp/output_buffer/g_lane[5].lane_fifo/count_reg[3]/C
+max.ENDPOINT_PIN=tiles[2].occupied_reg[2]/D
+max.DATAPATH_DELAY=9.120
+min.SLACK=0.066
+min.STARTPOINT_PIN=tiles[3].tile/dp/output_buffer/g_lane[0].lane_fifo/write_ptr_reg[3]/C
+min.ENDPOINT_PIN=tiles[3].tile/dp/output_buffer/g_lane[0].lane_fifo/storage_reg_0_63_15_17/RAMA/WADR3
+min.DATAPATH_DELAY=0.327
+RAMB36E1 tiles[0].tile/xmem_reg_0
+RAMB36E1 tiles[0].tile/xmem_reg_1
+RAMB36E1 tiles[1].tile/xmem_reg_0
+RAMB36E1 tiles[1].tile/xmem_reg_1
+RAMB36E1 tiles[2].tile/xmem_reg_0
+RAMB36E1 tiles[2].tile/xmem_reg_1
+RAMB36E1 tiles[3].tile/xmem_reg_0
+RAMB36E1 tiles[3].tile/xmem_reg_1

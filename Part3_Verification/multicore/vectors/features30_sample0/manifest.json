@@ -1,0 +1,49 @@
+{
+  "checkpoint_sha256": "cff2ffd760d19baa81150bf85ad7c92f4207938f6af36553b16fb323e1f61160",
+  "files": {
+    "input.hex": {
+      "sha256": "27af108b54e9cf25f8cca47b4fe5899c1ceded27e932094d1bdee7be80942035",
+      "width_bits": 32,
+      "words": 36
+    },
+    "raw.hex": {
+      "sha256": "9759e152e490d19d1aa7474c57627e26ca553e07a093da04cc41197c7f6039fe",
+      "width_bits": 256,
+      "words": 1024
+    },
+    "relu.hex": {
+      "sha256": "3d7dc66f1df4178f2eb51047e39afe2c2a7aa786871b9954a49da4e997a07407",
+      "width_bits": 256,
+      "words": 1024
+    },
+    "weight.hex": {
+      "sha256": "65d73a264a39abeaac3970b2bfde23b95f1b620f5e735a05ee38b073930bb94d",
+      "width_bits": 32,
+      "words": 4608
+    }
+  },
+  "input_scale": 0.10386206209659576,
+  "layer": "features.30",
+  "sample": {
+    "max_abs_recovery_error": 1.1215973905187582e-07,
+    "os_layout_match": true,
+    "premature_relu_differences_gt_tol": 2451,
+    "raw_range": [
+      -169,
+      169
+    ],
+    "sample": 0,
+    "source_sha256": "1331964142d5a4557eb70192d6c9ea35494a5d79b665466ce052c455a2c84874",
+    "values": 8192
+  },
+  "scope": "W4A4 4x4 padded convolution, before batch normalization. ReLU for independent hardware validation.",
+  "tiles": 64,
+  "torch_version": "2.14.0+cu130",
+  "weight_oihw": [
+    512,
+    8,
+    3,
+    3
+  ],
+  "weight_scale": 0.04383905604481697
+}

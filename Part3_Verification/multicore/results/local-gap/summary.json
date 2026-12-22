@@ -1,0 +1,510 @@
+{
+  "args": {
+    "channels": [
+      64
+    ],
+    "cores": [
+      4
+    ],
+    "features30": false,
+    "host_gap": 3,
+    "iverilog_bin": null,
+    "jobs": 2,
+    "protocol_check": false,
+    "seeds": [
+      7
+    ],
+    "tag": "local-gap"
+  },
+  "fixtures": {
+    "cout64_seed7": {
+      "activation_range": [
+        0,
+        15
+      ],
+      "dense_convolution_macs": 73728,
+      "files": {
+        "acc_addr.hex": {
+          "sha256": "ae47b4d23d8e4bb8a6f3e45c00f553db4d988bf44c27a2b95d37c1d01be63f98",
+          "width_bits": 11,
+          "words": 144
+        },
+        "input.hex": {
+          "sha256": "f34598a10e957115378148f44c95df02a89b715d7a71a792f0359ab87baa6cc0",
+          "width_bits": 32,
+          "words": 36
+        },
+        "raw.hex": {
+          "sha256": "ea7220589bd636cdf45b6a81be92b7c7b4242de36948ef1cfce4e1cd45ca5282",
+          "width_bits": 256,
+          "words": 128
+        },
+        "relu.hex": {
+          "sha256": "eda43bf046c1280be15e84a976b47cbf45b967fbc76a246fc04e233568dfe484",
+          "width_bits": 256,
+          "words": 128
+        },
+        "tensors.json": {
+          "sha256": "2a7b02ec68a62299dae737def3eab039628a49b2ab3c8df6f605280e84c6f342"
+        },
+        "weight.hex": {
+          "sha256": "3b74c3748ee58f00c636ef7135ac8df4f7dc73e396ec932b11daeda0919bc234",
+          "width_bits": 32,
+          "words": 576
+        }
+      },
+      "fixture_sha256": "0407b7365d24d1f2b419c644a5e81076b5f2e7c300b2f04cb75d5cf8d8a842fd",
+      "format": "hex; lane zero is least significant; psums are signed 32-bit",
+      "formatter_gather_crosscheck": true,
+      "nonpadding_convolution_macs": 51200,
+      "oracle": "direct scalar integer convolution independent of the RTL schedule",
+      "seed": 7,
+      "shape": {
+        "height": 4,
+        "input_channels": 8,
+        "kernel": 3,
+        "output_channels": 64,
+        "output_channels_per_tile": 8,
+        "padding": 1,
+        "stride": 1,
+        "width": 4
+      },
+      "tag_by_tile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tiles": 8,
+      "weight_range": [
+        -7,
+        7
+      ]
+    }
+  },
+  "input": "synthetic",
+  "input_mode": "resident",
+  "mode": "validation",
+  "ok": true,
+  "pairs": [],
+  "policy": "stream",
+  "runs": [
+    {
+      "channels": 64,
+      "checks": {
+        "raw": {
+          "byte_identical_after_tag_reordering": true,
+          "expected_sha256": "ea7220589bd636cdf45b6a81be92b7c7b4242de36948ef1cfce4e1cd45ca5282",
+          "lanes": 1024,
+          "maximum_absolute_integer_error": 0,
+          "mismatches": 0,
+          "readback_sha256": "97d32f244128fe6101555fb0b1d93e185510963f694f273f0d3a11f7497c7f44",
+          "reordered_sha256": "ea7220589bd636cdf45b6a81be92b7c7b4242de36948ef1cfce4e1cd45ca5282"
+        },
+        "relu": {
+          "byte_identical_after_tag_reordering": true,
+          "expected_sha256": "eda43bf046c1280be15e84a976b47cbf45b967fbc76a246fc04e233568dfe484",
+          "lanes": 1024,
+          "maximum_absolute_integer_error": 0,
+          "mismatches": 0,
+          "readback_sha256": "6e404653fcec74d90f87a1f41422518802f05e6fc38d21a0f8e14e76d81d7d1c",
+          "reordered_sha256": "eda43bf046c1280be15e84a976b47cbf45b967fbc76a246fc04e233568dfe484"
+        }
+      },
+      "cores": 4,
+      "directory": "Part3_Verification/multicore/results/local-gap/fused_cout64_seed7_c4",
+      "metrics": {
+        "per_core": [
+          {
+            "allocated_cycles": 2844,
+            "array_busy_cycles": 462,
+            "busy_cycles": 856,
+            "core": 0,
+            "execute_commands": 288,
+            "local_commands": 856,
+            "phase_activation": 0,
+            "phase_execute": 436,
+            "phase_other": 0,
+            "phase_sfu": 388,
+            "phase_store": 32,
+            "phase_weight": 0
+          },
+          {
+            "allocated_cycles": 2908,
+            "array_busy_cycles": 462,
+            "busy_cycles": 856,
+            "core": 1,
+            "execute_commands": 288,
+            "local_commands": 856,
+            "phase_activation": 0,
+            "phase_execute": 436,
+            "phase_other": 0,
+            "phase_sfu": 388,
+            "phase_store": 32,
+            "phase_weight": 0
+          },
+          {
+            "allocated_cycles": 2972,
+            "array_busy_cycles": 462,
+            "busy_cycles": 856,
+            "core": 2,
+            "execute_commands": 288,
+            "local_commands": 856,
+            "phase_activation": 0,
+            "phase_execute": 436,
+            "phase_other": 0,
+            "phase_sfu": 388,
+            "phase_store": 32,
+            "phase_weight": 0
+          },
+          {
+            "allocated_cycles": 3260,
+            "array_busy_cycles": 462,
+            "busy_cycles": 856,
+            "core": 3,
+            "execute_commands": 288,
+            "local_commands": 856,
+            "phase_activation": 0,
+            "phase_execute": 436,
+            "phase_other": 0,
+            "phase_sfu": 388,
+            "phase_store": 32,
+            "phase_weight": 0
+          }
+        ],
+        "totals": {
+          "all_local_issue_cycles": 0,
+          "alloc_commands": 8,
+          "allocated_core_cycles": 11984,
+          "any_local_issue_cycles": 2760,
+          "array_busy_core_cycles": 1848,
+          "broadcast_targets": 144,
+          "busy_core_cycles": 3424,
+          "cores": 4,
+          "cycles": 3281,
+          "early_read_commands": 112,
+          "execute_commands": 1152,
+          "host_backpressure_cycles": 0,
+          "host_gap": 3,
+          "host_gap_cycles": 2292,
+          "host_policy": 1,
+          "host_transactions": 764,
+          "idle_cycles": 2517,
+          "input_mode": 2,
+          "input_words_delivered": 144,
+          "input_writes": 36,
+          "issue_cycles_per_tile": 428,
+          "l0_pushes": 1728,
+          "local_commands": 3424,
+          "multi_local_issue_cycles": 664,
+          "ofifo_pops": 1152,
+          "overlapping_host_read_with_local_pmem_reads": 51,
+          "peak_broadcast_targets": 4,
+          "peak_local_issue": 2,
+          "pmem_reads": 1280,
+          "pmem_writes": 1408,
+          "positions_per_tap": 16,
+          "protocol_checks": 0,
+          "raw_lanes": 1024,
+          "read_commands": 128,
+          "release_commands": 8,
+          "relu_lanes": 1024,
+          "responses": 128,
+          "sfu_adds": 1152,
+          "sfu_clears": 128,
+          "sfu_relus": 128,
+          "start_commands": 8,
+          "tiles": 8,
+          "wait_done_cycles": 224,
+          "waves": 2,
+          "weight_loads": 576,
+          "weight_words_delivered": 576,
+          "weight_writes": 576,
+          "write_all_commands": 36,
+          "write_commands": 576,
+          "xmem_reads": 1728
+        }
+      },
+      "seed": 7,
+      "variant": "fused"
+    },
+    {
+      "channels": 64,
+      "checks": {
+        "raw": {
+          "byte_identical_after_tag_reordering": true,
+          "expected_sha256": "ea7220589bd636cdf45b6a81be92b7c7b4242de36948ef1cfce4e1cd45ca5282",
+          "lanes": 1024,
+          "maximum_absolute_integer_error": 0,
+          "mismatches": 0,
+          "readback_sha256": "97d32f244128fe6101555fb0b1d93e185510963f694f273f0d3a11f7497c7f44",
+          "reordered_sha256": "ea7220589bd636cdf45b6a81be92b7c7b4242de36948ef1cfce4e1cd45ca5282"
+        },
+        "relu": {
+          "byte_identical_after_tag_reordering": true,
+          "expected_sha256": "eda43bf046c1280be15e84a976b47cbf45b967fbc76a246fc04e233568dfe484",
+          "lanes": 1024,
+          "maximum_absolute_integer_error": 0,
+          "mismatches": 0,
+          "readback_sha256": "6e404653fcec74d90f87a1f41422518802f05e6fc38d21a0f8e14e76d81d7d1c",
+          "reordered_sha256": "eda43bf046c1280be15e84a976b47cbf45b967fbc76a246fc04e233568dfe484"
+        }
+      },
+      "cores": 4,
+      "directory": "Part3_Verification/multicore/results/local-gap/local_cout64_seed7_c4",
+      "metrics": {
+        "per_core": [
+          {
+            "allocated_cycles": 2844,
+            "array_busy_cycles": 462,
+            "busy_cycles": 468,
+            "core": 0,
+            "execute_commands": 288,
+            "local_commands": 468,
+            "phase_activation": 0,
+            "phase_execute": 436,
+            "phase_other": 0,
+            "phase_sfu": 0,
+            "phase_store": 32,
+            "phase_weight": 0
+          },
+          {
+            "allocated_cycles": 2908,
+            "array_busy_cycles": 462,
+            "busy_cycles": 468,
+            "core": 1,
+            "execute_commands": 288,
+            "local_commands": 468,
+            "phase_activation": 0,
+            "phase_execute": 436,
+            "phase_other": 0,
+            "phase_sfu": 0,
+            "phase_store": 32,
+            "phase_weight": 0
+          },
+          {
+            "allocated_cycles": 2972,
+            "array_busy_cycles": 462,
+            "busy_cycles": 468,
+            "core": 2,
+            "execute_commands": 288,
+            "local_commands": 468,
+            "phase_activation": 0,
+            "phase_execute": 436,
+            "phase_other": 0,
+            "phase_sfu": 0,
+            "phase_store": 32,
+            "phase_weight": 0
+          },
+          {
+            "allocated_cycles": 3066,
+            "array_busy_cycles": 462,
+            "busy_cycles": 468,
+            "core": 3,
+            "execute_commands": 288,
+            "local_commands": 468,
+            "phase_activation": 0,
+            "phase_execute": 436,
+            "phase_other": 0,
+            "phase_sfu": 0,
+            "phase_store": 32,
+            "phase_weight": 0
+          }
+        ],
+        "totals": {
+          "all_local_issue_cycles": 0,
+          "alloc_commands": 8,
+          "allocated_core_cycles": 11790,
+          "any_local_issue_cycles": 1872,
+          "array_busy_core_cycles": 1848,
+          "broadcast_targets": 144,
+          "busy_core_cycles": 1872,
+          "cores": 4,
+          "cycles": 3087,
+          "early_read_commands": 112,
+          "execute_commands": 1152,
+          "host_backpressure_cycles": 0,
+          "host_gap": 3,
+          "host_gap_cycles": 2292,
+          "host_policy": 1,
+          "host_transactions": 764,
+          "idle_cycles": 2323,
+          "input_mode": 2,
+          "input_words_delivered": 144,
+          "input_writes": 36,
+          "issue_cycles_per_tile": 234,
+          "l0_pushes": 1728,
+          "local_commands": 1872,
+          "local_updates": 1152,
+          "multi_local_issue_cycles": 0,
+          "ofifo_pops": 1152,
+          "overlapping_host_read_with_local_pmem_reads": 0,
+          "overlapping_host_read_with_updates": 61,
+          "peak_broadcast_targets": 4,
+          "peak_local_issue": 1,
+          "pmem_reads": 0,
+          "pmem_writes": 0,
+          "positions_per_tap": 16,
+          "protocol_checks": 0,
+          "raw_lanes": 1024,
+          "read_commands": 128,
+          "release_commands": 8,
+          "relu_lanes": 1024,
+          "responses": 128,
+          "sfu_adds": 0,
+          "sfu_clears": 0,
+          "sfu_relus": 0,
+          "start_commands": 8,
+          "tiles": 8,
+          "wait_done_cycles": 30,
+          "waves": 2,
+          "weight_loads": 576,
+          "weight_words_delivered": 576,
+          "weight_writes": 576,
+          "write_all_commands": 36,
+          "write_commands": 576,
+          "xmem_reads": 1728
+        }
+      },
+      "seed": 7,
+      "variant": "local"
+    }
+  ],
+  "scope": "RTL cycles from first ALLOC through last RELEASE reset. Raw diagnostic and ReLU host output.",
+  "sources": {
+    "compiled": {
+      "fused": {
+        "Part3_Verification/work/local_accum/local-gap/personal/autonomous_multicore.v": "99a81e31ea04eebaf4f8a75eefc55c0ce33b652e58edcd4f899812000396f67d",
+        "Part3_Verification/work/local_accum/local-gap/personal/tile_sequencer.v": "82bdb5ff595f7d74ca8f0c385e51372f289aab516580328c2574cc744638ec98",
+        "Part3_Verification/work/local_accum/local-gap/rtl_fix/sram_128b_w2048.v": "52aa4d71d19f4aef451de82a3d98b7326499eb18cf3c542af4dcaeb893dfadb3",
+        "Part3_Verification/work/local_accum/local-gap/rtl_fix/sram_32b_w2048.v": "0bb8e33c45b74fa7238fee2f642fed3367a26a26c80aa67f72c8653ef9746454",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/array/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/core.v": "66caaa8ada0d57f0be1f18bb35a9d63b82319e8605ff5630378940da33cdedf5",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/pe/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/pe/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/sfu/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f"
+      },
+      "local": {
+        "Part3_Verification/work/local_accum/local-gap/local/core.v": "951413b213e3fd1acca9362fc76c95b0e64aa73484c8fbe592378e31ca399628",
+        "Part3_Verification/work/local_accum/local-gap/local/tile_sequencer.v": "bc91c2062fa761aadff6cf92cbeaa27e3c8e637adb7088f0b03cc8730d0e8402",
+        "Part3_Verification/work/local_accum/local-gap/personal/autonomous_multicore.v": "99a81e31ea04eebaf4f8a75eefc55c0ce33b652e58edcd4f899812000396f67d",
+        "Part3_Verification/work/local_accum/local-gap/rtl_fix/sram_32b_w2048.v": "0bb8e33c45b74fa7238fee2f642fed3367a26a26c80aa67f72c8653ef9746454",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/array/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/pe/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/pe/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/sfu/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f"
+      }
+    },
+    "control": {
+      "compile_order": [
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/core.v",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/corelet.v",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/pe/mac.v",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/pe/mac_tile.v",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/array/mac_array.v",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/fifo_sync.v",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/l0.v",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/ofifo.v",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/sfu/sfu.v",
+        "Part3_Verification/work/local_accum/local-gap/rtl_fix/sram_32b_w2048.v",
+        "Part3_Verification/work/local_accum/local-gap/rtl_fix/sram_128b_w2048.v",
+        "Part3_Verification/work/local_accum/local-gap/personal/tile_sequencer.v",
+        "Part3_Verification/work/local_accum/local-gap/personal/autonomous_multicore.v"
+      ],
+      "compiled_rtl_sha256": {
+        "Part3_Verification/work/local_accum/local-gap/personal/autonomous_multicore.v": "99a81e31ea04eebaf4f8a75eefc55c0ce33b652e58edcd4f899812000396f67d",
+        "Part3_Verification/work/local_accum/local-gap/personal/tile_sequencer.v": "82bdb5ff595f7d74ca8f0c385e51372f289aab516580328c2574cc744638ec98",
+        "Part3_Verification/work/local_accum/local-gap/rtl_fix/sram_128b_w2048.v": "52aa4d71d19f4aef451de82a3d98b7326499eb18cf3c542af4dcaeb893dfadb3",
+        "Part3_Verification/work/local_accum/local-gap/rtl_fix/sram_32b_w2048.v": "0bb8e33c45b74fa7238fee2f642fed3367a26a26c80aa67f72c8653ef9746454",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/array/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/buffers/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/core.v": "66caaa8ada0d57f0be1f18bb35a9d63b82319e8605ff5630378940da33cdedf5",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/pe/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/pe/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+        "Part3_Verification/work/local_accum/local-gap/src/hardware/rtl/sfu/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f"
+      },
+      "fixture_and_checker_sha256": "9fad0e07ae8cc2a5f625e458552a0f283e8c4e008111f229e391aa64bde0b24e",
+      "fused_runner_sha256": "33037e872cbcf256eebe7a6ab9a4e7e4b587cc0b3b1ffadfec749f284a120390",
+      "helper_sha256": {
+        "Part4_FPGA/team/alpha/ax7020/baseline/scripts/common.py": "a42dc8d42f040ab53d1bbbe226f6a1cd4154fae3f31a08d1fda01f503317a3e3",
+        "Part4_FPGA/team/alpha/ax7020/multicore/scripts/mc_common.py": "8ff754aced473e1f06f0172020da2f6c50e321c9fb6c7a2ebbad46fba6c97f4c",
+        "Part4_FPGA/team/integration_sources.py": "17a34b15271d632ba059bc176bd14c84ad1869ae53d9c8239df5bd7e0486521b"
+      },
+      "imported_design": {
+        "commit": "68d3ad6aa78e2198ff92455ca0bfdd6a51f987a6",
+        "design": "multicore",
+        "manifest": "Part2_RTL/designs/multicore/provenance.json",
+        "paths": [
+          "hardware/rtl/core.v",
+          "hardware/rtl/corelet.v",
+          "hardware/rtl/pe/mac.v",
+          "hardware/rtl/pe/mac_tile.v",
+          "hardware/rtl/array/mac_array.v",
+          "hardware/rtl/buffers/fifo_sync.v",
+          "hardware/rtl/buffers/l0.v",
+          "hardware/rtl/buffers/ofifo.v",
+          "hardware/rtl/sfu/sfu.v",
+          "hardware/rtl/memory/sram_32b_w2048.v",
+          "hardware/rtl/memory/sram_128b_w2048.v"
+        ],
+        "python_adapters": {},
+        "repository": "https://github.com/CreamPumpkinCat/ece284-final-project.git",
+        "sha256": {
+          "hardware/rtl/array/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+          "hardware/rtl/buffers/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+          "hardware/rtl/buffers/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+          "hardware/rtl/buffers/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+          "hardware/rtl/core.v": "66caaa8ada0d57f0be1f18bb35a9d63b82319e8605ff5630378940da33cdedf5",
+          "hardware/rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+          "hardware/rtl/memory/sram_128b_w2048.v": "0f2f1236e91a2cd816f429421f8d00f485e53f0eb740e65179eb033bc4da2cf9",
+          "hardware/rtl/memory/sram_32b_w2048.v": "4bb9dcfcd969c5e909ea8039a82321c616df879356eb929ec8b0a72ee67c371a",
+          "hardware/rtl/pe/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+          "hardware/rtl/pe/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+          "hardware/rtl/sfu/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f"
+        },
+        "source_prefix": "",
+        "verification": "Each file matches its recorded Git blob or an explicitly recorded Python adapter; RTL always matches its original blob. Staged text uses LF."
+      },
+      "original_wrapper_used": false,
+      "personal_source_sha256": {
+        "Part2_RTL/designs/multicore/broadcast/rtl/autonomous_multicore.v": "99a81e31ea04eebaf4f8a75eefc55c0ce33b652e58edcd4f899812000396f67d",
+        "Part2_RTL/designs/multicore/fused/rtl/tile_sequencer.v": "82bdb5ff595f7d74ca8f0c385e51372f289aab516580328c2574cc744638ec98",
+        "Part3_Verification/multicore/tb/broadcast_perf_tb.v": "7257ff76a56ee04cbb8bd2bc067b1bffe1d968234fe82b8813330664166956b3"
+      },
+      "runner_sha256": "f63b2e8c7e343eb8bd5312c861ad6e7c5745f747fb0f037e99b0ee8b3d73dd53",
+      "sram_port_fixes": {
+        "hardware/rtl/memory/sram_128b_w2048.v": {
+          "original_sha256": "0f2f1236e91a2cd816f429421f8d00f485e53f0eb740e65179eb033bc4da2cf9",
+          "patched": "../../Part3_Verification/work/local_accum/local-gap/rtl_fix/sram_128b_w2048.v",
+          "patched_sha256": "52aa4d71d19f4aef451de82a3d98b7326499eb18cf3c542af4dcaeb893dfadb3",
+          "ports_patched": 6
+        },
+        "hardware/rtl/memory/sram_32b_w2048.v": {
+          "original_sha256": "4bb9dcfcd969c5e909ea8039a82321c616df879356eb929ec8b0a72ee67c371a",
+          "patched": "../../Part3_Verification/work/local_accum/local-gap/rtl_fix/sram_32b_w2048.v",
+          "patched_sha256": "0bb8e33c45b74fa7238fee2f642fed3367a26a26c80aa67f72c8653ef9746454",
+          "ports_patched": 6
+        }
+      },
+      "staged_testbench": "Part3_Verification/work/local_accum/local-gap/personal/broadcast_perf_tb.v"
+    },
+    "runner_sha256": "68ea19853131b154a099a22cd05a02322c46f4fb045c38ec4f93ffd938a4a85a"
+  },
+  "version": "Icarus Verilog version 10.1 (stable) (v10_1_1)",
+  "work": "Part3_Verification/work/local_accum/local-gap"
+}

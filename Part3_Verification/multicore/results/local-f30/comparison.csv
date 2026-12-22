@@ -1,0 +1,2 @@
+channels,seed,cores,fused_resident,local_resident,host_transactions,local_speedup,cycle_reduction,issued_macs,mismatches
+512,0,4,8673,6241,5860,1.3896811408428136,0.2804104692724547,589824,0

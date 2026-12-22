@@ -1,0 +1,69 @@
+{
+  "activation_range": [
+    0,
+    15
+  ],
+  "dense_convolution_macs": 73728,
+  "files": {
+    "acc_addr.hex": {
+      "sha256": "ae47b4d23d8e4bb8a6f3e45c00f553db4d988bf44c27a2b95d37c1d01be63f98",
+      "width_bits": 11,
+      "words": 144
+    },
+    "input.hex": {
+      "sha256": "0b92ab37c340aa57bb4361cafaf834f3284d7ec58d8c1461c69c8f6404accaf7",
+      "width_bits": 32,
+      "words": 36
+    },
+    "raw.hex": {
+      "sha256": "dd49b43720b948d17592d8e44311d9ea40396b59792f600342477513c707624e",
+      "width_bits": 256,
+      "words": 128
+    },
+    "relu.hex": {
+      "sha256": "62898891a3ea9cb1ee9883899fa2ea36475372af340aa7968318e2697f61be6b",
+      "width_bits": 256,
+      "words": 128
+    },
+    "tensors.json": {
+      "sha256": "14fabb992d0dd49cd36354f340995e91fe18144dc0ae3d51a94e88237731eb66"
+    },
+    "weight.hex": {
+      "sha256": "af27c5f3fe559f41f8b531781dc0e4a9eb1f57cce853c76903ef7ea26bbab7c2",
+      "width_bits": 32,
+      "words": 576
+    }
+  },
+  "fixture_sha256": "850d377c7db850425f029f2159146831431439642ac4d2dbb0c7b7d7ef2fd06d",
+  "format": "hex; lane zero is least significant; psums are signed 32-bit",
+  "formatter_gather_crosscheck": true,
+  "issued_array_macs": 165888,
+  "nonpadding_convolution_macs": 51200,
+  "oracle": "direct scalar integer convolution independent of the RTL schedule",
+  "seed": 23,
+  "shape": {
+    "height": 4,
+    "input_channels": 8,
+    "kernel": 3,
+    "output_channels": 64,
+    "output_channels_per_tile": 8,
+    "padding": 1,
+    "stride": 1,
+    "width": 4
+  },
+  "tag_by_tile": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "tiles": 8,
+  "weight_range": [
+    -7,
+    7
+  ]
+}

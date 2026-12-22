@@ -1,0 +1,60 @@
+{
+  "cores": 2,
+  "current_personal_rtl_matches_frozen_inputs": {
+    "Part2_RTL/designs/multicore/autonomous/rtl/autonomous_multicore.v": true,
+    "Part2_RTL/designs/multicore/autonomous/rtl/tile_sequencer.v": true
+  },
+  "errors": [
+    "RuntimeError: Structural check rejected the netlist: {'lutlp1_violations': 1}; per-instance cost and timing reports were not produced"
+  ],
+  "evidence": "Part3_Verification/multicore/results/fused-20261208/checks/synthesis-2core-staged-reference",
+  "finished_utc": "2026-12-08T23:02:10.115455+00:00",
+  "ok": false,
+  "part": "xc7z020clg400-2",
+  "reports": {
+    "check_timing.rpt": "4f2ecacbd0a1af981f720f8c963622e71ffb50e41e125a07f6e426ab121efa0a",
+    "combinational_loops.rpt": "2dfd6a177497f0399834c3c1afd2643c82495b3b5caf0dc49abb6d5ed8c61b01",
+    "source-and-command.json": "08a561f7a1c920aa727454a2167f7c01b048f895be0944f39729f4920ffc3daa",
+    "synthesis_metrics.json": "80cac5372404fb4c9550ec0566ba48dd837dd2cae664f626bfd7aa5b7e81352b",
+    "utilization.rpt": "fe4bb1a78097b6b68cd43d5c52e733971d8802cbc059ec85981ad7bff7afff1b",
+    "vivado.log": "254f0571701a3e0ce7294dd5da023d61b26de5374b0e3f55d744f3e2d5c3c576"
+  },
+  "scope": "Vivado out-of-context synthesis; no placement, routing, achieved-frequency, power, or board validation",
+  "scripts": {
+    "Part3_Verification/multicore/run_fused_synthesis.py": "f056ef49f9ce04d530f011f16e3f75497532ddf17968430ec885a4b654ef488d",
+    "Part3_Verification/multicore/synthesis_check.tcl": "911f07ac1b3151cb513a72169db8df26de7fe8a3290917ca4f42dbd14ec9620b",
+    "Part3_Verification/multicore/synthesis_reports.tcl": "314c51c29f5ca2a0efd199079dbfe184e805edf5ba6d9f37796091117c6a9737"
+  },
+  "sequencer": "staged",
+  "started_utc": "2026-12-08T23:01:07.543278+00:00",
+  "structural_findings": {
+    "loop_alerts": [
+      "32 LUT cells form a combinatorial loop. This can create a race condition. Timing analysis may not be accurate. The preferred resolution is to modify the design to remove combinatorial logic loops. If the loop is known and understood, this DRC can be bypassed by acknowledging the condition and setting the following XDC constraint on any one of the nets in the loop: 'set_property ALLOW_COMBINATORIAL_LOOPS TRUE [get_nets <myHier/myNet>]'. One net in the loop is g_core[0].sequencer/memory_reg_0_i_73_n_0. Please evaluate your design. The cells in the loop are: g_core[0].tile_core/datapath/array/g_row[6].g_col[0].u_tile/array_busy_mask[0]_INST_0, g_core[0].tile_core/datapath/array/g_row[5].g_col[0].u_tile/array_busy_mask[0]_INST_0_i_1, g_core[0].tile_core/datapath/output_buffer/g_lane[3].lane_fifo/array_busy_mask[0]_INST_0_i_8, g_core[1].tile_core/datapath/array/g_row[7].g_col[7].u_tile/array_"
+    ],
+    "lutlp1_violations": 1,
+    "report": "combinational_loops.rpt"
+  },
+  "synthesis": {
+    "black_boxes": 0,
+    "cores": 2,
+    "latch_cells": 0,
+    "lutlp1_violations": 1,
+    "out_of_context_synthesis_completed": true,
+    "part": "xc7z020clg400-2",
+    "placed_or_routed": false,
+    "top": "autonomous_multicore",
+    "vivado_version": "2018.3"
+  },
+  "utilization": {
+    "total": {
+      "block_ram_tiles": 34,
+      "dsps": 0,
+      "lut_as_logic": 6046,
+      "lut_as_memory": 632,
+      "register_as_latch": 0,
+      "slice_luts": 6678,
+      "slice_registers": 5506
+    }
+  },
+  "work": "Part3_Verification/work/fused_synthesis/fused-20261208-staged-2core"
+}

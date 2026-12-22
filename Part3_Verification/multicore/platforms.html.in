@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECE 284 · 卷积延迟与加速比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#152d34;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:36px 28px 64px}header{border-top:4px solid #1a5954;padding-top:18px}
+small,.hint{font-size:13px;color:#4a6266}.caps{font-weight:700;color:#0e7363;letter-spacing:1.8px;font-size:12px}
+h1{font-size:clamp(26px,4vw,38px);margin:8px 0 0;letter-spacing:-1px}h2{font-size:19px;margin:0 0 12px}
+p{margin:6px 0 10px}section{margin-top:18px;background:white;border:1px solid #dce3e2;border-radius:12px;padding:22px}
+.controls{display:grid;grid-template-columns:1fr 1fr 2fr;gap:20px;align-items:end}label{display:grid;gap:6px;font-size:13px;font-weight:600}
+input,select,button{font:inherit;color:inherit;min-width:0;width:100%;background:#f8faf9;border:1px solid #b1c5c2;border-radius:6px;padding:9px}
+button{width:auto;padding:5px 12px;color:#175c54;font-size:13px;cursor:pointer}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:8px}.bars{margin:14px 0}.bar{display:grid;grid-template-columns:185px 1fr 88px;gap:12px;align-items:center;padding:8px 0;font-size:14px}
+.track{height:18px;background:#eff3f3;border-radius:3px}.track i{height:100%;display:block;background:#087c69;border-radius:3px}.track .ref{background:#c16031}.track .old{background:#829195}
+strong{font-weight:650}.num{text-align:right}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 5px;text-align:right;border-bottom:1px solid #e3eaea}th{color:#476268;font-weight:500;font-size:13px}
+td:first-child,th:first-child{text-align:left}td.win{color:#087564;background:#edf8f4;font-weight:700}td.caution,.warn{color:#a64825}
+#note{border-left:3px solid #c16031;padding-left:12px;margin:16px 0 0}footer{font-size:13px;color:#455d62;margin-top:18px}a{color:#126b60}
+@media(max-width:680px){main{padding:18px 12px 40px}section{padding:16px 12px}.controls{grid-template-columns:1fr 1fr;gap:12px}.controls label:last-child{grid-column:1/-1}.bar{font-size:12px;grid-template-columns:119px 1fr 70px;gap:6px}td,th{font-size:12px;padding:8px 2px}.optional{display:none}h2{font-size:17px}p{font-size:14px}}
+</style>
+<main>
+<header><div class="caps">ECE 284 &nbsp; / &nbsp; VGG16 &nbsp; · &nbsp; FEATURES.30</div>
+<h1>一次卷积需要多久？</h1>
+<p>单样本 · 8×4×4 输入 · 512×4×4 输出 · 3×3 卷积与 ReLU</p>
+<p class="hint" id="devices"></p></header>
+<section>
+<div class="flex"><h2>设置比较条件</h2><button id="reset">恢复默认值</button></div>
+<div class="controls">
+<label>FPGA 目标频率（MHz）<input id="freq" type="number" min="1" max="500" step="any"></label>
+<label>额外板级开销（µs）<input id="extra" type="number" min="0" max="100000" step="any"></label>
+<label>软件对照组<select id="ref">
+<option value="cpu_resident_wall">CPU · 数据驻留</option>
+<option value="cuda_resident_wall">GPU · 数据驻留，逐次同步</option>
+<option value="cuda_io_wall">GPU · 权重驻留，含输入输出传输</option>
+<option value="cuda_full_transfer_wall">GPU · 含输入、权重和输出传输</option>
+</select></label></div>
+<label style="display:flex;margin-top:12px;align-items:center"><input style="width:auto" type="checkbox" id="uncapped">允许假设频率超过已检查的时钟目标</label>
+<p id="note"></p>
+</section>
+<section>
+<h2>单次延迟 <small>越短越快</small></h2>
+<p id="choice" class="hint"></p><div class="bars" id="bars"></div>
+<p class="hint">橙色为软件实测中位数。灰色为上一版四核，绿色为本次设计，两者均按 RTL 周期估算。所有硬件任务都加载输入并读回结果，复用模式省去权重写入。</p>
+</section>
+<section>
+<h2>预估加速比与剩余时间</h2>
+<table><thead><tr><th>配置</th><th class="optional">周期</th><th>延迟 µs</th><th>加速比</th><th>余量 µs</th></tr></thead><tbody id="body"></tbody></table>
+<p class="hint">加速比 = 软件中位延迟 ÷（RTL 周期 ÷ MHz + 额外开销）。大于 1 表示估算的硬件路径更快。余量是软件延迟减去硬件估算延迟，负值表示硬件路径已更慢。</p>
+<p class="hint warn" id="warning"></p></section>
+<footer>
+<p id="throughput"></p>
+<p>PyTorch 用 FP32 精确表示量化整数码，硬件执行 W4A4。未包含 BN、全网及数据打包。FPGA 仅验证独立模块，无板级 I/O 约束和实板计时。实际链路应测量从提交输入到结果可用的总耗时。</p>
+</footer>
+</main>
+<script>
+const d=__DATA__, $=id=>document.getElementById(id);
+$('devices').textContent=d.system.cpu+'  ·  '+d.system.gpu+'  ·  PyTorch '+d.system.torch;
+const throughput=d.host.cuda_resident_event;
+$('throughput').textContent='连续提交时，GPU 每组 '+throughput.calls_per_sample+' 次前向的事件计时摊销为 '+throughput.median_us.toFixed(2)+' µs/次。这是吞吐量指标，与单次请求延迟分列。';
+function render(){
+ const f=$('freq').valueAsNumber, e=$('extra').valueAsNumber, h=d.host[$('ref').value];
+ if(!isFinite(f)||!isFinite(e)||f<1||e<0||f>500||e>100000){
+  $('note').textContent='请输入 1 至 500 MHz 的频率和非负额外开销。';for(const id of ['choice','bars','body','warning'])$(id).replaceChildren();return;
+ }
+ const sw=h.median_us;
+ const cases=d.hardware.map(r=>{
+  const freq=$('uncapped').checked?f:Math.min(f,1000/d.timing[r.design].period);
+  return {...r,freq,us:r.cycles/freq+e,name:r.design==='reference'?'上一版四核':r.cores+' 核 · '+(r.mode==='cold'?'首次加载':'权重复用')};
+ });
+ let best=cases.reduce((a,b)=>a.us<b.us?a:b);
+ $('note').textContent=best.name+' 在 '+best.freq+' MHz 下的估算延迟为 '+best.us.toFixed(2)+' µs，相对所选软件路径的比值为 '+(sw/best.us).toFixed(2)+'×。该比值未经过实板验证。';
+ $('choice').textContent='每类取中位数最小的测试配置。'+(h.threads?h.threads+' 线程':h.implementation)+' · '+h.layout+' · '+h.n+' 次 · P95 '+h.p95_us.toFixed(2)+' µs';
+ const mx=Math.max(sw,...cases.map(r=>r.us));
+ $('bars').replaceChildren();$('body').replaceChildren();
+ for(const r of [{name:h.device==='cpu'?'CPU 实测':'GPU 实测',us:sw},...cases]){
+  const row=document.createElement('div');row.className='bar';
+  row.innerHTML='<span>'+r.name+'</span><div class="track"><i class="'+(!r.design?'ref':r.design==='reference'?'old':'')+'" style="width:'+r.us/mx*100+'%"></i></div><strong class="num">'+r.us.toFixed(2)+' µs</strong>';
+  $('bars').append(row);
+ }
+ const bad=new Set();
+ for(const r of cases){
+  const t=d.timing[r.design], ok=t.wns>=0&&t.whs>=0&&r.freq<=1000/t.period;
+  if(!ok)bad.add(r.cores+' 核'+(r.design==='reference'?'旧版':'新版'));
+  const row=document.createElement('tr'),margin=sw-r.us;
+  row.innerHTML='<td>'+r.name+(ok?'':' *')+'<br><small>'+r.freq+' MHz</small></td><td class="optional">'+r.cycles+'</td><td>'+r.us.toFixed(2)+'</td><td class="'+(margin>0&&ok?'win':'')+'">'+(sw/r.us).toFixed(2)+'×</td><td class="'+(margin<0?'caution':'')+'">'+(margin>0?'+':'')+margin.toFixed(2)+'</td>';
+  $('body').append(row);
+ }
+ $('warning').textContent=bad.size?'* '+Array.from(bad).join('、')+' 在此频率下缺少通过时序的证据，仅作假设估算。':'频率位于独立模块已通过时序的目标范围内。实际板级时钟和通信开销仍需测量。';
+}
+function reset(){$('extra').value=d.extra;$('freq').value=d.mhz;$('uncapped').checked=d.uncapped;$('ref').selectedIndex=0;render()}
+for(const id of ['freq','extra','ref','uncapped'])$(id).addEventListener('input',render);
+$('reset').onclick=reset;reset();
+</script></html>

@@ -1,0 +1,2370 @@
+
+****** Vivado v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/synthesis_check.tcl -notrace
+Command: synth_design -top autonomous_multicore -part xc7z020clg400-2 -mode out_of_context -generic NUM_CORES=4 -flatten_hierarchy rebuilt
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: Launching helper process for spawning children vivado processes
+INFO: Helper process launched with PID 34084 
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 386.469 ; gain = 100.234
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'autonomous_multicore' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/autonomous_multicore.v:19]
+	Parameter NUM_CORES bound to: 4 - type: integer 
+	Parameter CORE_ID_W bound to: 2 - type: integer 
+	Parameter OP_ALLOC bound to: 3'b000 
+	Parameter OP_WRITE bound to: 3'b001 
+	Parameter OP_START bound to: 3'b010 
+	Parameter OP_READ bound to: 3'b011 
+	Parameter OP_RELEASE bound to: 3'b100 
+	Parameter IDLE_INST bound to: 34'b0110000000000011000000000000000000 
+INFO: [Synth 8-6157] synthesizing module 'tile_sequencer' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:15]
+	Parameter IDLE_INST bound to: 34'b0110000000000011000000000000000000 
+	Parameter S_IDLE bound to: 5'b00000 
+	Parameter S_W_READ bound to: 5'b00001 
+	Parameter S_W_PUSH bound to: 5'b00010 
+	Parameter S_W_LOAD bound to: 5'b00011 
+	Parameter S_W_DRAIN bound to: 5'b00100 
+	Parameter S_A_READ bound to: 5'b00101 
+	Parameter S_A_PUSH bound to: 5'b00110 
+	Parameter S_EXECUTE bound to: 5'b00111 
+	Parameter S_E_DRAIN bound to: 5'b01000 
+	Parameter S_STORE bound to: 5'b01001 
+	Parameter S_ACC_CLEAR bound to: 5'b01010 
+	Parameter S_ACC_READ bound to: 5'b01011 
+	Parameter S_ACC_ADD bound to: 5'b01100 
+	Parameter S_RAW_WRITE bound to: 5'b01101 
+	Parameter S_RAW_READ bound to: 5'b01110 
+	Parameter S_RELU bound to: 5'b01111 
+	Parameter S_RELU_WRITE bound to: 5'b10000 
+	Parameter S_DONE bound to: 5'b10001 
+	Parameter S_FAULT bound to: 5'b10010 
+INFO: [Synth 8-6155] done synthesizing module 'tile_sequencer' (1#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:15]
+INFO: [Synth 8-6157] synthesizing module 'core' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/core.v:20]
+	Parameter bw bound to: 4 - type: integer 
+	Parameter psum_bw bound to: 32 - type: integer 
+	Parameter row bound to: 8 - type: integer 
+	Parameter col bound to: 8 - type: integer 
+	Parameter FIFO_DEPTH bound to: 64 - type: integer 
+	Parameter PMEM_WIDTH bound to: 256 - type: integer 
+	Parameter PMEM_BANKS bound to: 2 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'sram_128b_w2048' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/rtl_fix/sram_128b_w2048.v:7]
+	Parameter num bound to: 2048 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'sram_128b_w2048' (2#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/rtl_fix/sram_128b_w2048.v:7]
+INFO: [Synth 8-6157] synthesizing module 'corelet' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/corelet.v:14]
+	Parameter bw bound to: 4 - type: integer 
+	Parameter psum_bw bound to: 32 - type: integer 
+	Parameter row bound to: 8 - type: integer 
+	Parameter col bound to: 8 - type: integer 
+	Parameter FIFO_DEPTH bound to: 64 - type: integer 
+	Parameter COUNT_W bound to: 7 - type: integer 
+	Parameter COL_W bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'l0' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/buffers/l0.v:7]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter ROWS bound to: 8 - type: integer 
+	Parameter DEPTH bound to: 64 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'fifo_sync' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/buffers/fifo_sync.v:8]
+	Parameter WIDTH bound to: 32 - type: integer 
+	Parameter DEPTH bound to: 64 - type: integer 
+	Parameter PTR_W bound to: 6 - type: integer 
+	Parameter COUNT_W bound to: 7 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'fifo_sync' (3#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/buffers/fifo_sync.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'l0' (4#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/buffers/l0.v:7]
+INFO: [Synth 8-6157] synthesizing module 'mac_array' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:16]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter ROWS bound to: 8 - type: integer 
+	Parameter COLS bound to: 8 - type: integer 
+	Parameter COL_W bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'mac_tile' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter COL_W bound to: 3 - type: integer 
+	Parameter COL_INDEX bound to: 0 - type: integer 
+	Parameter THIS_COLUMN bound to: 0 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'mac' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac.v:8]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter PSUM_W bound to: 32 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mac' (5#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'mac_tile' (6#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+INFO: [Synth 8-6157] synthesizing module 'mac_tile__parameterized0' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter COL_W bound to: 3 - type: integer 
+	Parameter COL_INDEX bound to: 1 - type: integer 
+	Parameter THIS_COLUMN bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mac_tile__parameterized0' (6#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+INFO: [Synth 8-6157] synthesizing module 'mac_tile__parameterized1' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter COL_W bound to: 3 - type: integer 
+	Parameter COL_INDEX bound to: 2 - type: integer 
+	Parameter THIS_COLUMN bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mac_tile__parameterized1' (6#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+INFO: [Synth 8-6157] synthesizing module 'mac_tile__parameterized2' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter COL_W bound to: 3 - type: integer 
+	Parameter COL_INDEX bound to: 3 - type: integer 
+	Parameter THIS_COLUMN bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mac_tile__parameterized2' (6#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+INFO: [Synth 8-6157] synthesizing module 'mac_tile__parameterized3' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter COL_W bound to: 3 - type: integer 
+	Parameter COL_INDEX bound to: 4 - type: integer 
+	Parameter THIS_COLUMN bound to: 4 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mac_tile__parameterized3' (6#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+INFO: [Synth 8-6157] synthesizing module 'mac_tile__parameterized4' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter COL_W bound to: 3 - type: integer 
+	Parameter COL_INDEX bound to: 5 - type: integer 
+	Parameter THIS_COLUMN bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mac_tile__parameterized4' (6#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+INFO: [Synth 8-6157] synthesizing module 'mac_tile__parameterized5' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter COL_W bound to: 3 - type: integer 
+	Parameter COL_INDEX bound to: 6 - type: integer 
+	Parameter THIS_COLUMN bound to: 6 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mac_tile__parameterized5' (6#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+INFO: [Synth 8-6157] synthesizing module 'mac_tile__parameterized6' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+	Parameter BW bound to: 4 - type: integer 
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter COL_W bound to: 3 - type: integer 
+	Parameter COL_INDEX bound to: 7 - type: integer 
+	Parameter THIS_COLUMN bound to: 7 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mac_tile__parameterized6' (6#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:10]
+INFO: [Synth 8-4471] merging register 'g_row[3].g_skewed.col_q_reg[0][2:0]' into 'g_row[2].g_skewed.col_q_reg[0][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[4].g_skewed.col_q_reg[0][2:0]' into 'g_row[2].g_skewed.col_q_reg[0][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[5].g_skewed.col_q_reg[0][2:0]' into 'g_row[2].g_skewed.col_q_reg[0][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[6].g_skewed.col_q_reg[0][2:0]' into 'g_row[2].g_skewed.col_q_reg[0][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[7].g_skewed.col_q_reg[0][2:0]' into 'g_row[2].g_skewed.col_q_reg[0][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[1].g_skewed.col_q_reg[0][2:0]' into 'g_row[2].g_skewed.col_q_reg[0][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[3].g_skewed.col_q_reg[1][2:0]' into 'g_row[2].g_skewed.col_q_reg[1][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[4].g_skewed.col_q_reg[1][2:0]' into 'g_row[2].g_skewed.col_q_reg[1][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[5].g_skewed.col_q_reg[1][2:0]' into 'g_row[2].g_skewed.col_q_reg[1][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[6].g_skewed.col_q_reg[1][2:0]' into 'g_row[2].g_skewed.col_q_reg[1][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[7].g_skewed.col_q_reg[1][2:0]' into 'g_row[2].g_skewed.col_q_reg[1][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[4].g_skewed.col_q_reg[2][2:0]' into 'g_row[3].g_skewed.col_q_reg[2][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[5].g_skewed.col_q_reg[2][2:0]' into 'g_row[3].g_skewed.col_q_reg[2][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[6].g_skewed.col_q_reg[2][2:0]' into 'g_row[3].g_skewed.col_q_reg[2][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[7].g_skewed.col_q_reg[2][2:0]' into 'g_row[3].g_skewed.col_q_reg[2][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[5].g_skewed.col_q_reg[3][2:0]' into 'g_row[4].g_skewed.col_q_reg[3][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[6].g_skewed.col_q_reg[3][2:0]' into 'g_row[4].g_skewed.col_q_reg[3][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[7].g_skewed.col_q_reg[3][2:0]' into 'g_row[4].g_skewed.col_q_reg[3][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[6].g_skewed.col_q_reg[4][2:0]' into 'g_row[5].g_skewed.col_q_reg[4][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[7].g_skewed.col_q_reg[4][2:0]' into 'g_row[5].g_skewed.col_q_reg[4][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-4471] merging register 'g_row[7].g_skewed.col_q_reg[5][2:0]' into 'g_row[6].g_skewed.col_q_reg[5][2:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[1].g_skewed.col_q_reg[0] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[3].g_skewed.col_q_reg[0] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[3].g_skewed.col_q_reg[1] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[4].g_skewed.col_q_reg[0] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[4].g_skewed.col_q_reg[1] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[4].g_skewed.col_q_reg[2] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[5].g_skewed.col_q_reg[0] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[5].g_skewed.col_q_reg[1] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[5].g_skewed.col_q_reg[2] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[5].g_skewed.col_q_reg[3] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[6].g_skewed.col_q_reg[0] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[6].g_skewed.col_q_reg[1] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[6].g_skewed.col_q_reg[2] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[6].g_skewed.col_q_reg[3] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[6].g_skewed.col_q_reg[4] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[7].g_skewed.col_q_reg[0] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[7].g_skewed.col_q_reg[1] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[7].g_skewed.col_q_reg[2] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[7].g_skewed.col_q_reg[3] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[7].g_skewed.col_q_reg[4] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+WARNING: [Synth 8-6014] Unused sequential element g_row[7].g_skewed.col_q_reg[5] was removed.  [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:79]
+INFO: [Synth 8-6155] done synthesizing module 'mac_array' (7#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/array/mac_array.v:16]
+INFO: [Synth 8-6157] synthesizing module 'ofifo' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/buffers/ofifo.v:8]
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter COLS bound to: 8 - type: integer 
+	Parameter DEPTH bound to: 64 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'ofifo' (8#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/buffers/ofifo.v:8]
+INFO: [Synth 8-6157] synthesizing module 'sfu' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/sfu/sfu.v:9]
+	Parameter PSUM_W bound to: 32 - type: integer 
+	Parameter COLS bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'sfu' (9#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/sfu/sfu.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'corelet' (10#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/corelet.v:14]
+INFO: [Synth 8-6157] synthesizing module 'sram_32b_w2048' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/rtl_fix/sram_32b_w2048.v:7]
+	Parameter num bound to: 2048 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'sram_32b_w2048' (11#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/rtl_fix/sram_32b_w2048.v:7]
+INFO: [Synth 8-6155] done synthesizing module 'core' (12#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/core.v:20]
+INFO: [Synth 8-6155] done synthesizing module 'autonomous_multicore' (13#1) [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/autonomous_multicore.v:19]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[30]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[29]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[28]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[27]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[26]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[25]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[24]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[23]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[22]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[21]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[20]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[17]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[16]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[15]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[14]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[13]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[12]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[11]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[10]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[9]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[8]
+WARNING: [Synth 8-3331] design corelet has unconnected port inst[7]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 449.164 ; gain = 162.930
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 449.164 ; gain = 162.930
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-2
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 449.164 ; gain = 162.930
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "tap" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "pixel" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "pixel" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "acc_tap" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5818] HDL ADVISOR - The operator resource <adder> is shared. To prevent sharing consider applying a KEEP on the output of the operator [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/buffers/fifo_sync.v:76]
+INFO: [Synth 8-5544] ROM "weight_q" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "weight_q" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "weight_q" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "weight_q" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "weight_q" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "weight_q" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "weight_q" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "weight_q" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5818] HDL ADVISOR - The operator resource <adder> is shared. To prevent sharing consider applying a KEEP on the output of the operator [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/corelet.v:173]
+INFO: [Synth 8-5544] ROM "round_robin_q" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "rsp_tile" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "round_robin_q" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "rsp_tile" won't be mapped to Block RAM because address size (3) smaller than threshold (5)
+INFO: [Synth 8-6430] The Block RAM memory_reg may get memory collision error if read and write address collide. Use attribute (* rw_addr_collision= "yes" *) to avoid collision 
+INFO: [Synth 8-6430] The Block RAM memory_reg may get memory collision error if read and write address collide. Use attribute (* rw_addr_collision= "yes" *) to avoid collision 
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:04 . Memory (MB): peak = 509.629 ; gain = 223.395
+---------------------------------------------------------------------------------
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM memory_reg. We will not be able to pipeline it. This may degrade performance. 
+
+Report RTL Partitions: 
++------+--------------------------+------------+----------+
+|      |RTL Partition             |Replication |Instances |
++------+--------------------------+------------+----------+
+|1     |core                      |           4|      9219|
+|2     |autonomous_multicore__GC0 |           1|     16795|
++------+--------------------------+------------+----------+
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     32 Bit       Adders := 32    
+	   3 Input     11 Bit       Adders := 4     
+	   2 Input      9 Bit       Adders := 1     
+	   2 Input      8 Bit       Adders := 2     
+	   2 Input      7 Bit       Adders := 40    
+	   2 Input      6 Bit       Adders := 76    
+	   2 Input      4 Bit       Adders := 16    
+	   2 Input      3 Bit       Adders := 5     
+	   2 Input      2 Bit       Adders := 3     
++---XORs : 
+	   2 Input      1 Bit         XORs := 4     
++---Registers : 
+	              256 Bit    Registers := 12    
+	               32 Bit    Registers := 257   
+	               11 Bit    Registers := 13    
+	                8 Bit    Registers := 1     
+	                7 Bit    Registers := 48    
+	                6 Bit    Registers := 48    
+	                5 Bit    Registers := 12    
+	                4 Bit    Registers := 650   
+	                3 Bit    Registers := 296   
+	                2 Bit    Registers := 10    
+	                1 Bit    Registers := 797   
++---RAMs : 
+	             256K Bit         RAMs := 8     
+	              64K Bit         RAMs := 4     
+	               2K Bit         RAMs := 36    
++---Muxes : 
+	   2 Input    256 Bit        Muxes := 17    
+	   4 Input    256 Bit        Muxes := 1     
+	   4 Input    136 Bit        Muxes := 1     
+	   2 Input    136 Bit        Muxes := 2     
+	   2 Input    128 Bit        Muxes := 1     
+	   4 Input    128 Bit        Muxes := 1     
+	   2 Input     34 Bit        Muxes := 8     
+	  19 Input     34 Bit        Muxes := 4     
+	   2 Input     32 Bit        Muxes := 37    
+	   4 Input     32 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 80    
+	   2 Input      5 Bit        Muxes := 8     
+	   2 Input      4 Bit        Muxes := 18    
+	  19 Input      4 Bit        Muxes := 16    
+	   4 Input      4 Bit        Muxes := 3     
+	   2 Input      3 Bit        Muxes := 8     
+	   3 Input      2 Bit        Muxes := 40    
+	   2 Input      2 Bit        Muxes := 11    
+	  20 Input      2 Bit        Muxes := 4     
+	  19 Input      2 Bit        Muxes := 4     
+	   3 Input      1 Bit        Muxes := 40    
+	   2 Input      1 Bit        Muxes := 300   
+	  19 Input      1 Bit        Muxes := 36    
+	   4 Input      1 Bit        Muxes := 6     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Hierarchical Component Statistics 
+---------------------------------------------------------------------------------
+Hierarchical RTL Component report 
+Module autonomous_multicore 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      9 Bit       Adders := 1     
+	   2 Input      8 Bit       Adders := 2     
+	   2 Input      3 Bit       Adders := 1     
+	   2 Input      2 Bit       Adders := 3     
++---Registers : 
+	               32 Bit    Registers := 1     
+	               11 Bit    Registers := 1     
+	                8 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   4 Input    256 Bit        Muxes := 1     
+	   2 Input    256 Bit        Muxes := 1     
+	   4 Input    136 Bit        Muxes := 1     
+	   2 Input    136 Bit        Muxes := 2     
+	   2 Input    128 Bit        Muxes := 1     
+	   4 Input    128 Bit        Muxes := 1     
+	   2 Input     32 Bit        Muxes := 1     
+	   4 Input     32 Bit        Muxes := 1     
+	   4 Input      4 Bit        Muxes := 3     
+	   2 Input      4 Bit        Muxes := 2     
+	   2 Input      2 Bit        Muxes := 3     
+	   4 Input      1 Bit        Muxes := 2     
+	   2 Input      1 Bit        Muxes := 8     
+Module fifo_sync 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 2     
++---Registers : 
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
++---RAMs : 
+	               2K Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     32 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   3 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+Module mac_tile__1 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized0__1 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized1__1 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized2__1 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized3__1 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized4__1 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized5__1 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized6__1 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__2 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized0__2 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized1__2 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized2__2 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized3__2 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized4__2 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized5__2 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized6__2 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__3 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized0__3 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized1__3 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized2__3 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized3__3 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized4__3 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized5__3 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized6__3 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__4 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized0__4 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized1__4 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized2__4 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized3__4 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized4__4 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized5__4 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized6__4 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__5 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized0__5 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized1__5 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized2__5 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized3__5 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized4__5 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized5__5 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized6__5 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__6 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized0__6 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized1__6 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized2__6 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized3__6 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized4__6 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized5__6 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized6__6 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__7 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized0__7 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized1__7 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized2__7 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized3__7 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized4__7 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized5__7 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized6__7 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized0 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized1 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized2 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized3 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized4 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized5 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_tile__parameterized6 
+Detailed RTL Component Info : 
++---Registers : 
+	               32 Bit    Registers := 1     
+	                4 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input      1 Bit        Muxes := 1     
+Module mac_array 
+Detailed RTL Component Info : 
++---Registers : 
+	                7 Bit    Registers := 2     
+	                6 Bit    Registers := 2     
+	                5 Bit    Registers := 2     
+	                4 Bit    Registers := 30    
+	                3 Bit    Registers := 9     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 2     
+Module fifo_sync__1 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 2     
++---Registers : 
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
++---RAMs : 
+	               2K Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     32 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   3 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+Module fifo_sync__2 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 2     
++---Registers : 
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
++---RAMs : 
+	               2K Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     32 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   3 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+Module fifo_sync__3 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 2     
++---Registers : 
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
++---RAMs : 
+	               2K Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     32 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   3 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+Module fifo_sync__4 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 2     
++---Registers : 
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
++---RAMs : 
+	               2K Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     32 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   3 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+Module fifo_sync__5 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 2     
++---Registers : 
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
++---RAMs : 
+	               2K Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     32 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   3 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+Module fifo_sync__6 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 2     
++---Registers : 
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
++---RAMs : 
+	               2K Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     32 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   3 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+Module fifo_sync__7 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 2     
++---Registers : 
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
++---RAMs : 
+	               2K Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     32 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   3 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+Module fifo_sync__8 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 2     
++---Registers : 
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
++---RAMs : 
+	               2K Bit         RAMs := 1     
++---Muxes : 
+	   2 Input     32 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   3 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+Module sfu 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     32 Bit       Adders := 8     
++---Registers : 
+	              256 Bit    Registers := 2     
++---Muxes : 
+	   2 Input    256 Bit        Muxes := 2     
+	   2 Input      1 Bit        Muxes := 1     
+Module corelet 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
+	   2 Input      3 Bit       Adders := 1     
++---XORs : 
+	   2 Input      1 Bit         XORs := 1     
++---Registers : 
+	                7 Bit    Registers := 1     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input    256 Bit        Muxes := 2     
+	   2 Input      3 Bit        Muxes := 1     
+	   3 Input      2 Bit        Muxes := 1     
+	   3 Input      1 Bit        Muxes := 1     
+Module sram_32b_w2048 
+Detailed RTL Component Info : 
++---Registers : 
+	               11 Bit    Registers := 1     
++---RAMs : 
+	              64K Bit         RAMs := 1     
+Module sram_128b_w2048__1 
+Detailed RTL Component Info : 
++---Registers : 
+	               11 Bit    Registers := 1     
++---RAMs : 
+	             256K Bit         RAMs := 1     
+Module sram_128b_w2048 
+Detailed RTL Component Info : 
++---Registers : 
+	               11 Bit    Registers := 1     
++---RAMs : 
+	             256K Bit         RAMs := 1     
+Module tile_sequencer__1 
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     11 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 4     
++---Registers : 
+	              256 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 4     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input     34 Bit        Muxes := 2     
+	  19 Input     34 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   2 Input      5 Bit        Muxes := 2     
+	   2 Input      4 Bit        Muxes := 4     
+	  19 Input      4 Bit        Muxes := 4     
+	   2 Input      3 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 2     
+	  20 Input      2 Bit        Muxes := 1     
+	  19 Input      2 Bit        Muxes := 1     
+	  19 Input      1 Bit        Muxes := 9     
+	   2 Input      1 Bit        Muxes := 8     
+	   4 Input      1 Bit        Muxes := 1     
+Module tile_sequencer__2 
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     11 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 4     
++---Registers : 
+	              256 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 4     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input     34 Bit        Muxes := 2     
+	  19 Input     34 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   2 Input      5 Bit        Muxes := 2     
+	   2 Input      4 Bit        Muxes := 4     
+	  19 Input      4 Bit        Muxes := 4     
+	   2 Input      3 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 2     
+	  20 Input      2 Bit        Muxes := 1     
+	  19 Input      2 Bit        Muxes := 1     
+	  19 Input      1 Bit        Muxes := 9     
+	   2 Input      1 Bit        Muxes := 8     
+	   4 Input      1 Bit        Muxes := 1     
+Module tile_sequencer__3 
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     11 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 4     
++---Registers : 
+	              256 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 4     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input     34 Bit        Muxes := 2     
+	  19 Input     34 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   2 Input      5 Bit        Muxes := 2     
+	   2 Input      4 Bit        Muxes := 4     
+	  19 Input      4 Bit        Muxes := 4     
+	   2 Input      3 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 2     
+	  20 Input      2 Bit        Muxes := 1     
+	  19 Input      2 Bit        Muxes := 1     
+	  19 Input      1 Bit        Muxes := 9     
+	   2 Input      1 Bit        Muxes := 8     
+	   4 Input      1 Bit        Muxes := 1     
+Module tile_sequencer 
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input     11 Bit       Adders := 1     
+	   2 Input      6 Bit       Adders := 1     
+	   2 Input      4 Bit       Adders := 4     
++---Registers : 
+	              256 Bit    Registers := 1     
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 4     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input     34 Bit        Muxes := 2     
+	  19 Input     34 Bit        Muxes := 1     
+	   2 Input      6 Bit        Muxes := 2     
+	   2 Input      5 Bit        Muxes := 2     
+	   2 Input      4 Bit        Muxes := 4     
+	  19 Input      4 Bit        Muxes := 4     
+	   2 Input      3 Bit        Muxes := 1     
+	   2 Input      2 Bit        Muxes := 2     
+	  20 Input      2 Bit        Muxes := 1     
+	  19 Input      2 Bit        Muxes := 1     
+	  19 Input      1 Bit        Muxes := 9     
+	   2 Input      1 Bit        Muxes := 8     
+	   4 Input      1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Hierarchical Component Statistics
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+Warning: Parallel synthesis criteria is not met 
+INFO: [Synth 8-4471] merging register 'g_row[0].g_col[0].u_tile/out_e_valid_reg' into 'g_row[1].g_skewed.valid_q_reg[0:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:43]
+INFO: [Synth 8-4471] merging register 'g_row[0].g_col[1].u_tile/out_e_valid_reg' into 'g_row[1].g_col[0].u_tile/out_e_valid_reg' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:43]
+INFO: [Synth 8-4471] merging register 'g_row[0].g_col[2].u_tile/out_e_valid_reg' into 'g_row[1].g_col[1].u_tile/out_e_valid_reg' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:43]
+INFO: [Synth 8-4471] merging register 'g_row[0].g_col[3].u_tile/out_e_valid_reg' into 'g_row[1].g_col[2].u_tile/out_e_valid_reg' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:43]
+INFO: [Synth 8-4471] merging register 'g_row[0].g_col[4].u_tile/out_e_valid_reg' into 'g_row[1].g_col[3].u_tile/out_e_valid_reg' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:43]
+INFO: [Synth 8-4471] merging register 'g_row[0].g_col[5].u_tile/out_e_valid_reg' into 'g_row[1].g_col[4].u_tile/out_e_valid_reg' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:43]
+INFO: [Synth 8-4471] merging register 'g_row[0].g_col[6].u_tile/out_e_valid_reg' into 'g_row[1].g_col[5].u_tile/out_e_valid_reg' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:43]
+INFO: [Synth 8-4471] merging register 'g_row[0].g_col[7].u_tile/out_e_valid_reg' into 'g_row[1].g_col[6].u_tile/out_e_valid_reg' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/src/hardware/rtl/pe/mac_tile.v:43]
+INFO: [Synth 8-4471] merging register 'tap_reg[3:0]' into 'tap_reg[3:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:54]
+INFO: [Synth 8-4471] merging register 'acc_tap_reg[3:0]' into 'acc_tap_reg[3:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:58]
+INFO: [Synth 8-4471] merging register 'index_reg[5:0]' into 'index_reg[5:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:146]
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "acc_tap" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "pixel" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-4471] merging register 'tap_reg[3:0]' into 'tap_reg[3:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:54]
+INFO: [Synth 8-4471] merging register 'acc_tap_reg[3:0]' into 'acc_tap_reg[3:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:58]
+INFO: [Synth 8-4471] merging register 'index_reg[5:0]' into 'index_reg[5:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:146]
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "acc_tap" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "pixel" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-4471] merging register 'tap_reg[3:0]' into 'tap_reg[3:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:54]
+INFO: [Synth 8-4471] merging register 'acc_tap_reg[3:0]' into 'acc_tap_reg[3:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:58]
+INFO: [Synth 8-4471] merging register 'index_reg[5:0]' into 'index_reg[5:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:146]
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "acc_tap" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "pixel" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-4471] merging register 'tap_reg[3:0]' into 'tap_reg[3:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:54]
+INFO: [Synth 8-4471] merging register 'acc_tap_reg[3:0]' into 'acc_tap_reg[3:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:58]
+INFO: [Synth 8-4471] merging register 'index_reg[5:0]' into 'index_reg[5:0]' [F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/personal/tile_sequencer.v:146]
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5546] ROM "state" won't be mapped to RAM because it is too sparse
+INFO: [Synth 8-5544] ROM "acc_tap" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "pixel" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+INFO: [Synth 8-5544] ROM "state" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
+RAM Pipeline Warning: Read Address Register Found For RAM xmem/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM xmem/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+INFO: [Synth 8-6430] The Block RAM xmem/memory_reg may get memory collision error if read and write address collide. Use attribute (* rw_addr_collision= "yes" *) to avoid collision 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[0].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[0].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+INFO: [Synth 8-6430] The Block RAM g_pmem[0].memory/memory_reg may get memory collision error if read and write address collide. Use attribute (* rw_addr_collision= "yes" *) to avoid collision 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[1].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[1].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+INFO: [Synth 8-6430] The Block RAM g_pmem[1].memory/memory_reg may get memory collision error if read and write address collide. Use attribute (* rw_addr_collision= "yes" *) to avoid collision 
+RAM Pipeline Warning: Read Address Register Found For RAM xmem/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[0].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[1].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM xmem/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[0].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[1].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM xmem/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[0].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[1].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM xmem/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[0].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+RAM Pipeline Warning: Read Address Register Found For RAM g_pmem[1].memory/memory_reg. We will not be able to pipeline it. This may degrade performance. 
+INFO: [Synth 8-3886] merging instance 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg_rep[4]' (FDRE) to 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg[4]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg_rep[5]' (FDRE) to 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg[5]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg_rep[3]' (FDRE) to 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg[3]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg_rep[2]' (FDRE) to 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg[2]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg_rep[1]' (FDRE) to 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg[1]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg_rep[0]' (FDRE) to 'core:/datapath/input_buffer/vector_fifo/read_ptr_reg[0]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[31]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[8]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[9]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[10]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[11]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[12]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[13]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[14]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[15]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[16]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[17]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[18]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[19]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[20]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[21]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[22]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[23]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[24]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[25]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[26]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[27]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[28]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[29]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[0].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[31]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[8]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[9]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[10]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[11]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[12]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[13]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[14]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[15]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[16]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[17]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[18]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[19]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[20]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[21]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[22]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[23]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[24]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[25]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[26]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[27]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[28]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[29]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[1].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[31]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[8]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[9]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[10]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[11]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[12]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[13]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[14]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[15]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[16]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[17]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[18]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[19]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[20]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[21]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[22]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[23]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[24]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[25]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[26]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[27]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[28]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[29]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[2].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[31]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[8]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[9]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[10]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[11]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[12]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[13]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[14]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[15]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[16]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[17]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[18]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[19]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[20]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[21]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[22]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[23]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[24]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[25]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[26]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[27]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[28]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[29]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[3].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[4].u_tile/out_s_reg[31]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[4].u_tile/out_s_reg[30]'
+INFO: [Synth 8-3886] merging instance 'core:/datapath/array/g_row[0].g_col[4].u_tile/out_s_reg[8]' (FDRE) to 'core:/datapath/array/g_row[0].g_col[4].u_tile/out_s_reg[30]'
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:25 ; elapsed = 00:00:24 . Memory (MB): peak = 788.137 ; gain = 501.902
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping  Report (see note below)
++-----------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name      | RTL Object | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++-----------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|sram_32b_w2048:  | memory_reg | 2 K x 32(READ_FIRST)   | W |   | 2 K x 32(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|sram_128b_w2048: | memory_reg | 2 K x 128(READ_FIRST)  | W |   | 2 K x 128(WRITE_FIRST) |   | R | Port A and B     | 1      | 7      | 
+|sram_128b_w2048: | memory_reg | 2 K x 128(READ_FIRST)  | W |   | 2 K x 128(WRITE_FIRST) |   | R | Port A and B     | 1      | 7      | 
++-----------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping  Report (see note below)
++------------+--------------------------------------------------------+-----------+----------------------+---------------+
+|Module Name | RTL Object                                             | Inference | Size (Depth x Width) | Primitives    | 
++------------+--------------------------------------------------------+-----------+----------------------+---------------+
+|core:       | datapath/input_buffer/vector_fifo/storage_reg          | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[0].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[1].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[2].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[3].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[4].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[5].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[6].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[7].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
++------------+--------------------------------------------------------+-----------+----------------------+---------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6837] The timing for the instance core:/i_24/xmem/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_24/xmem/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_25/g_pmem[0].memory/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_25/g_pmem[0].memory/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_25/g_pmem[0].memory/memory_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_25/g_pmem[0].memory/memory_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_25/g_pmem[0].memory/memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_25/g_pmem[0].memory/memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_25/g_pmem[0].memory/memory_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_25/g_pmem[0].memory/memory_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_26/g_pmem[1].memory/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_26/g_pmem[1].memory/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_26/g_pmem[1].memory/memory_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_26/g_pmem[1].memory/memory_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_26/g_pmem[1].memory/memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_26/g_pmem[1].memory/memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_26/g_pmem[1].memory/memory_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance core:/i_26/g_pmem[1].memory/memory_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+
+Report RTL Partitions: 
++------+--------------------------+------------+----------+
+|      |RTL Partition             |Replication |Instances |
++------+--------------------------+------------+----------+
+|1     |core                      |           4|     10017|
+|2     |autonomous_multicore__GC0 |           1|      6662|
++------+--------------------------+------------+----------+
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 788.137 ; gain = 501.902
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping  Report
++-----------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name      | RTL Object | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++-----------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|sram_32b_w2048:  | memory_reg | 2 K x 32(READ_FIRST)   | W |   | 2 K x 32(WRITE_FIRST)  |   | R | Port A and B     | 0      | 2      | 
+|sram_128b_w2048: | memory_reg | 2 K x 128(READ_FIRST)  | W |   | 2 K x 128(WRITE_FIRST) |   | R | Port A and B     | 1      | 7      | 
+|sram_128b_w2048: | memory_reg | 2 K x 128(READ_FIRST)  | W |   | 2 K x 128(WRITE_FIRST) |   | R | Port A and B     | 1      | 7      | 
++-----------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+
+Distributed RAM: Final Mapping  Report
++------------+--------------------------------------------------------+-----------+----------------------+---------------+
+|Module Name | RTL Object                                             | Inference | Size (Depth x Width) | Primitives    | 
++------------+--------------------------------------------------------+-----------+----------------------+---------------+
+|core:       | datapath/input_buffer/vector_fifo/storage_reg          | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[0].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[1].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[2].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[3].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[4].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[5].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[6].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
+|core:       | datapath/output_buffer/g_lane[7].lane_fifo/storage_reg | Implied   | 64 x 32              | RAM64M x 11   | 
++------------+--------------------------------------------------------+-----------+----------------------+---------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++------+--------------------------+------------+----------+
+|      |RTL Partition             |Replication |Instances |
++------+--------------------------+------------+----------+
+|1     |core                      |           4|     10014|
+|2     |autonomous_multicore__GC0 |           1|      6662|
++------+--------------------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3332] Sequential element (i_800) is unused and will be removed from module core.
+WARNING: [Synth 8-3332] Sequential element (i_801) is unused and will be removed from module core.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/xmem/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/xmem/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[0].memory/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[0].memory/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[0].memory/memory_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[0].memory/memory_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[0].memory/memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[0].memory/memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[0].memory/memory_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[0].memory/memory_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[1].memory/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[1].memory/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[1].memory/memory_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[1].memory/memory_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[1].memory/memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[1].memory/memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[1].memory/memory_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[0].tile_core/g_pmem[1].memory/memory_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/xmem/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/xmem/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[0].memory/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[0].memory/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[0].memory/memory_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[0].memory/memory_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[0].memory/memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[0].memory/memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[0].memory/memory_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[0].memory/memory_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[1].memory/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[1].memory/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[1].memory/memory_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[1].memory/memory_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[1].memory/memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[1].memory/memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[1].memory/memory_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[1].tile_core/g_pmem[1].memory/memory_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/xmem/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/xmem/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[0].memory/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[0].memory/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[0].memory/memory_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[0].memory/memory_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[0].memory/memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[0].memory/memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[0].memory/memory_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[0].memory/memory_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[1].memory/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[1].memory/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[1].memory/memory_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[1].memory/memory_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[1].memory/memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[1].memory/memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[1].memory/memory_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[2].tile_core/g_pmem[1].memory/memory_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/xmem/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/xmem/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[0].memory/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[0].memory/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[0].memory/memory_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[0].memory/memory_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[0].memory/memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[0].memory/memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[0].memory/memory_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[0].memory/memory_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[1].memory/memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[1].memory/memory_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[1].memory/memory_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[1].memory/memory_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[1].memory/memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[1].memory/memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[1].memory/memory_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+INFO: [Synth 8-6837] The timing for the instance g_core[3].tile_core/g_pmem[1].memory/memory_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the block ram. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:28 ; elapsed = 00:00:28 . Memory (MB): peak = 790.535 ; gain = 504.301
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 790.535 ; gain = 504.301
+---------------------------------------------------------------------------------
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|        0|Passed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 790.535 ; gain = 504.301
+---------------------------------------------------------------------------------
+
+Report RTL Partitions: 
++-+--------------+------------+----------+
+| |RTL Partition |Replication |Instances |
++-+--------------+------------+----------+
++-+--------------+------------+----------+
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 790.535 ; gain = 504.301
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 790.535 ; gain = 504.301
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 790.535 ; gain = 504.301
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 790.535 ; gain = 504.301
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++---------------------+-----------------------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name          | RTL Name                                                              | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++---------------------+-----------------------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|autonomous_multicore | g_core[0].tile_core/datapath/array/g_row[7].g_skewed.data_q_reg[6][3] | 7      | 16    | YES          | NO                 | YES               | 16     | 0       | 
+|autonomous_multicore | g_core[0].tile_core/datapath/array/g_row[6].g_skewed.data_q_reg[5][3] | 6      | 16    | YES          | NO                 | YES               | 16     | 0       | 
+|autonomous_multicore | g_core[0].tile_core/datapath/array/g_row[5].g_skewed.data_q_reg[4][3] | 5      | 16    | YES          | NO                 | YES               | 16     | 0       | 
+|autonomous_multicore | g_core[0].tile_core/datapath/array/g_row[4].g_skewed.data_q_reg[3][3] | 4      | 16    | YES          | NO                 | YES               | 16     | 0       | 
++---------------------+-----------------------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP and Shift Register Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |  2260|
+|2     |LUT1     |   124|
+|3     |LUT2     |  5978|
+|4     |LUT3     |  1615|
+|5     |LUT4     |  1961|
+|6     |LUT5     |  1692|
+|7     |LUT6     |  2856|
+|8     |MUXF7    |     4|
+|9     |RAM64M   |   300|
+|10    |RAMB18E1 |     8|
+|11    |RAMB36E1 |    64|
+|12    |SRL16E   |    64|
+|13    |FDRE     | 10984|
++------+---------+------+
+
+Report Instance Areas: 
++------+-----------------------------------+-----------------------------+------+
+|      |Instance                           |Module                       |Cells |
++------+-----------------------------------+-----------------------------+------+
+|1     |top                                |                             | 27910|
+|2     |  \g_core[0].sequencer             |tile_sequencer               |   505|
+|3     |  \g_core[0].tile_core             |core                         |  6247|
+|4     |    datapath                       |corelet_424                  |  6201|
+|5     |      array                        |mac_array_428                |  4512|
+|6     |        \g_row[0].g_col[0].u_tile  |mac_tile_441                 |    59|
+|7     |          u_mac                    |mac_568                      |    22|
+|8     |        \g_row[0].g_col[1].u_tile  |mac_tile__parameterized0_442 |    59|
+|9     |          u_mac                    |mac_567                      |    20|
+|10    |        \g_row[0].g_col[2].u_tile  |mac_tile__parameterized1_443 |    57|
+|11    |          u_mac                    |mac_566                      |    20|
+|12    |        \g_row[0].g_col[3].u_tile  |mac_tile__parameterized2_444 |    57|
+|13    |          u_mac                    |mac_565                      |    20|
+|14    |        \g_row[0].g_col[4].u_tile  |mac_tile__parameterized3_445 |    57|
+|15    |          u_mac                    |mac_564                      |    20|
+|16    |        \g_row[0].g_col[5].u_tile  |mac_tile__parameterized4_446 |    57|
+|17    |          u_mac                    |mac_563                      |    20|
+|18    |        \g_row[0].g_col[6].u_tile  |mac_tile__parameterized5_447 |    58|
+|19    |          u_mac                    |mac_562                      |    20|
+|20    |        \g_row[0].g_col[7].u_tile  |mac_tile__parameterized6_448 |    45|
+|21    |          u_mac                    |mac_561                      |    20|
+|22    |        \g_row[1].g_col[0].u_tile  |mac_tile_449                 |    77|
+|23    |          u_mac                    |mac_560                      |    37|
+|24    |        \g_row[1].g_col[1].u_tile  |mac_tile__parameterized0_450 |    65|
+|25    |          u_mac                    |mac_559                      |    31|
+|26    |        \g_row[1].g_col[2].u_tile  |mac_tile__parameterized1_451 |    65|
+|27    |          u_mac                    |mac_558                      |    31|
+|28    |        \g_row[1].g_col[3].u_tile  |mac_tile__parameterized2_452 |    67|
+|29    |          u_mac                    |mac_557                      |    31|
+|30    |        \g_row[1].g_col[4].u_tile  |mac_tile__parameterized3_453 |    65|
+|31    |          u_mac                    |mac_556                      |    31|
+|32    |        \g_row[1].g_col[5].u_tile  |mac_tile__parameterized4_454 |    65|
+|33    |          u_mac                    |mac_555                      |    31|
+|34    |        \g_row[1].g_col[6].u_tile  |mac_tile__parameterized5_455 |    65|
+|35    |          u_mac                    |mac_554                      |    31|
+|36    |        \g_row[1].g_col[7].u_tile  |mac_tile__parameterized6_456 |    51|
+|37    |          u_mac                    |mac_553                      |    25|
+|38    |        \g_row[2].g_col[0].u_tile  |mac_tile_457                 |    80|
+|39    |          u_mac                    |mac_552                      |    37|
+|40    |        \g_row[2].g_col[1].u_tile  |mac_tile__parameterized0_458 |    67|
+|41    |          u_mac                    |mac_551                      |    31|
+|42    |        \g_row[2].g_col[2].u_tile  |mac_tile__parameterized1_459 |    67|
+|43    |          u_mac                    |mac_550                      |    31|
+|44    |        \g_row[2].g_col[3].u_tile  |mac_tile__parameterized2_460 |    67|
+|45    |          u_mac                    |mac_549                      |    31|
+|46    |        \g_row[2].g_col[4].u_tile  |mac_tile__parameterized3_461 |    67|
+|47    |          u_mac                    |mac_548                      |    31|
+|48    |        \g_row[2].g_col[5].u_tile  |mac_tile__parameterized4_462 |    67|
+|49    |          u_mac                    |mac_547                      |    31|
+|50    |        \g_row[2].g_col[6].u_tile  |mac_tile__parameterized5_463 |    69|
+|51    |          u_mac                    |mac_546                      |    31|
+|52    |        \g_row[2].g_col[7].u_tile  |mac_tile__parameterized6_464 |    53|
+|53    |          u_mac                    |mac_545                      |    25|
+|54    |        \g_row[3].g_col[0].u_tile  |mac_tile_465                 |    83|
+|55    |          u_mac                    |mac_544                      |    38|
+|56    |        \g_row[3].g_col[1].u_tile  |mac_tile__parameterized0_466 |    70|
+|57    |          u_mac                    |mac_543                      |    32|
+|58    |        \g_row[3].g_col[2].u_tile  |mac_tile__parameterized1_467 |    70|
+|59    |          u_mac                    |mac_542                      |    32|
+|60    |        \g_row[3].g_col[3].u_tile  |mac_tile__parameterized2_468 |    71|
+|61    |          u_mac                    |mac_541                      |    32|
+|62    |        \g_row[3].g_col[4].u_tile  |mac_tile__parameterized3_469 |    70|
+|63    |          u_mac                    |mac_540                      |    32|
+|64    |        \g_row[3].g_col[5].u_tile  |mac_tile__parameterized4_470 |    70|
+|65    |          u_mac                    |mac_539                      |    32|
+|66    |        \g_row[3].g_col[6].u_tile  |mac_tile__parameterized5_471 |    70|
+|67    |          u_mac                    |mac_538                      |    32|
+|68    |        \g_row[3].g_col[7].u_tile  |mac_tile__parameterized6_472 |    56|
+|69    |          u_mac                    |mac_537                      |    26|
+|70    |        \g_row[4].g_col[0].u_tile  |mac_tile_473                 |    87|
+|71    |          u_mac                    |mac_536                      |    38|
+|72    |        \g_row[4].g_col[1].u_tile  |mac_tile__parameterized0_474 |    72|
+|73    |          u_mac                    |mac_535                      |    32|
+|74    |        \g_row[4].g_col[2].u_tile  |mac_tile__parameterized1_475 |    72|
+|75    |          u_mac                    |mac_534                      |    32|
+|76    |        \g_row[4].g_col[3].u_tile  |mac_tile__parameterized2_476 |    72|
+|77    |          u_mac                    |mac_533                      |    32|
+|78    |        \g_row[4].g_col[4].u_tile  |mac_tile__parameterized3_477 |    72|
+|79    |          u_mac                    |mac_532                      |    32|
+|80    |        \g_row[4].g_col[5].u_tile  |mac_tile__parameterized4_478 |    72|
+|81    |          u_mac                    |mac_531                      |    32|
+|82    |        \g_row[4].g_col[6].u_tile  |mac_tile__parameterized5_479 |    73|
+|83    |          u_mac                    |mac_530                      |    32|
+|84    |        \g_row[4].g_col[7].u_tile  |mac_tile__parameterized6_480 |    58|
+|85    |          u_mac                    |mac_529                      |    26|
+|86    |        \g_row[5].g_col[0].u_tile  |mac_tile_481                 |    90|
+|87    |          u_mac                    |mac_528                      |    38|
+|88    |        \g_row[5].g_col[1].u_tile  |mac_tile__parameterized0_482 |    74|
+|89    |          u_mac                    |mac_527                      |    32|
+|90    |        \g_row[5].g_col[2].u_tile  |mac_tile__parameterized1_483 |    74|
+|91    |          u_mac                    |mac_526                      |    32|
+|92    |        \g_row[5].g_col[3].u_tile  |mac_tile__parameterized2_484 |    75|
+|93    |          u_mac                    |mac_525                      |    32|
+|94    |        \g_row[5].g_col[4].u_tile  |mac_tile__parameterized3_485 |    74|
+|95    |          u_mac                    |mac_524                      |    32|
+|96    |        \g_row[5].g_col[5].u_tile  |mac_tile__parameterized4_486 |    74|
+|97    |          u_mac                    |mac_523                      |    32|
+|98    |        \g_row[5].g_col[6].u_tile  |mac_tile__parameterized5_487 |    74|
+|99    |          u_mac                    |mac_522                      |    32|
+|100   |        \g_row[5].g_col[7].u_tile  |mac_tile__parameterized6_488 |    60|
+|101   |          u_mac                    |mac_521                      |    26|
+|102   |        \g_row[6].g_col[0].u_tile  |mac_tile_489                 |    94|
+|103   |          u_mac                    |mac_520                      |    38|
+|104   |        \g_row[6].g_col[1].u_tile  |mac_tile__parameterized0_490 |    76|
+|105   |          u_mac                    |mac_519                      |    32|
+|106   |        \g_row[6].g_col[2].u_tile  |mac_tile__parameterized1_491 |    76|
+|107   |          u_mac                    |mac_518                      |    32|
+|108   |        \g_row[6].g_col[3].u_tile  |mac_tile__parameterized2_492 |    76|
+|109   |          u_mac                    |mac_517                      |    32|
+|110   |        \g_row[6].g_col[4].u_tile  |mac_tile__parameterized3_493 |    76|
+|111   |          u_mac                    |mac_516                      |    32|
+|112   |        \g_row[6].g_col[5].u_tile  |mac_tile__parameterized4_494 |    76|
+|113   |          u_mac                    |mac_515                      |    32|
+|114   |        \g_row[6].g_col[6].u_tile  |mac_tile__parameterized5_495 |    76|
+|115   |          u_mac                    |mac_514                      |    32|
+|116   |        \g_row[6].g_col[7].u_tile  |mac_tile__parameterized6_496 |    61|
+|117   |          u_mac                    |mac_513                      |    26|
+|118   |        \g_row[7].g_col[0].u_tile  |mac_tile_497                 |    77|
+|119   |          u_mac                    |mac_512                      |    39|
+|120   |        \g_row[7].g_col[1].u_tile  |mac_tile__parameterized0_498 |    70|
+|121   |          u_mac                    |mac_511                      |    33|
+|122   |        \g_row[7].g_col[2].u_tile  |mac_tile__parameterized1_499 |    69|
+|123   |          u_mac                    |mac_510                      |    33|
+|124   |        \g_row[7].g_col[3].u_tile  |mac_tile__parameterized2_500 |    69|
+|125   |          u_mac                    |mac_509                      |    33|
+|126   |        \g_row[7].g_col[4].u_tile  |mac_tile__parameterized3_501 |    68|
+|127   |          u_mac                    |mac_508                      |    33|
+|128   |        \g_row[7].g_col[5].u_tile  |mac_tile__parameterized4_502 |    66|
+|129   |          u_mac                    |mac_507                      |    33|
+|130   |        \g_row[7].g_col[6].u_tile  |mac_tile__parameterized5_503 |    68|
+|131   |          u_mac                    |mac_506                      |    33|
+|132   |        \g_row[7].g_col[7].u_tile  |mac_tile__parameterized6_504 |    58|
+|133   |          u_mac                    |mac_505                      |    27|
+|134   |      input_buffer                 |l0_429                       |    97|
+|135   |        vector_fifo                |fifo_sync_440                |    95|
+|136   |      output_buffer                |ofifo_430                    |   639|
+|137   |        \g_lane[0].lane_fifo       |fifo_sync_432                |    75|
+|138   |        \g_lane[1].lane_fifo       |fifo_sync_433                |    76|
+|139   |        \g_lane[2].lane_fifo       |fifo_sync_434                |    89|
+|140   |        \g_lane[3].lane_fifo       |fifo_sync_435                |    83|
+|141   |        \g_lane[4].lane_fifo       |fifo_sync_436                |    75|
+|142   |        \g_lane[5].lane_fifo       |fifo_sync_437                |    75|
+|143   |        \g_lane[6].lane_fifo       |fifo_sync_438                |    74|
+|144   |        \g_lane[7].lane_fifo       |fifo_sync_439                |    76|
+|145   |      special_function_unit        |sfu_431                      |   929|
+|146   |    \g_pmem[0].memory              |sram_128b_w2048_425          |    23|
+|147   |    \g_pmem[1].memory              |sram_128b_w2048_426          |    12|
+|148   |    xmem                           |sram_32b_w2048_427           |    11|
+|149   |  \g_core[1].sequencer             |tile_sequencer_0             |   755|
+|150   |  \g_core[1].tile_core             |core_1                       |  6735|
+|151   |    datapath                       |corelet_279                  |  6193|
+|152   |      array                        |mac_array_283                |  4508|
+|153   |        \g_row[0].g_col[0].u_tile  |mac_tile_296                 |    59|
+|154   |          u_mac                    |mac_423                      |    22|
+|155   |        \g_row[0].g_col[1].u_tile  |mac_tile__parameterized0_297 |    59|
+|156   |          u_mac                    |mac_422                      |    20|
+|157   |        \g_row[0].g_col[2].u_tile  |mac_tile__parameterized1_298 |    57|
+|158   |          u_mac                    |mac_421                      |    20|
+|159   |        \g_row[0].g_col[3].u_tile  |mac_tile__parameterized2_299 |    57|
+|160   |          u_mac                    |mac_420                      |    20|
+|161   |        \g_row[0].g_col[4].u_tile  |mac_tile__parameterized3_300 |    57|
+|162   |          u_mac                    |mac_419                      |    20|
+|163   |        \g_row[0].g_col[5].u_tile  |mac_tile__parameterized4_301 |    57|
+|164   |          u_mac                    |mac_418                      |    20|
+|165   |        \g_row[0].g_col[6].u_tile  |mac_tile__parameterized5_302 |    58|
+|166   |          u_mac                    |mac_417                      |    20|
+|167   |        \g_row[0].g_col[7].u_tile  |mac_tile__parameterized6_303 |    45|
+|168   |          u_mac                    |mac_416                      |    20|
+|169   |        \g_row[1].g_col[0].u_tile  |mac_tile_304                 |    77|
+|170   |          u_mac                    |mac_415                      |    37|
+|171   |        \g_row[1].g_col[1].u_tile  |mac_tile__parameterized0_305 |    65|
+|172   |          u_mac                    |mac_414                      |    31|
+|173   |        \g_row[1].g_col[2].u_tile  |mac_tile__parameterized1_306 |    65|
+|174   |          u_mac                    |mac_413                      |    31|
+|175   |        \g_row[1].g_col[3].u_tile  |mac_tile__parameterized2_307 |    67|
+|176   |          u_mac                    |mac_412                      |    31|
+|177   |        \g_row[1].g_col[4].u_tile  |mac_tile__parameterized3_308 |    65|
+|178   |          u_mac                    |mac_411                      |    31|
+|179   |        \g_row[1].g_col[5].u_tile  |mac_tile__parameterized4_309 |    65|
+|180   |          u_mac                    |mac_410                      |    31|
+|181   |        \g_row[1].g_col[6].u_tile  |mac_tile__parameterized5_310 |    65|
+|182   |          u_mac                    |mac_409                      |    31|
+|183   |        \g_row[1].g_col[7].u_tile  |mac_tile__parameterized6_311 |    51|
+|184   |          u_mac                    |mac_408                      |    25|
+|185   |        \g_row[2].g_col[0].u_tile  |mac_tile_312                 |    80|
+|186   |          u_mac                    |mac_407                      |    37|
+|187   |        \g_row[2].g_col[1].u_tile  |mac_tile__parameterized0_313 |    67|
+|188   |          u_mac                    |mac_406                      |    31|
+|189   |        \g_row[2].g_col[2].u_tile  |mac_tile__parameterized1_314 |    67|
+|190   |          u_mac                    |mac_405                      |    31|
+|191   |        \g_row[2].g_col[3].u_tile  |mac_tile__parameterized2_315 |    67|
+|192   |          u_mac                    |mac_404                      |    31|
+|193   |        \g_row[2].g_col[4].u_tile  |mac_tile__parameterized3_316 |    67|
+|194   |          u_mac                    |mac_403                      |    31|
+|195   |        \g_row[2].g_col[5].u_tile  |mac_tile__parameterized4_317 |    67|
+|196   |          u_mac                    |mac_402                      |    31|
+|197   |        \g_row[2].g_col[6].u_tile  |mac_tile__parameterized5_318 |    69|
+|198   |          u_mac                    |mac_401                      |    31|
+|199   |        \g_row[2].g_col[7].u_tile  |mac_tile__parameterized6_319 |    53|
+|200   |          u_mac                    |mac_400                      |    25|
+|201   |        \g_row[3].g_col[0].u_tile  |mac_tile_320                 |    83|
+|202   |          u_mac                    |mac_399                      |    38|
+|203   |        \g_row[3].g_col[1].u_tile  |mac_tile__parameterized0_321 |    70|
+|204   |          u_mac                    |mac_398                      |    32|
+|205   |        \g_row[3].g_col[2].u_tile  |mac_tile__parameterized1_322 |    70|
+|206   |          u_mac                    |mac_397                      |    32|
+|207   |        \g_row[3].g_col[3].u_tile  |mac_tile__parameterized2_323 |    71|
+|208   |          u_mac                    |mac_396                      |    32|
+|209   |        \g_row[3].g_col[4].u_tile  |mac_tile__parameterized3_324 |    70|
+|210   |          u_mac                    |mac_395                      |    32|
+|211   |        \g_row[3].g_col[5].u_tile  |mac_tile__parameterized4_325 |    70|
+|212   |          u_mac                    |mac_394                      |    32|
+|213   |        \g_row[3].g_col[6].u_tile  |mac_tile__parameterized5_326 |    70|
+|214   |          u_mac                    |mac_393                      |    32|
+|215   |        \g_row[3].g_col[7].u_tile  |mac_tile__parameterized6_327 |    56|
+|216   |          u_mac                    |mac_392                      |    26|
+|217   |        \g_row[4].g_col[0].u_tile  |mac_tile_328                 |    87|
+|218   |          u_mac                    |mac_391                      |    38|
+|219   |        \g_row[4].g_col[1].u_tile  |mac_tile__parameterized0_329 |    72|
+|220   |          u_mac                    |mac_390                      |    32|
+|221   |        \g_row[4].g_col[2].u_tile  |mac_tile__parameterized1_330 |    72|
+|222   |          u_mac                    |mac_389                      |    32|
+|223   |        \g_row[4].g_col[3].u_tile  |mac_tile__parameterized2_331 |    72|
+|224   |          u_mac                    |mac_388                      |    32|
+|225   |        \g_row[4].g_col[4].u_tile  |mac_tile__parameterized3_332 |    72|
+|226   |          u_mac                    |mac_387                      |    32|
+|227   |        \g_row[4].g_col[5].u_tile  |mac_tile__parameterized4_333 |    72|
+|228   |          u_mac                    |mac_386                      |    32|
+|229   |        \g_row[4].g_col[6].u_tile  |mac_tile__parameterized5_334 |    73|
+|230   |          u_mac                    |mac_385                      |    32|
+|231   |        \g_row[4].g_col[7].u_tile  |mac_tile__parameterized6_335 |    58|
+|232   |          u_mac                    |mac_384                      |    26|
+|233   |        \g_row[5].g_col[0].u_tile  |mac_tile_336                 |    90|
+|234   |          u_mac                    |mac_383                      |    38|
+|235   |        \g_row[5].g_col[1].u_tile  |mac_tile__parameterized0_337 |    74|
+|236   |          u_mac                    |mac_382                      |    32|
+|237   |        \g_row[5].g_col[2].u_tile  |mac_tile__parameterized1_338 |    74|
+|238   |          u_mac                    |mac_381                      |    32|
+|239   |        \g_row[5].g_col[3].u_tile  |mac_tile__parameterized2_339 |    75|
+|240   |          u_mac                    |mac_380                      |    32|
+|241   |        \g_row[5].g_col[4].u_tile  |mac_tile__parameterized3_340 |    74|
+|242   |          u_mac                    |mac_379                      |    32|
+|243   |        \g_row[5].g_col[5].u_tile  |mac_tile__parameterized4_341 |    74|
+|244   |          u_mac                    |mac_378                      |    32|
+|245   |        \g_row[5].g_col[6].u_tile  |mac_tile__parameterized5_342 |    74|
+|246   |          u_mac                    |mac_377                      |    32|
+|247   |        \g_row[5].g_col[7].u_tile  |mac_tile__parameterized6_343 |    60|
+|248   |          u_mac                    |mac_376                      |    26|
+|249   |        \g_row[6].g_col[0].u_tile  |mac_tile_344                 |    94|
+|250   |          u_mac                    |mac_375                      |    38|
+|251   |        \g_row[6].g_col[1].u_tile  |mac_tile__parameterized0_345 |    76|
+|252   |          u_mac                    |mac_374                      |    32|
+|253   |        \g_row[6].g_col[2].u_tile  |mac_tile__parameterized1_346 |    76|
+|254   |          u_mac                    |mac_373                      |    32|
+|255   |        \g_row[6].g_col[3].u_tile  |mac_tile__parameterized2_347 |    76|
+|256   |          u_mac                    |mac_372                      |    32|
+|257   |        \g_row[6].g_col[4].u_tile  |mac_tile__parameterized3_348 |    76|
+|258   |          u_mac                    |mac_371                      |    32|
+|259   |        \g_row[6].g_col[5].u_tile  |mac_tile__parameterized4_349 |    76|
+|260   |          u_mac                    |mac_370                      |    32|
+|261   |        \g_row[6].g_col[6].u_tile  |mac_tile__parameterized5_350 |    76|
+|262   |          u_mac                    |mac_369                      |    32|
+|263   |        \g_row[6].g_col[7].u_tile  |mac_tile__parameterized6_351 |    61|
+|264   |          u_mac                    |mac_368                      |    26|
+|265   |        \g_row[7].g_col[0].u_tile  |mac_tile_352                 |    77|
+|266   |          u_mac                    |mac_367                      |    39|
+|267   |        \g_row[7].g_col[1].u_tile  |mac_tile__parameterized0_353 |    70|
+|268   |          u_mac                    |mac_366                      |    33|
+|269   |        \g_row[7].g_col[2].u_tile  |mac_tile__parameterized1_354 |    69|
+|270   |          u_mac                    |mac_365                      |    33|
+|271   |        \g_row[7].g_col[3].u_tile  |mac_tile__parameterized2_355 |    69|
+|272   |          u_mac                    |mac_364                      |    33|
+|273   |        \g_row[7].g_col[4].u_tile  |mac_tile__parameterized3_356 |    68|
+|274   |          u_mac                    |mac_363                      |    33|
+|275   |        \g_row[7].g_col[5].u_tile  |mac_tile__parameterized4_357 |    66|
+|276   |          u_mac                    |mac_362                      |    33|
+|277   |        \g_row[7].g_col[6].u_tile  |mac_tile__parameterized5_358 |    68|
+|278   |          u_mac                    |mac_361                      |    33|
+|279   |        \g_row[7].g_col[7].u_tile  |mac_tile__parameterized6_359 |    54|
+|280   |          u_mac                    |mac_360                      |    27|
+|281   |      input_buffer                 |l0_284                       |    97|
+|282   |        vector_fifo                |fifo_sync_295                |    95|
+|283   |      output_buffer                |ofifo_285                    |   635|
+|284   |        \g_lane[0].lane_fifo       |fifo_sync_287                |    75|
+|285   |        \g_lane[1].lane_fifo       |fifo_sync_288                |    76|
+|286   |        \g_lane[2].lane_fifo       |fifo_sync_289                |    89|
+|287   |        \g_lane[3].lane_fifo       |fifo_sync_290                |    79|
+|288   |        \g_lane[4].lane_fifo       |fifo_sync_291                |    75|
+|289   |        \g_lane[5].lane_fifo       |fifo_sync_292                |    75|
+|290   |        \g_lane[6].lane_fifo       |fifo_sync_293                |    74|
+|291   |        \g_lane[7].lane_fifo       |fifo_sync_294                |    76|
+|292   |      special_function_unit        |sfu_286                      |   929|
+|293   |    \g_pmem[0].memory              |sram_128b_w2048_280          |   271|
+|294   |    \g_pmem[1].memory              |sram_128b_w2048_281          |   268|
+|295   |    xmem                           |sram_32b_w2048_282           |     3|
+|296   |  \g_core[2].sequencer             |tile_sequencer_2             |   530|
+|297   |  \g_core[2].tile_core             |core_3                       |  6223|
+|298   |    datapath                       |corelet_134                  |  6193|
+|299   |      array                        |mac_array_138                |  4507|
+|300   |        \g_row[0].g_col[0].u_tile  |mac_tile_151                 |    59|
+|301   |          u_mac                    |mac_278                      |    22|
+|302   |        \g_row[0].g_col[1].u_tile  |mac_tile__parameterized0_152 |    59|
+|303   |          u_mac                    |mac_277                      |    20|
+|304   |        \g_row[0].g_col[2].u_tile  |mac_tile__parameterized1_153 |    57|
+|305   |          u_mac                    |mac_276                      |    20|
+|306   |        \g_row[0].g_col[3].u_tile  |mac_tile__parameterized2_154 |    57|
+|307   |          u_mac                    |mac_275                      |    20|
+|308   |        \g_row[0].g_col[4].u_tile  |mac_tile__parameterized3_155 |    57|
+|309   |          u_mac                    |mac_274                      |    20|
+|310   |        \g_row[0].g_col[5].u_tile  |mac_tile__parameterized4_156 |    57|
+|311   |          u_mac                    |mac_273                      |    20|
+|312   |        \g_row[0].g_col[6].u_tile  |mac_tile__parameterized5_157 |    58|
+|313   |          u_mac                    |mac_272                      |    20|
+|314   |        \g_row[0].g_col[7].u_tile  |mac_tile__parameterized6_158 |    45|
+|315   |          u_mac                    |mac_271                      |    20|
+|316   |        \g_row[1].g_col[0].u_tile  |mac_tile_159                 |    77|
+|317   |          u_mac                    |mac_270                      |    37|
+|318   |        \g_row[1].g_col[1].u_tile  |mac_tile__parameterized0_160 |    65|
+|319   |          u_mac                    |mac_269                      |    31|
+|320   |        \g_row[1].g_col[2].u_tile  |mac_tile__parameterized1_161 |    65|
+|321   |          u_mac                    |mac_268                      |    31|
+|322   |        \g_row[1].g_col[3].u_tile  |mac_tile__parameterized2_162 |    67|
+|323   |          u_mac                    |mac_267                      |    31|
+|324   |        \g_row[1].g_col[4].u_tile  |mac_tile__parameterized3_163 |    65|
+|325   |          u_mac                    |mac_266                      |    31|
+|326   |        \g_row[1].g_col[5].u_tile  |mac_tile__parameterized4_164 |    65|
+|327   |          u_mac                    |mac_265                      |    31|
+|328   |        \g_row[1].g_col[6].u_tile  |mac_tile__parameterized5_165 |    65|
+|329   |          u_mac                    |mac_264                      |    31|
+|330   |        \g_row[1].g_col[7].u_tile  |mac_tile__parameterized6_166 |    51|
+|331   |          u_mac                    |mac_263                      |    25|
+|332   |        \g_row[2].g_col[0].u_tile  |mac_tile_167                 |    80|
+|333   |          u_mac                    |mac_262                      |    37|
+|334   |        \g_row[2].g_col[1].u_tile  |mac_tile__parameterized0_168 |    67|
+|335   |          u_mac                    |mac_261                      |    31|
+|336   |        \g_row[2].g_col[2].u_tile  |mac_tile__parameterized1_169 |    67|
+|337   |          u_mac                    |mac_260                      |    31|
+|338   |        \g_row[2].g_col[3].u_tile  |mac_tile__parameterized2_170 |    67|
+|339   |          u_mac                    |mac_259                      |    31|
+|340   |        \g_row[2].g_col[4].u_tile  |mac_tile__parameterized3_171 |    67|
+|341   |          u_mac                    |mac_258                      |    31|
+|342   |        \g_row[2].g_col[5].u_tile  |mac_tile__parameterized4_172 |    67|
+|343   |          u_mac                    |mac_257                      |    31|
+|344   |        \g_row[2].g_col[6].u_tile  |mac_tile__parameterized5_173 |    69|
+|345   |          u_mac                    |mac_256                      |    31|
+|346   |        \g_row[2].g_col[7].u_tile  |mac_tile__parameterized6_174 |    53|
+|347   |          u_mac                    |mac_255                      |    25|
+|348   |        \g_row[3].g_col[0].u_tile  |mac_tile_175                 |    83|
+|349   |          u_mac                    |mac_254                      |    38|
+|350   |        \g_row[3].g_col[1].u_tile  |mac_tile__parameterized0_176 |    70|
+|351   |          u_mac                    |mac_253                      |    32|
+|352   |        \g_row[3].g_col[2].u_tile  |mac_tile__parameterized1_177 |    70|
+|353   |          u_mac                    |mac_252                      |    32|
+|354   |        \g_row[3].g_col[3].u_tile  |mac_tile__parameterized2_178 |    71|
+|355   |          u_mac                    |mac_251                      |    32|
+|356   |        \g_row[3].g_col[4].u_tile  |mac_tile__parameterized3_179 |    70|
+|357   |          u_mac                    |mac_250                      |    32|
+|358   |        \g_row[3].g_col[5].u_tile  |mac_tile__parameterized4_180 |    70|
+|359   |          u_mac                    |mac_249                      |    32|
+|360   |        \g_row[3].g_col[6].u_tile  |mac_tile__parameterized5_181 |    70|
+|361   |          u_mac                    |mac_248                      |    32|
+|362   |        \g_row[3].g_col[7].u_tile  |mac_tile__parameterized6_182 |    56|
+|363   |          u_mac                    |mac_247                      |    26|
+|364   |        \g_row[4].g_col[0].u_tile  |mac_tile_183                 |    87|
+|365   |          u_mac                    |mac_246                      |    38|
+|366   |        \g_row[4].g_col[1].u_tile  |mac_tile__parameterized0_184 |    72|
+|367   |          u_mac                    |mac_245                      |    32|
+|368   |        \g_row[4].g_col[2].u_tile  |mac_tile__parameterized1_185 |    72|
+|369   |          u_mac                    |mac_244                      |    32|
+|370   |        \g_row[4].g_col[3].u_tile  |mac_tile__parameterized2_186 |    72|
+|371   |          u_mac                    |mac_243                      |    32|
+|372   |        \g_row[4].g_col[4].u_tile  |mac_tile__parameterized3_187 |    72|
+|373   |          u_mac                    |mac_242                      |    32|
+|374   |        \g_row[4].g_col[5].u_tile  |mac_tile__parameterized4_188 |    72|
+|375   |          u_mac                    |mac_241                      |    32|
+|376   |        \g_row[4].g_col[6].u_tile  |mac_tile__parameterized5_189 |    73|
+|377   |          u_mac                    |mac_240                      |    32|
+|378   |        \g_row[4].g_col[7].u_tile  |mac_tile__parameterized6_190 |    58|
+|379   |          u_mac                    |mac_239                      |    26|
+|380   |        \g_row[5].g_col[0].u_tile  |mac_tile_191                 |    90|
+|381   |          u_mac                    |mac_238                      |    38|
+|382   |        \g_row[5].g_col[1].u_tile  |mac_tile__parameterized0_192 |    74|
+|383   |          u_mac                    |mac_237                      |    32|
+|384   |        \g_row[5].g_col[2].u_tile  |mac_tile__parameterized1_193 |    74|
+|385   |          u_mac                    |mac_236                      |    32|
+|386   |        \g_row[5].g_col[3].u_tile  |mac_tile__parameterized2_194 |    75|
+|387   |          u_mac                    |mac_235                      |    32|
+|388   |        \g_row[5].g_col[4].u_tile  |mac_tile__parameterized3_195 |    74|
+|389   |          u_mac                    |mac_234                      |    32|
+|390   |        \g_row[5].g_col[5].u_tile  |mac_tile__parameterized4_196 |    74|
+|391   |          u_mac                    |mac_233                      |    32|
+|392   |        \g_row[5].g_col[6].u_tile  |mac_tile__parameterized5_197 |    74|
+|393   |          u_mac                    |mac_232                      |    32|
+|394   |        \g_row[5].g_col[7].u_tile  |mac_tile__parameterized6_198 |    60|
+|395   |          u_mac                    |mac_231                      |    26|
+|396   |        \g_row[6].g_col[0].u_tile  |mac_tile_199                 |    94|
+|397   |          u_mac                    |mac_230                      |    38|
+|398   |        \g_row[6].g_col[1].u_tile  |mac_tile__parameterized0_200 |    76|
+|399   |          u_mac                    |mac_229                      |    32|
+|400   |        \g_row[6].g_col[2].u_tile  |mac_tile__parameterized1_201 |    76|
+|401   |          u_mac                    |mac_228                      |    32|
+|402   |        \g_row[6].g_col[3].u_tile  |mac_tile__parameterized2_202 |    76|
+|403   |          u_mac                    |mac_227                      |    32|
+|404   |        \g_row[6].g_col[4].u_tile  |mac_tile__parameterized3_203 |    76|
+|405   |          u_mac                    |mac_226                      |    32|
+|406   |        \g_row[6].g_col[5].u_tile  |mac_tile__parameterized4_204 |    76|
+|407   |          u_mac                    |mac_225                      |    32|
+|408   |        \g_row[6].g_col[6].u_tile  |mac_tile__parameterized5_205 |    76|
+|409   |          u_mac                    |mac_224                      |    32|
+|410   |        \g_row[6].g_col[7].u_tile  |mac_tile__parameterized6_206 |    61|
+|411   |          u_mac                    |mac_223                      |    26|
+|412   |        \g_row[7].g_col[0].u_tile  |mac_tile_207                 |    77|
+|413   |          u_mac                    |mac_222                      |    39|
+|414   |        \g_row[7].g_col[1].u_tile  |mac_tile__parameterized0_208 |    70|
+|415   |          u_mac                    |mac_221                      |    33|
+|416   |        \g_row[7].g_col[2].u_tile  |mac_tile__parameterized1_209 |    69|
+|417   |          u_mac                    |mac_220                      |    33|
+|418   |        \g_row[7].g_col[3].u_tile  |mac_tile__parameterized2_210 |    69|
+|419   |          u_mac                    |mac_219                      |    33|
+|420   |        \g_row[7].g_col[4].u_tile  |mac_tile__parameterized3_211 |    68|
+|421   |          u_mac                    |mac_218                      |    33|
+|422   |        \g_row[7].g_col[5].u_tile  |mac_tile__parameterized4_212 |    66|
+|423   |          u_mac                    |mac_217                      |    33|
+|424   |        \g_row[7].g_col[6].u_tile  |mac_tile__parameterized5_213 |    68|
+|425   |          u_mac                    |mac_216                      |    33|
+|426   |        \g_row[7].g_col[7].u_tile  |mac_tile__parameterized6_214 |    53|
+|427   |          u_mac                    |mac_215                      |    27|
+|428   |      input_buffer                 |l0_139                       |    97|
+|429   |        vector_fifo                |fifo_sync_150                |    95|
+|430   |      output_buffer                |ofifo_140                    |   636|
+|431   |        \g_lane[0].lane_fifo       |fifo_sync_142                |    75|
+|432   |        \g_lane[1].lane_fifo       |fifo_sync_143                |    76|
+|433   |        \g_lane[2].lane_fifo       |fifo_sync_144                |    89|
+|434   |        \g_lane[3].lane_fifo       |fifo_sync_145                |    80|
+|435   |        \g_lane[4].lane_fifo       |fifo_sync_146                |    75|
+|436   |        \g_lane[5].lane_fifo       |fifo_sync_147                |    75|
+|437   |        \g_lane[6].lane_fifo       |fifo_sync_148                |    74|
+|438   |        \g_lane[7].lane_fifo       |fifo_sync_149                |    76|
+|439   |      special_function_unit        |sfu_141                      |   929|
+|440   |    \g_pmem[0].memory              |sram_128b_w2048_135          |    14|
+|441   |    \g_pmem[1].memory              |sram_128b_w2048_136          |    12|
+|442   |    xmem                           |sram_32b_w2048_137           |     4|
+|443   |  \g_core[3].sequencer             |tile_sequencer_4             |   503|
+|444   |  \g_core[3].tile_core             |core_5                       |  6233|
+|445   |    datapath                       |corelet                      |  6193|
+|446   |      array                        |mac_array                    |  4507|
+|447   |        \g_row[0].g_col[0].u_tile  |mac_tile                     |    59|
+|448   |          u_mac                    |mac_133                      |    22|
+|449   |        \g_row[0].g_col[1].u_tile  |mac_tile__parameterized0     |    59|
+|450   |          u_mac                    |mac_132                      |    20|
+|451   |        \g_row[0].g_col[2].u_tile  |mac_tile__parameterized1     |    57|
+|452   |          u_mac                    |mac_131                      |    20|
+|453   |        \g_row[0].g_col[3].u_tile  |mac_tile__parameterized2     |    57|
+|454   |          u_mac                    |mac_130                      |    20|
+|455   |        \g_row[0].g_col[4].u_tile  |mac_tile__parameterized3     |    57|
+|456   |          u_mac                    |mac_129                      |    20|
+|457   |        \g_row[0].g_col[5].u_tile  |mac_tile__parameterized4     |    57|
+|458   |          u_mac                    |mac_128                      |    20|
+|459   |        \g_row[0].g_col[6].u_tile  |mac_tile__parameterized5     |    58|
+|460   |          u_mac                    |mac_127                      |    20|
+|461   |        \g_row[0].g_col[7].u_tile  |mac_tile__parameterized6     |    45|
+|462   |          u_mac                    |mac_126                      |    20|
+|463   |        \g_row[1].g_col[0].u_tile  |mac_tile_15                  |    77|
+|464   |          u_mac                    |mac_125                      |    37|
+|465   |        \g_row[1].g_col[1].u_tile  |mac_tile__parameterized0_16  |    65|
+|466   |          u_mac                    |mac_124                      |    31|
+|467   |        \g_row[1].g_col[2].u_tile  |mac_tile__parameterized1_17  |    65|
+|468   |          u_mac                    |mac_123                      |    31|
+|469   |        \g_row[1].g_col[3].u_tile  |mac_tile__parameterized2_18  |    67|
+|470   |          u_mac                    |mac_122                      |    31|
+|471   |        \g_row[1].g_col[4].u_tile  |mac_tile__parameterized3_19  |    65|
+|472   |          u_mac                    |mac_121                      |    31|
+|473   |        \g_row[1].g_col[5].u_tile  |mac_tile__parameterized4_20  |    65|
+|474   |          u_mac                    |mac_120                      |    31|
+|475   |        \g_row[1].g_col[6].u_tile  |mac_tile__parameterized5_21  |    65|
+|476   |          u_mac                    |mac_119                      |    31|
+|477   |        \g_row[1].g_col[7].u_tile  |mac_tile__parameterized6_22  |    51|
+|478   |          u_mac                    |mac_118                      |    25|
+|479   |        \g_row[2].g_col[0].u_tile  |mac_tile_23                  |    80|
+|480   |          u_mac                    |mac_117                      |    37|
+|481   |        \g_row[2].g_col[1].u_tile  |mac_tile__parameterized0_24  |    67|
+|482   |          u_mac                    |mac_116                      |    31|
+|483   |        \g_row[2].g_col[2].u_tile  |mac_tile__parameterized1_25  |    67|
+|484   |          u_mac                    |mac_115                      |    31|
+|485   |        \g_row[2].g_col[3].u_tile  |mac_tile__parameterized2_26  |    67|
+|486   |          u_mac                    |mac_114                      |    31|
+|487   |        \g_row[2].g_col[4].u_tile  |mac_tile__parameterized3_27  |    67|
+|488   |          u_mac                    |mac_113                      |    31|
+|489   |        \g_row[2].g_col[5].u_tile  |mac_tile__parameterized4_28  |    67|
+|490   |          u_mac                    |mac_112                      |    31|
+|491   |        \g_row[2].g_col[6].u_tile  |mac_tile__parameterized5_29  |    69|
+|492   |          u_mac                    |mac_111                      |    31|
+|493   |        \g_row[2].g_col[7].u_tile  |mac_tile__parameterized6_30  |    53|
+|494   |          u_mac                    |mac_110                      |    25|
+|495   |        \g_row[3].g_col[0].u_tile  |mac_tile_31                  |    83|
+|496   |          u_mac                    |mac_109                      |    38|
+|497   |        \g_row[3].g_col[1].u_tile  |mac_tile__parameterized0_32  |    70|
+|498   |          u_mac                    |mac_108                      |    32|
+|499   |        \g_row[3].g_col[2].u_tile  |mac_tile__parameterized1_33  |    70|
+|500   |          u_mac                    |mac_107                      |    32|
+|501   |        \g_row[3].g_col[3].u_tile  |mac_tile__parameterized2_34  |    71|
+|502   |          u_mac                    |mac_106                      |    32|
+|503   |        \g_row[3].g_col[4].u_tile  |mac_tile__parameterized3_35  |    70|
+|504   |          u_mac                    |mac_105                      |    32|
+|505   |        \g_row[3].g_col[5].u_tile  |mac_tile__parameterized4_36  |    70|
+|506   |          u_mac                    |mac_104                      |    32|
+|507   |        \g_row[3].g_col[6].u_tile  |mac_tile__parameterized5_37  |    70|
+|508   |          u_mac                    |mac_103                      |    32|
+|509   |        \g_row[3].g_col[7].u_tile  |mac_tile__parameterized6_38  |    56|
+|510   |          u_mac                    |mac_102                      |    26|
+|511   |        \g_row[4].g_col[0].u_tile  |mac_tile_39                  |    87|
+|512   |          u_mac                    |mac_101                      |    38|
+|513   |        \g_row[4].g_col[1].u_tile  |mac_tile__parameterized0_40  |    72|
+|514   |          u_mac                    |mac_100                      |    32|
+|515   |        \g_row[4].g_col[2].u_tile  |mac_tile__parameterized1_41  |    72|
+|516   |          u_mac                    |mac_99                       |    32|
+|517   |        \g_row[4].g_col[3].u_tile  |mac_tile__parameterized2_42  |    72|
+|518   |          u_mac                    |mac_98                       |    32|
+|519   |        \g_row[4].g_col[4].u_tile  |mac_tile__parameterized3_43  |    72|
+|520   |          u_mac                    |mac_97                       |    32|
+|521   |        \g_row[4].g_col[5].u_tile  |mac_tile__parameterized4_44  |    72|
+|522   |          u_mac                    |mac_96                       |    32|
+|523   |        \g_row[4].g_col[6].u_tile  |mac_tile__parameterized5_45  |    73|
+|524   |          u_mac                    |mac_95                       |    32|
+|525   |        \g_row[4].g_col[7].u_tile  |mac_tile__parameterized6_46  |    58|
+|526   |          u_mac                    |mac_94                       |    26|
+|527   |        \g_row[5].g_col[0].u_tile  |mac_tile_47                  |    90|
+|528   |          u_mac                    |mac_93                       |    38|
+|529   |        \g_row[5].g_col[1].u_tile  |mac_tile__parameterized0_48  |    74|
+|530   |          u_mac                    |mac_92                       |    32|
+|531   |        \g_row[5].g_col[2].u_tile  |mac_tile__parameterized1_49  |    74|
+|532   |          u_mac                    |mac_91                       |    32|
+|533   |        \g_row[5].g_col[3].u_tile  |mac_tile__parameterized2_50  |    75|
+|534   |          u_mac                    |mac_90                       |    32|
+|535   |        \g_row[5].g_col[4].u_tile  |mac_tile__parameterized3_51  |    74|
+|536   |          u_mac                    |mac_89                       |    32|
+|537   |        \g_row[5].g_col[5].u_tile  |mac_tile__parameterized4_52  |    74|
+|538   |          u_mac                    |mac_88                       |    32|
+|539   |        \g_row[5].g_col[6].u_tile  |mac_tile__parameterized5_53  |    74|
+|540   |          u_mac                    |mac_87                       |    32|
+|541   |        \g_row[5].g_col[7].u_tile  |mac_tile__parameterized6_54  |    60|
+|542   |          u_mac                    |mac_86                       |    26|
+|543   |        \g_row[6].g_col[0].u_tile  |mac_tile_55                  |    94|
+|544   |          u_mac                    |mac_85                       |    38|
+|545   |        \g_row[6].g_col[1].u_tile  |mac_tile__parameterized0_56  |    76|
+|546   |          u_mac                    |mac_84                       |    32|
+|547   |        \g_row[6].g_col[2].u_tile  |mac_tile__parameterized1_57  |    76|
+|548   |          u_mac                    |mac_83                       |    32|
+|549   |        \g_row[6].g_col[3].u_tile  |mac_tile__parameterized2_58  |    76|
+|550   |          u_mac                    |mac_82                       |    32|
+|551   |        \g_row[6].g_col[4].u_tile  |mac_tile__parameterized3_59  |    76|
+|552   |          u_mac                    |mac_81                       |    32|
+|553   |        \g_row[6].g_col[5].u_tile  |mac_tile__parameterized4_60  |    76|
+|554   |          u_mac                    |mac_80                       |    32|
+|555   |        \g_row[6].g_col[6].u_tile  |mac_tile__parameterized5_61  |    76|
+|556   |          u_mac                    |mac_79                       |    32|
+|557   |        \g_row[6].g_col[7].u_tile  |mac_tile__parameterized6_62  |    61|
+|558   |          u_mac                    |mac_78                       |    26|
+|559   |        \g_row[7].g_col[0].u_tile  |mac_tile_63                  |    77|
+|560   |          u_mac                    |mac_77                       |    39|
+|561   |        \g_row[7].g_col[1].u_tile  |mac_tile__parameterized0_64  |    70|
+|562   |          u_mac                    |mac_76                       |    33|
+|563   |        \g_row[7].g_col[2].u_tile  |mac_tile__parameterized1_65  |    69|
+|564   |          u_mac                    |mac_75                       |    33|
+|565   |        \g_row[7].g_col[3].u_tile  |mac_tile__parameterized2_66  |    69|
+|566   |          u_mac                    |mac_74                       |    33|
+|567   |        \g_row[7].g_col[4].u_tile  |mac_tile__parameterized3_67  |    68|
+|568   |          u_mac                    |mac_73                       |    33|
+|569   |        \g_row[7].g_col[5].u_tile  |mac_tile__parameterized4_68  |    66|
+|570   |          u_mac                    |mac_72                       |    33|
+|571   |        \g_row[7].g_col[6].u_tile  |mac_tile__parameterized5_69  |    68|
+|572   |          u_mac                    |mac_71                       |    33|
+|573   |        \g_row[7].g_col[7].u_tile  |mac_tile__parameterized6_70  |    53|
+|574   |          u_mac                    |mac                          |    27|
+|575   |      input_buffer                 |l0                           |    97|
+|576   |        vector_fifo                |fifo_sync_14                 |    95|
+|577   |      output_buffer                |ofifo                        |   636|
+|578   |        \g_lane[0].lane_fifo       |fifo_sync                    |    75|
+|579   |        \g_lane[1].lane_fifo       |fifo_sync_7                  |    76|
+|580   |        \g_lane[2].lane_fifo       |fifo_sync_8                  |    89|
+|581   |        \g_lane[3].lane_fifo       |fifo_sync_9                  |    80|
+|582   |        \g_lane[4].lane_fifo       |fifo_sync_10                 |    75|
+|583   |        \g_lane[5].lane_fifo       |fifo_sync_11                 |    75|
+|584   |        \g_lane[6].lane_fifo       |fifo_sync_12                 |    74|
+|585   |        \g_lane[7].lane_fifo       |fifo_sync_13                 |    76|
+|586   |      special_function_unit        |sfu                          |   929|
+|587   |    \g_pmem[0].memory              |sram_128b_w2048              |    20|
+|588   |    \g_pmem[1].memory              |sram_128b_w2048_6            |    12|
+|589   |    xmem                           |sram_32b_w2048               |     8|
++------+-----------------------------------+-----------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 790.535 ; gain = 504.301
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 45 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 790.535 ; gain = 504.301
+Synthesis Optimization Complete : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 790.535 ; gain = 504.301
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-17] Analyzing 2636 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 846.641 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 300 instances were transformed.
+  RAM64M => RAM64M (RAMD64E, RAMD64E, RAMD64E, RAMD64E): 300 instances
+
+INFO: [Common 17-83] Releasing license: Synthesis
+335 Infos, 45 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:41 ; elapsed = 00:00:42 . Memory (MB): peak = 846.641 ; gain = 573.023
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+check_timing: Time (s): cpu = 00:00:14 ; elapsed = 00:00:11 . Memory (MB): peak = 1351.012 ; gain = 504.371
+Command: report_drc -checks LUTLP-1 -file F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/fused-20261208/checks/synthesis-4core-staged-reference/combinational_loops.rpt
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Coretcl 2-168] The results of DRC are in file F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/results/fused-20261208/checks/synthesis-4core-staged-reference/combinational_loops.rpt.
+report_drc completed successfully
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1364.367 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1401.793 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_synthesis/fused-20261208-staged-4core/synthesis.dcp' has been generated.
+Synthesis completed with structural findings; inspect the recorded reports
+    while executing
+"error "Synthesis completed with structural findings; inspect the recorded reports""
+    invoked from within
+"if {[llength $latch_cells] || [llength $black_boxes] || [llength $loop_violations]} {
+    error "Synthesis completed with structural findings; inspect..."
+    (file "F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/multicore/synthesis_check.tcl" line 52)
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  8 15:04:20 2026...
+
+EXIT_CODE: 1

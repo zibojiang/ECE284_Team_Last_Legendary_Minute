@@ -1,5 +1,11 @@
 # 可扩展多核 · Alpha5
 
+[统一四核阵列](unified/README.md) 支持在同一硬件实例上顺序运行 VGG16 卷积与 BERT-tiny 的两层 FFN，附接口协议、实验及模块布线证据。
+
+## 64 位权重写入与跨样本复用
+
+[packed_weights](packed_weights/rtl/autonomous_multicore.v) 在一个事务中写入相邻的两个权重字。四核使用 [rtl/core.v](packed_weights/rtl/core.v)，八核推荐 [indexed/core.v](packed_weights/indexed/core.v) 将本地累加地址与主机读取分离。两版共用 [local_accum 时序器](local_accum/rtl/tile_sequencer.v)，同名模块按变体择一编译。[平台报告](../../../Part3_Verification/multicore/PLATFORM_REPORT.md) 包含输入重装与权重失效约定、复现命令和布线结果。
+
 来自 `alpha-scalable-multicore` @ `68d3ad6`；扩展 testbench 另来自 `multicore-testbench` @ `0dd7d0a`。两份来源均记录在 [provenance.json](provenance.json)。
 
 - `hardware/rtl/scalable_core.v`：例化多个团队基线 core 的原始 wrapper，RTL 保持来源字节。
@@ -23,3 +29,17 @@
 新入口为 [run_autonomous.py](../../../Part3_Verification/multicore/run_autonomous.py)，原 `run_perf.py` 和此目录的团队来源文件保持独立。[优化报告](../../../Part3_Verification/multicore/AUTONOMOUS_REPORT.md) 记录：32 输出通道的 1/2/4 核分别为 9,120 / 4,818 / 2,667 周期，64 通道为 18,240 / 9,636 / 5,334 周期；四核相对自主控制单核的周期加速为 3.4196×，并行效率 85.49%。
 
 这是同频比较的 RTL 仿真结果。新控制器仅做单核 OOC 综合，未完成新版本布局布线或上板，历史多核 100 MHz 与 Quartus PPA 不适用于新版本。
+
+## 融合调度扩展
+
+[fused](fused/README.md) 只替换每核的本地时序器，wrapper 和计算核沿用 autonomous 版本：每个 tap 只发射会被读取的 16 个位置，读、推入、发射和写回重叠成一条流水，tap 之间不等阵列排空，SFU 每拍一次 PMEM 访问。每个分块的控制器时间由 2,150 拍降到 428 拍，阵列执行的 MAC 由 20,736 降到卷积本身需要的 9,216。
+
+入口为 [run_fused.py](../../../Part3_Verification/multicore/run_fused.py)，[融合调度报告](../../../Part3_Verification/multicore/FUSED_REPORT.md) 记录：32 输出通道的 1/2/4 核为 2,232 / 1,374 / 945 周期，64 通道为 4,464 / 2,748 / 1,890 周期；相对原始直接命令单核为 4.08× / 6.63× / 9.64×，主机改用连续顺序后四核为 10.23×（32 通道）和 12.10×（64 通道）。
+
+同样是同频比较的 RTL 周期。单核 OOC 综合通过，面积与 autonomous 时序器基本相同；2 核和 4 核综合时 Vivado 报告 wrapper 与计算核之间的一个组合环告警（LUTLP-1），autonomous 时序器同样存在，修复前多核配置不能进入布局布线。
+
+## 广播输入与本地累加
+
+[广播 wrapper](broadcast/rtl/autonomous_multicore.v) 支持 WRITE_ALL。新版本使用 [core.v](local_accum/rtl/core.v) 与 [tile_sequencer.v](local_accum/rtl/tile_sequencer.v) 成对替换原核心和融合时序器。每个 4×4 输出分块在 OFIFO 弹出时完成 9 个卷积核位置的累加，控制器忙碌时间由 428 拍降至 234 拍。主机按任务重装同一输入，权重按分块重装。
+
+用 [配对基准](../../../Part3_Verification/multicore/run_local_accum.py) 选择正确的源文件组合。该版本在四核 10 ns 独立模块布线后通过内部时序，未发现 LUTLP-1。详见[实现代价与加速比](../../../Part3_Verification/multicore/LOCAL_ACCUM_REPORT.md)。

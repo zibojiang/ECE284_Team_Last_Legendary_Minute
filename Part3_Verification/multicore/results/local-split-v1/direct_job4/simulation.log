@@ -1,0 +1,15 @@
+["F:\\iverilog\\bin\\vvp.exe", "-N", "C:\\Users\\Admin\\.codex\\visualizations\\2026\\12\\13\\01a26e2c-b3ae-77c2-b9b5-37b465e204d3\\lab\\Part3_Verification\\work\\local_accum\\local-split-v1\\direct.vvp", "+VECTOR_DIR=C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/Part3_Verification/work/local_accum/local-split-v1/job4", "+OUTPUT_DIR=C:/Users/Admin/.codex/visualizations/2026/12/13/01a26e2c-b3ae-77c2-b9b5-37b465e204d3/lab/Part3_Verification/multicore/results/local-split-v1/direct_job4"]
+MC_PERF_RESULT cores=1 tiles=8 waves=8 cycles=18224 commands=16032 responses=1408 raw_lanes=1024 relu_lanes=1024 array_busy_core_cycles=5328 any_array_busy_cycles=5328 multi_array_busy_cycles=0 allocated_core_cycles=18208 execute_commands=2592 alloc_commands=8 release_commands=8 idle_cycles=2176 l0_push_commands=3168 weight_load_commands=576 ofifo_pop_commands=2592 all_array_busy_cycles=5328 busy_idle_cycles=2160
+MC_PERF_CORE core=0 busy_cycles=5328 allocated_cycles=18208 execute_commands=2592
+MC_PERF_PHASE name=lifecycle cycles=32 commands=0 array_busy_core_cycles=0
+MC_PERF_PHASE name=input_load cycles=288 commands=288 array_busy_core_cycles=0
+MC_PERF_PHASE name=weight_load cycles=576 commands=576 array_busy_core_cycles=0
+MC_PERF_PHASE name=weight_prepare cycles=2808 commands=1728 array_busy_core_cycles=1656
+MC_PERF_PHASE name=activation_prepare cycles=5184 commands=5184 array_busy_core_cycles=0
+MC_PERF_PHASE name=execute cycles=3672 commands=2592 array_busy_core_cycles=3672
+MC_PERF_PHASE name=partial_writeback cycles=2592 commands=2592 array_busy_core_cycles=0
+MC_PERF_PHASE name=sfu cycles=2944 commands=2944 array_busy_core_cycles=0
+MC_PERF_PHASE name=output_readback cycles=128 commands=128 array_busy_core_cycles=0
+PASS multicore_perf_tb
+
+EXIT_CODE: 0

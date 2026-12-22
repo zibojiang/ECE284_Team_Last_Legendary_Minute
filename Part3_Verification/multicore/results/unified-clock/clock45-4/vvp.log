@@ -1,0 +1,5 @@
+["F:\\iverilog\\bin\\vvp.exe", "-N", "../sim.vvp", "+DATA=../data", "+CORES=4", "+PERIOD=608", "+OFFSET=45", "+FIRST=2", "+LAST=2"]
+JOB mode=2 cores=4 tiles=16 cycles=38886 issued=9648 lost_open=53 port_wait=27696 waits=1500 stalls=41 active=24864 execute=16384 updates=16384 loads=8192 raw=256 host=256
+PASS unified rejected=0
+
+EXIT_CODE: 0

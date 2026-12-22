@@ -1,0 +1,120 @@
+{
+  "compiler": "Icarus Verilog version 10.1 (stable) (v10_1_1)",
+  "jobs": {
+    "bad1": [
+      "+FIRST=1",
+      "+LAST=1",
+      "+LIMIT=1",
+      "+CORES=1",
+      "+CORRUPT=1"
+    ],
+    "bad2": [
+      "+FIRST=2",
+      "+LAST=2",
+      "+LIMIT=1",
+      "+CORES=1",
+      "+CORRUPT=2"
+    ],
+    "burst-2": [
+      "+CORES=2",
+      "+GAP=3",
+      "+PERIOD=128",
+      "+OFFSET=64"
+    ],
+    "burst-4": [
+      "+CORES=4",
+      "+GAP=3",
+      "+PERIOD=128",
+      "+OFFSET=64"
+    ],
+    "ideal-2": [
+      "+CORES=2",
+      "+GAP=0",
+      "+PERIOD=1",
+      "+OFFSET=0"
+    ],
+    "ideal-4": [
+      "+CORES=4",
+      "+GAP=0",
+      "+PERIOD=1",
+      "+OFFSET=0"
+    ],
+    "phase103-2": [
+      "+CORES=2",
+      "+GAP=3",
+      "+PERIOD=104",
+      "+OFFSET=103"
+    ],
+    "phase103-4": [
+      "+CORES=4",
+      "+GAP=3",
+      "+PERIOD=104",
+      "+OFFSET=103"
+    ],
+    "phase7-2": [
+      "+CORES=2",
+      "+GAP=3",
+      "+PERIOD=104",
+      "+OFFSET=7"
+    ],
+    "phase7-4": [
+      "+CORES=4",
+      "+GAP=3",
+      "+PERIOD=104",
+      "+OFFSET=7"
+    ],
+    "switch": [
+      "+LIMIT=4",
+      "+VARY=1",
+      "+PROBE=1"
+    ],
+    "uniform-2": [
+      "+CORES=2",
+      "+GAP=3",
+      "+PERIOD=1",
+      "+OFFSET=0"
+    ],
+    "uniform-4": [
+      "+CORES=4",
+      "+GAP=3",
+      "+PERIOD=1",
+      "+OFFSET=0"
+    ]
+  },
+  "quick": false,
+  "sources_lf_sha256": {
+    "Part2_RTL/designs/multicore/hardware/rtl/array/mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+    "Part2_RTL/designs/multicore/hardware/rtl/buffers/fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+    "Part2_RTL/designs/multicore/hardware/rtl/buffers/l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+    "Part2_RTL/designs/multicore/hardware/rtl/buffers/ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+    "Part2_RTL/designs/multicore/hardware/rtl/corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+    "Part2_RTL/designs/multicore/hardware/rtl/pe/mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+    "Part2_RTL/designs/multicore/hardware/rtl/pe/mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+    "Part2_RTL/designs/multicore/hardware/rtl/sfu/sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f",
+    "Part2_RTL/designs/multicore/unified/rtl.f": "c02ac5d6542f8c1da2c577b6ff4bbfef9ce426746fcd9af2a04d3847a57f3742",
+    "Part2_RTL/designs/multicore/unified/rtl/unified_cluster.v": "8497355bd7a7a82640282f892b64f7f8b33abd4cba97b32be76a3898db65596a",
+    "Part2_RTL/designs/multicore/unified/rtl/unified_tile.v": "3fbf48cfe48558089963a248c594f2c67d94bb0adbc382eb61441c5d773d7513",
+    "Part3_Verification/multicore/run_perf.py": "9fad0e07ae8cc2a5f625e458552a0f283e8c4e008111f229e391aa64bde0b24e",
+    "Part3_Verification/multicore/unified/export_ffn.py": "64bfb46130113a57069ace9fbe70e57cad387eed8b9f5115cee0e9b4f38dc47f",
+    "Part3_Verification/multicore/unified/run_unified.py": "56bc6d483a2b33a59c4d7b896cb068257ae3dc743a6f39faafdfe7ea47136f23",
+    "Part3_Verification/multicore/unified/unified_tb.sv": "1aab5b0bad19c65b1982245401f6bd71ff19a10f5c90a4a50caa8e66b49c5f78",
+    "Part3_Verification/multicore/unified/vectors/ffn1/bias.hex": "22c7f845e0c5134ffe4010189473d9891c290fd793334f19660be334625f0f1c",
+    "Part3_Verification/multicore/unified/vectors/ffn1/host.hex": "663f63d034feb7ac2eb1d3f716eded0da8dabc94cde93d59f3c8ea54100c57a5",
+    "Part3_Verification/multicore/unified/vectors/ffn1/input.hex": "7295a4c1203c09daff5aeede9c8c14ef15f711123b46fb5ed2836f9bb1ca0d85",
+    "Part3_Verification/multicore/unified/vectors/ffn1/manifest.json": "ca2200ad40693125a98d5e2d42d261c599da15eac2e0a156d83e8636f0f14089",
+    "Part3_Verification/multicore/unified/vectors/ffn1/raw.hex": "890ab91f375eb0ededbc5777d6296e488552f52e1c68f7e1e45a0697f283fb29",
+    "Part3_Verification/multicore/unified/vectors/ffn1/weight.hex": "795d18f263a91cbc18ea1a5767350ef88e6e331bda9d2664f7b0d1c84f647e58",
+    "Part3_Verification/multicore/unified/vectors/ffn2/bias.hex": "4b143a6644c219e88ea70e1a1142603c887d86ab62afd3acf72d3a50c1158f3d",
+    "Part3_Verification/multicore/unified/vectors/ffn2/host.hex": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe",
+    "Part3_Verification/multicore/unified/vectors/ffn2/input.hex": "48c6399dbced1b696cd83c8bef6e0e9a6561b063d7435bbe2a8d09146b0eade0",
+    "Part3_Verification/multicore/unified/vectors/ffn2/manifest.json": "182f06286fda850084c8507fcd3f67818117d6d16e6ddb60ebfef0af6de304ee",
+    "Part3_Verification/multicore/unified/vectors/ffn2/raw.hex": "b1c6035740de73695950f65ec4e09ea28df7bf27edc721f8405b8e8f26c0fafe",
+    "Part3_Verification/multicore/unified/vectors/ffn2/weight.hex": "7530f05b08955446cfdd4f1454230fa8bde5445af84df2897a387f00bf164528",
+    "Part3_Verification/multicore/vectors/features30_sample0/input.hex": "27af108b54e9cf25f8cca47b4fe5899c1ceded27e932094d1bdee7be80942035",
+    "Part3_Verification/multicore/vectors/features30_sample0/manifest.json": "ee069b74f04eae2a514d7fe64d581f4e05d6a914d14e3d88052dc593474714e2",
+    "Part3_Verification/multicore/vectors/features30_sample0/raw.hex": "9759e152e490d19d1aa7474c57627e26ca553e07a093da04cc41197c7f6039fe",
+    "Part3_Verification/multicore/vectors/features30_sample0/relu.hex": "3d7dc66f1df4178f2eb51047e39afe2c2a7aa786871b9954a49da4e997a07407",
+    "Part3_Verification/multicore/vectors/features30_sample0/weight.hex": "65d73a264a39abeaac3970b2bfde23b95f1b620f5e735a05ee38b073930bb94d"
+  },
+  "tag": "unified-v1"
+}

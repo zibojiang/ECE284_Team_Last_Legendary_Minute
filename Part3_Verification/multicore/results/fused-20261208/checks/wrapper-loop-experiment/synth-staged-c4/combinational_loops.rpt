@@ -1,0 +1,57 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Tue Dec  8 15:08:42 2026
+| Host         : ZiboJiang running 64-bit major release  (build 9200)
+| Command      : report_drc -checks LUTLP-1 -file F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/fused_trial/loopfix/synth-staged-c4/combinational_loops.rpt
+| Design       : autonomous_multicore
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: autonomous_multicore
+          Floorplan: design_1
+      Design limits: <entire design considered>
+
+            Checks: LUTLP-1
+             Max violations: <unlimited>
+             Violations found: 4
++---------+------------------+--------------------------+------------+
+| Rule    | Severity         | Description              | Violations |
++---------+------------------+--------------------------+------------+
+| LUTLP-1 | Critical Warning | Combinatorial Loop Alert | 4          |
++---------+------------------+--------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+LUTLP-1#1 Critical Warning
+Combinatorial Loop Alert  
+12 LUT cells form a combinatorial loop. This can create a race condition. Timing analysis may not be accurate. The preferred resolution is to modify the design to remove combinatorial logic loops. If the loop is known and understood, this DRC can be bypassed by acknowledging the condition and setting the following XDC constraint on any one of the nets in the loop: 'set_property ALLOW_COMBINATORIAL_LOOPS TRUE [get_nets <myHier/myNet>]'. One net in the loop is g_core[0].sequencer/core_inst[32]. Please evaluate your design. The cells in the loop are: g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/array_busy_mask[0]_INST_0, g_core[0].tile_core/datapath/input_buffer/vector_fifo/array_busy_mask[0]_INST_0_i_1, g_core[0].tile_core/datapath/array/g_row[7].g_col[7].u_tile/dbg_phase[1]_INST_0_i_3, g_core[0].tile_core/datapath/output_buffer/g_lane[3].lane_fifo/index[5]_i_6, g_core[0].sequencer/pmem_read_valid_q_i_2__0, g_core[0].sequencer/pmem_read_valid_q_i_3__0, g_core[0].sequencer/pmem_read_valid_q_i_6, g_core[0].sequencer/pmem_read_valid_q_i_7, g_core[0].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/read_ptr[4]_i_1, g_core[0].sequencer/read_ptr[4]_i_6, g_core[0].sequencer/read_ptr[4]_i_10, g_core[0].sequencer/read_ptr[4]_i_11.
+Related violations: <none>
+
+LUTLP-1#2 Critical Warning
+Combinatorial Loop Alert  
+12 LUT cells form a combinatorial loop. This can create a race condition. Timing analysis may not be accurate. The preferred resolution is to modify the design to remove combinatorial logic loops. If the loop is known and understood, this DRC can be bypassed by acknowledging the condition and setting the following XDC constraint on any one of the nets in the loop: 'set_property ALLOW_COMBINATORIAL_LOOPS TRUE [get_nets <myHier/myNet>]'. One net in the loop is g_core[1].sequencer/core_inst[66]. Please evaluate your design. The cells in the loop are: g_core[1].tile_core/datapath/array/g_row[7].g_col[7].u_tile/array_busy_mask[1]_INST_0, g_core[1].tile_core/datapath/input_buffer/vector_fifo/array_busy_mask[1]_INST_0_i_1, g_core[1].tile_core/datapath/array/g_row[7].g_col[7].u_tile/dbg_phase[5]_INST_0_i_3, g_core[1].tile_core/datapath/output_buffer/g_lane[3].lane_fifo/index[5]_i_6__0, g_core[1].sequencer/pmem_read_valid_q_i_2__1, g_core[1].sequencer/pmem_read_valid_q_i_3__1, g_core[1].sequencer/pmem_read_valid_q_i_6__0, g_core[1].sequencer/pmem_read_valid_q_i_7__0, g_core[1].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/read_ptr[4]_i_1__0, g_core[1].sequencer/read_ptr[4]_i_6__0, g_core[1].sequencer/read_ptr[4]_i_10__0, g_core[1].sequencer/read_ptr[4]_i_11__0.
+Related violations: <none>
+
+LUTLP-1#3 Critical Warning
+Combinatorial Loop Alert  
+12 LUT cells form a combinatorial loop. This can create a race condition. Timing analysis may not be accurate. The preferred resolution is to modify the design to remove combinatorial logic loops. If the loop is known and understood, this DRC can be bypassed by acknowledging the condition and setting the following XDC constraint on any one of the nets in the loop: 'set_property ALLOW_COMBINATORIAL_LOOPS TRUE [get_nets <myHier/myNet>]'. One net in the loop is g_core[2].sequencer/core_inst[100]. Please evaluate your design. The cells in the loop are: g_core[2].tile_core/datapath/array/g_row[7].g_col[7].u_tile/array_busy_mask[2]_INST_0, g_core[2].tile_core/datapath/input_buffer/vector_fifo/array_busy_mask[2]_INST_0_i_1, g_core[2].tile_core/datapath/array/g_row[7].g_col[7].u_tile/dbg_phase[9]_INST_0_i_3, g_core[2].tile_core/datapath/output_buffer/g_lane[3].lane_fifo/index[5]_i_6__1, g_core[2].sequencer/pmem_read_valid_q_i_2, g_core[2].sequencer/pmem_read_valid_q_i_3, g_core[2].sequencer/pmem_read_valid_q_i_6__1, g_core[2].sequencer/pmem_read_valid_q_i_7__1, g_core[2].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/read_ptr[4]_i_1__1, g_core[2].sequencer/read_ptr[4]_i_6__1, g_core[2].sequencer/read_ptr[4]_i_10__1, g_core[2].sequencer/read_ptr[4]_i_11__1.
+Related violations: <none>
+
+LUTLP-1#4 Critical Warning
+Combinatorial Loop Alert  
+12 LUT cells form a combinatorial loop. This can create a race condition. Timing analysis may not be accurate. The preferred resolution is to modify the design to remove combinatorial logic loops. If the loop is known and understood, this DRC can be bypassed by acknowledging the condition and setting the following XDC constraint on any one of the nets in the loop: 'set_property ALLOW_COMBINATORIAL_LOOPS TRUE [get_nets <myHier/myNet>]'. One net in the loop is g_core[3].sequencer/core_inst[134]. Please evaluate your design. The cells in the loop are: g_core[3].tile_core/datapath/array/g_row[7].g_col[7].u_tile/array_busy_mask[3]_INST_0, g_core[3].tile_core/datapath/input_buffer/vector_fifo/array_busy_mask[3]_INST_0_i_1, g_core[3].tile_core/datapath/array/g_row[7].g_col[7].u_tile/dbg_phase[13]_INST_0_i_3, g_core[3].tile_core/datapath/output_buffer/g_lane[3].lane_fifo/index[5]_i_6__2, g_core[3].sequencer/pmem_read_valid_q_i_2__2, g_core[3].sequencer/pmem_read_valid_q_i_3__2, g_core[3].sequencer/pmem_read_valid_q_i_6__2, g_core[3].sequencer/pmem_read_valid_q_i_7__2, g_core[3].tile_core/datapath/output_buffer/g_lane[2].lane_fifo/read_ptr[4]_i_1__2, g_core[3].sequencer/read_ptr[4]_i_6__2, g_core[3].sequencer/read_ptr[4]_i_10__2, g_core[3].sequencer/read_ptr[4]_i_11__2.
+Related violations: <none>
+
+

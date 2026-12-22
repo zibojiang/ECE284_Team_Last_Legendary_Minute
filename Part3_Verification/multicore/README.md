@@ -1,6 +1,57 @@
-# 1 / 2 / 4 核同负载性能基准
+# 1 / 2 / 4 / 8 核同负载性能基准
 
-## 新增：每核 RTL 自主控制
+[统一四核验证与复现](unified/README.md)覆盖卷积、BERT FFN1 和 FFN2，比较同一实现使用双核和四核时的延迟。[实验报告](../../docs/research/unified.md)区分按命令和按时钟施加的两类停顿。
+
+[多核调度研究路线](../../docs/research/README.md)与[主机停顿实验](../../docs/research/host-issue.md)使用 32 位写接口，分别比较主机发出命令的速度和停顿发生的时刻。
+
+## CPU、GPU 和 FPGA 延迟对比
+
+查看[平台对比与复现方法](PLATFORM_REPORT.md)和[交互计算器](results/platforms-v1/index.html)。512 通道卷积的八核首次加载为 3,842 拍，复用权重为 2,245 拍。CPU 和 GPU 采用本机单请求计时。FPGA 延迟由 RTL 周期和独立模块时钟推算，尚未计入实板通信代价。
+
+```powershell
+python -B Part3_Verification/multicore/verify_packed.py
+python -B Part3_Verification/multicore/compare_platforms.py
+```
+
+## 输入驻留与本地累加
+
+[最新基准与复现方法](LOCAL_ACCUM_REPORT.md) 给出四核布线后的资源和时序。64 通道从原始单核的 18,224 拍降至四核的 977 拍，同频加速 **18.65×**。固定四核和主机事务量，仅切换累加数据通路和时序器时，64 通道为 **1.40×**，真实 VGG16 卷积样本的 512 通道为 **1.39×**。下文保留原架构的历史结果和限制。
+
+```powershell
+python -B Part3_Verification/multicore/verify_local_accum.py
+python -B Part3_Verification/multicore/run_local_accum.py --channels 64 --seeds 7 --cores 4
+```
+
+## 新增：融合调度的每核时序器
+
+在每核自主控制的基础上，新的 [融合时序器](../../Part2_RTL/designs/multicore/fused/README.md) 只改变本地指令的发出时刻：每个 tap 只发射会被读取的 16 个位置，读、推入、发射和写回重叠成一条流水，tap 之间不再等阵列排空，SFU 每拍一次 PMEM 访问。计算核、wrapper、主机协议、工作负载和计时范围都不变。
+
+32 输出通道任务的 1/2/4 核周期为 **2,232 / 1,374 / 945**，64 输出通道为 **4,464 / 2,748 / 1,890**。相对原始直接命令单核的 9,112 周期是 **4.08× / 6.63× / 9.64×**，其中单核的 4.08× 没有增加任何 PE；相同核数下比分阶段时序器快 4.09× / 3.51× / 2.82×。主机改用连续顺序（有空核就装载，最早的分块完成就读回）后，四核为 891 和 1,506 周期，即 10.23× 和 12.10×，硬件与事务数不变。完整比较、瓶颈分析、故障注入和综合结果见 [融合调度报告](FUSED_REPORT.md)。
+
+这些是同频假设下的 RTL 周期结果。单核 OOC 综合通过，面积与原时序器基本相同；2 核和 4 核的综合发现共享 wrapper 中一个原本就存在的组合环告警，修复前多核配置不能进入布局布线。没有可达频率、功耗或上板数据。
+
+```powershell
+# 从仓库根目录运行；默认融合时序器、批次屏障顺序，Cout=32,64 × seeds=7,23,284 × cores=1,2,4。
+python -B Part3_Verification/multicore/run_fused.py --tag my-fused
+
+# 连续主机顺序；原时序器在同一测试平台上的对照（与归档逐项核对）。
+python -B Part3_Verification/multicore/run_fused.py --host-policy stream --tag my-fused-stream
+python -B Part3_Verification/multicore/run_fused.py --sequencer staged --tag my-staged-reference
+
+# 主机停顿、非法请求和提前读回检查；单独记录为 validation。
+python -B Part3_Verification/multicore/run_fused.py --tag my-fused-protocol --output-channels 32 --seeds 7 --cores 1,4 --host-gap 2 --protocol-check
+
+# golden 翻转与 7 个时序器变异体的检出；需要保留对应的 work 目录。
+python -B Part3_Verification/multicore/check_fused_faults.py Part3_Verification/multicore/results/my-fused/summary.json
+
+# OOC 综合与代价报告，需要 Vivado；图表需要 matplotlib。
+python -B Part3_Verification/multicore/run_fused_synthesis.py --cores 1 --evidence Part3_Verification/multicore/results/my-fused/checks/synthesis-1core --tag my-fused-1core
+python -B Part3_Verification/multicore/plot_fused.py Part3_Verification/multicore/results/my-fused/summary.json --stream Part3_Verification/multicore/results/my-fused-stream/summary.json --staged-harness Part3_Verification/multicore/results/my-staged-reference/summary.json
+```
+
+新入口使用参数化的测试平台 [fused_perf_tb.v](tb/fused_perf_tb.v)，工作副本写入 `Part3_Verification/work/multicore_fused/<tag>`，结果写入本目录 `results/<tag>`。它同时核对两份归档测量的输入：`--legacy-baseline` 默认 `results/benchmark-20261205/summary.json`，`--staged-reference` 默认 `results/autonomous-20261205/summary.json`。原有的 `run_autonomous.py`、`run_perf.py` 及其测试平台和证据保持不变。
+
+## 上一阶段：每核 RTL 自主控制
 
 为解除逐拍共享命令供给瓶颈，新增 [每核本地控制器](../../Part2_RTL/designs/multicore/autonomous/README.md) 和独立测试入口。主机仍只有一个事务入口，计算核保持原样，输入/权重加载和最终读回均纳入计时。
 

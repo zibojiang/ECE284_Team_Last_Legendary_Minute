@@ -1,0 +1,4 @@
+FATAL: Part3_Verification/multicore/unified/unified_tb.sv:93: host mismatch mode=2 tile=0 addr=512
+       Time: 31056000 Scope: unified_tb.send
+
+EXIT_CODE: 0

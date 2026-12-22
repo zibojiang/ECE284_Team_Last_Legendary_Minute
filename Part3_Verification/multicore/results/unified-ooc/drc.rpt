@@ -1,0 +1,47 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Tue Dec 15 23:00:19 2026
+| Host         : ZiboJiang running 64-bit major release  (build 9200)
+| Command      : report_drc -file drc.rpt
+| Design       : unified_cluster
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Fully Routed
+------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: unified_cluster
+          Floorplan: design_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max violations: <unlimited>
+             Violations found: 2
++-----------+----------+--------------------+------------+
+| Rule      | Severity | Description        | Violations |
++-----------+----------+--------------------+------------+
+| RTSTAT-10 | Warning  | No routable loads  | 1          |
+| ZPS7-1    | Warning  | PS7 block required | 1          |
++-----------+----------+--------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+RTSTAT-10#1 Warning
+No routable loads  
+1325 net(s) have no routable loads. The problem bus(es) and/or net(s) are tiles[3].tile/execute[0], tiles[2].tile/execute[0], tiles[1].tile/execute[0], tiles[0].tile/execute[0], tiles[3].tile/dp/fault[0], tiles[1].tile/dp/fault[0], tiles[2].tile/dp/fault[0], tiles[0].tile/dp/fault[0], tiles[2].tile/dp/array/g_row[6].g_col[0].u_tile/host_ready, tiles[0].tile/load[0], tiles[3].tile/load[0], tiles[1].tile/load[0], tiles[2].tile/load[0], tiles[3].tile/raw_data[255:0], tiles[2].tile/raw_data[255:0] (the first 15 of 28 listed).
+Related violations: <none>
+
+ZPS7-1#1 Warning
+PS7 block required  
+The PS7 cell must be used in this Zynq design in order to enable correct default configuration.
+Related violations: <none>
+
+

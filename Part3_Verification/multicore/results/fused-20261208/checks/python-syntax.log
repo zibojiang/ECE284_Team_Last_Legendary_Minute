@@ -1,0 +1,5 @@
+Syntax OK: Part3_Verification\multicore\run_fused.py
+Syntax OK: Part3_Verification\multicore\plot_fused.py
+Syntax OK: Part3_Verification\multicore\check_fused_faults.py
+Syntax OK: Part3_Verification\multicore\run_fused_synthesis.py
+Syntax OK: Part3_Verification\multicore\tests\test_fused.py

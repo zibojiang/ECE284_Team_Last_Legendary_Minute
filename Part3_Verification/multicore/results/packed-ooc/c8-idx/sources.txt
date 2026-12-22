@@ -1,0 +1,11 @@
+rtl/core.v
+rtl/corelet.v
+rtl/mac.v
+rtl/mac_tile.v
+rtl/mac_array.v
+rtl/fifo_sync.v
+rtl/l0.v
+rtl/ofifo.v
+rtl/sfu.v
+rtl/tile_sequencer.v
+rtl/autonomous_multicore.v

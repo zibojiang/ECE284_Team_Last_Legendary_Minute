@@ -1,0 +1,4 @@
+case,layer,gap,period,offset,mode,cores,tiles,cycles,issued,injected,waits,stalls,active,execute,updates,loads,raw,host,model_cycles
+switch,conv,0,1,0,0,1,4,1348,400,0,936,11,936,576,576,288,64,64,1348
+switch,ffn1,0,1,0,1,2,4,1535,876,0,649,9,1608,1024,1024,512,64,64,1535
+switch,ffn2,0,1,0,2,4,4,4686,3180,0,1500,5,6216,4096,4096,2048,64,64,4686

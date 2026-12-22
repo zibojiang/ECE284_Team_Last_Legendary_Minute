@@ -1,0 +1,10 @@
+Part2_RTL/designs/multicore/hardware/rtl/corelet.v
+Part2_RTL/designs/multicore/hardware/rtl/pe/mac.v
+Part2_RTL/designs/multicore/hardware/rtl/pe/mac_tile.v
+Part2_RTL/designs/multicore/hardware/rtl/array/mac_array.v
+Part2_RTL/designs/multicore/hardware/rtl/buffers/fifo_sync.v
+Part2_RTL/designs/multicore/hardware/rtl/buffers/l0.v
+Part2_RTL/designs/multicore/hardware/rtl/buffers/ofifo.v
+Part2_RTL/designs/multicore/hardware/rtl/sfu/sfu.v
+Part2_RTL/designs/multicore/unified/rtl/unified_tile.v
+Part2_RTL/designs/multicore/unified/rtl/unified_cluster.v

@@ -1,0 +1,171 @@
+{
+  "scope": "One-off experiment with a candidate change to the shared wrapper. The candidate is not a design file, was not used for any reported measurement, and was run on the cases listed here only.",
+  "question": "Does deriving the WRITE/START/READ accept terms without the RELEASE array-status term remove the LUTLP-1 combinational loop of multi-core synthesis, without changing cycles or outputs?",
+  "archived_wrapper": {
+    "path": "Part2_RTL/designs/multicore/autonomous/rtl/autonomous_multicore.v",
+    "sha256": "7eab6905be82a38aa4dd5ba32e26e90da2a0e49c2cb27c5cb31f6a645603c737"
+  },
+  "candidate_wrapper": {
+    "path": "autonomous_multicore_candidate.v",
+    "sha256": "0865904d2a44aa91896dbcbf6ac9710cc12e4b4529c13bb6ed77002dca953464"
+  },
+  "frozen_sources_from": [
+    "fused-20261208",
+    "fused-ref-staged-20261208"
+  ],
+  "synthesis": [
+    {
+      "sequencer": "fused",
+      "cores": 2,
+      "exit_code": 0,
+      "vivado_version": "2018.3",
+      "part": "xc7z020clg400-2",
+      "top": "autonomous_multicore",
+      "out_of_context_synthesis_completed": true,
+      "latch_cells": 0,
+      "black_boxes": 0,
+      "lutlp1_violations": 0,
+      "placed_or_routed": false
+    },
+    {
+      "sequencer": "fused",
+      "cores": 4,
+      "exit_code": 0,
+      "vivado_version": "2018.3",
+      "part": "xc7z020clg400-2",
+      "top": "autonomous_multicore",
+      "out_of_context_synthesis_completed": true,
+      "latch_cells": 0,
+      "black_boxes": 0,
+      "lutlp1_violations": 0,
+      "placed_or_routed": false
+    },
+    {
+      "sequencer": "staged",
+      "cores": 2,
+      "exit_code": 1,
+      "vivado_version": "2018.3",
+      "part": "xc7z020clg400-2",
+      "top": "autonomous_multicore",
+      "out_of_context_synthesis_completed": true,
+      "latch_cells": 0,
+      "black_boxes": 0,
+      "lutlp1_violations": 2,
+      "placed_or_routed": false
+    },
+    {
+      "sequencer": "staged",
+      "cores": 4,
+      "exit_code": 1,
+      "vivado_version": "2018.3",
+      "part": "xc7z020clg400-2",
+      "top": "autonomous_multicore",
+      "out_of_context_synthesis_completed": true,
+      "latch_cells": 0,
+      "black_boxes": 0,
+      "lutlp1_violations": 4,
+      "placed_or_routed": false
+    },
+    {
+      "sequencer": "fused",
+      "cores": 1,
+      "exit_code": 0,
+      "vivado_version": "2018.3",
+      "part": "xc7z020clg400-2",
+      "top": "autonomous_multicore",
+      "out_of_context_synthesis_completed": true,
+      "latch_cells": 0,
+      "black_boxes": 0,
+      "lutlp1_violations": 0,
+      "placed_or_routed": false
+    }
+  ],
+  "simulation": [
+    {
+      "case": "fused_c4_p0_g0_k0",
+      "exit_code": 0,
+      "pass": true,
+      "cycles": 945,
+      "protocol_checks": 0,
+      "official_cycles": 945,
+      "official_protocol_checks": 0,
+      "readbacks_identical_to_official": true
+    },
+    {
+      "case": "fused_c4_p1_g0_k0",
+      "exit_code": 0,
+      "pass": true,
+      "cycles": 891,
+      "protocol_checks": 0,
+      "official_cycles": 891,
+      "official_protocol_checks": 0,
+      "readbacks_identical_to_official": true
+    },
+    {
+      "case": "fused_c4_p0_g2_k1",
+      "exit_code": 0,
+      "pass": true,
+      "cycles": 1936,
+      "protocol_checks": 37,
+      "official_cycles": 1936,
+      "official_protocol_checks": 37,
+      "readbacks_identical_to_official": true
+    },
+    {
+      "case": "fused_c1_p0_g2_k1",
+      "exit_code": 0,
+      "pass": true,
+      "cycles": 3260,
+      "protocol_checks": 40,
+      "official_cycles": 3260,
+      "official_protocol_checks": 40,
+      "readbacks_identical_to_official": true
+    },
+    {
+      "case": "fused_c2_p1_g0_k0",
+      "exit_code": 0,
+      "pass": true,
+      "cycles": 1246,
+      "protocol_checks": 0,
+      "official_cycles": 1246,
+      "official_protocol_checks": 0,
+      "readbacks_identical_to_official": true
+    },
+    {
+      "case": "staged_c4_p0_g0_k0",
+      "exit_code": 0,
+      "pass": true,
+      "cycles": 2667,
+      "protocol_checks": 0,
+      "official_cycles": 2667,
+      "official_protocol_checks": 0,
+      "readbacks_identical_to_official": true
+    }
+  ],
+  "files": {
+    "autonomous_multicore_candidate.v": "0865904d2a44aa91896dbcbf6ac9710cc12e4b4529c13bb6ed77002dca953464",
+    "candidate.diff": "d1aaf19d782c67d524bd521e1fb49d8040d9a1bf965da3cc45341cb3c04d23de",
+    "experiment.py": "0d4a2b9dbd835de9916662b8008e40288b862940bf1eefb071ea34021723f2e4",
+    "simulation/sim_fused_c1_p0_g2_k1.log": "4a42560c2a10050e6a84cf0ab998ac244cff140d7f7d9fd4e31ae2133162e722",
+    "simulation/sim_fused_c2_p1_g0_k0.log": "2f8e71b71477f1dd406d95f6c036e20c72aa691f4714d87da96c846a35ad0b06",
+    "simulation/sim_fused_c4_p0_g0_k0.log": "47e9c06ac7301996200c2c03598e812d4d56fedfb46a85dca1484164a41b5491",
+    "simulation/sim_fused_c4_p0_g2_k1.log": "ba0edff345f12925f3443d5da9e0ce490d011b68f281973858e6272ec0fba207",
+    "simulation/sim_fused_c4_p1_g0_k0.log": "27faa423027f9ac8f202b365615a3d0ebf0b1f1330e94da876cb8ffd12a5d95b",
+    "simulation/sim_staged_c4_p0_g0_k0.log": "c6dcb2441e986963693894500bf0dab323bc52aa4148868f0d90bd8d4b6774db",
+    "synth-fused-c1/combinational_loops.rpt": "31ef156b14be87a83c8a0b396addeb1ced7d2ba3381c1a27dbb2f8c344facc84",
+    "synth-fused-c1/synthesis_metrics.json": "bd3d5df06582e8b5c453f60c7b15052fa4d5c8112c0fe55d6b71a4934a6b7cc5",
+    "synth-fused-c1/utilization.rpt": "f2dc07aaf15058d061a8fd72ccb101f500a005c6063b3787486f2aa966452002",
+    "synth-fused-c2/combinational_loops.rpt": "1da98472da2b1b357c77c9b3799c43f3462b08ef423fff67b041bc61224e164a",
+    "synth-fused-c2/synthesis_metrics.json": "ea0b9b593aa5e8bec5dcb0073b39802c91e4287b1d9adfe82dc139efec6e41a3",
+    "synth-fused-c2/utilization.rpt": "e7d862a8b34bd611f5beb42050618533580979c121fc7587de744c47a75cdc8b",
+    "synth-fused-c4/combinational_loops.rpt": "f22d088b11b8d6b54b4291bb436c8fac9c40982013744d4530cdcb5524ed59fb",
+    "synth-fused-c4/synthesis_metrics.json": "861cd0ac5ef9d52c98f5dae5b6f98849b8eefd80c6a03cc32459bb3b4d28d810",
+    "synth-fused-c4/utilization.rpt": "a215b60399868ef75f45c5abacdeadedc5023bd69fa1ea975a7aa274eeeb55ff",
+    "synth-staged-c2/combinational_loops.rpt": "6f339f3bd14144a1c6e18fe10111cc97473a1a7615ea318b8b8345257409e383",
+    "synth-staged-c2/synthesis_metrics.json": "f91e536d9b2544c68fec318fdd16503c918979735fc7ed5ee02ba98d1abbeb14",
+    "synth-staged-c2/utilization.rpt": "b19b871375da778af477457a704e9ebca8df88d715f543b80cf84ab97064ea36",
+    "synth-staged-c4/combinational_loops.rpt": "e025fd5795ad8e1558bc25f83e37280ca4e6940d8370c7fbbd6e7f278772f3a5",
+    "synth-staged-c4/synthesis_metrics.json": "6100a1975431753675a45e18c87857060cb5cfb47b3d0db5ede74cbd64420d10",
+    "synth-staged-c4/utilization.rpt": "cbf5f75353b5d2aa651bf847f5b0c9a385193c013021f6bacba5ec30d4946f28"
+  }
+}

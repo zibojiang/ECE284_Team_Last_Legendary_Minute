@@ -1,0 +1,4 @@
+FATAL: Part3_Verification/multicore/unified/unified_tb.sv:64: raw mismatch mode=1 index=0
+       Time: 7856000 Scope: unified_tb.tick
+
+EXIT_CODE: 0

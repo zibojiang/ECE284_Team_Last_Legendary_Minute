@@ -1,0 +1,3 @@
+["F:\\iverilog\\bin\\iverilog.exe", "-Wall", "-g2012", "-s", "unified_tb", "-c", "Part2_RTL/designs/multicore/unified/rtl.f", "-o", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part3_Verification\\work\\unified\\unified-check\\sim.vvp", "Part3_Verification/multicore/unified/unified_tb.sv"]
+
+EXIT_CODE: 0

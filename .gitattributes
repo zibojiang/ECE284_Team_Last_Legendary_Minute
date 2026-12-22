@@ -30,6 +30,26 @@
 /Part3_Verification/multicore/*.py -text
 /Part3_Verification/multicore/tb/autonomous_perf_tb.v -text
 /Part3_Verification/multicore/synthesis_check.tcl -text
+/Part3_Verification/multicore/results/fused*/** -text
+/Part3_Verification/multicore/tb/fused_perf_tb.v -text
+/Part3_Verification/multicore/synthesis_reports.tcl -text
 
 # Single-array dataflow comparison stores byte-hashed fixtures and logs.
 /Part3_Verification/dataflow/** -text
+
+# Local accumulator source, real fixtures and byte-hashed benchmark evidence.
+/Part3_Verification/multicore/tb/broadcast_perf_tb.v -text
+/Part3_Verification/multicore/results/local-*/** -text
+/Part3_Verification/multicore/vectors/features30_sample0/** -text
+
+# Packed weights, platform baselines and signed readback evidence.
+/Part3_Verification/multicore/tb/packed_perf_tb.v -text
+/Part3_Verification/multicore/results/packed-*/** -text
+/Part3_Verification/multicore/results/host-f30-*/** -text
+/Part3_Verification/multicore/results/platforms-*/** -text
+/Part3_Verification/multicore/vectors/features30_sample1/** -text
+
+# The offline issue experiments check SHA-256 digests of the CSV bytes.
+/Part3_Verification/multicore/results/issue-*/** -text
+/Part3_Verification/multicore/unified/** -text
+/Part3_Verification/multicore/results/unified-*/** -text
