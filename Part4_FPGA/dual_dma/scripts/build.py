@@ -54,7 +54,8 @@ def prepare(kind, folder):
     shutil.rmtree(stage)
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     (folder / "sources.txt").write_text("".join(m["path"] + "\n" for m in manifest), encoding="ascii", newline="\n")
-    (folder / "clk.xdc").write_text("create_clock -name aclk -period 10.000 [get_ports aclk]\n", encoding="ascii", newline="\n")
+    if kind == "ooc":                           # the system takes its clock from the PS7
+        (folder / "clk.xdc").write_text("create_clock -name aclk -period 10.000 [get_ports aclk]\n", encoding="ascii", newline="\n")
     flow = FLOWS[kind]
     (folder / "run.tcl").write_bytes((HERE / flow["script"]).read_bytes())
     for name in flow["extra"]:

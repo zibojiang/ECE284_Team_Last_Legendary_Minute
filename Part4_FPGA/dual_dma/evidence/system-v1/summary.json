@@ -1,0 +1,223 @@
+{
+  "address_map": [
+    "/ps7/Data/SEG_dma0_Reg offset=0x40400000 range=0x00010000",
+    "/ps7/Data/SEG_dma1_Reg offset=0x40410000 range=0x00010000",
+    "/ps7/Data/SEG_accel_reg0 offset=0x43C00000 range=0x00010000",
+    "/dma0/Data/SEG_ps7_HP0_DDR_LOWOCM offset=0x00000000 range=0x40000000",
+    "/dma1/Data/SEG_ps7_HP2_DDR_LOWOCM offset=0x00000000 range=0x40000000"
+  ],
+  "bitstream_sha256": "23a46fe886fa21831cdb701126dc974a8ee8954cc1b277de64ae5d98731433da",
+  "block_slack": {
+    "accel": {
+      "hold": 0.036,
+      "setup": 0.488
+    },
+    "ctl": {
+      "hold": 0.082,
+      "setup": 3.16
+    },
+    "dma0": {
+      "hold": 0.022,
+      "setup": 1.339
+    },
+    "dma1": {
+      "hold": 0.053,
+      "setup": 2.652
+    },
+    "mem0": {
+      "hold": 0.057,
+      "setup": 2.511
+    },
+    "mem1": {
+      "hold": 0.088,
+      "setup": 3.906
+    }
+  },
+  "blocks": {
+    "accel": {
+      "ff": 18222,
+      "lut": 30668,
+      "ramb18": 0,
+      "ramb36": 26
+    },
+    "accel/cluster0": {
+      "ff": 8909,
+      "lut": 15271,
+      "ramb18": 0,
+      "ramb36": 13
+    },
+    "accel/cluster1": {
+      "ff": 8914,
+      "lut": 15275,
+      "ramb18": 0,
+      "ramb36": 13
+    },
+    "ctl": {
+      "ff": 586,
+      "lut": 529,
+      "ramb18": 0,
+      "ramb36": 0
+    },
+    "dma0": {
+      "ff": 2365,
+      "lut": 1636,
+      "ramb18": 2,
+      "ramb36": 2
+    },
+    "dma1": {
+      "ff": 2365,
+      "lut": 1639,
+      "ramb18": 2,
+      "ramb36": 2
+    },
+    "mem0": {
+      "ff": 299,
+      "lut": 211,
+      "ramb18": 0,
+      "ramb36": 0
+    },
+    "mem1": {
+      "ff": 299,
+      "lut": 210,
+      "ramb18": 0,
+      "ramb36": 0
+    },
+    "ps7": {
+      "ff": 0,
+      "lut": 0,
+      "ramb18": 0,
+      "ramb36": 0
+    },
+    "rst": {
+      "ff": 37,
+      "lut": 18,
+      "ramb18": 0,
+      "ramb36": 0
+    }
+  },
+  "directives": "place=Default phys_opt=Default route=Default",
+  "drc": {
+    "Advisory": 8,
+    "Critical Warning": 0,
+    "Error": 0,
+    "Warning": 43
+  },
+  "files": {
+    "address_map.txt": "c4b86ad26e8cc0dad870605aa43b39214bad76050bfb601fe9dd1594586779b6",
+    "block_timing.txt": "e61cf24aa596213e0db7506d10178aaf92942486708ab4d40512b8dbfa58976e",
+    "manifest.json": "a19d1296134661853fa87575c3a815df507bb311f2fadd8f356d639d04b4d1d6",
+    "metrics.txt": "99611a93a588358984cd8a1b9ce87fce64b62f5127ef909f4f70adffc62b3b07",
+    "ps7_ax7020.tcl": "3eee337613cf4207a1a43d0a9deb093504ff3c7a2bd7341ad72b744f184660e4",
+    "ps7_effective.tsv": "c4e978ad641d3d1a2a8c4b0f2f7493403edd299d8e6598ea3565619f5e37adc5",
+    "recreate_bd.tcl": "2484fd85230f2b71676179f00ae53281c05bced1449e89f4e031b2d8df39be87",
+    "route_clocks.rpt": "565a3251503e5aa0613293759a2dff28526cb51d71877beab83e76b9a5e5d53c",
+    "route_drc.rpt": "04aeced4e191098a88a5cef7f5b31a78cf21db604089076d2d7cc4a0902e1133",
+    "route_power.rpt": "b6f67a0593b270aa10bed685279bdfef8501312a48a14f1eef9a05db6f6d5ecb",
+    "route_status.rpt": "6537d3a1255c0d6ecb72996e869ee8fa6f1c64a36c97484b12bde13ba4ec4afd",
+    "route_timing.rpt": "078f81f4c7ed75e49e557fb6a03c70ef07e8072922f49bc909605bf813a74ef7",
+    "route_timing_from_accel.rpt": "04d58ee63949cd196a4fc6a481055bd53a7bfc4b07ffa6f52cff41c4d5ba8143",
+    "route_timing_from_ctl.rpt": "073ca5020a8aa538f7cf1cde18c360e46a1a4a496b583e20cb1a9e54f6021de9",
+    "route_timing_from_dma0.rpt": "7d6fe3a03cf763f9b0fbb8ecf65315697636980322b8ed3ebc711de1af6420fb",
+    "route_timing_from_dma1.rpt": "1ab831114a87f2dfd7f97d9812acd26c48e99a773a56a7c3ff311936e499aba1",
+    "route_timing_from_mem0.rpt": "89a1c31686bf2caed90b036671c1fc9414ed6094aba4fac59a45feceec621f2e",
+    "route_timing_from_mem1.rpt": "83b1c1f6617a7ff7d3850969063d4dd4bc960b874d4adabf7b6fa9811459d8d8",
+    "route_timing_to_accel.rpt": "3aca10d113cf1814560fd73206484bcf4d37c6ad4476f2d2953e03da76f6935a",
+    "route_timing_to_ctl.rpt": "d42bcf1e5e728315e808e8d1cecc75d2fb4cac518f78f4a8527df73a8039cebc",
+    "route_timing_to_dma0.rpt": "dd537d74e6c30c21b731d887437eddb982deadbb6cd3e38ec151366e3977e522",
+    "route_timing_to_dma1.rpt": "9a2abb4302d4e5a2adcb8a398e0d1199e03c147b6038e6595be870eb3c438190",
+    "route_timing_to_mem0.rpt": "faf3937b985bf8f4c7451bb1e4317655392c4cb84ca1d15edf7d2af119ec2345",
+    "route_timing_to_mem1.rpt": "d667f5b2027fb4a360a01762cd064a279e80715af9fc1af6f18b1398339b9e02",
+    "route_util.rpt": "1876595706d456f5657c56d42742634d5c9c560050cfbda4822af8261d283cdb",
+    "route_util_hier.rpt": "b19aca8beee00c53319c28f65c69b5e226a64c08dc4b52139141a5aa547a97e4",
+    "route_util_ram.rpt": "1bfb93094a2b723ba312c5cf55662041a0ee5cf2008eaf349fb337a182336947",
+    "run.log": "363e05406295f579bb4b1ae5622c647b7dc1b5dd1161df7942689aca59fc89b2",
+    "run.tcl": "e467e75846b579487c4d1acf9c9a6939bc0807e3b3dc77407ab3857663013d64",
+    "sources.txt": "df490f218a94413fa83936123eaf3b6790fd5a2723374df53febd24d016604b9",
+    "synth_drc.rpt": "4a4ecbab35b905ff44890d1e869ab500ea729761397cedcde3e6770d8675077b",
+    "synth_timing.rpt": "45650def7f3b85976e2a37f3013d0b288fdd8980a514b72eb0758a5e49e8270c",
+    "synth_util.rpt": "8db06153b7b96a2a1aa4db7e98140a8d0c4bcd94b72adddee8dc13afcef9b9cb",
+    "synth_util_hier.rpt": "872a2bba2b234e5696aa3cc85487131dab51e9bd0286dcaab9950c0a1c6bf8d0"
+  },
+  "kind": "system",
+  "part": "xc7z020clg400-2",
+  "routing": {
+    "fully routed nets": 55151,
+    "nets with routing errors": 0,
+    "routable nets": 55151
+  },
+  "rtl": {
+    "autonomous_multicore.v": "d9d145b4d112c683549db50c626ab64ead6c631c01866486b9c70b631723e617",
+    "block_fifo.v": "b00607bfa12060c7ad260bdba557773ad33bcd6e49dbf3b27d3f7f354291aa80",
+    "cluster_stream.v": "928f02b6c839097b3ea9f2e5caed48311e0318cb209a10bfa00db247ffa2e351",
+    "core.v": "f580d7536777a2acd25a3c341ef41b12b729263298c922acb24bcb0037f76fc4",
+    "corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+    "dual_dma_top.v": "f44e1365a13ab05de776e37bfb3ebc60bd9204db0df230e10a710320741c1fcf",
+    "fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+    "l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+    "mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+    "mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+    "mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+    "ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+    "sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f",
+    "tile_sequencer.v": "bc91c2062fa761aadff6cf92cbeaa27e3c8e637adb7088f0b03cc8730d0e8402"
+  },
+  "timing": {
+    "hold_endpoints": 117095,
+    "hold_failing": 0,
+    "pulse_endpoints": 31912,
+    "pulse_failing": 0,
+    "setup_endpoints": 117095,
+    "setup_failing": 0,
+    "ths": 0.0,
+    "tns": 0.0,
+    "tpws": 0.0,
+    "whs": 0.022,
+    "wns": 0.488,
+    "wpws": 3.87
+  },
+  "tool": "Vivado 2018.3",
+  "utilization": {
+    "Block RAM Tile": {
+      "available": 140,
+      "percent": 22.86,
+      "used": 32
+    },
+    "DSPs": {
+      "available": 220,
+      "percent": 0.0,
+      "used": 0
+    },
+    "LUT as Logic": {
+      "available": 53200,
+      "percent": 55.46,
+      "used": 29505
+    },
+    "LUT as Memory": {
+      "available": 17400,
+      "percent": 31.05,
+      "used": 5402
+    },
+    "Slice": {
+      "available": 13300,
+      "percent": 83.5,
+      "used": 11106
+    },
+    "Slice LUTs": {
+      "available": 53200,
+      "percent": 65.61,
+      "used": 34907
+    },
+    "Slice Registers": {
+      "available": 106400,
+      "percent": 22.72,
+      "used": 24173
+    }
+  },
+  "wns_after_route": 0.488,
+  "worst_setup_path": {
+    "from": "sys_i/accel/inst/cluster1/cores/g_core[3].tile_core/datapath/output_buffer/g_lane[1].lane_fifo/count_reg[0]/C",
+    "levels": "13  (LUT4=3 LUT5=2 LUT6=8)",
+    "path": "9.142ns  (logic 2.019ns (22.085%)  route 7.123ns (77.915%))",
+    "to": "sys_i/accel/inst/cluster1/host_tag_reg[2]/CE"
+  }
+}
