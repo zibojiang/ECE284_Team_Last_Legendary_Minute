@@ -1,3 +1,37 @@
+# 2026-12-22 · 项目现状
+
+本项目从今天起只看两个设计：流水线单核（基准）和多核，部分和都是 32 位。其他设计的结果放进了存档：[早期设计和团队设计](docs/EARLIER_DESIGNS.md)、[16 位部分和](docs/PSUM16_ARCHIVE.md)。
+
+**流水线单核**，每拍送入一个新的输入向量：
+
+| 项目 | 结果 |
+| --- | --- |
+| 每层周期（阶段 1–7，8 个输出通道） | 921，跳过补零为 653 |
+| Fmax（Cyclone IV GX，Slow 1200mV 100C） | 92.63 MHz |
+| 总功耗（工具估算） | 178.41 mW |
+| LE / 寄存器 | 6,928 / 4,132 |
+| 回归 | [55 例](Part3_Verification/pipelined/results/verify-20261222T060604Z-993fa9/summary.md)，全部符合预期，其中 15 例是故意出错、必须报 FAIL 的（同一次运行里另外 15 例跑的是早期设计） |
+
+**多核和单核的对比**，同一个卷积（8 输入通道、64 输出通道、3×3 卷积核、4×4 输出）：
+
+| 设计 | 核数 | 周期 | 加速比 |
+| --- | ---: | ---: | ---: |
+| 流水线单核，跳过补零（基准） | 1 | 5,224 | 1× |
+| 多核 | 1 | 2,660 | 1.96× |
+| 多核 | 2 | 1,443 | 3.62× |
+| 多核 | 4 | 977 | 5.35× |
+| 多核，64 位权重写入 | 8 | 594 | 8.79× |
+
+这是同频假设下的 RTL 仿真周期。多核没有跳过补零，两边送入相同的向量时，四核和八核是 6.07 倍和 9.98 倍。完整数据和计时范围见[对比报告](Part3_Verification/multicore/SPEEDUP_REPORT.md)。
+
+**接下来做 8 核 + 2 个 DMA。** 仿真里把 8 个核分给 2 个独立的口，512 通道层首次加载从 3,842 拍降到 2,549 拍，见[多口实验](Part3_Verification/multicore/MULTIPORT_REPORT.md)。加上 2 个 DMA 后估计占 XC7Z020 的 67% LUT。
+
+还没有做的：
+
+- 流水线单核和多核都没有上过板。
+- 多核没有接 DDR 和 DMA，也没有整个网络的帧率。现在只算 VGG16 的一层，整网要算多少见[估算](docs/research/vgg16-full.md)。
+- [报告草稿](Part5_Presentation_Report/README.md)还没有按“只看这两个设计”重写。
+
 # 2026-12-21 · 基线 A 的部分和改为 32 位
 
 `Part2_RTL/rtl` 的 `psum_bw` 默认值由 16 改为 32。流水线版、两个 testbench、数值边界检查、课程向量、Quartus 输入检查和 AX7020 自检工程同步修改。PE 的算术没有变；psum SRAM 由 4 个 bank（32 KiB）变为 8 个（64 KiB），写入时不再截位。
@@ -61,7 +95,7 @@ AX7020 对比（基线 A 加自检工程，Vivado 2018.3 布线后）：
 - +alpha output-stationary → [Alpha4](docs/part6/alpha4/README.md)：69.96 MHz、192.36 mW、7,559 LE；AX7020 上 50/100 MHz 通过。
 - +alpha 多核 → [Alpha5](docs/part6/alpha5/README.md)：1/2/4 核 62.09 / 58.99 / 55.01 MHz；2 核在 AX7020 上 50/100 MHz 通过。
 - +alpha BERT-tiny 映射 → [Alpha6](docs/part6/alpha6/README.md)：RTL 不改，W4A4 BERT-tiny 的全部 22 个矩阵乘法在阵列上执行；SST-2 82.45%、AG News 93.03%；10 个真实句子 921,280 个结果在 RTL 仿真中零不匹配。
-- 团队设计的 Quartus 运行和上板结果 → 汇总在 [Part5](Part4_FPGA/README.md) 和 [Alpha3](docs/part6/alpha3/README.md) 的说明里。
+- 团队设计的 Quartus 运行和上板结果 → 汇总在[早期设计和团队设计](docs/EARLIER_DESIGNS.md)和 [Alpha3](docs/part6/alpha3/README.md) 的说明里。
 
 这些工作的源码与证据以快照形式放在 [Team_Repo](archive/Team_Repo/README.md)：组内仓库五个分支各一份，共 2,146 个文件，逐文件与组内提交核对一致。Alpha4、Alpha5、Alpha6 和 Part8 四个目录只放说明。
 

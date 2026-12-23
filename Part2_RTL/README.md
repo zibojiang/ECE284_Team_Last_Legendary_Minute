@@ -1,15 +1,17 @@
 # Part2 · 课程接口 RTL
 
-原有基线使用 core / corelet 和课程 inst[33:0] 指令总线，另有 inst_relu 控制 SFU ReLU。Part3 testbench 安排每拍操作；这套基线的旧命令接口及其专用测试、编译清单已经退役。
+本项目的单核基准是流水线版 [designs/pipelined](designs/pipelined/README.md)，每拍送入一个新的输入向量。`rtl/` 是没有流水的初版 A，等一个向量算完才送下一个，不再作为对比基准。流水线版替换了阵列、OFIFO 和 `corelet`，其余六个文件直接取自 `rtl/`。
 
-团队新增的硬件现已实质集成到 [designs/](designs/README.md)：`team_baseline`、`output_stationary`、`multicore`、`differential` 各含 RTL、独立 filelist、TB、输入及来源记录。统一运行入口为 [Part3_Verification/run_design.py](../Part3_Verification/run_design.py)，这些设计无需读取 `archive/Team_Repo/`。原有基线和团队基线都是 32-bit psum，但接口及模块实现不同，使用各自的编译清单，不能混编。
+两者都使用 core / corelet 和课程 inst[33:0] 指令总线，另有 inst_relu 控制 SFU ReLU。Part3 testbench 安排每拍操作；旧命令接口及其专用测试、编译清单已经退役。
+
+团队新增的硬件现已实质集成到 [designs/](designs/README.md)：`team_baseline`、`output_stationary`、`multicore`、`differential` 各含 RTL、独立 filelist、TB、输入及来源记录。统一运行入口为 [Part3_Verification/run_design.py](../Part3_Verification/run_design.py)，这些设计无需读取 `archive/Team_Repo/`。本项目的单核 RTL 和团队基线都是 32-bit psum，但接口及模块实现不同，使用各自的编译清单，不能混编。
 
 ## 模块与边界
 
-个人基线的流水线优化现位于 [designs/pipelined](designs/pipelined/README.md)，使用独立 filelist 选择流式阵列和 OFIFO。原 Alpha2 验证与 padding-skip 位于 Part3，综合流程位于 Part4。
+下面列出 `rtl/` 的模块。流水线版使用独立 filelist 选择流式阵列和 OFIFO，验证与 padding-skip 位于 Part3，综合流程位于 Part4。
 
 - [core.v](rtl/core.v)：完整核心，连接 corelet、保存输入/权重的 xmem、保存部分和的 pmem。
-- [corelet.v](rtl/corelet.v)：计算核心，连接 L0、8×8 PE 阵列、OFIFO 和 SFU；Part4_FPGA 基线流程的综合顶层。
+- [corelet.v](rtl/corelet.v)：计算核心，连接 L0、8×8 PE 阵列、OFIFO 和 SFU；Part4_FPGA 的综合顶层。
 - [l0.v](rtl/l0.v)：八组权重向量和一组 activation 向量，每组 32 bit。
 - [ws_array.v](rtl/ws_array.v)、[ws_pe.v](rtl/ws_pe.v)：64 个 weight-stationary PE；activation 向右、部分和向下传播。
 - [ofifo.v](rtl/ofifo.v)：两项 256-bit 输出队列。
@@ -20,7 +22,7 @@
 
 ## 数值与时序
 
-默认 bw=4、row=8、col=8、psum_bw=32、ACT_UNSIGNED=1（2026-12-21 之前 psum_bw=16）。当前 Part1 使用 U4 activation（0..15）和 S4 weight（硬件 -8..7，导出权重 -7..7）。PE 也支持有符号 activation。
+默认 bw=4、row=8、col=8、psum_bw=32、ACT_UNSIGNED=1。当前 Part1 使用 U4 activation（0..15）和 S4 weight（硬件 -8..7，导出权重 -7..7）。PE 也支持有符号 activation。
 
 xmem 每字 32 bit，装八个 4-bit lane；pmem 默认每字 256 bit，装八个 signed-32 lane。lane 0 位于低位。内部阵列/OFIFO 每 lane 也是 signed-32，默认位宽下写 pmem 不截位；psum_bw 设得更小时，核心边界只保留低 psum_bw 位。SFU 按 psum_bw 回绕后执行可选 ReLU。所有测试向量必须满足所选位宽。
 
@@ -47,4 +49,4 @@ l0_wr/load/execute 经过一拍译码寄存器；acc/ofifo_rd 按指令在下一
 
 默认检查围绕当前接口：源码身份、完整 core / 独立 corelet 编译、SRAM 行为、数值边界、三张图的模板回归及错误输入检测。以该次 summary.json 记录的实际工具和完成范围为准。主 TB、独立 golden 与向量统一见 [Part3_Verification](../Part3_Verification/README.md)。
 
-历史来源修复和旧接口证据保留：[2026-11-07 报告](results/hw7-sourcefix-20261107/REPORT.md)、[当时汇总](results/run-20261107T223208Z-ffc494/summary.json)。这些不能替代当前源码验证。rtl.zip 是旧接口快照，不用于当前提交；使用 [make_submission.py](../Part3_Verification/make_submission.py) 生成当前源码包。
+历史来源修复和旧接口证据保留：[2026-11-07 报告](results/hw7-sourcefix-20261107/REPORT.md)、[当时汇总](results/run-20261107T223208Z-ffc494/summary.json)。这些不能替代当前源码验证。rtl.zip 是旧接口快照，不是当前源码。

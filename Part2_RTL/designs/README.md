@@ -1,15 +1,15 @@
 # 集成 RTL 设计
 
-这里是项目内可直接编译和验证的源码，运行不读取 `archive/Team_Repo/`。四个团队设计保留 `hardware/rtl`、`hardware/tb`、`hardware/filelists` 的相对布局；个人基线的流水线变体按硬件、验证和综合拆分到 Part2–4。
+这里是项目内可直接编译和验证的源码，运行不读取 `archive/Team_Repo/`。四个团队设计保留 `hardware/rtl`、`hardware/tb`、`hardware/filelists` 的相对布局；本项目的单核基准（流水线版）按硬件、验证和综合拆分到 Part2–4。
 
-- [pipelined](pipelined/README.md)：原 Alpha2 的流水线阵列和 OFIFO，复用个人基线 A；验证入口在 Part3 的 pipelined，Quartus 在 Part4 的 pipelined。
+- [pipelined](pipelined/README.md)：**单核基准**。原 Alpha2 的流水线阵列和 OFIFO，其余模块复用初版 A；验证入口在 Part3 的 pipelined，Quartus 在 Part4 的 pipelined。
 
 - [team_baseline](team_baseline/README.md)：团队 32-bit psum 的 weight-stationary 基线，也是 BERT-tiny 映射的硬件基础。
 - [output_stationary](output_stationary/README.md)：Alpha4 的 output-stationary core。
 - [multicore](multicore/README.md)：Alpha5 的可扩展多核与扩展 testbench。
 - [differential](differential/README.md)：新版课程 Part 2（本仓库 Part8）的差分处理。
 
-个人基线仍在 [Part2_RTL/rtl](../rtl/)（2026-12-21 起 psum 也是 32-bit），Alpha2 的流式替换模块仍由其独立 filelist 引用。不同设计重复定义 `core`、`corelet`、`l0` 等模块；**一次编译只使用一个设计的 filelist**，不能递归收集全部 `.v`。
+没有流水的初版 A 在 [Part2_RTL/rtl](../rtl/)，流水线版的 filelist 引用其中六个文件。不同设计重复定义 `core`、`corelet`、`l0` 等模块；**一次编译只使用一个设计的 filelist**，不能递归收集全部 `.v`。
 
 从仓库根目录执行：
 

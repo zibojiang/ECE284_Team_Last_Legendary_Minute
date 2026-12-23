@@ -4,9 +4,11 @@ Date: 2026-11-03/04 (ieng6). Branch `part6-alpha2-pipelined` (created locally as
 (`Part2_RTL/rtl`, `Part3_Verification/core_tb.v`), which is not modified. Results and commands are in
 [README.md](README.md) and [ALPHA2_REPORT.md](ALPHA2_REPORT.md).
 
-Psum width: this note was written for 16-bit psums. On 2026-12-21 the default `psum_bw` became 32 in the baseline
-and in Alpha2. The cycle counts are the same at both widths. Section 9 lists clock rate, power and area for each
-width; 16-bit values in the other sections are marked.
+Naming: "baseline" in this note means design A (`Part2_RTL/rtl`), the first version without pipelining. Since
+2026-12-22 the pipelined design described here is itself the project's single-core baseline.
+
+Psum width: every number in this note is for 32-bit psums (`psum_bw = 32`). The first implementation runs used 16
+bits; their results are in the [archive](../../PSUM16_ARCHIVE.md). The cycle counts are the same at both widths.
 
 ## 1. Why the baseline spends 23 cycles per activation vector
 
@@ -73,8 +75,8 @@ core (Part2_RTL/rtl/core.v, UNCHANGED, same ports)
 | `exec_start` | `execute_d && act_valid && !array_busy` | `execute_d && act_valid` | — |
 | Array input | one 32-bit activation register + `exec_cycle` counter; row r valid at step r | skew shift registers: row r delayed r cycles | 28 × (4 + 1) = 140 FFs (minus counter/register) |
 | PEs | `step = busy`, `clear = start` | `step = 1`, `clear = 0` | — |
-| Array output | `out_data` register captures column c at step 8+c, `out_valid` | bottom-row PE registers go straight to the OFIFO | − 256 FFs (at 16 bits: pruned to 128) |
-| OFIFO | 2 × 256-bit entries, push only when not full, 2:1 read mux | deskew: lane c delayed 7−c cycles (28 × psum_bw FFs, synchronous reset); 4 entries of 8 × psum_bw bits in a **shift FIFO** whose entry 0 is always the head (no read mux on `pmem_d`); push accepted when not full **or** popping | at 32 bits: +896 deskew, +512 storage; at 16 bits: +448 deskew, +256 storage (after pruning) |
+| Array output | `out_data` register captures column c at step 8+c, `out_valid` | bottom-row PE registers go straight to the OFIFO | − 256 FFs |
+| OFIFO | 2 × 256-bit entries, push only when not full, 2:1 read mux | deskew: lane c delayed 7−c cycles (28 × psum_bw FFs, synchronous reset); 4 entries of 8 × psum_bw bits in a **shift FIFO** whose entry 0 is always the head (no read mux on `pmem_d`); push accepted when not full **or** popping | +896 deskew, +512 storage |
 | `ofifo_valid` | `!empty` | `count > inst[6]`: a vector that is not already claimed by the `ofifo_rd` currently on `inst` | 1 comparator |
 
 Notes:
@@ -87,17 +89,17 @@ Notes:
   safe. With no pop pending, the meaning is exactly the baseline's, so the **unchanged baseline TB also
   passes on the Alpha2 RTL** (backward compatibility, verified).
 - **Lane width.** The baseline reduces the signed-32 array lanes to `psum_bw` at the psum SRAM write, Alpha2
-  before the deskew registers. At the current 32 bits neither truncates anything. At 16 bits both do, and
-  Quartus prunes the unused upper bits. The psum SRAM contents are bit-identical in both cases.
+  before the deskew registers. At 32 bits neither truncates anything, and the psum SRAM contents are
+  bit-identical.
 - **FIFO depth.** With one pop per cycle the occupancy settles at 2 (push and pop in the same edge). Depth 4
   gives 2 cycles of slack; the array cannot stall, so an overflow drops a vector (reported in simulation).
   Mutation M7 (a 2-entry FIFO that refuses a push when full, as in the baseline) fails, which shows the
   "push while popping" rule is needed.
-- **FIFO structure = timing closure** (measured at 16 bits). The first version used a circular buffer with a read
-  pointer: Quartus put a 4:1 read multiplexer on `read_ptr → pmem_d` (a corelet output with a 2 ns budget) and the
-  official Fmax fell to 82.56 MHz; its deskew delay lines (no reset) were also mapped to M9K shift taps (272 memory
-  bits). The final version shifts entries toward a fixed head register and resets the deskew registers: 99.03 MHz
-  and 0 memory bits (section 9).
+- **FIFO structure = timing closure.** The first version used a circular buffer with a read pointer: Quartus put a
+  4:1 read multiplexer on `read_ptr → pmem_d` (a corelet output with a 2 ns budget), which became the slowest path,
+  and mapped its deskew delay lines (no reset) to M9K shift taps. The final version shifts entries toward a fixed
+  head register and resets the deskew registers, which removes the multiplexer and the memory bits. The
+  measurements behind this choice are in the [archive](../../PSUM16_ARCHIVE.md).
 - **Weight-load hazard.** Weights are still shifted west→east through each row by `load`, so a `load` must not
   happen while a vector is in flight (mutation S2 proves this corrupts results). The TB enforces it by
   observation: the next kernel's 8 loads start only once the last vector of the previous kij has been popped
@@ -201,8 +203,6 @@ small next to the 9× already obtained and next to the untouched stage 6/7 cost.
 Same `compile.tcl`, `corelet.sdc` (20 ns), virtual pins, per-bit 20 % input toggle and `reg2reg_sta.tcl` as Part5;
 only the source list differs. Values copied from the reports by the unchanged Part5 summarizer.
 
-### 32-bit psums (current source, 2026-12-22)
-
 | | Baseline [`run-20261222T205234Z-4ab797`](../../../Part4_FPGA/results/run-20261222T205234Z-4ab797/summary.md) | **Alpha2** [`run-20261222T205235Z-4b2388`](../../../Part4_FPGA/pipelined/results/run-20261222T205235Z-4b2388/summary.md) |
 | --- | ---: | ---: |
 | Fmax Slow 1200mV 100C (official, I/O budget) | **96.79 MHz** | 92.63 MHz |
@@ -221,23 +221,6 @@ The official Fmax is again set by output paths: the 2 ns budget plus about 3.5 n
 slower design here. Its worst path starts at the SFU register and passes the output multiplexer that selects the
 OFIFO head or `sfp` for `pmem_d`. Its internal paths are faster than the baseline's at both slow corners.
 
-### 16-bit psums (2026-11-04)
+Power is vectorless, so it does not see that Alpha2 keeps the PEs ~13× busier per cycle; static power (about
+119 mW) dominates both designs.
 
-| | Part5 baseline `run-20261104T041133Z-41eec2` | Alpha2 v1 (superseded) `run-20261104T073111Z-ccc3b7` | **Alpha2 final** `run-20261104T202839Z-ad9d09` |
-| --- | ---: | ---: | ---: |
-| Fmax Slow 1200mV 100C (official, I/O budget) | 98.16 MHz | 82.56 MHz | **99.03 MHz** |
-| Fmax Slow 1200mV −40C | 108.61 MHz | 90.58 MHz | 106.59 MHz |
-| Fast 1200mV −40C | no Fmax panel, slack 13.448 ns | no panel | no panel, slack 13.502 ns |
-| Worst official path (slow 100C) | `u_ofifo|read_ptr → pmem_d[118]` | `u_ofifo|read_ptr[0] → pmem_d[85]` | `reset → PE(1,7) weight_out[1]` |
-| Fmax register-to-register, Slow 100C / −40C / Fast −40C | 113.61 / 130.06 / 237.93 MHz | 102.08 / 115.47 / 206.02 MHz | 103.0 / 116.62 / 209.64 MHz |
-| Logic elements | 4,743 | 4,986 | 5,269 (+11.1 %) |
-| Combinational functions | 4,517 | 4,581 | 5,138 (+13.7 %) |
-| Registers | 2,259 | 2,429 | 2,806 (+24.2 %) |
-| Memory bits / DSP 9-bit | 0 / 0 | 272 / 0 | 0 / 0 |
-| Total power (20 % toggle, vectorless, Low confidence) | 163.87 mW | 169.76 mW | 168.44 mW (+2.8 %) |
-| Core dynamic / static / I/O | 34.96 / 118.87 / 10.04 mW | 40.83 / 118.89 / 10.04 mW | 39.51 / 118.89 / 10.04 mW |
-
-The official Fmax is set by I/O paths (2 ns budgets plus 3.0–3.5 ns of clock-tree skew between the virtual pins and the registers) in every run; the internal PE MAC path
-(`weight_out → psum_out`) is 103.0 MHz in Alpha2 vs 113.61 MHz (`act_out → psum_out`) in the baseline at the slow
-100C corner — the same PE logic, so this is placement, not a deeper path. Power is vectorless, so it does not
-see that Alpha2 keeps the PEs ~13× busier per cycle; static power (118.9 mW) dominates both designs.

@@ -1,5 +1,19 @@
 # 1 / 2 / 4 / 8 核同负载性能基准
 
+## 以流水线单核为基准的加速比
+
+[对比报告](SPEEDUP_REPORT.md)把本项目的单核基准（流水线版）和多核放在同一个任务上，部分和都是 32 位。64 输出通道卷积上，四核是最快的流水线单核的 5.35 倍，八核是 8.79 倍。
+
+```powershell
+python -B Part3_Verification/multicore/run_speedup.py --verify speedup-32b
+```
+
+下文各节里的“单核”是多核测试平台自带的单核配置，计算核来自团队基线 B，和流水线版不是同一个设计。
+
+## 实验索引
+
+[八个核用几个数据口](MULTIPORT_REPORT.md)把同样的 8 个核分给 1、2、4、8 个独立的口。拆成 2 个口时，512 通道层首次加载从 3,842 拍降到 2,549 拍，核的 RTL 不变。这是仿真结果，还没有接 DMA。
+
 [统一四核验证与复现](unified/README.md)覆盖卷积、BERT FFN1 和 FFN2，比较同一实现使用双核和四核时的延迟。[实验报告](../../docs/research/unified.md)区分按命令和按时钟施加的两类停顿。
 
 [多核调度研究路线](../../docs/research/README.md)与[主机停顿实验](../../docs/research/host-issue.md)使用 32 位写接口，分别比较主机发出命令的速度和停顿发生的时刻。
@@ -75,7 +89,7 @@ python -B Part3_Verification/multicore/check_failure_detection.py Part3_Verifica
 
 ## 原始直接命令基准
 
-本基准比较同一份 W4A4 卷积在 **1、2、4 个 8×8 核**上的执行周期、加速比和并行效率。基准使用团队基线 B 的多核实现，独立于个人基线 A 的流水化实验；不把不同基线的周期拼接比较。
+本基准比较同一份 W4A4 卷积在 **1、2、4 个 8×8 核**上的执行周期、加速比和并行效率。基准使用团队基线 B 的多核实现，独立于本项目单核的流水化实验；不把不同基线的周期拼接比较。
 
 2026-12-05 实测：18 组 RTL 仿真全部通过，27,648 个 raw/ReLU 数值比较无差异。32 输出通道的 1/2/4 核总周期为 **9,112 / 8,568 / 8,296**；四核加速 **1.098×**、并行效率 **27.46%**。64 输出通道周期加倍，加速比相同。详见 [性能分析](PERFORMANCE_REPORT.md)、[完整 JSON](results/benchmark-20261205/summary.json)、[CSV](results/benchmark-20261205/summary.csv) 和 [图表](results/benchmark-20261205/scaling.svg)。
 

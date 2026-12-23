@@ -1,0 +1,5 @@
+# One cluster with N cores. Replace N by 8, 4, 2 or 1 and put the eleven RTL files into rtl/.
+read_verilog -sv rtl/core.v rtl/corelet.v rtl/mac.v rtl/mac_tile.v rtl/mac_array.v rtl/fifo_sync.v rtl/l0.v rtl/ofifo.v rtl/sfu.v rtl/tile_sequencer.v rtl/autonomous_multicore.v
+chparam -set NUM_CORES N autonomous_multicore
+synth_xilinx -family xc7 -flatten -nodsp -noiopad -noclkbuf -top autonomous_multicore
+tee -o stat_N.txt stat -tech xilinx

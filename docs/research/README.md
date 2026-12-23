@@ -14,6 +14,8 @@
 | 等两次观测一致再用双核，能否减少误判 | [独立选核 RTL 与失效反例](selector.md) · [选核器布线](../../Part3_Verification/multicore/results/unified-selector-ooc/README.md) |
 | 与已有研究怎样区分 | [体系结构与调度](literature-architecture.md) · [FPGA 与延迟模型](literature-fpga.md)，两份合计 19 篇不同论文 |
 
+另外两页属于下一步的设计参考：[八个核用几个数据口](../../Part3_Verification/multicore/MULTIPORT_REPORT.md)，[整个 VGG16 推理要算多少](vgg16-full.md)。
+
 ## 先定义怎样才算赢
 
 最低单请求延迟和节省核心是两个不同目标。先固定可用硬件、频率、片上存储和接口宽度，给每一类请求一个延迟预算。在满足预算的条件下，优化每个任务占用的核周期数，并直接记录尾延迟和违约率。核周期是资源占用指标，能耗要另测。

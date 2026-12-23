@@ -1,0 +1,13 @@
+["/root/mp/repo/Part3_Verification/work/multiport/multiport-v1/p2/sim", "+TILES=64", "+INPUTS=/root/mp/repo/Part3_Verification/work/multiport/multiport-v1/512"]
+PORT_RESULT port=0 job=0 cycles=2549 transactions=1796 stalls=89 waits=664 first_start=78 last_start=189
+PORT_RESULT port=1 job=0 cycles=2549 transactions=1796 stalls=89 waits=664 first_start=78 last_start=189
+TOTAL job=0 ports=2 cycles=2549
+PORT_RESULT port=0 job=1 cycles=2153 transactions=644 stalls=89 waits=1420 first_start=42 last_start=45
+PORT_CHECKS port=0 raw=8192 host=8192
+PORT_RESULT port=1 job=1 cycles=2153 transactions=644 stalls=89 waits=1420 first_start=42 last_start=45
+PORT_CHECKS port=1 raw=8192 host=8192
+TOTAL job=1 ports=2 cycles=2153
+PASS multiport_tb
+- /root/mp/repo/Part3_Verification/work/multiport/multiport-v1/multiport_tb.v:213: Verilog $finish
+
+EXIT_CODE: 0

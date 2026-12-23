@@ -13,9 +13,9 @@
 
 ## 与本项目基线的关系
 
-这个设计建立在团队的基线 RTL 上（`mac`、`fifo_sync`、`l0`、`ofifo`、`sfu`，psum 32 bit），不同于 `Part2_RTL/rtl/` 的原基线 A。它新增 `os_mac_array.v`、`os_mac_tile.v` 和 `ififo.v`，并修改了团队的 `corelet.v`、`core.v` 和 `core_tb.v`。
+这个设计建立在团队的基线 RTL 上（`mac`、`fifo_sync`、`l0`、`ofifo`、`sfu`，psum 32 bit），不同于 `Part2_RTL/rtl/` 的初版 A。它新增 `os_mac_array.v`、`os_mac_tile.v` 和 `ififo.v`，并修改了团队的 `corelet.v`、`core.v` 和 `core_tb.v`。
 
-下面的频率和功耗要与团队基线的 67.91 MHz / 184.76 mW / 6,200 LE 比较，不能与 Part5 的 98.16 MHz 或 Alpha2 的周期数直接比较。现在作为独立变体保存在 `Part2_RTL/designs/output_stationary/`，原基线 A 不变。
+下面的频率和功耗要与团队基线的 67.91 MHz / 184.76 mW / 6,200 LE 比较，不能与本项目流水线单核的 92.63 MHz 或周期数直接比较。现在作为独立变体保存在 `Part2_RTL/designs/output_stationary/`，初版 A 不变。
 
 ## 结果
 

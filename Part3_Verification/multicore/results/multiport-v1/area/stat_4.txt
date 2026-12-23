@@ -1,0 +1,30 @@
+
+14. Printing statistics.
+
+=== autonomous_multicore ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    39669 wires
+    77462 wire bits
+     1633 public wires
+    17080 public wire bits
+       24 ports
+     1486 port bits
+    39258 cells
+      576   $scopeinfo
+     2103   CARRY4
+    13072   FDRE
+      146   INV
+     3526   LUT2
+     6476   LUT3
+     6218   LUT4
+     4816   LUT5
+     1617   LUT6
+      176   RAM32M
+      396   RAM64M
+      128   RAM64X1S
+        8   RAMB36E1
+
+   Estimated number of LCs:      19127
+

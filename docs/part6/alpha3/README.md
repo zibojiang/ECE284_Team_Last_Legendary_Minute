@@ -9,10 +9,13 @@ the same checks as the TB. LEDs show PASS/FAIL/DONE, and VIO over JTAG reports
 the counts. Only PL is used. The board is programmed over JTAG (volatile); flash,
 eMMC and SD are never written.
 
+This core is design A, the first version without pipelining. The project's single-core baseline, the
+[pipelined core](../alpha2/README.md), has not run on the board.
+
 Full report (Chinese, every command and result):
 [docs/part6/alpha3/ALPHA3_REPORT.md](ALPHA3_REPORT.md)
 
-## Result: 32-bit psums (current source, measured on the board 2026-12-22)
+## Result (measured on the board 2026-12-22)
 
 | Build | Core clock | Setup / hold WNS | Sample 0/1/2, check_intermediate=1 | Sample 0/1/2, check_intermediate=0 |
 |---|---|---|---|---|
@@ -38,18 +41,14 @@ Post-route resources and power, including the self-test:
 | `u_core` in the hierarchical report | 3146 LUT, 2183 FF, 18 RAMB36 | 3141 LUT, 2183 FF, 18 RAMB36 |
 | `report_power`, vectorless estimate | 0.263 W total, 0.153 W dynamic | 0.295 W total, 0.185 W dynamic |
 
-The psum SRAM has 8 banks instead of 4, which adds 8 RAMB36 to the core; the rest of the
-BRAM growth is in the self-test ROMs.
-
 Vivado optimised the self-test comparators into the core's hierarchy: the 100 MHz timing
 report names their cells `u_core/u_corelet/first_fail…`, and only 36 LUTs remain in the
-self-test shell. The `u_core` LUT figures therefore include the comparators, and so do the
-2607 LUT of the 16-bit build below. The worst setup path at 100 MHz is one of these
-comparisons, from the `kij` check ROM to `first_fail`; it starts and ends in the self-test.
+self-test shell. The `u_core` LUT figures therefore include the comparators. The worst setup
+path at 100 MHz is one of these comparisons, from the `kij` check ROM to `first_fail`; it
+starts and ends in the self-test.
 
-The routed DRC reports no errors and 8 warnings, from the same three rules as the 16-bit
-build: REQP-1839 ×6 (the asynchronous-reset/BRAM-enable warning on the `kij` ROM, ×4 at
-16 bits), RTSTAT-10 and ZPS7-1. Board power was not measured (TBD).
+The routed DRC reports no errors and 8 warnings: REQP-1839 ×6 (the asynchronous-reset/
+BRAM-enable warning on the `kij` ROM), RTSTAT-10 and ZPS7-1. Board power was not measured (TBD).
 
 Evidence: builds [p32b50](../../../Part4_FPGA/ax7020/evidence/p32b50/summary.json),
 [p32b100](../../../Part4_FPGA/ax7020/evidence/p32b100/summary.json) and
@@ -59,37 +58,8 @@ Evidence: builds [p32b50](../../../Part4_FPGA/ax7020/evidence/p32b50/summary.jso
 [p32hwc50](../../../Part4_FPGA/ax7020/evidence/p32hwc50/summary.json) (corrupt); simulation
 [p32sim](../../../Part4_FPGA/ax7020/evidence/p32sim/summary.json).
 
-## GUI board check (2026-11-08, 16-bit psums)
-
-After the RTL naming cleanup, the user rebuilt the baseline in Vivado 2018.3
-and supplied [two AX7020 VIO screenshots](../../../Part4_FPGA/ax7020/evidence/gui-20261108-base50/summary.md).
-At 50 MHz, sample 0 and sample 1 with intermediate checking enabled each show
-PASS, 420 checks, 9681 cycles and zero mismatches/watchdog events. These are
-user-provided GUI observations, not an automated `run_hw.py` capture; this check does
-not cover sample 2, intermediate-off, 100 MHz or the corrupt golden.
-The archived implementation reports show WNS/WHS 10.513/0.043 ns and successful
-bitstream generation with six ordinary DRC warnings, including the unresolved
-asynchronous-reset/BRAM-enable warning. See the linked summary for the original
-screenshots, reports, artifact hashes and evidence limits. The historical results
-below remain unchanged.
-
-## Earlier result: 16-bit psums (measured on the board, 2026-11-04)
-
-These numbers belong to the source before `psum_bw` changed from 16 to 32 on 2026-12-21.
-Check counts, cycles and failure positions are the same as in the 32-bit runs.
-
-| Build | Core clock | Setup / hold WNS | Sample 0/1/2, check_intermediate=1 | Sample 0/1/2, check_intermediate=0 |
-|---|---|---|---|---|
-| base | 50 MHz | 10.513 / 0.043 ns | PASS ×3, 420 checks, 0 mismatches, 9681 cycles | PASS ×3, 64 checks, 0 mismatches, 8385 cycles |
-| base | 100 MHz | 1.468 / 0.036 ns | PASS ×3, 420 checks, 0 mismatches, 9681 cycles | PASS ×3, 64 checks, 0 mismatches, 8385 cycles |
-| corrupt golden | 50 MHz | 10.513 / 0.043 ns | s0 **FAIL** (5 mismatches), s1/s2 PASS | s0 **FAIL** (4 mismatches), s1/s2 PASS |
-| corrupt golden | 100 MHz | 1.468 / 0.036 ns | s0 **FAIL** (5 mismatches), s1/s2 PASS | s0 **FAIL** (4 mismatches), s1/s2 PASS |
-
-Resources (100 MHz, post-route): 4053 LUT (7.6 %), 4213 FF (4.0 %), 16.5 BRAM
-tiles (14 RAMB36 + 5 RAMB18, 11.8 %), 0 DSP. Of these, the core uses 2607 LUT,
-2053 FF and 10 RAMB36, and VIO + dbg_hub use about 1080 LUT. The
-`report_power` vectorless estimate is 0.278 W total (0.169 W dynamic) at 100 MHz
-and 0.247 W at 50 MHz. Board power was not measured (TBD).
+All values above use 32-bit psums. The 2026-11-04 board runs and the 2026-11-08 GUI check used the retired
+16-bit version; they are in the [archive](../../PSUM16_ARCHIVE.md).
 
 ## Team designs on the same board (2026-11-30 and 2026-12-01)
 

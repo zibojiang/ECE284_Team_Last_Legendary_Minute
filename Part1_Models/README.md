@@ -2,7 +2,7 @@
 
 本目录集中维护模型软件。现有 VGG16 的 `software/`、`configs/`、`verification/` 和 notebook 保持原有层级；[bert_tiny/](bert_tiny/README.md) 提供 BERT-tiny 的量化训练、整数推理与阵列映射。
 
-- **VGG16 / CIFAR-10**：从下方 notebook 进入，导出交给 Part3_Verification 验证，再驱动 Part2 的课程基线。
+- **VGG16 / CIFAR-10**：从下方 notebook 进入，导出交给 Part3_Verification 验证，再驱动 Part2 的单核 RTL。
 - **BERT-tiny / SST-2、AG News**：从 [bert_tiny/README.md](bert_tiny/README.md) 进入；所有矩阵乘法映射到 [Part2 的 32-bit 团队基线](../Part2_RTL/designs/team_baseline/)。LayerNorm、softmax、重标定等非矩阵步骤仍由 host 执行。
 
 目录由 `Part1_VGGnet` 重命名，既有数据、checkpoint 和历史证据一起保留。历史结果中的旧路径属于运行记录；当前命令和 notebook 使用 `Part1_Models`。BERT 的逐文件来源与路径适配记录见 [INTEGRATION.json](bert_tiny/INTEGRATION.json)。

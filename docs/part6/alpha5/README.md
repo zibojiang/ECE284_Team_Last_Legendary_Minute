@@ -15,7 +15,7 @@
 
 ## 与本项目基线的关系
 
-`scalable_core` 例化的是团队基线的 `core`（psum 32 bit），不同于 `Part2_RTL/rtl/` 的原基线 A core。它是纯新增的 wrapper，没有修改团队基线的任何文件，现作为独立变体保存在 `Part2_RTL/designs/multicore/`，原基线 A 不变。
+`scalable_core` 例化的是团队基线的 `core`（psum 32 bit），不同于 `Part2_RTL/rtl/` 的初版 A core。它是纯新增的 wrapper，没有修改团队基线的任何文件，现作为独立变体保存在 `Part2_RTL/designs/multicore/`，初版 A 不变。
 
 Quartus 的数字包含每个 core 的 SRAM 和 tile 路由，适合在不同核数之间比较，不能与 Part5 的 corelet 结果直接比较。
 

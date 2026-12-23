@@ -6,10 +6,11 @@
 
 ```text
 Part3_Verification/
-  run.py                    基线模板 / 数值回归入口
+  run.py                    初版 A 的模板 / 数值回归入口
   run_design.py             团队各硬件设计的统一入口
-  make_submission.py        生成并验证可独立运行的提交目录
-  core_tb.v                 基线七阶段 testbench
+  make_submission.py        把初版 A 打包成课程提交的格式（目前不用）
+  core_tb.v                 初版 A 的七阶段 testbench
+  pipelined/                单核基准（流水线版）的 testbench 和回归
   sim_tools.py              工具发现、进程、日志及 filelist 辅助
   tb/                       数值边界 testbench
   filelists/                数值测试编译清单
@@ -35,18 +36,20 @@ $vivado = 'F:\Vivado\Vivado\2018.3\bin'
 & $py -B -m unittest discover -s Part3_Verification/tests -v
 & $py -B Part3_Verification/run.py --vivado-bin $vivado
 & $py -B Part3_Verification/run.py --numeric --vivado-bin $vivado --check-failure-paths
-& $py -B Part3_Verification/make_submission.py --vivado-bin $vivado
+& $py -B Part3_Verification/scripts/run_fault_tests.py --tag my-faults
 ```
 
 `run.py` 默认调用 [run_template_tb.py](scripts/run_template_tb.py)，覆盖三张图、两种文件命名、完整中间值及坏输入检测。完整套件每个模拟器 22 例：10 个正常输入、12 个预期失败。XSim 为主，PATH 有 Icarus 时同跑；实际范围以每次 summary 为准。
 
 `--numeric` 必须放在 run.py 后的第一个参数位置，调用 [verify_course_numeric.py](scripts/verify_course_numeric.py)，检查有符号/无符号编码、累加回绕、SFU 加法与 ReLU，并支持错误注入。
 
-[make_submission.py](make_submission.py) 从当前 RTL、TB 和向量生成 hardware/{verilog,datafiles,sim}，从生成包内验证正常数据通过、损坏 golden 失败、替换样本通过。新增团队设计不会自动进入该基线提交包。
+[run_fault_tests.py](scripts/run_fault_tests.py) 按课程命令运行 33 个文件级用例和 7 个 RTL 变异，用来确认正常输入能通过、损坏的输入和被改坏的 RTL 都会失败。32 位 RTL 在 Icarus 10.2 上的结果见 [fault-tests-32b-icarus102](evidence/fault-tests-32b-icarus102/summary.json)。
+
+[make_submission.py](make_submission.py) 从当前 RTL、TB 和向量生成 hardware/{verilog,datafiles,sim}，从生成包内验证正常数据通过、损坏 golden 失败、替换样本通过。包里是初版 A，不含流水线版和团队设计。本项目不需要提交给助教，这个脚本目前不用。
 
 ## 流水线与 padding-skip
 
-个人基线的流式阵列和 padding-skip 使用 [pipelined](pipelined/README.md) 下的 TB、完整回归及周期分析工具。其硬件 filelist 位于 Part2_RTL/designs/pipelined；Quartus 打包器位于 Part4_FPGA/pipelined。
+单核基准（流水线版）和 padding-skip 使用 [pipelined](pipelined/README.md) 下的 TB、完整回归及周期分析工具。其硬件 filelist 位于 Part2_RTL/designs/pipelined；Quartus 打包器位于 Part4_FPGA/pipelined。
 
 ## 团队架构验证
 
@@ -55,6 +58,8 @@ $vivado = 'F:\Vivado\Vivado\2018.3\bin'
 [dataflow](dataflow/README.md) 使用同一卷积张量比较单个 8×8 阵列的 WS、OS in-place 与 OS tap-wise。入口为 `python -B Part3_Verification/dataflow/run_compare.py`。32 输出通道任务分别为 4,916 / 3,244 / 5,996 周期；[性能报告](dataflow/PERFORMANCE_REPORT.md) 解释原位部分和累加的收益、展开输入的成本和各阶段瓶颈。三者有相同有效 MAC 数及计时边界；这是独立于多核实验的新匹配基准，不测实际 FPGA 频率。
 
 ### 多核同负载性能
+
+[以流水线单核为基准的加速比](multicore/SPEEDUP_REPORT.md)把流水线版和多核放在同一个卷积上比较，部分和都是 32 位：四核是最快的流水线单核的 5.35 倍，八核是 8.79 倍。入口为 `python -B Part3_Verification/multicore/run_speedup.py`。下面几段里的“单核”是多核测试平台自带的单核配置，计算核来自团队基线 B。
 
 [multicore](multicore/README.md) 提供独立的 1/2/4 个 8×8 核性能基准：统一卷积数据、整数 golden、阶段周期、加速比和并行效率。入口为 `python -B Part3_Verification/multicore/run_perf.py`；[2026-12-05 性能报告](multicore/PERFORMANCE_REPORT.md) 包含 18 组实测结果和共享命令入口瓶颈分析。
 
@@ -82,7 +87,7 @@ python -B Part3_Verification/run_design.py --design differential --prepare-only
 & $py -B Part3_Verification/scripts/gen_template_vectors.py --out Part3_Verification/work/new-template-vectors
 ```
 
-改位宽之前的 16-bit 向量保留在 [course-template-best](vectors/course-template-best/)，历史证据仍指向它。课程模板的 psum 默认是 16 bit；要用 16-bit 格式的 psum 文件，编译时覆盖 testbench 参数，RTL 会一起切换：`iverilog -Pcore_tb.psum_bw=16 …`。
+课程模板的 psum 默认是 16 bit。如果拿到 16-bit 格式的 psum 文件，编译时覆盖 testbench 参数，RTL 会一起切换：`iverilog -Pcore_tb.psum_bw=16 …`。[course-template-best](vectors/course-template-best/) 是 16-bit 存档，不再使用，见 [16 位存档](../docs/PSUM16_ARCHIVE.md)。
 
 每个输入角色必须恰好有一种合法命名。正常输入必须出现 CORE_TB_PASS 且 errors=0；错误输入必须按预期失败。仅模拟器退出码不能证明功能通过。完整检查包含 420 项，默认 TA 模式包含 64 项；统计窗口在日志中分别记录。
 

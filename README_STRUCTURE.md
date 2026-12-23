@@ -18,8 +18,8 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 
 ## 硬件：Part2_RTL
 
-- `rtl/`：现有基线 A 的九个 Verilog 源文件；`filelists/core.f` 和 `corelet.f` 是编译入口。
-- `designs/pipelined/rtl/`、`filelists/`：基线 A 的流式阵列、OFIFO 和 corelet 替换模块，原 Alpha2。
+- `designs/pipelined/rtl/`、`filelists/`：**单核基准**，每拍送入一个新向量的流水线版，原 Alpha2。这里放它自己的阵列、OFIFO 和 corelet，其余六个文件取自 `rtl/`。
+- `rtl/`：没有流水的初版 A，九个 Verilog 源文件；`filelists/core.f` 和 `corelet.f` 是编译入口。不再作为对比基准。
 - `designs/team_baseline/hardware/`：团队 32-bit psum 的 WS 基线 B，供 BERT 使用。
 - `designs/output_stationary/hardware/`：OS 阵列、PE、IFIFO、core/corelet。
 - `designs/multicore/hardware/`：多核 wrapper 及它依赖的完整 core。
@@ -33,18 +33,18 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 
 原 `Part3_TB/` 和 `Part4_Verification/` 已合并为一个目录，统一包含 testbench、Python golden、向量、验证运行器和提交打包工具。
 
-- `Part3_Verification/run.py`：原基线 A 的课程模板与数值回归。
+- `Part3_Verification/run.py`：初版 A 的课程模板与数值回归。
 - `Part3_Verification/run_design.py`：新增硬件设计的统一运行入口。
-- `Part3_Verification/make_submission.py`：按当前 filelist 生成课程提交包。
+- `Part3_Verification/make_submission.py`：把初版 A 打包成课程提交的格式。本项目不需要提交，目前不用。
 - `Part3_Verification/model/`、`scripts/`、`tests/`：独立整数 golden、向量转换和输入/结果检查。
-- `Part3_Verification/vectors/course-template-psum32/`：基线 A 当前使用的三图向量（32-bit psum）；`course-template-best/` 是改位宽之前的 16-bit 版本，留作追溯。`v2025`、`v2026` 是文件命名格式。
-- `Part3_Verification/pipelined/`：原 Alpha2 的 TB、70 例回归、周期分析与仿真归档，包含 Alpha1 padding-skip 模式。
-- `Part3_Verification/multicore/`：同负载 1/2/4 核性能基准、独立整数参考、阶段计数、扩展性图表和瓶颈分析。
+- `Part3_Verification/vectors/course-template-psum32/`：初版 A 和流水线版共用的三图向量（32-bit psum）；`course-template-best/` 是 16-bit 存档，不再使用，见 [16 位存档](docs/PSUM16_ARCHIVE.md)。`v2025`、`v2026` 是文件命名格式。
+- `Part3_Verification/pipelined/`：单核基准（原 Alpha2）的 TB、70 例回归、周期分析与仿真归档，包含 Alpha1 padding-skip 模式。
+- `Part3_Verification/multicore/`：同负载 1/2/4 核性能基准、独立整数参考、阶段计数、扩展性图表和瓶颈分析。以流水线单核为基准的对比见[加速比报告](Part3_Verification/multicore/SPEEDUP_REPORT.md)，入口是 `run_speedup.py`。
 - [`Part3_Verification/dataflow/`](Part3_Verification/dataflow/README.md)：单个 8×8 阵列的 WS、OS in-place、OS tap-wise 公平基准；统一精度、有效计算量及包含加载/读回的计时范围，保存阶段瓶颈与正确性证据。
 - [`Part3_Verification/multicore/run_autonomous.py`](Part3_Verification/multicore/run_autonomous.py)：每核自主控制版本的同负载对比入口；原 `run_perf.py` 继续作为逐拍命令供给基准。[优化报告](Part3_Verification/multicore/AUTONOMOUS_REPORT.md) 分别列出新旧架构的周期和加速比。
 - [`Part3_Verification/multicore/run_fused.py`](Part3_Verification/multicore/run_fused.py)：融合调度的同负载对比入口，使用参数化测试平台 `tb/fused_perf_tb.v`，可选新旧时序器和两种主机顺序；配套的故障注入、综合和图表脚本在同一目录。[融合调度报告](Part3_Verification/multicore/FUSED_REPORT.md) 记录周期、瓶颈和综合结果。
 
-原主线：`VGG16 导出 → 独立 golden → Part3 testbench → Part2 基线 A → 结果检查`。
+单核主线：`VGG16 导出 → 独立 golden → Part3 testbench → Part2 单核 RTL → 结果检查`。
 
 NLP：`BERT 整数矩阵调用 → nlpmap 分块/调度 → nlp_matmul_tb → 团队基线 B → 整数结果/闭环比较`。
 
@@ -52,10 +52,10 @@ NLP：`BERT 整数矩阵调用 → nlpmap 分块/调度 → nlp_matmul_tb → �
 
 原 `Part5_FPGA/` 已整体改名为 `Part4_FPGA/`。当前主流程依次为 `Part1_Models → Part2_RTL → Part3_Verification → Part4_FPGA`；历史报告中的课程 Part5 编号保持原含义。
 
-- `config/`、`scripts/`、`tests/`：原基线 A 的 Quartus corelet 流程。
+- `config/`、`scripts/`、`tests/`：初版 A 的 Quartus corelet 流程，约束和脚本由流水线版复用。
 - `results/`：原始 Quartus 归档结果。
-- `pipelined/`：原 Alpha2 的 Quartus 打包器和综合归档，计算 RTL 来自 Part2。
-- `ax7020/`：原 Alpha3 的板级 RTL、约束、ROM 生成、仿真、构建和硬件操作工具及证据。
+- `pipelined/`：单核基准（原 Alpha2）的 Quartus 打包器和综合归档，计算 RTL 来自 Part2。
+- `ax7020/`：原 Alpha3 的板级 RTL、约束、ROM 生成、仿真、构建和硬件操作工具及证据。上板的是初版 A。
 - `team/`：团队 Quartus 与 AX7020 工程、板级控制器、约束、脚本和归档证据；计算核心引用 Part2 的独立设计。
 
 综合、仿真和上板是三个不同检查范围。目录迁移与打包通过不构成新的 Fmax、功耗或实板测量。
@@ -73,6 +73,7 @@ NLP：`BERT 整数矩阵调用 → nlpmap 分块/调度 → nlp_matmul_tb → �
 
 ## 课程索引与归档
 
+- `docs/EARLIER_DESIGNS.md`、`docs/PSUM16_ARCHIVE.md`：早期设计、团队设计和 16 位部分和的结果存档，不再作为对比基准。
 - `docs/part6/alpha1/`：padding skip 说明；执行在 Alpha2。
 - `docs/part6/alpha2/`、`alpha3/`：流式阵列和板级自检的设计说明与历史报告，实际工程在上述 Part2–4。
 - `docs/part6/alpha4/`、`alpha5/`、`alpha6/`：课程编号入口，分别指向 Part2 的 OS、多核和 Part1 的 BERT。

@@ -15,7 +15,7 @@
 
 ## 与本项目基线的关系
 
-它运行在团队基线的 `core` 上，不同于 `Part2_RTL/rtl/` 的原基线 A，调度依赖团队 core 的接口和各级延迟（例如 FIFO 深度 64）。时间和能耗是时钟数乘以团队基线的 Quartus 估计值（67.91 MHz、184.76 mW），不是 Part5 的 98.16 MHz。当前使用 `Part2_RTL/designs/team_baseline/` 的独立团队 WS 核心。
+它运行在团队基线的 `core` 上，不同于 `Part2_RTL/rtl/` 的初版 A，调度依赖团队 core 的接口和各级延迟（例如 FIFO 深度 64）。时间和能耗是时钟数乘以团队基线的 Quartus 估计值（67.91 MHz、184.76 mW），不是本项目流水线单核的 92.63 MHz。当前使用 `Part2_RTL/designs/team_baseline/` 的独立团队 WS 核心。
 
 ## 结果
 

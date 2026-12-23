@@ -1,0 +1,31 @@
+["/root/mp/repo/Part3_Verification/work/multiport/multiport-v1/p8/sim", "+TILES=8", "+INPUTS=/root/mp/repo/Part3_Verification/work/multiport/multiport-v1/64"]
+PORT_RESULT port=0 job=0 cycles=328 transactions=91 stalls=2 waits=235 first_start=75 last_start=75
+PORT_RESULT port=1 job=0 cycles=328 transactions=91 stalls=2 waits=235 first_start=75 last_start=75
+PORT_RESULT port=2 job=0 cycles=328 transactions=91 stalls=2 waits=235 first_start=75 last_start=75
+PORT_RESULT port=3 job=0 cycles=328 transactions=91 stalls=2 waits=235 first_start=75 last_start=75
+PORT_RESULT port=4 job=0 cycles=328 transactions=91 stalls=2 waits=235 first_start=75 last_start=75
+PORT_RESULT port=5 job=0 cycles=328 transactions=91 stalls=2 waits=235 first_start=75 last_start=75
+PORT_RESULT port=6 job=0 cycles=328 transactions=91 stalls=2 waits=235 first_start=75 last_start=75
+PORT_RESULT port=7 job=0 cycles=328 transactions=91 stalls=2 waits=235 first_start=75 last_start=75
+TOTAL job=0 ports=8 cycles=328
+PORT_RESULT port=0 job=1 cycles=292 transactions=55 stalls=2 waits=235 first_start=39 last_start=39
+PORT_CHECKS port=0 raw=256 host=256
+PORT_RESULT port=1 job=1 cycles=292 transactions=55 stalls=2 waits=235 first_start=39 last_start=39
+PORT_CHECKS port=1 raw=256 host=256
+PORT_RESULT port=2 job=1 cycles=292 transactions=55 stalls=2 waits=235 first_start=39 last_start=39
+PORT_CHECKS port=2 raw=256 host=256
+PORT_RESULT port=3 job=1 cycles=292 transactions=55 stalls=2 waits=235 first_start=39 last_start=39
+PORT_CHECKS port=3 raw=256 host=256
+PORT_RESULT port=4 job=1 cycles=292 transactions=55 stalls=2 waits=235 first_start=39 last_start=39
+PORT_CHECKS port=4 raw=256 host=256
+PORT_RESULT port=5 job=1 cycles=292 transactions=55 stalls=2 waits=235 first_start=39 last_start=39
+PORT_CHECKS port=5 raw=256 host=256
+PORT_RESULT port=6 job=1 cycles=292 transactions=55 stalls=2 waits=235 first_start=39 last_start=39
+PORT_CHECKS port=6 raw=256 host=256
+PORT_RESULT port=7 job=1 cycles=292 transactions=55 stalls=2 waits=235 first_start=39 last_start=39
+PORT_CHECKS port=7 raw=256 host=256
+TOTAL job=1 ports=8 cycles=292
+PASS multiport_tb
+- /root/mp/repo/Part3_Verification/work/multiport/multiport-v1/multiport_tb.v:213: Verilog $finish
+
+EXIT_CODE: 0

@@ -1,0 +1,304 @@
+{
+  "comparison": [
+    {
+      "cores": 1,
+      "cycles": 7368,
+      "cycles_matched_window": 7776,
+      "design": "pipelined",
+      "source": "this run",
+      "speedup": 0.7090119435396308,
+      "speedup_matched_window": 0.7242798353909465,
+      "speedup_vs_skip0": 1.0,
+      "speedup_vs_skip1": 0.8045602605863192,
+      "vectors": 2592,
+      "workload": "synthetic64"
+    },
+    {
+      "cores": 1,
+      "cycles": 5928,
+      "cycles_matched_window": 6336,
+      "design": "pipelined_skip1",
+      "source": "this run",
+      "speedup": 0.8812415654520918,
+      "speedup_matched_window": 0.8888888888888888,
+      "speedup_vs_skip0": 1.242914979757085,
+      "speedup_vs_skip1": 1.0,
+      "vectors": 1152,
+      "workload": "synthetic64"
+    },
+    {
+      "cores": 1,
+      "cycles": 5224,
+      "cycles_matched_window": 5632,
+      "design": "pipelined_skip2",
+      "source": "this run",
+      "speedup": 1.0,
+      "speedup_matched_window": 1.0,
+      "speedup_vs_skip0": 1.4104134762633997,
+      "speedup_vs_skip1": 1.1347626339969372,
+      "vectors": 800,
+      "workload": "synthetic64"
+    },
+    {
+      "cores": 1,
+      "cycles": 2660,
+      "cycles_matched_window": 2660,
+      "design": "multicore, local accumulation",
+      "source": "local-v1",
+      "speedup": 1.9639097744360903,
+      "speedup_matched_window": 2.1172932330827066,
+      "speedup_vs_skip0": 2.7699248120300752,
+      "speedup_vs_skip1": 2.2285714285714286,
+      "vectors": 1152,
+      "workload": "synthetic64"
+    },
+    {
+      "cores": 2,
+      "cycles": 1443,
+      "cycles_matched_window": 1443,
+      "design": "multicore, local accumulation",
+      "source": "local-v1",
+      "speedup": 3.6202356202356203,
+      "speedup_matched_window": 3.902979902979903,
+      "speedup_vs_skip0": 5.106029106029106,
+      "speedup_vs_skip1": 4.108108108108108,
+      "vectors": 1152,
+      "workload": "synthetic64"
+    },
+    {
+      "cores": 4,
+      "cycles": 977,
+      "cycles_matched_window": 977,
+      "design": "multicore, local accumulation",
+      "source": "local-v1",
+      "speedup": 5.346980552712385,
+      "speedup_matched_window": 5.764585465711361,
+      "speedup_vs_skip0": 7.541453428863869,
+      "speedup_vs_skip1": 6.067553735926305,
+      "vectors": 1152,
+      "workload": "synthetic64"
+    },
+    {
+      "cores": 4,
+      "cycles": 797,
+      "cycles_matched_window": 797,
+      "design": "multicore, 64-bit weight writes",
+      "source": "packed-v1",
+      "speedup": 6.554579673776662,
+      "speedup_matched_window": 7.066499372647428,
+      "speedup_vs_skip0": 9.244667503136762,
+      "speedup_vs_skip1": 7.437892095357591,
+      "vectors": 1152,
+      "workload": "synthetic64"
+    },
+    {
+      "cores": 8,
+      "cycles": 594,
+      "cycles_matched_window": 594,
+      "design": "multicore, 64-bit weight writes",
+      "source": "packed-idx",
+      "speedup": 8.794612794612794,
+      "speedup_matched_window": 9.481481481481481,
+      "speedup_vs_skip0": 12.404040404040405,
+      "speedup_vs_skip1": 9.97979797979798,
+      "vectors": 1152,
+      "workload": "synthetic64"
+    },
+    {
+      "cores": 1,
+      "cycles": 58944,
+      "cycles_matched_window": 62208,
+      "design": "pipelined",
+      "source": "this run",
+      "speedup": 0.7090119435396308,
+      "speedup_matched_window": 0.7242798353909465,
+      "speedup_vs_skip0": 1.0,
+      "speedup_vs_skip1": 0.8045602605863192,
+      "vectors": 20736,
+      "workload": "features30"
+    },
+    {
+      "cores": 1,
+      "cycles": 47424,
+      "cycles_matched_window": 50688,
+      "design": "pipelined_skip1",
+      "source": "this run",
+      "speedup": 0.8812415654520918,
+      "speedup_matched_window": 0.8888888888888888,
+      "speedup_vs_skip0": 1.242914979757085,
+      "speedup_vs_skip1": 1.0,
+      "vectors": 9216,
+      "workload": "features30"
+    },
+    {
+      "cores": 1,
+      "cycles": 41792,
+      "cycles_matched_window": 45056,
+      "design": "pipelined_skip2",
+      "source": "this run",
+      "speedup": 1.0,
+      "speedup_matched_window": 1.0,
+      "speedup_vs_skip0": 1.4104134762633997,
+      "speedup_vs_skip1": 1.1347626339969372,
+      "vectors": 6400,
+      "workload": "features30"
+    },
+    {
+      "cores": 4,
+      "cycles": 7816,
+      "cycles_matched_window": 7816,
+      "design": "multicore, local accumulation, 8 jobs",
+      "source": "local-split-v1",
+      "speedup": 5.346980552712385,
+      "speedup_matched_window": 5.764585465711361,
+      "speedup_vs_skip0": 7.541453428863869,
+      "speedup_vs_skip1": 6.067553735926305,
+      "vectors": null,
+      "workload": "features30"
+    },
+    {
+      "cores": 4,
+      "cycles": 6241,
+      "cycles_matched_window": 6241,
+      "design": "multicore, local accumulation",
+      "source": "local-f30",
+      "speedup": 6.696362762377824,
+      "speedup_matched_window": 7.219355872456337,
+      "speedup_vs_skip0": 9.44464028200609,
+      "speedup_vs_skip1": 7.598782246434866,
+      "vectors": 9216,
+      "workload": "features30"
+    },
+    {
+      "cores": 4,
+      "cycles": 4885,
+      "cycles_matched_window": 4885,
+      "design": "multicore, 64-bit weight writes",
+      "source": "packed-v1",
+      "speedup": 8.555168884339816,
+      "speedup_matched_window": 9.223336745138178,
+      "speedup_vs_skip0": 12.06632548618219,
+      "speedup_vs_skip1": 9.708085977482089,
+      "vectors": 9216,
+      "workload": "features30"
+    },
+    {
+      "cores": 8,
+      "cycles": 3842,
+      "cycles_matched_window": 3842,
+      "design": "multicore, 64-bit weight writes",
+      "source": "packed-idx",
+      "speedup": 10.877667881311817,
+      "speedup_matched_window": 11.72722540343571,
+      "speedup_vs_skip0": 15.34200937011973,
+      "speedup_vs_skip1": 12.34357105674128,
+      "vectors": 9216,
+      "workload": "features30"
+    }
+  ],
+  "created_utc": "2026-12-23T05:18:55+00:00",
+  "measured": {
+    "features30": {
+      "pipelined": {
+        "matched": 62208,
+        "per_tile": {
+          "matched": 972,
+          "stages1to7": 921,
+          "vectors": 324
+        },
+        "stages1to7": 58944,
+        "tiles": 64,
+        "vectors": 20736
+      },
+      "pipelined_skip1": {
+        "matched": 50688,
+        "per_tile": {
+          "matched": 792,
+          "stages1to7": 741,
+          "vectors": 144
+        },
+        "stages1to7": 47424,
+        "tiles": 64,
+        "vectors": 9216
+      },
+      "pipelined_skip2": {
+        "matched": 45056,
+        "per_tile": {
+          "matched": 704,
+          "stages1to7": 653,
+          "vectors": 100
+        },
+        "stages1to7": 41792,
+        "tiles": 64,
+        "vectors": 6400
+      }
+    },
+    "synthetic64": {
+      "pipelined": {
+        "matched": 7776,
+        "per_tile": {
+          "matched": 972,
+          "stages1to7": 921,
+          "vectors": 324
+        },
+        "stages1to7": 7368,
+        "tiles": 8,
+        "vectors": 2592
+      },
+      "pipelined_skip1": {
+        "matched": 6336,
+        "per_tile": {
+          "matched": 792,
+          "stages1to7": 741,
+          "vectors": 144
+        },
+        "stages1to7": 5928,
+        "tiles": 8,
+        "vectors": 1152
+      },
+      "pipelined_skip2": {
+        "matched": 5632,
+        "per_tile": {
+          "matched": 704,
+          "stages1to7": 653,
+          "vectors": 100
+        },
+        "stages1to7": 5224,
+        "tiles": 8,
+        "vectors": 800
+      }
+    }
+  },
+  "ok": true,
+  "psum_bits": 32,
+  "runner_lf_sha256": "e67e5861422e8c9a15a9becb99a58f45021e619758fc684cbe843fefb4dc8f69",
+  "scope": "RTL simulation cycles at equal clock frequency. No board measurement.",
+  "simulator": "Icarus Verilog version 11.0 (stable) ()",
+  "sources_lf_sha256": {
+    "Part2_RTL/designs/pipelined/rtl/corelet.v": "2ce087270e35c65c0e22a9cb700208cc55bcdf9b4fd03458ea3f638880e837c4",
+    "Part2_RTL/designs/pipelined/rtl/ofifo_stream.v": "6928d309c67bc32630ed4a8e39975b28e7dca4dc6212641ec6754122211586b9",
+    "Part2_RTL/designs/pipelined/rtl/ws_array_stream.v": "b269735d1d4ab3cd580b21c46dcceb98f1ed05fe8743da24217233bf2bdaf0d5",
+    "Part2_RTL/rtl/core.v": "2db6a9758f4e45dd345ab9050074668359e0ad85e13e17ae8a7535cbb075e39d",
+    "Part2_RTL/rtl/l0.v": "fa90d3486b39c662de217060b128e9969b63c651ead60e9b7c58103a6240dfce",
+    "Part2_RTL/rtl/sfu.v": "3ea8ef6f55c0660f2b186043bfe5ea98e24bd44817c969f17e221654c7b33b34",
+    "Part2_RTL/rtl/sram.v": "0c2f093154cbba66eae50ffc7c0f7d63923896e1ec3f031ef5893fcb1dc88693",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669",
+    "Part2_RTL/rtl/ws_pe.v": "6bc83833c35dde5f46e974efef9567d93c33d6510b787c0fec5eea10f5eea978",
+    "Part3_Verification/multicore/tb/window_probe.v": "6e77a41334e68f132d6adae80465b46e34ff5dd02a3c34674a14b0b3d4ab3aa2",
+    "Part3_Verification/pipelined/tb/core_tb_pipelined.v": "330bb3bed384009a7c62745afa0ea9f4a58bc3e240d0fbc4d8777b9b66f10ee0"
+  },
+  "vectors": {
+    "features30": {
+      "input.hex": "27af108b54e9cf25f8cca47b4fe5899c1ceded27e932094d1bdee7be80942035",
+      "raw.hex": "9759e152e490d19d1aa7474c57627e26ca553e07a093da04cc41197c7f6039fe",
+      "relu.hex": "3d7dc66f1df4178f2eb51047e39afe2c2a7aa786871b9954a49da4e997a07407",
+      "weight.hex": "65d73a264a39abeaac3970b2bfde23b95f1b620f5e735a05ee38b073930bb94d"
+    },
+    "synthetic64": {
+      "input.hex": "f34598a10e957115378148f44c95df02a89b715d7a71a792f0359ab87baa6cc0",
+      "raw.hex": "ea7220589bd636cdf45b6a81be92b7c7b4242de36948ef1cfce4e1cd45ca5282",
+      "relu.hex": "eda43bf046c1280be15e84a976b47cbf45b967fbc76a246fc04e233568dfe484",
+      "weight.hex": "3b74c3748ee58f00c636ef7135ac8df4f7dc73e396ec932b11daeda0919bc234"
+    }
+  }
+}

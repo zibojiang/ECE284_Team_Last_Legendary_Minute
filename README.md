@@ -1,142 +1,131 @@
 # Versatile and Scalable Systolic Array Accelerator
 
-A W4A4 neural-network accelerator project covering CNN and transformer matrix workloads, weight-stationary and output-stationary dataflows, multicore execution, and FPGA validation.
+A neural-network accelerator with 4-bit weights and activations (W4A4). It covers quantization-aware training, an 8×8 weight-stationary systolic array in Verilog, a multicore version with a controller in every core, and FPGA implementation. The arrays run VGG16 convolutions and BERT-tiny matrix products, and the hardware results are compared with an integer reference.
 
-Workload-specific control schedules map CNN and transformer matrix operations onto the array. Hardware variants are selected at build time, with parameterized multicore execution for scaling. Each architecture has its own source list and verification.
+中文导览：模型看 **Part1_Models**；单核和多核 RTL 看 **Part2_RTL**；仿真和对比看 **Part3_Verification**；综合和布线看 **Part4_FPGA**。完整目录见 [README_STRUCTURE.md](README_STRUCTURE.md)，项目现状见 [PROJECT_STATUS.md](PROJECT_STATUS.md)。
 
-Developed for ECE 284 by Team Last Legendary Minute. This portfolio integrates the maintained baseline and the team's extensions into functional directories, preserving source attribution and original experimental evidence. See [sources and contributions](docs/integration/SOURCES.md).
+## Speedup over the single-core baseline
 
-中文导览：模型与 NLP 看 **Part1_Models**；基线、流水线、OS、多核和差分硬件看 **Part2_RTL**；仿真入口看 **Part3_Verification**；综合与上板工程看 **Part4_FPGA**。完整目录见 [README_STRUCTURE.md](README_STRUCTURE.md)。
+The baseline is this repository's [pipelined single core](Part2_RTL/designs/pipelined/README.md). It accepts one input vector per cycle, as published systolic arrays normally do, and is measured at its fastest setting, which skips zero padding. Every design uses 32-bit partial sums and computes the same W4A4 convolution (8 input channels, 64 output channels, 3×3 kernel, 4×4 output) on the same inputs, weights and expected outputs.
+
+| Design | Cores | Cycles | Speedup |
+| --- | ---: | ---: | ---: |
+| Pipelined baseline | 1 | 5,224 | 1× |
+| Multicore design | 1 | 2,660 | 1.96× |
+| Multicore design | 2 | 1,443 | 3.62× |
+| Multicore design | 4 | 977 | **5.35×** |
+| Multicore design, 64-bit weight writes | 8 | 594 | **8.79×** |
+
+These are RTL simulation cycles at equal clock frequency; none of these configurations has run on the board. One core of the multicore design is already 1.96× faster because its sequencer overlaps reads, launches and accumulation, and going from one core to four adds 2.72×. The multicore design does not skip zero padding, so the comparison is conservative: with the same input vectors on both sides, four and eight cores are 6.07× and 9.98× faster.
+
+On the trained VGG16 layer with 512 output channels, eight cores are 10.88× faster. See the [comparison report](Part3_Verification/multicore/SPEEDUP_REPORT.md) for this layer, the baseline settings and the timing windows.
+
+## Single-core baseline
+
+| Item | Pipelined core |
+| --- | --- |
+| Cycles per layer, stages 1–7 | 921; 653 with padding skip |
+| PE utilization, stages 1–5 of the 921-cycle schedule | 52.6% |
+| Fmax, Cyclone IV GX, Slow 1200mV 100C | 92.63 MHz |
+| Power, 20% input activity, vectorless estimate | 178.41 mW |
+| Logic elements / registers | 6,928 / 4,132 |
+| Regression | 55 cases on this core, all as expected; 15 of them are deliberate errors in data, RTL or schedule that must fail |
+
+One layer here has 8 output channels, so the 64-channel convolution above runs it eight times (8 × 653 = 5,224). See the [design notes](docs/part6/alpha2/README.md), the [regression](Part3_Verification/pipelined/results/verify-20261222T060604Z-993fa9/summary.md) (its other 15 cases run an earlier design) and the [Quartus results](Part4_FPGA/README.md).
+
+## Multicore design
+
+Every core has its own sequencer, so the host only writes data, starts cores and reads results. This is how the cycles of the 64-channel convolution came down, step by step:
+
+| Step, cumulative | Cores | Cycles |
+| --- | ---: | ---: |
+| [One controller per core](Part3_Verification/multicore/AUTONOMOUS_REPORT.md) | 4 | 5,334 |
+| [Overlapped reads, launches and writeback](Part3_Verification/multicore/FUSED_REPORT.md); unused input positions skipped; cores refilled as soon as they finish | 4 | 1,506 |
+| Inputs written once and shared by all cores | 4 | 1,365 |
+| [Partial sums accumulated inside the core](Part3_Verification/multicore/LOCAL_ACCUM_REPORT.md) | 4 | 977 |
+| [64-bit weight writes](Part3_Verification/multicore/PLATFORM_REPORT.md) | 4 | 797 |
+| Eight cores | 8 | 594 |
+
+Module-level place and route on the XC7Z020 (Vivado 2018.3, 100 MHz constraint, 0 DSP):
+
+| Configuration | LUT | FF | BRAM | Setup slack |
+| --- | ---: | ---: | ---: | ---: |
+| [4 cores](Part3_Verification/multicore/results/local-ooc/local/summary.json) | 13,859 | 8,964 | 8 | +0.153 ns |
+| [4 cores, 64-bit weight writes](Part3_Verification/multicore/results/packed-ooc/c4/summary.json) | 14,936 | 9,304 | 8 | +0.094 ns |
+| [8 cores, 64-bit weight writes](Part3_Verification/multicore/results/packed-ooc/c8-idx/summary.json) | 29,895 | 18,682 | 16 | +0.028 ns |
+| [4 cores for convolution and BERT layers](Part3_Verification/multicore/results/unified-ooc/README.md) | 13,999 | 10,086 | 8 | +0.596 ns |
+
+Interface delays are not constrained in these runs, so they do not give a board frequency.
 
 ## CPU, GPU and FPGA comparison
 
-See the [platform report](Part3_Verification/multicore/PLATFORM_REPORT.md) and [interactive latency calculator](Part3_Verification/multicore/results/platforms-v1/index.html). The eight-core design takes 3,842 cycles with a full weight load and 2,245 cycles with resident weights for a 512-channel convolution. Its 100 MHz OOC result projects to 38.42 µs and 22.45 µs respectively. The CPU and GPU medians are measured on the host. Board integration and transfer overhead remain unmeasured.
+On the 512-channel VGG16 layer, eight cores take 3,842 cycles with a full weight load and 2,245 with resident weights. At 100 MHz this projects to 38.42 µs and 22.45 µs. The measured medians are 23.30 µs on the CPU (i7-14700KF) and 30.70 µs for one synchronous call on the GPU (RTX 4080 SUPER). The FPGA values are projections without board transfers, and the GPU needs only 8.48 µs per call when calls run back to back. See the [platform report](Part3_Verification/multicore/PLATFORM_REPORT.md) and the [interactive latency calculator](Part3_Verification/multicore/results/platforms-v1/index.html).
 
-## Four-core convolution results
+## Models
 
-The [local accumulation benchmark](Part3_Verification/multicore/LOCAL_ACCUM_REPORT.md) measures **18.65×** equal-clock RTL speedup over the original single-core direct-command controller for a 64-output convolution (18,224 → 977 cycles). Holding the four cores, host schedule and resident inputs fixed, local accumulation reduces latency from 1,365 to 977 cycles. For a single 512-channel VGG16 convolution, the matched four-core pair takes 8,673 and 6,241 cycles. These results exclude board I/O and full-network inference.
+- **VGG16 on CIFAR-10:** 91.79% test accuracy at W4A4, and integer recovery error below 1e-5; see [model evidence](Part1_Models/README.md).
+- **BERT-tiny:** 82.45% on SST-2 and 93.03% on AG News at W4A4. All 22 matrix products run on an 8×8 array in RTL simulation, and 921,280 results from 10 sentences match the integer model; see [mapping and evidence](Part1_Models/bert_tiny/README.md).
+- **Both on one four-core instance:** a VGG16 convolution and two BERT feed-forward layers run without recompiling. With a continuous host, four cores are 1.64–1.71× faster than two. With a 3-cycle pause before every command the gain falls below 1%; see the [scheduling study](docs/research/unified.md).
 
-## Capabilities
+## Limits
 
-- **Quantized CNN:** VGG16 W4A4 training, integer layer export, and independent reference checking on CIFAR-10.
-- **Transformer mapping:** all 22 BERT-tiny matrix products mapped onto an unchanged 8×8 WS core through tiling, signed-input correction and generated instruction schedules. Embeddings, normalization, softmax and other host operations remain in software.
-- **Hardware variants:** a maintained baseline and a separate team baseline (both with 32-bit psums), an OS array, a parameterized multicore wrapper, and differential video-frame processing.
-- **Autonomous multicore control:** one RTL sequencer per 8×8 core executes a complete fixed-size convolution tile after START, while payload writes and final reads retain a single shared host interface.
-- **Fused per-core schedule:** a drop-in sequencer overlaps operand reads, array launches and partial-sum writeback, and launches only the vectors whose results are read, on the unchanged arithmetic core and host interface.
-- **Scheduling:** streamed execution and padding-zero skipping, compared using common inputs and reference results.
-- **Verification and implementation:** integer golden models, positive/negative RTL tests, Quartus reports and AX7020 board self-tests.
+- The pipelined core and the multicore designs above have not run on the board. Power is a tool estimate, not a measurement.
+- The multicore controllers handle fixed shapes: 3×3 convolutions with 8 input channels and a 4×4 output, and the two BERT feed-forward layers.
+- There is no DDR or DMA path and no full-network frame rate.
 
 ## Source organization
 
 ```text
-Part1_Models/                         VGG16 software, notebook and exports
-  bert_tiny/                         BERT model, quantization, mapping and RTL replay
-Part2_RTL/
-  rtl/                               maintained baseline (design A)
-  designs/
-    pipelined/                      streaming array RTL and source lists (design A variant)
-    team_baseline/hardware/          32-bit WS core used by BERT (design B)
-    output_stationary/hardware/      OS array, IFIFO, core and testbenches
-    multicore/hardware/              scalable_core and its verification
-    multicore/autonomous/            per-core RTL sequencers and shared host-transaction wrapper
-    multicore/fused/                 fused-schedule replacement for the per-core sequencer
-    multicore/broadcast/             multicast host writes and independent grant logic
-    multicore/local_accum/           in-place pixel sums on output FIFO pops
-    multicore/packed_weights/        paired weight writes and reusable per-core storage
-    differential/hardware/           frame deltas and reference-frame accumulation
-Part3_Verification/                  testbenches, golden models, vectors and unified runners
-  pipelined/                        streaming / padding-skip regression, profiler and results
-  multicore/                        equal-workload 1/2/4-core benchmark and bottleneck analysis
-  dataflow/                         matched single-array WS / OS scheduling benchmarks
-Part4_FPGA/                          baseline Quartus flow
-  pipelined/                        streaming-array Quartus packaging and archived results
-  ax7020/                           baseline A board RTL, ROMs, self-test and build tools
-  team/                              team board/Quartus flows and evidence
-Part5_Presentation_Report/           report sources, drafts and team presentation material
-docs/                               design guides, course indexes and integration records
-  part6/                            former Alpha1–6 explanations and reports
-  part8/                            differential-processing explanation
-archive/Team_Repo/                   original upstream snapshots for provenance
+Part1_Models/                  VGG16 training, evaluation and export
+  bert_tiny/                   BERT-tiny model, quantization and array mapping
+Part2_RTL/designs/
+  pipelined/                   single-core baseline
+  multicore/
+    autonomous/                one controller per core
+    fused/                     overlapped schedule
+    broadcast/                 shared input writes
+    local_accum/               partial sums accumulated in the core
+    packed_weights/            64-bit weight writes, reusable weights, eight cores
+    unified/                   convolution and BERT layers on one instance
+Part3_Verification/
+  pipelined/                   baseline testbench, regression and profiler
+  multicore/                   benchmarks, comparisons and archived results
+Part4_FPGA/                    Quartus flow and results
+docs/research/                 scheduling studies
 ```
 
-The design directories contain actual source files, filelists, testbenches and required small inputs, with pinned source records. The integrated model and hardware entry points use these functional directories. The original snapshots remain available for comparison and historical evidence.
-
-## Evidence highlights
-
-Results retain the source and measurement scope linked below. The baseline A FPGA and AX7020 entries use the current 32-bit-psum source (2026-12-21 and 2026-12-22). The 2026-12-05 multicore experiments compare control architectures; the 2026-12-06 dataflow experiment compares matched single-array schedules; the 2026-12-08 experiment replaces the per-core schedule. Other entries preserve historical evidence.
-
-- **VGG16:** 91.79% CIFAR-10 test accuracy and integer recovery error below 1e-5; see [model evidence](Part1_Models/README.md).
-- **Streaming and padding skip:** 8,256 → 921 → 653 cycles over stages 1–7, excluding verification readback; see [Alpha2](docs/part6/alpha2/README.md). The counts are the same with 32-bit psums ([2026-12-21 regression](Part3_Verification/pipelined/results/verify-20261222T060604Z-993fa9/summary.md)).
-- **Baseline A FPGA (32-bit psums):** 96.79 MHz and 170.89 mW on Cyclone IV GX ([run](Part4_FPGA/results/run-20261222T205234Z-4ab797/summary.md)); the streaming variant reaches 92.63 MHz and 178.41 mW ([run](Part4_FPGA/pipelined/results/run-20261222T205235Z-4b2388/summary.md)). The earlier 16-bit-psum versions reached 98.16 MHz ([archived run](Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md)) and 99.03 MHz ([archived run](Part4_FPGA/pipelined/results/run-20261104T202839Z-ad9d09/summary.md)).
-- **Baseline A on the AX7020 board (32-bit psums):** timing is met at 50 and 100 MHz (WNS 8.849 and 1.461 ns), and all seven self-test runs pass at both clocks with zero mismatches. A build with corrupted reference data fails on sample 0 only, as intended; see [board evidence](Part4_FPGA/ax7020/README.md).
-- **Team architectures:** OS 69.96 MHz; multicore configurations 1/2/4 cores at 62.09/58.99/55.01 MHz. Corelet and full multicore designs have different SRAM boundaries; see [FPGA evidence](Part4_FPGA/README.md).
-- **Multicore scaling (2026-12-05):** identical 32-output-channel convolution takes 9,112 / 8,568 / 8,296 cycles on 1/2/4 cores; four-core speedup is 1.098× and parallel efficiency is 27.46%. All 18 runs pass. The shared command port limits scaling; see the [benchmark and analysis](Part3_Verification/multicore/PERFORMANCE_REPORT.md).
-- **Autonomous multicore scaling:** the same 32-output-channel task takes 9,120 / 4,818 / 2,667 cycles on 1/2/4 cores, giving 3.4196× four-core speedup relative to the autonomous one-core baseline and 85.49% parallel efficiency. See the [new RTL design](Part2_RTL/designs/multicore/autonomous/README.md) and [comparison report](Part3_Verification/multicore/AUTONOMOUS_REPORT.md). These are RTL cycle comparisons at a common assumed frequency; the new variant has single-core out-of-context synthesis only, without place-and-route, board validation, or a measured Fmax.
-- **Fused per-core schedule (2026-12-08):** with only the per-core sequencer replaced, the same task takes 2,232 / 1,374 / 945 cycles on 1/2/4 cores, which is 4.08× / 6.63× / 9.64× over the original one-core run of 9,112 cycles; the one-core gain uses no additional PEs. Letting the host read and refill finished cores without a wave barrier gives 891 cycles (10.23×), and 12.10× on the 64-output-channel task, with identical hardware and transactions. All 36 runs are bit-exact. See the [RTL design](Part2_RTL/designs/multicore/fused/README.md) and [report](Part3_Verification/multicore/FUSED_REPORT.md). These are RTL cycles at a common assumed frequency: one-core out-of-context synthesis passes with essentially unchanged area, while two- and four-core synthesis reports a combinational-loop alert in the shared wrapper, present with the earlier sequencer as well, that must be removed before place-and-route.
-- **BERT-tiny:** SST-2 82.45%, AG News 93.03%; 220 RTL matrix calls from 10 sentences compared 921,280 results with zero mismatches; see [mapping and evidence](Part1_Models/bert_tiny/README.md).
-- **Single-array dataflow comparison (2026-12-06):** one 8×8 W4A4 array takes 4,916 / 3,244 / 5,996 cycles for WS / OS in-place / OS tap-wise on the same 32-output-channel convolution. OS in-place reaches 1.5154× relative to the matched WS schedule; OS tap-wise takes 21.97% more cycles. All packed-data writes and final reads are included. See the [dataflow report](Part3_Verification/dataflow/PERFORMANCE_REPORT.md) for scheduling and measurement boundaries; these cycles use a separate baseline from the multicore experiment.
-- **Differential frames:** four frames use 5 array passes instead of 8, with 118,896 → 75,402 scheduling cycles on the archived case; see [differential processing](docs/part8/README.md).
-
-Baseline A and the team baseline B are different implementations. Team extensions compare against baseline B (67.91 MHz), not baseline A. Power estimates, timing, RTL cycle counts and board observations retain their original conditions and scopes.
-
-The AX7020 results and Quartus frequencies belong to the designs named in each entry. They do not establish the operating frequency or power of the autonomous or fused sequencers.
+[README_STRUCTURE.md](README_STRUCTURE.md) lists every directory. Each design has its own source list; compile one design at a time.
 
 ## Run locally
 
-Run from the repository root. Python is required; RTL simulation additionally needs Icarus Verilog (`iverilog`, `vvp`) or the documented Vivado 2018.3 tools. Datasets and checkpoints are prepared separately. Checked-in small vectors support RTL testing without retraining.
+Run from the repository root with Python 3.10 or later. RTL simulation also needs Icarus Verilog (`iverilog`, `vvp`). Checked-in vectors support RTL testing without retraining.
 
 ```bash
-# Check integrated source provenance and filelists
-python -B Part3_Verification/run_design.py --design team_baseline --check-only
+# Recheck the archived comparison and multicore results; no simulator needed
+python -B Part3_Verification/multicore/run_speedup.py --verify speedup-32b
+python -B Part3_Verification/multicore/verify_local_accum.py
+python -B Part3_Verification/multicore/verify_packed.py
 
-# Run one architecture; also supports output_stationary and multicore
-python -B Part3_Verification/run_design.py --design team_baseline
+# Simulate the baseline on the multicore workloads again
+python -B Part3_Verification/multicore/run_speedup.py
 
-# Measure 1/2/4-core scaling on identical convolution workloads
-python -B Part3_Verification/multicore/run_perf.py
-
-# Repeat the same workloads with autonomous per-core RTL control
-python -B Part3_Verification/multicore/run_autonomous.py
-
-# Repeat them with the fused per-core schedule
-python -B Part3_Verification/multicore/run_fused.py
-
-# Compare WS and both OS schedules on one 8x8 array
-python -B Part3_Verification/dataflow/run_compare.py
-
-# Prepare differential vectors and compile/check its testbench
-python -B Part3_Verification/run_design.py --design differential --prepare-only
-
-# Independent reference and input-validation tests
-python -B -m unittest discover -s Part3_Verification/tests -v
-python -B -m unittest Part2_RTL.tests.test_source_inputs Part4_FPGA.tests.test_prepare_course_quartus -v
-
-# Existing baseline A RTL suite: provide your Vivado bin directory
-python -B Part3_Verification/run.py --vivado-bin /path/to/Vivado/2018.3/bin
-
-# Streaming array and padding-skip regression (select your Icarus executables)
+# Full regression of the single-core baseline
 python -B Part3_Verification/pipelined/scripts/run_alpha2.py --iverilog /path/to/iverilog --vvp /path/to/vvp
 
-# Check baseline A AX7020 build inputs without synthesis or board programming
-python -B Part4_FPGA/ax7020/scripts/run_build.py --check-only
-
-# BERT mapping, schedule and small RTL tests
+# Unit tests
+python -B -m unittest discover -s Part3_Verification/multicore/tests -v
 python -B -m unittest discover -s Part1_Models/bert_tiny/tests -v
 
-# Validate baseline Quartus package inputs; does not run synthesis
-python -B -m Part4_FPGA.scripts.prepare_course_quartus --check-only
+# Check the Quartus package inputs of the baseline; does not run synthesis
+python -B Part4_FPGA/pipelined/scripts/prepare_quartus_alpha2.py --check-only
 ```
 
-See the [Part2](Part2_RTL/README.md), [Part3](Part3_Verification/README.md), [BERT](Part1_Models/bert_tiny/README.md) and [FPGA](Part4_FPGA/README.md) guides for dependencies and detailed commands. Windows/ieng6 setup is in [IENG6_WORKFLOW.md](docs/IENG6_WORKFLOW.md).
+The [Part2](Part2_RTL/README.md), [Part3](Part3_Verification/README.md), [multicore](Part3_Verification/multicore/README.md) and [FPGA](Part4_FPGA/README.md) guides have the detailed commands. Windows and ieng6 setup is in [IENG6_WORKFLOW.md](docs/IENG6_WORKFLOW.md).
 
-## Reports and collaboration
+## Credits and earlier work
 
-- [Directory and dependency guide](README_STRUCTURE.md)
-- [Project file audit and Part5 report relocation](docs/integration/PROJECT_FILE_AUDIT.md)
-- [Extension migration and validation](docs/integration/EXTENSIONS_REORGANIZATION.md)
-- [Integration record](docs/integration/REORGANIZATION.md) and [source attribution](docs/integration/SOURCES.md)
-- [Project status and historical acceptance records](PROJECT_STATUS.md)
-- [Report drafts](Part5_Presentation_Report/README.md): PDF/LaTeX and Word have different revision dates.
-- [Original team repository](https://github.com/CreamPumpkinCat/ece284-final-project)
+- Developed for ECE 284 by Team Last Legendary Minute. The 8×8 array, L0, OFIFO and corelet inside each multicore core, also used for BERT-tiny, come from the team's baseline, and the VGG16 training code comes from a teammate. See [sources and contributions](docs/integration/SOURCES.md) and the [original team repository](https://github.com/CreamPumpkinCat/ece284-final-project).
+- Results of earlier designs and of the other team designs are in [EARLIER_DESIGNS.md](docs/EARLIER_DESIGNS.md). Results with 16-bit partial sums are in [PSUM16_ARCHIVE.md](docs/PSUM16_ARCHIVE.md).
+- Other records: [report drafts](Part5_Presentation_Report/README.md), [file audit](docs/integration/PROJECT_FILE_AUDIT.md), [extension migration](docs/integration/EXTENSIONS_REORGANIZATION.md) and [integration record](docs/integration/REORGANIZATION.md).
 
 This personal repository is maintained directly on `main`, as requested by its owner. Commit source, configuration, small inputs and selected evidence; keep datasets, checkpoints and generated EDA workspaces out of Git. Resume claims should identify the actual contribution and its corresponding evidence.

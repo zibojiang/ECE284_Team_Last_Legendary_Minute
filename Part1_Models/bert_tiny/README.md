@@ -1,6 +1,6 @@
 # BERT-tiny：W4A4 模型与 8×8 阵列映射
 
-本模块已集成到 `Part1_Models/bert_tiny`，包含模型、量化训练、整数参考、矩阵分块调度、testbench 和回归测试。RTL 从 [Part2_RTL/designs/team_baseline](../../Part2_RTL/designs/team_baseline/) 编译，使用该变体的 32-bit 部分和及课程扩展接口。它与 `Part2_RTL/rtl` 的 16-bit 默认基线分别维护。
+本模块已集成到 `Part1_Models/bert_tiny`，包含模型、量化训练、整数参考、矩阵分块调度、testbench 和回归测试。RTL 从 [Part2_RTL/designs/team_baseline](../../Part2_RTL/designs/team_baseline/) 编译，使用该变体的 32-bit 部分和及课程扩展接口。它与本项目的单核 RTL 分别维护，两者的部分和都是 32-bit。
 
 来源为团队仓库 `CreamPumpkinCat/ece284-final-project` 的 `alpha-nlp` 分支，固定提交 `4379cbc773dbb2e77a6c6953107ad4361f6263aa`；每文件原始 blob、SHA256 和本次适配记录见 [INTEGRATION.json](INTEGRATION.json)。源快照保留在 `archive/Team_Repo/onboard`。RTL 身份检查读取 Part2 的 `provenance.json` 并核对固定 Git blob，不依赖当前项目的 HEAD 或 origin/main。
 

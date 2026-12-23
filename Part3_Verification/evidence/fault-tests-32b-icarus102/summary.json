@@ -1,0 +1,431 @@
+{
+  "ok": true,
+  "psum_bits": 32,
+  "simulator": "Icarus Verilog version 10.2 (stable) ()",
+  "commands": [
+    "iverilog -o compiled -c filelist",
+    "vvp compiled [+check_intermediate]"
+  ],
+  "compiler_output": "",
+  "valid_inputs": 15,
+  "damaged_inputs": 18,
+  "mutants": 7,
+  "sources_lf_sha256": {
+    "Part2_RTL/rtl/ws_pe.v": "6bc83833c35dde5f46e974efef9567d93c33d6510b787c0fec5eea10f5eea978",
+    "Part2_RTL/rtl/ws_array.v": "ac3c6dc70b9ca850639a17a6e6f4316f5f5bf4c63b836590ae40c94599991f67",
+    "Part2_RTL/rtl/l0.v": "fa90d3486b39c662de217060b128e9969b63c651ead60e9b7c58103a6240dfce",
+    "Part2_RTL/rtl/ofifo.v": "f7b866a64c8ac76c2f160849169cba02c9cdf5558ea19b0ee991653e07c79e56",
+    "Part2_RTL/rtl/sfu.v": "3ea8ef6f55c0660f2b186043bfe5ea98e24bd44817c969f17e221654c7b33b34",
+    "Part2_RTL/rtl/corelet.v": "afa81e22fd14b8902d174d2b1eda722549b12f607825b807a78f27122028bf38",
+    "Part2_RTL/rtl/sram_32b_w2048.v": "fb969e80d9706b63d518501d04ade58ef3e4aa59771eafe1b6f6205e00aa4669",
+    "Part2_RTL/rtl/sram.v": "0c2f093154cbba66eae50ffc7c0f7d63923896e1ec3f031ef5893fcb1dc88693",
+    "Part2_RTL/rtl/core.v": "2db6a9758f4e45dd345ab9050074668359e0ad85e13e17ae8a7535cbb075e39d",
+    "Part3_Verification/core_tb.v": "4b04a4c1886fe1d26508cfe67831faf9a0f559a7bccf4e7022e727bd3c1dacb9"
+  },
+  "results": {
+    "ok_0": {
+      "expected": "PASS",
+      "plusargs": [],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 64,
+      "ok": true
+    },
+    "ok_0_intermediate": {
+      "expected": "PASS",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 420,
+      "ok": true
+    },
+    "ok_0_2025_names": {
+      "expected": "PASS",
+      "plusargs": [],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 64,
+      "ok": true
+    },
+    "ok_1": {
+      "expected": "PASS",
+      "plusargs": [],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 64,
+      "ok": true
+    },
+    "ok_1_intermediate": {
+      "expected": "PASS",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 420,
+      "ok": true
+    },
+    "ok_1_2025_names": {
+      "expected": "PASS",
+      "plusargs": [],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 64,
+      "ok": true
+    },
+    "ok_2": {
+      "expected": "PASS",
+      "plusargs": [],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 64,
+      "ok": true
+    },
+    "ok_2_intermediate": {
+      "expected": "PASS",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 420,
+      "ok": true
+    },
+    "ok_2_2025_names": {
+      "expected": "PASS",
+      "plusargs": [],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 64,
+      "ok": true
+    },
+    "ok_0_2025_names_intermediate": {
+      "expected": "PASS",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 420,
+      "ok": true
+    },
+    "ok_1_activation_txt": {
+      "expected": "PASS",
+      "plusargs": [],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 64,
+      "ok": true
+    },
+    "ok_0_crlf": {
+      "expected": "PASS",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 420,
+      "ok": true
+    },
+    "ok_0_2025_names_crlf": {
+      "expected": "PASS",
+      "plusargs": [],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 64,
+      "ok": true
+    },
+    "ok_0_no_headers": {
+      "expected": "PASS",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 420,
+      "ok": true
+    },
+    "ok_0_expected_before_relu": {
+      "expected": "PASS",
+      "plusargs": [],
+      "verdict": "PASS",
+      "errors": 0,
+      "checks": 64,
+      "ok": true
+    },
+    "bad_psum_bit": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 4,
+      "checks": 64,
+      "ok": true
+    },
+    "bad_out_bit_2025_names": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 4,
+      "checks": 64,
+      "ok": true
+    },
+    "bad_weight_bit": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 20,
+      "checks": 64,
+      "ok": true
+    },
+    "bad_activation_bit": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 36,
+      "checks": 64,
+      "ok": true
+    },
+    "psum_truncated": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 5,
+      "checks": 64,
+      "ok": true
+    },
+    "psum_extra_line": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 1,
+      "checks": 64,
+      "ok": true
+    },
+    "psum_of_other_image": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 64,
+      "checks": 64,
+      "ok": true
+    },
+    "out_of_other_image_2025_names": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 64,
+      "checks": 64,
+      "ok": true
+    },
+    "psum_not_binary": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 4,
+      "checks": 64,
+      "ok": true
+    },
+    "missing_kij5_2025_names": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 1,
+      "checks": null,
+      "ok": true
+    },
+    "missing_everything": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 1,
+      "checks": null,
+      "ok": true
+    },
+    "ambiguous_activation": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 1,
+      "checks": null,
+      "ok": true
+    },
+    "ambiguous_expected": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 1,
+      "checks": null,
+      "ok": true
+    },
+    "missing_psum_kij_intermediate": {
+      "expected": "FAIL",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "FAIL",
+      "errors": 325,
+      "checks": 420,
+      "ok": true
+    },
+    "missing_psum": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 1,
+      "checks": null,
+      "ok": true
+    },
+    "missing_input": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 1,
+      "checks": null,
+      "ok": true
+    },
+    "missing_weight": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 1,
+      "checks": null,
+      "ok": true
+    },
+    "missing_acc_address": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 1,
+      "checks": null,
+      "ok": true
+    },
+    "mutant_weight_bit_flipped_in_one_pe": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 8,
+      "checks": 64,
+      "ok": true
+    },
+    "mutant_weight_bit_flipped_in_one_pe_intermediate": {
+      "expected": "FAIL",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "FAIL",
+      "errors": 52,
+      "checks": 420,
+      "ok": true
+    },
+    "mutant_output_columns_0_1_swapped": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 60,
+      "checks": 64,
+      "ok": true
+    },
+    "mutant_output_columns_0_1_swapped_intermediate": {
+      "expected": "FAIL",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "FAIL",
+      "errors": 204,
+      "checks": 420,
+      "ok": true
+    },
+    "mutant_accumulation_drops_kernel_offset_4": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 52,
+      "checks": 64,
+      "ok": true
+    },
+    "mutant_accumulation_drops_kernel_offset_4_intermediate": {
+      "expected": "FAIL",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "FAIL",
+      "errors": 78,
+      "checks": 420,
+      "ok": true
+    },
+    "mutant_relu_disabled": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 32,
+      "checks": 64,
+      "ok": true
+    },
+    "mutant_relu_disabled_intermediate": {
+      "expected": "FAIL",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "FAIL",
+      "errors": 32,
+      "checks": 420,
+      "ok": true
+    },
+    "mutant_store_back_zeroed": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 48,
+      "checks": 64,
+      "ok": true
+    },
+    "mutant_store_back_zeroed_intermediate": {
+      "expected": "FAIL",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "FAIL",
+      "errors": 64,
+      "checks": 420,
+      "ok": true
+    },
+    "mutant_activations_signed": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 48,
+      "checks": 64,
+      "ok": true
+    },
+    "mutant_activations_signed_intermediate": {
+      "expected": "FAIL",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "FAIL",
+      "errors": 108,
+      "checks": 420,
+      "ok": true
+    },
+    "mutant_ofifo_read_pointer_stuck": {
+      "expected": "FAIL",
+      "plusargs": [],
+      "verdict": "FAIL",
+      "errors": 56,
+      "checks": 64,
+      "ok": true
+    },
+    "mutant_ofifo_read_pointer_stuck_intermediate": {
+      "expected": "FAIL",
+      "plusargs": [
+        "+check_intermediate"
+      ],
+      "verdict": "FAIL",
+      "errors": 165,
+      "checks": 420,
+      "ok": true
+    }
+  }
+}

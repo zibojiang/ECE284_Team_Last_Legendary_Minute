@@ -43,6 +43,13 @@
 /Part3_Verification/multicore/results/local-*/** -text
 /Part3_Verification/multicore/vectors/features30_sample0/** -text
 
+# Single-core comparison and multi-port runs record raw-byte hashes as well.
+/Part3_Verification/multicore/tb/window_probe.v -text
+/Part3_Verification/multicore/results/speedup-*/** -text
+/Part3_Verification/multicore/tb/multiport_tb.v -text
+/Part3_Verification/multicore/results/multiport-*/** -text
+/Part3_Verification/evidence/fault-tests-32b-icarus102/** -text
+
 # Packed weights, platform baselines and signed readback evidence.
 /Part3_Verification/multicore/tb/packed_perf_tb.v -text
 /Part3_Verification/multicore/results/packed-*/** -text

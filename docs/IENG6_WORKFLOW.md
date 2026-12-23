@@ -34,7 +34,7 @@ git rev-parse HEAD
 
 ## clone 包含什么
 
-- `Part2_RTL/rtl/`：当前九个基线 RTL；`Part4_FPGA` 通过 `filelists/corelet.f` 选其中六个。
+- `Part2_RTL/rtl/`：初版 A 的九个 RTL 文件；`Part4_FPGA` 通过 `filelists/corelet.f` 选其中六个。
 - `Part3_Verification/` 的 testbench、独立 golden、三图测试向量及其依赖的 Part1 整数导出；这些仿真输入随源码保存。
 - `Part2_RTL/provenance/wk7_sram_2026.json` 和根目录 `ECE 284 Final Project Requirements.docx`：当前 Part2 验证的必需输入。
 - `Part4_FPGA/` 的配置、生成脚本、报告解析器，以及历史结果。
@@ -55,7 +55,7 @@ QUARTUS=/software/quartus-lite/quartus/bin
 "$PY" -B -m Part4_FPGA.scripts.prepare_course_quartus --check-only
 ```
 
-应看到输入预检：`PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=6 virtual=837 toggle20=323 inactive=1`（32-bit psum；2026-12-21 之前的 16-bit 版本为 453 / 195）。这一步只验证输入和配置，不能当成 Quartus 编译成功。
+应看到输入预检：`PREPARE_INPUTS_OK top=corelet part=EP4CGX150DF31I7AD rtl=6 virtual=837 toggle20=323 inactive=1`。这一步只验证输入和配置，不能当成 Quartus 编译成功。
 
 `Part2_RTL/run_checks.py`、`Part3_Verification/run.py` 的默认流程和 `Part3_Verification/make_submission.py` 需要 XSim；它们不会在只有 Icarus 的环境自动退化为 Icarus-only。完整 XSim 验证在配有 Vivado 的环境运行。Alpha2 的独立 runner 可以显式使用 Linux Icarus：
 
@@ -104,6 +104,6 @@ tail -n 20 compile.log
 
 ## 当前证据边界
 
-当前源码（32-bit psum）的 Part5 结果是 96.79 MHz / 170.89 mW，来自 2026-12-22 的 [run-20261222T205234Z-4ab797](../Part4_FPGA/results/run-20261222T205234Z-4ab797/summary.md)，编译的是提交 `29c660a`。历史的 98.16 MHz / 163.87 mW 来自 [run-20261104T041133Z-41eec2](../Part4_FPGA/results/run-20261104T041133Z-41eec2/summary.md)，属于 16-bit psum 版本。
+单核基准是流水线版：92.63 MHz / 178.41 mW，来自 2026-12-22 的 [run-20261222T205235Z-4b2388](../Part4_FPGA/pipelined/results/run-20261222T205235Z-4b2388/summary.md)。没有流水的初版 A 是 96.79 MHz / 170.89 mW，来自同一天的 [run-20261222T205234Z-4ab797](../Part4_FPGA/results/run-20261222T205234Z-4ab797/summary.md)。两次编译的都是提交 `29c660a`，部分和都是 32 位。16-bit 版本的数字见 [16 位存档](PSUM16_ARCHIVE.md)，不再使用。
 
-[AX7020 的构建和实板结果](../Part4_FPGA/ax7020/README.md)以及 [2026-11-08 的 GUI 记录](../Part4_FPGA/ax7020/evidence/gui-20261108-base50/summary.md)属于 Xilinx 实板功能验证，不能替代课程要求的 Intel Part5 分析。
+[AX7020 的构建和实板结果](../Part4_FPGA/ax7020/README.md)属于 Xilinx 实板功能验证，不能替代课程要求的 Intel Part5 分析。

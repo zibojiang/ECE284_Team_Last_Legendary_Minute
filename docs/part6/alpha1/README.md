@@ -8,4 +8,4 @@
 
 原先依赖旧命令接口的两个 JSON 配置和入口已退役。旧 6606→4934 cycles 记录保存在[迁移证据](../../../Part3_Verification/evidence/migration-20261014/)中，仅用于历史追溯，不能与当前课程接口的周期口径直接比较。
 
-当前展示使用 Alpha2 同口径结果：阶段 1–7 为 921 cycles，叠加 skip=2 为 653 cycles（[归档回归](../../../Part3_Verification/pipelined/results/verify-20261104T204101Z-4e4d7d/summary.md)）。硬件 RTL 相同，但实际活动率可能随调度改变；vectorless 功耗无法单独证明 padding-skip 的实际功耗收益。
+当前展示使用 Alpha2 同口径结果：阶段 1–7 为 921 cycles，叠加 skip=2 为 653 cycles（[归档回归](../../../Part3_Verification/pipelined/results/verify-20261222T060604Z-993fa9/summary.md)）。硬件 RTL 相同，但实际活动率可能随调度改变；vectorless 功耗无法单独证明 padding-skip 的实际功耗收益。
