@@ -1,0 +1,163 @@
+{
+  "blocks": {
+    "cluster0": {
+      "ff": 8909,
+      "lut": 15305,
+      "ramb18": 0,
+      "ramb36": 13
+    },
+    "cluster0/cores": {
+      "ff": 8275,
+      "lut": 14982,
+      "ramb18": 0,
+      "ramb36": 8
+    },
+    "cluster0/input_fifo": {
+      "ff": 29,
+      "lut": 90,
+      "ramb18": 0,
+      "ramb36": 1
+    },
+    "cluster0/result_fifo": {
+      "ff": 29,
+      "lut": 101,
+      "ramb18": 0,
+      "ramb36": 4
+    },
+    "cluster1": {
+      "ff": 8914,
+      "lut": 15289,
+      "ramb18": 0,
+      "ramb36": 13
+    },
+    "cluster1/cores": {
+      "ff": 8280,
+      "lut": 14971,
+      "ramb18": 0,
+      "ramb36": 8
+    },
+    "cluster1/input_fifo": {
+      "ff": 29,
+      "lut": 90,
+      "ramb18": 0,
+      "ramb36": 1
+    },
+    "cluster1/result_fifo": {
+      "ff": 29,
+      "lut": 101,
+      "ramb18": 0,
+      "ramb36": 4
+    }
+  },
+  "drc": {
+    "Advisory": 0,
+    "Critical Warning": 0,
+    "Error": 0,
+    "Warning": 2
+  },
+  "files": {
+    "checks.rpt": "4056c5d8e71b0360885a1f6fb57cfbdacce42ccfe8311f18bc14461b8056c3f0",
+    "clk.xdc": "f5fc5777d6946b01e40a54c1c13f4a55e17433fe38384a84328cd80ffbd1624a",
+    "clocks.rpt": "6cc862ee6c3ef4367c25fa14b3b0e3c024097d637a396ce9dcabb9c076ed2eed",
+    "drc.rpt": "23c4d604111e5c6dc7a333389772b03b04ae0e5aa0e3027ab04454ed855c0fef",
+    "loops.rpt": "a5eb6d2df740979a23db9555e3f824f4efe0a328f1b5ec40d8fa9082b05c5dfb",
+    "manifest.json": "a19d1296134661853fa87575c3a815df507bb311f2fadd8f356d639d04b4d1d6",
+    "metrics.txt": "05571d59b41f9f5e813b59d9b71264b67831a484e498ebdd55da8e6f01271abf",
+    "route_status.rpt": "4a99aeee86e1c6d44c81709b54a32287ba62dcadb4f4da9e967d6faa9c6baef7",
+    "run.log": "41941e78556333eedbefc187556d150c5cb9338348a1a4daf2374ad97769d60a",
+    "run.tcl": "e28416d9038bcf0bf3dcd1a1360bc757f608c7d1aaf1438131915f3a317019ae",
+    "sources.txt": "df490f218a94413fa83936123eaf3b6790fd5a2723374df53febd24d016604b9",
+    "synth_loops.rpt": "468b2862b6ef6de6df07bf055d9dec691e459ab2c8e4f80ec8e6bf5b4dabdcfc",
+    "synth_util.rpt": "9714ba75da57aa27e2db3bf5fb528d735dc60386f8b705165727698f8954056e",
+    "synth_util_hier.rpt": "866e7ae7880e388b576d2732dcd942653e569fc6e75df99e8398f1fdd37b3069",
+    "timing.rpt": "abf6e17aa59b1d39028ae2776e2efcba62fcc18a38ca1a71e6820357875587f4",
+    "timing_from_host.rpt": "da5833312c17065a6a6752a8a8c4cfe8ee5543ea2eaf49169c35b8ee144acbb6",
+    "timing_to_host.rpt": "48cb4e6cabf8651c286ec75c19f5ce6cfe446559a909dd356b6490af31ce5ab2",
+    "timing_to_stream.rpt": "669213418d13f4c6b8e16e7447260ed2ea126fdcbe1a6fc4ec284159ac292d9f",
+    "util.rpt": "38e4758e1df05756414cc9e451230b27a991f2349db3b40379b3175b851b32f7",
+    "util_hier.rpt": "076870adb33490d29c11a5ee782d530dd8a6f2ef4f8af624c16d0583689be3bb",
+    "util_ram.rpt": "633879bc4774d0054d7a53880f1b848fb59e85bea1934d9097ebd279e6a0f262"
+  },
+  "kind": "ooc",
+  "part": "xc7z020clg400-2",
+  "routing": {
+    "fully routed nets": 46297,
+    "nets with routing errors": 0,
+    "routable nets": 46297
+  },
+  "rtl": {
+    "autonomous_multicore.v": "d9d145b4d112c683549db50c626ab64ead6c631c01866486b9c70b631723e617",
+    "block_fifo.v": "b00607bfa12060c7ad260bdba557773ad33bcd6e49dbf3b27d3f7f354291aa80",
+    "cluster_stream.v": "928f02b6c839097b3ea9f2e5caed48311e0318cb209a10bfa00db247ffa2e351",
+    "core.v": "f580d7536777a2acd25a3c341ef41b12b729263298c922acb24bcb0037f76fc4",
+    "corelet.v": "f3be9d37c5a35927bc8c23fd323c32c9cf6c7257a98813b6f97db8b140668aae",
+    "dual_dma_top.v": "f44e1365a13ab05de776e37bfb3ebc60bd9204db0df230e10a710320741c1fcf",
+    "fifo_sync.v": "8626dc624d3b9a3cd4a29387a5a2e49c83fe60c99ac8c18c257c84fff7aae457",
+    "l0.v": "240d35ea4762b909fe57e8ae0beb771a14a15210680e02c0846d5788db354816",
+    "mac.v": "27b6b4e555bf57e93b2dd1f2b467dc8b00fd6d5cc69c781a97998b5dba8dc1b3",
+    "mac_array.v": "0c75658422a811bd5e321e5415cddc93ef5a5f2a85fc7f3e26f0427b26623b58",
+    "mac_tile.v": "7826c582e4bdb6cca68fc1c8366b17da8b4853065e799529d7413684980ea03b",
+    "ofifo.v": "7989f3b75a2000d03eec86e4ef37a0126f707e49d9eec75723a1032e2212dc0e",
+    "sfu.v": "83c6472c788f1e7b7e05eaf43553e3880c234d0ce46087d85f86df7dd41a8c0f",
+    "tile_sequencer.v": "bc91c2062fa761aadff6cf92cbeaa27e3c8e637adb7088f0b03cc8730d0e8402"
+  },
+  "timing": {
+    "hold_endpoints": 99690,
+    "hold_failing": 0,
+    "pulse_endpoints": 25442,
+    "pulse_failing": 0,
+    "setup_endpoints": 99690,
+    "setup_failing": 0,
+    "ths": 0.0,
+    "tns": 0.0,
+    "tpws": 0.0,
+    "whs": 0.064,
+    "wns": 0.311,
+    "wpws": 3.87
+  },
+  "tool": "Vivado 2018.3",
+  "utilization": {
+    "Block RAM Tile": {
+      "available": 140,
+      "percent": 18.57,
+      "used": 26
+    },
+    "DSPs": {
+      "available": 220,
+      "percent": 0.0,
+      "used": 0
+    },
+    "LUT as Logic": {
+      "available": 53200,
+      "percent": 48.13,
+      "used": 25605
+    },
+    "LUT as Memory": {
+      "available": 17400,
+      "percent": 29.33,
+      "used": 5104
+    },
+    "Slice": {
+      "available": 13300,
+      "percent": 73.94,
+      "used": 9834
+    },
+    "Slice LUTs": {
+      "available": 53200,
+      "percent": 57.72,
+      "used": 30709
+    },
+    "Slice Registers": {
+      "available": 106400,
+      "percent": 17.13,
+      "used": 18222
+    }
+  },
+  "wns_after_route": 0.311,
+  "worst_setup_path": {
+    "from": "cluster0/cores/g_core[1].sequencer/state_reg[1]/C",
+    "levels": "9  (LUT3=1 LUT4=3 LUT5=3 LUT6=2)",
+    "path": "9.262ns  (logic 1.902ns (20.536%)  route 7.360ns (79.464%))",
+    "to": "cluster0/cores/g_core[2].tile_core/next_packet_reg[3]/R"
+  }
+}

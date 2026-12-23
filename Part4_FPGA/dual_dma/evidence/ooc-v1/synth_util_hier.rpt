@@ -1,0 +1,56 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Wed Dec 23 12:41:30 2026
+| Host         : ZiboJiang running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file synth_util_hier.rpt
+| Design       : dual_dma_top
+| Device       : 7z020clg400-2
+| Design State : Synthesized
+--------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------+--------------------------------+------------+------------+---------+------+-------+--------+--------+--------------+
+|          Instance         |             Module             | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP48 Blocks |
++---------------------------+--------------------------------+------------+------------+---------+------+-------+--------+--------+--------------+
+| dual_dma_top              |                          (top) |      32946 |      25778 |    7040 |  128 | 18222 |     26 |      0 |            0 |
+|   (dual_dma_top)          |                          (top) |        123 |        123 |       0 |    0 |   399 |      0 |      0 |            0 |
+|   cluster0                |                 cluster_stream |      16416 |      12832 |    3520 |   64 |  8909 |     13 |      0 |            0 |
+|     (cluster0)            |                 cluster_stream |        133 |        133 |       0 |    0 |   576 |      0 |      0 |            0 |
+|     cores                 |       autonomous_multicore_557 |      16096 |      12512 |    3520 |   64 |  8275 |      8 |      0 |            0 |
+|       (cores)             |       autonomous_multicore_557 |         72 |         72 |       0 |    0 |    65 |      0 |      0 |            0 |
+|       g_core[0].sequencer |             tile_sequencer_560 |        280 |        280 |       0 |    0 |    35 |      0 |      0 |            0 |
+|       g_core[0].tile_core |                       core_561 |       3940 |       3044 |     880 |   16 |  2017 |      2 |      0 |            0 |
+|       g_core[1].sequencer |             tile_sequencer_562 |        177 |        177 |       0 |    0 |    35 |      0 |      0 |            0 |
+|       g_core[1].tile_core |                       core_563 |       3677 |       2781 |     880 |   16 |  2017 |      2 |      0 |            0 |
+|       g_core[2].sequencer |             tile_sequencer_564 |        175 |        175 |       0 |    0 |    35 |      0 |      0 |            0 |
+|       g_core[2].tile_core |                       core_565 |       3693 |       2797 |     880 |   16 |  2018 |      2 |      0 |            0 |
+|       g_core[3].sequencer |             tile_sequencer_566 |        129 |        129 |       0 |    0 |    35 |      0 |      0 |            0 |
+|       g_core[3].tile_core |                       core_567 |       3953 |       3057 |     880 |   16 |  2018 |      2 |      0 |            0 |
+|     input_fifo            |                 block_fifo_558 |         90 |         90 |       0 |    0 |    29 |      1 |      0 |            0 |
+|     result_fifo           | block_fifo__parameterized0_559 |         98 |         98 |       0 |    0 |    29 |      4 |      0 |            0 |
+|   cluster1                |               cluster_stream_0 |      16407 |      12823 |    3520 |   64 |  8914 |     13 |      0 |            0 |
+|     (cluster1)            |               cluster_stream_0 |        129 |        129 |       0 |    0 |   576 |      0 |      0 |            0 |
+|     cores                 |           autonomous_multicore |      16091 |      12507 |    3520 |   64 |  8280 |      8 |      0 |            0 |
+|       (cores)             |           autonomous_multicore |         66 |         66 |       0 |    0 |    65 |      0 |      0 |            0 |
+|       g_core[0].sequencer |                 tile_sequencer |        112 |        112 |       0 |    0 |    35 |      0 |      0 |            0 |
+|       g_core[0].tile_core |                           core |       3938 |       3042 |     880 |   16 |  2019 |      2 |      0 |            0 |
+|       g_core[1].sequencer |               tile_sequencer_1 |        185 |        185 |       0 |    0 |    35 |      0 |      0 |            0 |
+|       g_core[1].tile_core |                         core_2 |       3681 |       2785 |     880 |   16 |  2018 |      2 |      0 |            0 |
+|       g_core[2].sequencer |               tile_sequencer_3 |        209 |        209 |       0 |    0 |    35 |      0 |      0 |            0 |
+|       g_core[2].tile_core |                         core_4 |       3836 |       2940 |     880 |   16 |  2018 |      2 |      0 |            0 |
+|       g_core[3].sequencer |               tile_sequencer_5 |        108 |        108 |       0 |    0 |    35 |      0 |      0 |            0 |
+|       g_core[3].tile_core |                         core_6 |       3956 |       3060 |     880 |   16 |  2020 |      2 |      0 |            0 |
+|     input_fifo            |                     block_fifo |         90 |         90 |       0 |    0 |    29 |      1 |      0 |            0 |
+|     result_fifo           |     block_fifo__parameterized0 |         98 |         98 |       0 |    0 |    29 |      4 |      0 |            0 |
++---------------------------+--------------------------------+------------+------------+---------+------+-------+--------+--------+--------------+
+
+

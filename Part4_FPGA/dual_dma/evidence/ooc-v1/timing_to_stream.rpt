@@ -1,0 +1,208 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Wed Dec 23 12:45:17 2026
+| Host         : ZiboJiang running 64-bit major release  (build 9200)
+| Command      : report_timing -to [get_cells -hier -regexp -filter {NAME =~ ".*cluster[01]/(input|result)_fifo/.*" && IS_SEQUENTIAL}] -max_paths 4 -file timing_to_stream.rpt
+| Design       : dual_dma_top
+| Device       : 7z020-clg400
+| Speed File   : -2  PRODUCTION 1.11 2014-09-11
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             3.420ns  (required time - arrival time)
+  Source:                 cluster_reset_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            cluster0/input_fifo/ram_reg/WEBWE[0]
+                            (rising edge-triggered cell RAMB36E1 clocked by aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (aclk rise@10.000ns - aclk rise@0.000ns)
+  Data Path Delay:        6.029ns  (logic 0.484ns (8.028%)  route 5.545ns (91.972%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 10.748 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=25441, unset)        0.787     0.787    aclk
+    SLICE_X59Y61         FDRE                                         r  cluster_reset_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y61         FDRE (Prop_fdre_C_Q)         0.379     1.166 f  cluster_reset_reg[1]/Q
+                         net (fo=849, routed)         4.432     5.598    cluster0/input_fifo/cluster_reset[0]
+    SLICE_X18Y10         LUT3 (Prop_lut3_I2_O)        0.105     5.703 r  cluster0/input_fifo/write_ptr[8]_i_1/O
+                         net (fo=18, routed)          1.113     6.816    cluster0/input_fifo/push0
+    RAMB36_X1Y2          RAMB36E1                                     r  cluster0/input_fifo/ram_reg/WEBWE[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)      10.000    10.000 r  
+                                                      0.000    10.000 r  aclk (IN)
+                         net (fo=25441, unset)        0.748    10.748    cluster0/input_fifo/aclk
+    RAMB36_X1Y2          RAMB36E1                                     r  cluster0/input_fifo/ram_reg/CLKBWRCLK
+                         clock pessimism              0.000    10.748    
+                         clock uncertainty           -0.035    10.712    
+    RAMB36_X1Y2          RAMB36E1 (Setup_ramb36e1_CLKBWRCLK_WEBWE[0])
+                                                     -0.476    10.236    cluster0/input_fifo/ram_reg
+  -------------------------------------------------------------------
+                         required time                         10.236    
+                         arrival time                          -6.816    
+  -------------------------------------------------------------------
+                         slack                                  3.420    
+
+Slack (MET) :             3.420ns  (required time - arrival time)
+  Source:                 cluster_reset_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            cluster0/input_fifo/ram_reg/WEBWE[7]
+                            (rising edge-triggered cell RAMB36E1 clocked by aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (aclk rise@10.000ns - aclk rise@0.000ns)
+  Data Path Delay:        6.029ns  (logic 0.484ns (8.028%)  route 5.545ns (91.972%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 10.748 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=25441, unset)        0.787     0.787    aclk
+    SLICE_X59Y61         FDRE                                         r  cluster_reset_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y61         FDRE (Prop_fdre_C_Q)         0.379     1.166 f  cluster_reset_reg[1]/Q
+                         net (fo=849, routed)         4.432     5.598    cluster0/input_fifo/cluster_reset[0]
+    SLICE_X18Y10         LUT3 (Prop_lut3_I2_O)        0.105     5.703 r  cluster0/input_fifo/write_ptr[8]_i_1/O
+                         net (fo=18, routed)          1.113     6.816    cluster0/input_fifo/push0
+    RAMB36_X1Y2          RAMB36E1                                     r  cluster0/input_fifo/ram_reg/WEBWE[7]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)      10.000    10.000 r  
+                                                      0.000    10.000 r  aclk (IN)
+                         net (fo=25441, unset)        0.748    10.748    cluster0/input_fifo/aclk
+    RAMB36_X1Y2          RAMB36E1                                     r  cluster0/input_fifo/ram_reg/CLKBWRCLK
+                         clock pessimism              0.000    10.748    
+                         clock uncertainty           -0.035    10.712    
+    RAMB36_X1Y2          RAMB36E1 (Setup_ramb36e1_CLKBWRCLK_WEBWE[7])
+                                                     -0.476    10.236    cluster0/input_fifo/ram_reg
+  -------------------------------------------------------------------
+                         required time                         10.236    
+                         arrival time                          -6.816    
+  -------------------------------------------------------------------
+                         slack                                  3.420    
+
+Slack (MET) :             3.563ns  (required time - arrival time)
+  Source:                 cluster_reset_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            cluster0/input_fifo/ram_reg/WEBWE[3]
+                            (rising edge-triggered cell RAMB36E1 clocked by aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (aclk rise@10.000ns - aclk rise@0.000ns)
+  Data Path Delay:        5.887ns  (logic 0.484ns (8.222%)  route 5.403ns (91.778%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 10.748 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=25441, unset)        0.787     0.787    aclk
+    SLICE_X59Y61         FDRE                                         r  cluster_reset_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y61         FDRE (Prop_fdre_C_Q)         0.379     1.166 f  cluster_reset_reg[1]/Q
+                         net (fo=849, routed)         4.432     5.598    cluster0/input_fifo/cluster_reset[0]
+    SLICE_X18Y10         LUT3 (Prop_lut3_I2_O)        0.105     5.703 r  cluster0/input_fifo/write_ptr[8]_i_1/O
+                         net (fo=18, routed)          0.971     6.674    cluster0/input_fifo/push0
+    RAMB36_X1Y2          RAMB36E1                                     r  cluster0/input_fifo/ram_reg/WEBWE[3]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)      10.000    10.000 r  
+                                                      0.000    10.000 r  aclk (IN)
+                         net (fo=25441, unset)        0.748    10.748    cluster0/input_fifo/aclk
+    RAMB36_X1Y2          RAMB36E1                                     r  cluster0/input_fifo/ram_reg/CLKBWRCLK
+                         clock pessimism              0.000    10.748    
+                         clock uncertainty           -0.035    10.712    
+    RAMB36_X1Y2          RAMB36E1 (Setup_ramb36e1_CLKBWRCLK_WEBWE[3])
+                                                     -0.476    10.236    cluster0/input_fifo/ram_reg
+  -------------------------------------------------------------------
+                         required time                         10.236    
+                         arrival time                          -6.674    
+  -------------------------------------------------------------------
+                         slack                                  3.563    
+
+Slack (MET) :             3.563ns  (required time - arrival time)
+  Source:                 cluster_reset_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            cluster0/input_fifo/ram_reg/WEBWE[4]
+                            (rising edge-triggered cell RAMB36E1 clocked by aclk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (aclk rise@10.000ns - aclk rise@0.000ns)
+  Data Path Delay:        5.887ns  (logic 0.484ns (8.222%)  route 5.403ns (91.778%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.039ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.748ns = ( 10.748 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.787ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=25441, unset)        0.787     0.787    aclk
+    SLICE_X59Y61         FDRE                                         r  cluster_reset_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y61         FDRE (Prop_fdre_C_Q)         0.379     1.166 f  cluster_reset_reg[1]/Q
+                         net (fo=849, routed)         4.432     5.598    cluster0/input_fifo/cluster_reset[0]
+    SLICE_X18Y10         LUT3 (Prop_lut3_I2_O)        0.105     5.703 r  cluster0/input_fifo/write_ptr[8]_i_1/O
+                         net (fo=18, routed)          0.971     6.674    cluster0/input_fifo/push0
+    RAMB36_X1Y2          RAMB36E1                                     r  cluster0/input_fifo/ram_reg/WEBWE[4]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)      10.000    10.000 r  
+                                                      0.000    10.000 r  aclk (IN)
+                         net (fo=25441, unset)        0.748    10.748    cluster0/input_fifo/aclk
+    RAMB36_X1Y2          RAMB36E1                                     r  cluster0/input_fifo/ram_reg/CLKBWRCLK
+                         clock pessimism              0.000    10.748    
+                         clock uncertainty           -0.035    10.712    
+    RAMB36_X1Y2          RAMB36E1 (Setup_ramb36e1_CLKBWRCLK_WEBWE[4])
+                                                     -0.476    10.236    cluster0/input_fifo/ram_reg
+  -------------------------------------------------------------------
+                         required time                         10.236    
+                         arrival time                          -6.674    
+  -------------------------------------------------------------------
+                         slack                                  3.563    
+
+
+
+
