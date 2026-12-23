@@ -1,0 +1,17 @@
+["F:\\Vivado\\SDK\\2018.3\\bin\\xsct.bat", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\scripts\\board.tcl", "scan", "210512180081"]
+SDK_VERSION=xsct 2018.3
+SW Build 0 on 
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+  1  Digilent JTAG-HS1 210512180081
+     2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)
+        4  bscan-switch (idcode 04900101 irlen 1 fpga)
+           5  unknown (idcode 04900220 irlen 1 fpga)
+  1  APU
+     2  ARM Cortex-A9 MPCore #0 (Running)
+     3  ARM Cortex-A9 MPCore #1 (Running)
+  4  xc7z020
+     5  Legacy Debug Hub
+BOARD_FOUND serial=210512180081 cpu0=2 pl=4
+
+EXIT_CODE: 0

@@ -1,0 +1,377 @@
+{
+  "bitstream_sha256": "23a46fe886fa21831cdb701126dc974a8ee8954cc1b277de64ae5d98731433da",
+  "board": "ALINX AX7020",
+  "cable": "210512180081",
+  "elf_sha256": {
+    "fault": "f2ba4f1ec0ac49931deb7c7e0ae587e104da03280ca0b4eeadd787cff617d368",
+    "test": "83f9b6a8ade85ac046cbdc3b1c5e7a83c5d5de9a84addbb28a5f4fd6ab6f18c9"
+  },
+  "fault": {
+    "cold": {
+      "blocked0_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "blocked1_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "cluster0_extra_cycles": {
+        "output": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "release": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        }
+      },
+      "cluster1_extra_cycles": {
+        "output": {
+          "max": 38,
+          "median": 11.0,
+          "min": 11
+        },
+        "release": {
+          "max": 38,
+          "median": 11.0,
+          "min": 11
+        }
+      },
+      "flush_us": {
+        "max": 44.211,
+        "median": 16.947,
+        "min": 16.92
+      },
+      "invalidate_us": {
+        "max": 29.691,
+        "median": 29.319,
+        "min": 29.319
+      },
+      "output_cycles": {
+        "max": 2656,
+        "median": 2629.0,
+        "min": 2629
+      },
+      "release_cycles": {
+        "max": 2587,
+        "median": 2560.0,
+        "min": 2560
+      },
+      "simulated": {
+        "output": 2618,
+        "release": 2549
+      },
+      "start_us": {
+        "max": 2.16,
+        "median": 2.13,
+        "min": 2.124
+      },
+      "starved0_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "starved1_cycles": {
+        "max": 39,
+        "median": 12.0,
+        "min": 12
+      },
+      "stored_us": {
+        "max": 29.655,
+        "median": 29.16,
+        "min": 29.136
+      },
+      "total_us": {
+        "max": 58.974,
+        "median": 58.479,
+        "min": 58.455
+      }
+    },
+    "failed_runs": 200,
+    "mismatches_per_run": 8,
+    "pl_clock_mhz": 100.0,
+    "ticks_per_second": 333333343,
+    "values_compared": 1638400,
+    "warm": {
+      "blocked0_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "blocked1_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "cluster0_extra_cycles": {
+        "output": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "release": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        }
+      },
+      "cluster1_extra_cycles": {
+        "output": {
+          "max": 37,
+          "median": 11.0,
+          "min": 11
+        },
+        "release": {
+          "max": 37,
+          "median": 11.0,
+          "min": 11
+        }
+      },
+      "flush_us": {
+        "max": 0.534,
+        "median": 0.531,
+        "min": 0.504
+      },
+      "invalidate_us": {
+        "max": 29.319,
+        "median": 29.319,
+        "min": 29.319
+      },
+      "output_cycles": {
+        "max": 2367,
+        "median": 2341.0,
+        "min": 2341
+      },
+      "release_cycles": {
+        "max": 2190,
+        "median": 2164.0,
+        "min": 2164
+      },
+      "simulated": {
+        "output": 2330,
+        "release": 2153
+      },
+      "start_us": {
+        "max": 2.136,
+        "median": 2.13,
+        "min": 2.124
+      },
+      "starved0_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "starved1_cycles": {
+        "max": 38,
+        "median": 12.0,
+        "min": 12
+      },
+      "stored_us": {
+        "max": 26.655,
+        "median": 26.64,
+        "min": 26.223
+      },
+      "total_us": {
+        "max": 55.974,
+        "median": 55.959,
+        "min": 55.542
+      }
+    }
+  },
+  "files": {
+    "record_fault.bin": "038f950fc613560ae125b94af3057b36e0388c5ebdb388dea3025cccb82974b0",
+    "record_test.bin": "7783e6ae25af3ee2981a9415ba93137eb910426179f702b8ae3eb49d6938bafd",
+    "run_fault.log": "a6e9d19ea9c2d0700b86ee31d4d280c6ce7c1f047b0ee202a14e7ebb6773299c",
+    "run_test.log": "7fd2dd9b0b5bb8296bd7182625e42966ba6bfd8a0f5da1c8e49231acaf32f023",
+    "runs_fault.csv": "28538eff74f6b37e6a4a5da8f7cedd43282620eb980bda2a5c69855d36a43975",
+    "runs_test.csv": "1b3ba9a15f0c704e9339df8393e4403163099104b0c66872b855a50aa67f64b8",
+    "scan.log": "2c539af3f2beab18a2cfe1a6084c81ec05790f413df8921b644ca470f421cc97",
+    "sdk.log": "b5ec2d3526e4e24b57cf78307ea7ccce594c241e663fc57d52048536d7952c21"
+  },
+  "hdf_sha256": "02602fff73b3dbbdbb1386d4c12dff06c0538150970cd7438e0ff326d842c2e8",
+  "kind": "board",
+  "main_c_sha256": "ec86adc517b7fda16c9d31bda34a2d81ed465dce4597bc613c598b915f420c73",
+  "test": {
+    "cold": {
+      "blocked0_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "blocked1_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "cluster0_extra_cycles": {
+        "output": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "release": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        }
+      },
+      "cluster1_extra_cycles": {
+        "output": {
+          "max": 46,
+          "median": 11.0,
+          "min": 11
+        },
+        "release": {
+          "max": 46,
+          "median": 11.0,
+          "min": 11
+        }
+      },
+      "flush_us": {
+        "max": 45.231,
+        "median": 16.947,
+        "min": 16.92
+      },
+      "invalidate_us": {
+        "max": 29.619,
+        "median": 29.319,
+        "min": 29.319
+      },
+      "output_cycles": {
+        "max": 2664,
+        "median": 2629.0,
+        "min": 2629
+      },
+      "release_cycles": {
+        "max": 2595,
+        "median": 2560.0,
+        "min": 2560
+      },
+      "simulated": {
+        "output": 2618,
+        "release": 2549
+      },
+      "start_us": {
+        "max": 2.172,
+        "median": 2.157,
+        "min": 2.127
+      },
+      "starved0_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "starved1_cycles": {
+        "max": 47,
+        "median": 12.0,
+        "min": 12
+      },
+      "stored_us": {
+        "max": 29.676,
+        "median": 29.19,
+        "min": 29.151
+      },
+      "total_us": {
+        "max": 58.995,
+        "median": 58.509,
+        "min": 58.47
+      }
+    },
+    "failed_runs": 0,
+    "mismatches_per_run": 0,
+    "pl_clock_mhz": 100.0,
+    "ticks_per_second": 333333343,
+    "values_compared": 1638400,
+    "warm": {
+      "blocked0_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "blocked1_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "cluster0_extra_cycles": {
+        "output": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "release": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        }
+      },
+      "cluster1_extra_cycles": {
+        "output": {
+          "max": 33,
+          "median": 11.0,
+          "min": 11
+        },
+        "release": {
+          "max": 33,
+          "median": 11.0,
+          "min": 11
+        }
+      },
+      "flush_us": {
+        "max": 0.531,
+        "median": 0.531,
+        "min": 0.504
+      },
+      "invalidate_us": {
+        "max": 29.319,
+        "median": 29.319,
+        "min": 29.319
+      },
+      "output_cycles": {
+        "max": 2363,
+        "median": 2341.0,
+        "min": 2341
+      },
+      "release_cycles": {
+        "max": 2186,
+        "median": 2164.0,
+        "min": 2164
+      },
+      "simulated": {
+        "output": 2330,
+        "release": 2153
+      },
+      "start_us": {
+        "max": 2.166,
+        "median": 2.158,
+        "min": 2.127
+      },
+      "starved0_cycles": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "starved1_cycles": {
+        "max": 34,
+        "median": 12.0,
+        "min": 12
+      },
+      "stored_us": {
+        "max": 26.688,
+        "median": 26.664,
+        "min": 26.223
+      },
+      "total_us": {
+        "max": 56.007,
+        "median": 55.983,
+        "min": 55.542
+      }
+    }
+  },
+  "vectors_sha256": "f946fa420fc9cd19f9abf3e47e3f5e39086665e2c0f171eec85df240bad75e4b"
+}

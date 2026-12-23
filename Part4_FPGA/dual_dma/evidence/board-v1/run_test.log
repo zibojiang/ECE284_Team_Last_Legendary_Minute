@@ -1,0 +1,40 @@
+["F:\\Vivado\\SDK\\2018.3\\bin\\xsct.bat", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\scripts\\board.tcl", "run", "210512180081", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\work\\y1\\sys.bit", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\work\\y1\\sys.hdf", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\work\\y1\\sdk\\hw\\ps7_init.tcl", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\work\\y1\\sdk\\test\\Release\\test.elf", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\work\\y1\\board125539\\record_test.bin", "4816"]
+SDK_VERSION=xsct 2018.3
+SW Build 0 on 
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+initializing
+  0%    0MB   0.0MB/s  ??:?? ETA
+ 21%    0MB   1.6MB/s  ??:?? ETA
+ 36%    1MB   1.4MB/s  ??:?? ETA
+ 51%    1MB   1.3MB/s  ??:?? ETA
+ 66%    2MB   1.3MB/s  ??:?? ETA
+ 79%    3MB   1.2MB/s  ??:?? ETA
+ 92%    3MB   1.2MB/s  00:00 ETA
+100%    3MB   1.2MB/s  00:03    
+INFO: [Hsi 55-1698] elapsed time for repository loading 1 seconds
+ACCEL_ID=0x44444d41
+
+Downloading Program -- F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_FPGA/dual_dma/work/y1/sdk/test/Release/test.elf
+	section, .text: 0x00100000 - 0x0010254b
+	section, .init: 0x0010254c - 0x00102563
+	section, .fini: 0x00102564 - 0x0010257b
+	section, .rodata: 0x0010257c - 0x0010eeab
+	section, .data: 0x0010eeb0 - 0x0010f31f
+	section, .eh_frame: 0x0010f320 - 0x0010f323
+	section, .mmu_tbl: 0x00110000 - 0x00113fff
+	section, .init_array: 0x00114000 - 0x00114003
+	section, .fini_array: 0x00114004 - 0x00114007
+	section, .bss: 0x00114040 - 0x001209ab
+	section, .heap: 0x001209ac - 0x001229af
+	section, .stack: 0x001229b0 - 0x001261af
+
+  0%    0MB   0.0MB/s  ??:?? ETA
+100%    0MB   0.4MB/s  00:00    
+
+Setting PC to Program Start Address 0x00100000
+Successfully downloaded F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_FPGA/dual_dma/work/y1/sdk/test/Release/test.elf
+RECORD_STATE=2
+BOARD_RUN_COMPLETED
+
+EXIT_CODE: 0
