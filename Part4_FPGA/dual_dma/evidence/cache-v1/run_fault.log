@@ -1,0 +1,40 @@
+["F:\\Vivado\\SDK\\2018.3\\bin\\xsct.bat", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\scripts\\board.tcl", "run", "210512180081", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\work\\y1\\sys.bit", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\work\\y1\\sys.hdf", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\work\\y1\\sdk_cache\\hw\\ps7_init.tcl", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\work\\y1\\sdk_cache\\fault\\Release\\fault.elf", "F:\\projects\\zynq_research\\ECE284_Team_Last_Legendary_Minute\\Part4_FPGA\\dual_dma\\work\\y1\\cache143326\\record_fault.bin", "20148"]
+SDK_VERSION=xsct 2018.3
+SW Build 0 on 
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+initializing
+  0%    0MB   0.0MB/s  ??:?? ETA
+ 21%    0MB   1.6MB/s  ??:?? ETA
+ 36%    1MB   1.4MB/s  ??:?? ETA
+ 51%    1MB   1.3MB/s  ??:?? ETA
+ 66%    2MB   1.3MB/s  ??:?? ETA
+ 79%    3MB   1.2MB/s  ??:?? ETA
+ 96%    3MB   1.2MB/s  00:00 ETA
+100%    3MB   1.2MB/s  00:03    
+INFO: [Hsi 55-1698] elapsed time for repository loading 0 seconds
+ACCEL_ID=0x44444d41
+
+Downloading Program -- F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_FPGA/dual_dma/work/y1/sdk_cache/fault/Release/fault.elf
+	section, .text: 0x00100000 - 0x00102e37
+	section, .init: 0x00102e38 - 0x00102e4f
+	section, .fini: 0x00102e50 - 0x00102e67
+	section, .rodata: 0x00102e68 - 0x0010f797
+	section, .data: 0x0010f798 - 0x0010fc07
+	section, .eh_frame: 0x0010fc08 - 0x0010fc0b
+	section, .mmu_tbl: 0x00110000 - 0x00113fff
+	section, .init_array: 0x00114000 - 0x00114003
+	section, .fini_array: 0x00114004 - 0x00114007
+	section, .bss: 0x00114040 - 0x001189ab
+	section, .heap: 0x001189ac - 0x0011a9af
+	section, .stack: 0x0011a9b0 - 0x0011e1af
+
+  0%    0MB   0.0MB/s  ??:?? ETA
+100%    0MB   0.4MB/s  00:00    
+
+Setting PC to Program Start Address 0x00100000
+Successfully downloaded F:/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part4_FPGA/dual_dma/work/y1/sdk_cache/fault/Release/fault.elf
+RECORD_STATE=3
+BOARD_RUN_COMPLETED
+
+EXIT_CODE: 0

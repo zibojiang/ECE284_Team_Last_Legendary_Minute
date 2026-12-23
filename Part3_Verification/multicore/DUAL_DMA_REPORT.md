@@ -2,7 +2,7 @@
 
 **2 个 DMA 的版本已经在 AX7020 上以 100 MHz 运行，结果全部正确。** VGG16 的 512 通道层首次加载用 2,629 拍，权重常驻用 2,341 拍（中位数），只比仿真多 11 拍。仿真里它比 1 个 DMA 快 1.70 倍（首次加载）和 1.88 倍（权重常驻）。整机占 XC7Z020 的 65.6% LUT，100 MHz 下还有 0.488 ns 建立裕量。
 
-从启动 DMA 到结果写进内存，首次加载是 29.19 µs，权重常驻是 26.66 µs。CPU 要再过 29.3 µs 才能读结果，因为它得先作废自己缓存里的旧数据。这一步现在比计算本身还长，是下一个该优化的地方。
+从启动 DMA 到结果写进内存，首次加载是 29.19 µs，权重常驻是 26.66 µs。CPU 读结果前要先作废自己缓存里的旧数据。原来等 DMA 写完再做，要多等约 30 µs，比计算本身还长。现在改成在硬件计算的同时作废，首次加载只多等 0.9 µs，权重常驻多等 2.3 µs。从启动 DMA 到 CPU 可以读结果，首次加载从 60.02 µs 降到 30.16 µs，权重常驻从 57.14 µs 降到 28.96 µs。
 
 ## 结构
 
@@ -126,11 +126,45 @@ Vivado 2018.3 布线后，芯片是 xc7z020clg400-2，没有用 DSP：
 
 **硬件比仿真多 11 拍（0.11 µs），因为簇 1 开头要等数据。** 它的 DMA 最后才启动，启动信号来的时候第一拍数据还没到，通常要等 12 拍，最多的一次一共等了 47 拍。每一次都是等 n 拍就晚 n−1 拍，仿真里让 DMA1 晚到也是这个关系。簇 0 在 200 次里每次都和仿真一拍不差。它从没等过输入，两个簇的输出也从没被挡过，说明 DDR 供得上两个 DMA 同时工作。
 
-**CPU 看到的总时间比仿真周期换算的多 32.3 µs（首次加载）和 32.7 µs（权重常驻），几乎都是软件开销。** 其中 29.32 µs 是作废缓存。Xilinx 的 `Xil_DCacheInvalidateRange` 每次只处理 32 字节，32 KB 要循环 1,024 次，每次都等二级缓存同步，约 29 ns。这和加速器无关。
+**CPU 看到的总时间比仿真周期换算的多 32.3 µs（首次加载）和 32.7 µs（权重常驻），几乎都是软件开销。** 其中 29.32 µs 是作废缓存。Xilinx 的 `Xil_DCacheInvalidateRange` 每次只处理 32 字节，32 KB 要循环 1,024 次，每次都等二级缓存同步，约 29 ns。这和加速器无关，[下一节](#缩短缓存处理)把它缩短了。
 
-启动前还要把输入写回内存，没有算在上表里：首次加载 16.95 µs（18,720 字节），权重常驻 0.53 µs（288 字节）。
+启动前还要把输入写回内存，没有算在上表里：首次加载 16.95 µs（18,720 字节），权重常驻 0.53 µs（288 字节）。这个程序只在开头写一次输入，以后写回时数据已经不在缓存里。如果 CPU 刚写过输入，数据还在缓存里，这一步要 44.18 µs 和 1.03 µs（下一节的测试测到的）。
 
 **改坏一个权重的版本，200 次全部报错。** 每次都是 8 个数值不一致，和仿真里改坏同一个权重时一样多。
+
+## 缩短缓存处理
+
+结果由 DMA 直接写进 DDR，CPU 的缓存里可能还留着旧值，读之前必须作废。上面的程序等 DMA 写完才开始作废。其实硬件计算时 CPU 一直在等，这段时间正好可以用。新做法在 [cache.h](../../Part4_FPGA/dual_dma/software/cache.h) 里：
+
+1. 启动 DMA 和加速器。
+2. 把结果区的内存属性改成 Device，这样 CPU 不会又把旧数据提前读进缓存。
+3. 作废结果区的所有缓存行，用 24.75 µs。
+4. 等 DMA 写完，把属性改回来，用 0.60 µs，然后就能读结果。
+
+对比用同一块板子、同一个比特流和同一层数据，每种做法跑 100 次首次加载和 100 次权重常驻。时间都从启动 DMA 算起，取中位数：
+
+| 做法 | 权重 | 结果写进 DDR | CPU 可以读结果 | CPU 读完 32 KB |
+|---|---|---:|---:|---:|
+| 原来的：DMA 写完再作废 | 首次加载 | 29.15 µs | 60.02 µs | 113.07 µs |
+| 原来的：DMA 写完再作废 | 常驻 | 26.27 µs | 57.14 µs | 110.17 µs |
+| 结果区不进缓存 | 首次加载 | 29.14 µs | 29.23 µs | 98.30 µs |
+| 结果区不进缓存 | 常驻 | 26.60 µs | 26.68 µs | 95.61 µs |
+| **计算时作废，读时预取** | 首次加载 | 29.56 µs | **30.16 µs** | **48.59 µs** |
+| **计算时作废，读时预取** | 常驻 | 28.36 µs | **28.96 µs** | **47.32 µs** |
+
+- **因为缓存多等的时间，从约 31 µs 降到 0.9 µs（首次加载）和 2.3 µs（权重常驻）。** 这是和“结果区不进缓存”比，那种做法完全不用作废。权重常驻多等一些，是因为硬件约 26.3 µs 就写完了，CPU 到 27.56 µs 才作废完。
+- **读 32 KB 结果从 53 µs 降到 18 µs，这是另一项改动。** 二级缓存改成一次取两行、提前 8 行预取，读循环也提前 128 字节预取。它和怎样作废无关，原来的做法也可以用。
+- **硬件周期没有变。** 每种做法的中位数都是 2,629 拍（首次加载）和 2,340 拍（权重常驻）。
+- **结果全部正确。** 三种做法一共 600 次运行，4,915,200 个数值零差异，也没有读到旧值。对照组什么都不做，200 次运行每次 8,192 个数全是旧值；改坏一个权重的版本，600 次全部报错。这两组对照说明测试查得出错误。
+- “原来的”这两行比上一节慢 1.2–1.5 µs，因为这次每次运行前都特意让旧数据留在缓存里。
+
+没有采用的做法：
+
+- **结果区不进缓存**：DMA 一写完就能读，但每次读都要访问 DDR，读完 32 KB 要 69 µs。
+- **先作废全部二级缓存行，再作废一级缓存行**：比原来的函数还慢。这是早期试验，没有归档。
+- **让 DMA 走 ACP 口，直接写进 CPU 的二级缓存**：没有做，要重新布线。Zynq-7000 只有一个 64 位的 ACP 口，100 MHz 下写 32 KB 结果至少要 4,096 拍，比现在整个任务还长。读的时间也省不了多少：数据在二级缓存里时，读 32 KB 实测是 16.58 µs，只比现在从 DDR 读快 1.6 µs。
+
+用这个做法有几个条件：结果区要单独占一个 1 MB 的内存段；DMA 工作期间 CPU 不能访问它；启动时里面不能有还没写回的数据。二级缓存的预取设置对 CPU 上的所有程序都生效。
 
 ## 限制
 
@@ -139,17 +173,18 @@ Vivado 2018.3 布线后，芯片是 xc7z020clg400-2，没有用 DSP：
 - 测试时板上没有别的程序访问 DDR。跑 Linux 或者有别的外设同时用内存时，等待可能变多，没有测。
 - 一块板子，一个比特流。功耗没有测。
 - 每个核有 16 个权重槽，两个簇一共能常驻 1,024 个输出通道的权重。换别的层要重新加载。
-- 作废缓存的 29.3 µs 还没有优化。可以试的办法是让 DMA 走能和 CPU 缓存保持一致的 ACP 口，或者把结果区设成不缓存，都没有做。
+- 新的缓存处理只在裸机程序上测过，没有在 Linux 下测。原来的测试程序 `main.c` 没有改，仍然等 DMA 写完再作废。
 
 ## 复现
 
-从仓库根目录运行。前三条只复核归档，不需要任何工具：
+从仓库根目录运行。先复核归档，这四条不需要任何工具：
 
 ```powershell
 $py = 'F:\Anaconda\python.exe'
 & $py -B Part3_Verification/multicore/run_dual_dma.py --verify dual-dma-v1
 & $py -B Part4_FPGA/dual_dma/scripts/build.py verify
 & $py -B Part4_FPGA/dual_dma/scripts/board.py verify
+& $py -B Part4_FPGA/dual_dma/scripts/cache_board.py verify
 ```
 
 重新仿真要有 Verilator（Windows 上可以装在 WSL2 里），约 1 分钟；加上 `--icarus` 约 2 分钟：
@@ -166,8 +201,10 @@ $py = 'F:\Anaconda\python.exe'
 & $py -B Part4_FPGA/dual_dma/scripts/board.py scan
 & $py -B Part4_FPGA/dual_dma/scripts/board.py sdk --tag y2
 & $py -B Part4_FPGA/dual_dma/scripts/board.py run --tag y2
+& $py -B Part4_FPGA/dual_dma/scripts/cache_board.py sdk --tag y2
+& $py -B Part4_FPGA/dual_dma/scripts/cache_board.py run --tag y2
 ```
 
-`scan` 只看 JTAG 上有没有板子。`run` 会复位板子，把比特流和程序载入内存，不写 Flash。
+`scan` 只看 JTAG 上有没有板子。`run` 会复位板子，把比特流和程序载入内存，不写 Flash。`cache_board.py` 做的是几种缓存处理的对比。
 
-归档：[仿真](results/dual-dma-v1/summary.json) · [模块级布线](../../Part4_FPGA/dual_dma/evidence/ooc-v1/summary.json) · [整机布线](../../Part4_FPGA/dual_dma/evidence/system-v1/summary.json) · [上板](../../Part4_FPGA/dual_dma/evidence/board-v1/summary.json)（[逐次记录](../../Part4_FPGA/dual_dma/evidence/board-v1/runs_test.csv)）。寄存器和软件步骤见 [Part4_FPGA/dual_dma](../../Part4_FPGA/dual_dma/README.md)。
+归档：[仿真](results/dual-dma-v1/summary.json) · [模块级布线](../../Part4_FPGA/dual_dma/evidence/ooc-v1/summary.json) · [整机布线](../../Part4_FPGA/dual_dma/evidence/system-v1/summary.json) · [上板](../../Part4_FPGA/dual_dma/evidence/board-v1/summary.json)（[逐次记录](../../Part4_FPGA/dual_dma/evidence/board-v1/runs_test.csv)） · [缓存对比](../../Part4_FPGA/dual_dma/evidence/cache-v1/summary.json)（[逐次记录](../../Part4_FPGA/dual_dma/evidence/cache-v1/runs_test.csv)）。寄存器和软件步骤见 [Part4_FPGA/dual_dma](../../Part4_FPGA/dual_dma/README.md)。

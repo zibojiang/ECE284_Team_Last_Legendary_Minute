@@ -12,13 +12,14 @@ python -B Part3_Verification/multicore/run_speedup.py --verify speedup-32b
 
 ## 实验索引
 
-[8 核接 2 个 DMA](DUAL_DMA_REPORT.md) 把 8 个核分成两个簇，每个簇接一个 AXI DMA，已经在 AX7020 上以 100 MHz 运行，结果全部正确。512 通道层从启动到最后一个结果送出，仿真里首次加载是 2,618 拍，权重常驻是 2,330 拍，板上各多 11 拍。报告里有周期、面积、时序和上板时间。
+[8 核接 2 个 DMA](DUAL_DMA_REPORT.md) 把 8 个核分成两个簇，每个簇接一个 AXI DMA，已经在 AX7020 上以 100 MHz 运行，结果全部正确。512 通道层从启动到最后一个结果送出，仿真里首次加载是 2,618 拍，权重常驻是 2,330 拍，板上各多 11 拍。报告里有周期、面积、时序、上板时间和缓存处理的对比。
 
 ```powershell
-# 前三条只复核归档；最后一条重新仿真，需要 Verilator（Windows 上可以装在 WSL2 里）
+# 前四条只复核归档；最后一条重新仿真，需要 Verilator（Windows 上可以装在 WSL2 里）
 python -B Part3_Verification/multicore/run_dual_dma.py --verify dual-dma-v1
 python -B Part4_FPGA/dual_dma/scripts/build.py verify
 python -B Part4_FPGA/dual_dma/scripts/board.py verify
+python -B Part4_FPGA/dual_dma/scripts/cache_board.py verify
 python -B Part3_Verification/multicore/run_dual_dma.py --tag my-dual-dma
 ```
 

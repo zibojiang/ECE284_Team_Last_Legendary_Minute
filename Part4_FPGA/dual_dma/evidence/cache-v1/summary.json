@@ -1,0 +1,1042 @@
+{
+  "bitstream_sha256": "23a46fe886fa21831cdb701126dc974a8ee8954cc1b277de64ae5d98731433da",
+  "board": "ALINX AX7020",
+  "cable": "210512180081",
+  "elf_sha256": {
+    "fault": "cf080e5b4c186eb48842bd60767bc0c3f31249748ede40659d8590bfb9db749e",
+    "test": "880260cbbca1f32670836fe4551ac21412cdfb6504880275954bd4df6a7b98ed"
+  },
+  "fault": {
+    "l2_id": "0x410000c8",
+    "micro": {
+      "bsp_invalidate": {
+        "max": 30.933,
+        "median": 30.891,
+        "min": 30.873
+      },
+      "drop": {
+        "max": 24.969,
+        "median": 24.747,
+        "min": 24.747
+      },
+      "map": {
+        "max": 0.669,
+        "median": 0.619,
+        "min": 0.618
+      },
+      "read_ahead": {
+        "max": 37.827,
+        "median": 36.874,
+        "min": 36.144
+      },
+      "read_fast": {
+        "max": 19.05,
+        "median": 18.276,
+        "min": 17.562
+      },
+      "read_l2": {
+        "max": 16.86,
+        "median": 16.555,
+        "min": 16.401
+      },
+      "read_plain": {
+        "max": 53.142,
+        "median": 52.962,
+        "min": 52.716
+      },
+      "read_uncached": {
+        "max": 69.102,
+        "median": 69.099,
+        "min": 68.835
+      }
+    },
+    "midr": "0x413fc090",
+    "mismatches_per_run": 8,
+    "pl_clock_mhz": 100.0,
+    "strategies": {
+      "bsp_cold": {
+        "clean_us": {
+          "max": 44.262,
+          "median": 44.199,
+          "min": 44.157
+        },
+        "consumed_us": {
+          "max": 113.334,
+          "median": 112.785,
+          "min": 112.575
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 11,
+          "median": 11.0,
+          "min": 11
+        },
+        "maintenance_us": {
+          "max": 31.161,
+          "median": 30.867,
+          "min": 30.867
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 53.175,
+          "median": 52.795,
+          "min": 52.596
+        },
+        "readable_us": {
+          "max": 60.276,
+          "median": 59.991,
+          "min": 59.958
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.148,
+          "median": 2.112,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 29.178,
+          "median": 29.124,
+          "min": 29.091
+        }
+      },
+      "bsp_warm": {
+        "clean_us": {
+          "max": 1.095,
+          "median": 1.047,
+          "min": 0.99
+        },
+        "consumed_us": {
+          "max": 113.541,
+          "median": 110.152,
+          "min": 109.746
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 42,
+          "median": 10.0,
+          "min": 9
+        },
+        "maintenance_us": {
+          "max": 30.894,
+          "median": 30.867,
+          "min": 30.867
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 56.424,
+          "median": 53.047,
+          "min": 52.644
+        },
+        "readable_us": {
+          "max": 57.567,
+          "median": 57.108,
+          "min": 57.078
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.145,
+          "median": 2.112,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 26.7,
+          "median": 26.241,
+          "min": 26.211
+        }
+      },
+      "none_cold": {
+        "clean_us": {
+          "max": 44.31,
+          "median": 44.202,
+          "min": 44.151
+        },
+        "consumed_us": {
+          "max": 54.186,
+          "median": 53.107,
+          "min": 51.951
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 45,
+          "median": 11.0,
+          "min": 11
+        },
+        "maintenance_us": {
+          "max": 0.126,
+          "median": 0.078,
+          "min": 0.078
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 25.017,
+          "median": 23.871,
+          "min": 22.734
+        },
+        "readable_us": {
+          "max": 29.673,
+          "median": 29.211,
+          "min": 29.169
+        },
+        "stale": {
+          "max": 8192,
+          "median": 8192.0,
+          "min": 8192
+        },
+        "start_us": {
+          "max": 2.145,
+          "median": 2.112,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 29.547,
+          "median": 29.121,
+          "min": 29.091
+        }
+      },
+      "none_warm": {
+        "clean_us": {
+          "max": 1.095,
+          "median": 1.047,
+          "min": 1.005
+        },
+        "consumed_us": {
+          "max": 49.584,
+          "median": 48.307,
+          "min": 47.343
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 41,
+          "median": 10.0,
+          "min": 9
+        },
+        "maintenance_us": {
+          "max": 0.114,
+          "median": 0.078,
+          "min": 0.078
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 23.289,
+          "median": 22.003,
+          "min": 21.015
+        },
+        "readable_us": {
+          "max": 26.766,
+          "median": 26.325,
+          "min": 26.28
+        },
+        "stale": {
+          "max": 8192,
+          "median": 8192.0,
+          "min": 8192
+        },
+        "start_us": {
+          "max": 2.142,
+          "median": 2.112,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 26.688,
+          "median": 26.238,
+          "min": 26.202
+        }
+      },
+      "overlap_cold": {
+        "clean_us": {
+          "max": 42.546,
+          "median": 34.759,
+          "min": 33.921
+        },
+        "consumed_us": {
+          "max": 49.899,
+          "median": 48.307,
+          "min": 47.298
+        },
+        "dropped_us": {
+          "max": 27.678,
+          "median": 27.537,
+          "min": 27.495
+        },
+        "extra_output_cycles": {
+          "max": 42,
+          "median": 11.0,
+          "min": 11
+        },
+        "maintenance_us": {
+          "max": 0.645,
+          "median": 0.6,
+          "min": 0.597
+        },
+        "mapped_us": {
+          "max": 2.895,
+          "median": 2.781,
+          "min": 2.742
+        },
+        "read_us": {
+          "max": 19.734,
+          "median": 18.471,
+          "min": 17.418
+        },
+        "readable_us": {
+          "max": 30.201,
+          "median": 29.727,
+          "min": 29.673
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.145,
+          "median": 2.112,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 29.601,
+          "median": 29.113,
+          "min": 29.073
+        }
+      },
+      "overlap_warm": {
+        "clean_us": {
+          "max": 1.086,
+          "median": 1.038,
+          "min": 0.942
+        },
+        "consumed_us": {
+          "max": 48.051,
+          "median": 47.299,
+          "min": 46.266
+        },
+        "dropped_us": {
+          "max": 27.606,
+          "median": 27.534,
+          "min": 27.495
+        },
+        "extra_output_cycles": {
+          "max": 30,
+          "median": 10.0,
+          "min": 9
+        },
+        "maintenance_us": {
+          "max": 0.63,
+          "median": 0.6,
+          "min": 0.597
+        },
+        "mapped_us": {
+          "max": 2.814,
+          "median": 2.778,
+          "min": 2.742
+        },
+        "read_us": {
+          "max": 19.044,
+          "median": 18.34,
+          "min": 17.346
+        },
+        "readable_us": {
+          "max": 29.034,
+          "median": 28.959,
+          "min": 28.911
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.148,
+          "median": 2.112,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 28.434,
+          "median": 28.354,
+          "min": 28.311
+        }
+      },
+      "uncached_cold": {
+        "clean_us": {
+          "max": 44.598,
+          "median": 44.362,
+          "min": 44.202
+        },
+        "consumed_us": {
+          "max": 98.685,
+          "median": 98.277,
+          "min": 97.932
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 38,
+          "median": 11.0,
+          "min": 11
+        },
+        "maintenance_us": {
+          "max": 0.132,
+          "median": 0.087,
+          "min": 0.078
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 69.12,
+          "median": 69.048,
+          "min": 68.742
+        },
+        "readable_us": {
+          "max": 29.679,
+          "median": 29.22,
+          "min": 29.163
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.145,
+          "median": 2.112,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 29.583,
+          "median": 29.125,
+          "min": 29.076
+        }
+      },
+      "uncached_warm": {
+        "clean_us": {
+          "max": 1.11,
+          "median": 1.08,
+          "min": 1.041
+        },
+        "consumed_us": {
+          "max": 95.88,
+          "median": 95.361,
+          "min": 95.037
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 36,
+          "median": 10.0,
+          "min": 9
+        },
+        "maintenance_us": {
+          "max": 0.132,
+          "median": 0.087,
+          "min": 0.078
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 69.123,
+          "median": 69.018,
+          "min": 68.739
+        },
+        "readable_us": {
+          "max": 26.814,
+          "median": 26.338,
+          "min": 26.283
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.139,
+          "median": 2.112,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 26.703,
+          "median": 26.247,
+          "min": 26.196
+        }
+      }
+    },
+    "ticks_per_second": 333333343,
+    "values_compared": 6553600
+  },
+  "files": {
+    "record_fault.bin": "9eb3a7fc7c594f18639f67a858f878d3f8da5554a63a80ce577640c396b01e12",
+    "record_test.bin": "70420ed6ab97ccf0fc4d27b9aac8e3a6d049c8623445d55a75147a6da4527cb3",
+    "run_fault.log": "74b1e4640de06c00b685ad36bcf1761e3598051bc14cdac59579e4c02d3a9c44",
+    "run_test.log": "ad37ad3d6f1ba900d3c8d8e912316c2cb5f17e2ea39e8b49fed058f91e1cc341",
+    "runs_fault.csv": "db167e85bc10a880937c6f6d377baad7c64dad01e69d7e073078891fe6eea647",
+    "runs_test.csv": "9abedcdc9b2f6a7a6797b51a71b01c5bb178a5834645b03e6929f4421f090c9b",
+    "scan.log": "6cd5e581d2a4c79baa84486a0eeb6505f523d32d8d3eecc6a253d14974e322f1",
+    "sdk.log": "d8dc667de9f1971ad87c8dcf93958bfd85ebf20840b2bb80237c85ad0c1d3021"
+  },
+  "hdf_sha256": "02602fff73b3dbbdbb1386d4c12dff06c0538150970cd7438e0ff326d842c2e8",
+  "kind": "cache",
+  "source_sha256": {
+    "cache.h": "dede3bacc3bfe0517bed059fa65234941c6384e751121d743639b35c4812c4ba",
+    "cache_test.c": "fad0f1832779f910dbe932cae2a9a2816cfb540fc812fe454046b6da7f71c71c"
+  },
+  "test": {
+    "l2_id": "0x410000c8",
+    "micro": {
+      "bsp_invalidate": {
+        "max": 30.93,
+        "median": 30.862,
+        "min": 30.858
+      },
+      "drop": {
+        "max": 24.966,
+        "median": 24.747,
+        "min": 24.747
+      },
+      "map": {
+        "max": 0.66,
+        "median": 0.621,
+        "min": 0.582
+      },
+      "read_ahead": {
+        "max": 37.596,
+        "median": 37.129,
+        "min": 36.063
+      },
+      "read_fast": {
+        "max": 18.615,
+        "median": 18.16,
+        "min": 17.472
+      },
+      "read_l2": {
+        "max": 16.863,
+        "median": 16.584,
+        "min": 16.41
+      },
+      "read_plain": {
+        "max": 53.13,
+        "median": 52.981,
+        "min": 52.716
+      },
+      "read_uncached": {
+        "max": 69.102,
+        "median": 69.099,
+        "min": 68.817
+      }
+    },
+    "midr": "0x413fc090",
+    "mismatches_per_run": 0,
+    "pl_clock_mhz": 100.0,
+    "strategies": {
+      "bsp_cold": {
+        "clean_us": {
+          "max": 44.232,
+          "median": 44.176,
+          "min": 44.142
+        },
+        "consumed_us": {
+          "max": 113.802,
+          "median": 113.071,
+          "min": 112.779
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 39,
+          "median": 11.0,
+          "min": 11
+        },
+        "maintenance_us": {
+          "max": 31.173,
+          "median": 30.867,
+          "min": 30.867
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 53.169,
+          "median": 53.046,
+          "min": 52.761
+        },
+        "readable_us": {
+          "max": 60.768,
+          "median": 60.018,
+          "min": 59.952
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.175,
+          "median": 2.142,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 29.631,
+          "median": 29.151,
+          "min": 29.085
+        }
+      },
+      "bsp_warm": {
+        "clean_us": {
+          "max": 1.077,
+          "median": 1.032,
+          "min": 0.987
+        },
+        "consumed_us": {
+          "max": 110.718,
+          "median": 110.172,
+          "min": 109.797
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 42,
+          "median": 10.0,
+          "min": 9
+        },
+        "maintenance_us": {
+          "max": 30.894,
+          "median": 30.867,
+          "min": 30.867
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 53.16,
+          "median": 53.025,
+          "min": 52.671
+        },
+        "readable_us": {
+          "max": 57.618,
+          "median": 57.141,
+          "min": 57.063
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.175,
+          "median": 2.142,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 26.751,
+          "median": 26.272,
+          "min": 26.196
+        }
+      },
+      "none_cold": {
+        "clean_us": {
+          "max": 44.319,
+          "median": 44.172,
+          "min": 44.139
+        },
+        "consumed_us": {
+          "max": 54.309,
+          "median": 53.23,
+          "min": 52.044
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 42,
+          "median": 11.0,
+          "min": 11
+        },
+        "maintenance_us": {
+          "max": 0.126,
+          "median": 0.078,
+          "min": 0.078
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 25.077,
+          "median": 23.959,
+          "min": 22.827
+        },
+        "readable_us": {
+          "max": 29.718,
+          "median": 29.238,
+          "min": 29.175
+        },
+        "stale": {
+          "max": 8192,
+          "median": 8192.0,
+          "min": 8192
+        },
+        "start_us": {
+          "max": 2.175,
+          "median": 2.142,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 29.631,
+          "median": 29.151,
+          "min": 29.085
+        }
+      },
+      "none_warm": {
+        "clean_us": {
+          "max": 1.086,
+          "median": 1.032,
+          "min": 0.993
+        },
+        "consumed_us": {
+          "max": 49.512,
+          "median": 48.265,
+          "min": 47.091
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 31,
+          "median": 10.0,
+          "min": 9
+        },
+        "maintenance_us": {
+          "max": 0.123,
+          "median": 0.078,
+          "min": 0.078
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 23.16,
+          "median": 21.859,
+          "min": 20.706
+        },
+        "readable_us": {
+          "max": 26.874,
+          "median": 26.352,
+          "min": 26.295
+        },
+        "stale": {
+          "max": 8192,
+          "median": 8192.0,
+          "min": 8192
+        },
+        "start_us": {
+          "max": 2.175,
+          "median": 2.142,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 26.76,
+          "median": 26.265,
+          "min": 26.205
+        }
+      },
+      "overlap_cold": {
+        "clean_us": {
+          "max": 41.025,
+          "median": 34.362,
+          "min": 33.249
+        },
+        "consumed_us": {
+          "max": 50.964,
+          "median": 48.585,
+          "min": 47.514
+        },
+        "dropped_us": {
+          "max": 27.723,
+          "median": 27.564,
+          "min": 27.498
+        },
+        "extra_output_cycles": {
+          "max": 44,
+          "median": 11.0,
+          "min": 11
+        },
+        "maintenance_us": {
+          "max": 0.81,
+          "median": 0.597,
+          "min": 0.597
+        },
+        "mapped_us": {
+          "max": 2.937,
+          "median": 2.808,
+          "min": 2.742
+        },
+        "read_us": {
+          "max": 20.871,
+          "median": 18.466,
+          "min": 17.388
+        },
+        "readable_us": {
+          "max": 30.231,
+          "median": 30.162,
+          "min": 29.712
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.181,
+          "median": 2.142,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 29.634,
+          "median": 29.56,
+          "min": 29.112
+        }
+      },
+      "overlap_warm": {
+        "clean_us": {
+          "max": 1.062,
+          "median": 1.018,
+          "min": 0.894
+        },
+        "consumed_us": {
+          "max": 47.91,
+          "median": 47.32,
+          "min": 46.317
+        },
+        "dropped_us": {
+          "max": 27.612,
+          "median": 27.561,
+          "min": 27.501
+        },
+        "extra_output_cycles": {
+          "max": 11,
+          "median": 10.0,
+          "min": 9
+        },
+        "maintenance_us": {
+          "max": 0.63,
+          "median": 0.597,
+          "min": 0.597
+        },
+        "mapped_us": {
+          "max": 2.856,
+          "median": 2.797,
+          "min": 2.745
+        },
+        "read_us": {
+          "max": 18.978,
+          "median": 18.363,
+          "min": 17.352
+        },
+        "readable_us": {
+          "max": 29.01,
+          "median": 28.956,
+          "min": 28.893
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.175,
+          "median": 2.142,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 28.413,
+          "median": 28.356,
+          "min": 28.296
+        }
+      },
+      "uncached_cold": {
+        "clean_us": {
+          "max": 44.322,
+          "median": 44.223,
+          "min": 44.178
+        },
+        "consumed_us": {
+          "max": 98.784,
+          "median": 98.299,
+          "min": 97.941
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 34,
+          "median": 11.0,
+          "min": 11
+        },
+        "maintenance_us": {
+          "max": 0.132,
+          "median": 0.078,
+          "min": 0.078
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 69.126,
+          "median": 69.055,
+          "min": 68.748
+        },
+        "readable_us": {
+          "max": 29.733,
+          "median": 29.232,
+          "min": 29.16
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.175,
+          "median": 2.139,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 29.625,
+          "median": 29.14,
+          "min": 29.082
+        }
+      },
+      "uncached_warm": {
+        "clean_us": {
+          "max": 1.089,
+          "median": 1.056,
+          "min": 1.026
+        },
+        "consumed_us": {
+          "max": 95.907,
+          "median": 95.607,
+          "min": 95.073
+        },
+        "dropped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "extra_output_cycles": {
+          "max": 42,
+          "median": 10.0,
+          "min": 9
+        },
+        "maintenance_us": {
+          "max": 0.123,
+          "median": 0.078,
+          "min": 0.078
+        },
+        "mapped_us": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "read_us": {
+          "max": 69.123,
+          "median": 69.04,
+          "min": 68.748
+        },
+        "readable_us": {
+          "max": 26.817,
+          "median": 26.679,
+          "min": 26.28
+        },
+        "stale": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0
+        },
+        "start_us": {
+          "max": 2.175,
+          "median": 2.112,
+          "min": 2.106
+        },
+        "stored_us": {
+          "max": 26.739,
+          "median": 26.601,
+          "min": 26.196
+        }
+      }
+    },
+    "ticks_per_second": 333333343,
+    "values_compared": 6553600
+  },
+  "vectors_sha256": "f946fa420fc9cd19f9abf3e47e3f5e39086665e2c0f171eec85df240bad75e4b"
+}

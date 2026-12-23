@@ -2,7 +2,7 @@
 
 **结论**　这次在 i7-14700KF 和 RTX 4080 SUPER 上实测了同一层。八核 FPGA 复用权重时需要 2,245 拍，按 100 MHz 换算为 **22.45 µs**。相对于 CPU 的 23.30 µs 和 GPU 的 30.70 µs，同一份输入的单次延迟比预计为 **1.04× 和 1.37×**。首次加载权重时需要 38.42 µs，慢于两个数据已驻留的软件基准。当前无法证明实板端到端更快。
 
-**后续（2026-12-23）：** 接了 2 个 AXI DMA 的八核版已经在板上测过。权重常驻时，从启动 DMA 到结果写进 DDR 是 26.66 µs，到 CPU 可以读结果是 55.98 µs，单次调用比上面的 CPU 和 GPU 都慢，见 [8 核接 2 个 DMA](DUAL_DMA_REPORT.md)。
+**后续（2026-12-23）：** 接了 2 个 AXI DMA 的八核版已经在板上测过。权重常驻时，从启动 DMA 到结果写进 DDR 是 26.66 µs，到板上的 ARM 可以读结果是 28.96 µs，比上面的 CPU 慢，和 GPU 单次同步调用接近。ARM 把 32 KB 结果全部读完要到 47.32 µs。见 [8 核接 2 个 DMA](DUAL_DMA_REPORT.md)。
 
 [交互式加速比计算器](results/platforms-v1/index.html) · [汇总表](results/platforms-v1/estimates.csv) · [计时配置与样本统计](results/platforms-v1/estimates.json) · [上一版硬件报告](LOCAL_ACCUM_REPORT.md)
 

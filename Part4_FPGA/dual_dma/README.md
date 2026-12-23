@@ -20,6 +20,9 @@ Everything runs from FCLK_CLK0 at 100 MHz. HP0/HP1 share one port of the DDR con
 | [scripts/ps7_ax7020.tcl](scripts/ps7_ax7020.tcl) | PS7 settings of the board, DDR included, from the ALINX example `05_ps_axi_gpio` |
 | [scripts/board.py](scripts/board.py) | Builds the test program, runs it over JTAG and checks the results |
 | [software/main.c](software/main.c) | Bare-metal test, 100 runs with a weight load and 100 with resident weights |
+| [software/cache.h](software/cache.h) | Cache handling that overlaps with the computation |
+| [software/cache_test.c](software/cache_test.c) | Compares four ways to handle the cache, 200 runs each |
+| [scripts/cache_board.py](scripts/cache_board.py) | Builds and runs the cache comparison and checks the results |
 | `evidence/` | Reports, logs and results of the archived runs |
 | `work/` | Generated projects, ignored by Git |
 
@@ -35,6 +38,8 @@ The RTL is in [Part2_RTL/designs/multicore/dual_dma](../../Part2_RTL/designs/mul
 
 For one run, software writes back the input buffers from the data cache, sets TILES and RESIDENT, starts both S2MM channels, then both MM2S channels, and then the clusters. It waits until STATUS reads `0x0202` and both S2MM channels are idle, and invalidates the result buffers before reading them. After an error, reset the DMAs first and then the clusters, so that no beat of an aborted transfer reaches a clean input buffer.
 
+`main.c` invalidates the result buffers after the DMA has finished, which takes about 30 µs. `cache.h` does it while the hardware computes. After the start, software maps the results as Device memory, so that the CPU cannot load old data again, and invalidates their cache lines. When both S2MM channels are idle, it maps the results as cached memory again and can read them 0.6 µs later. The results need a 1 MB section of their own. The CPU must not access it during the run, and it must not hold dirty cache lines at the start.
+
 Weights stay in the cores between runs. A run with RESIDENT set sends only the 144-byte input packet. It must follow a run that loaded the weights with the same tile count, without a reset in between.
 
 ## Run
@@ -47,6 +52,7 @@ $py = 'F:\Anaconda\python.exe'
 # Recheck the archived builds and board results, no tools needed
 & $py -B Part4_FPGA/dual_dma/scripts/build.py verify
 & $py -B Part4_FPGA/dual_dma/scripts/board.py verify
+& $py -B Part4_FPGA/dual_dma/scripts/cache_board.py verify
 
 # Build again; use a new short tag for every run
 & $py -B Part4_FPGA/dual_dma/scripts/build.py ooc --tag o2
@@ -56,4 +62,8 @@ $py = 'F:\Anaconda\python.exe'
 & $py -B Part4_FPGA/dual_dma/scripts/board.py scan
 & $py -B Part4_FPGA/dual_dma/scripts/board.py sdk --tag y2
 & $py -B Part4_FPGA/dual_dma/scripts/board.py run --tag y2
+
+# Cache comparison on the same system build
+& $py -B Part4_FPGA/dual_dma/scripts/cache_board.py sdk --tag y2
+& $py -B Part4_FPGA/dual_dma/scripts/cache_board.py run --tag y2
 ```

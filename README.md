@@ -69,15 +69,16 @@ The eight cores are split into two clusters of four. Each cluster has its own Xi
 | Simulation, two DMAs with 4 cores each | 2,618 cycles | 2,330 cycles |
 | Board, two DMAs, median | 2,629 cycles | 2,341 cycles |
 | Board, from DMA start until the results are in DDR, median | 29.19 µs | 26.66 µs |
-| Board, from DMA start until the CPU can read them, median | 58.51 µs | 55.98 µs |
+| Board, from DMA start until the CPU can read them, invalidating after the DMA, median | 60.02 µs | 57.14 µs |
+| Board, from DMA start until the CPU can read them, invalidating during the computation, median | 30.16 µs | 28.96 µs |
 
-Cycles count from the start command to the last 64-bit beat of the results. The last two rows differ by 29.3 µs, which the CPU spends on invalidating the 32 KB result buffer in its cache. This step takes longer than the computation and has not been optimized.
+Cycles count from the start command to the last 64-bit beat of the results. Before the CPU reads the results, it must invalidate the old copy of the 32 KB buffer in its caches. The Xilinx library function takes about 30 µs for this, longer than the computation. [cache.h](Part4_FPGA/dual_dma/software/cache.h) invalidates the buffer while the hardware computes, so the CPU waits only 0.9 µs longer than with an uncached buffer, or 2.3 µs with resident weights. The last two rows come from a second board test that compares both ways on the same data.
 
 The system uses 34,907 LUT (65.6%), 24,173 FF (22.7%) and 32 BRAM (22.9%), with a setup slack of +0.488 ns. Each DMA takes about 1,640 LUT. A test version with one corrupted weight fails in all 200 runs, as it must. The [report](Part3_Verification/multicore/DUAL_DMA_REPORT.md) (Chinese) has the details, and [Part4_FPGA/dual_dma](Part4_FPGA/dual_dma/README.md) shows how to build and run the system.
 
 ## CPU, GPU and FPGA comparison
 
-On the 512-channel VGG16 layer, eight cores with one data port take 3,842 cycles with a full weight load and 2,245 with resident weights. At 100 MHz this projects to 38.42 µs and 22.45 µs. The measured medians are 23.30 µs on the CPU (i7-14700KF) and 30.70 µs for one synchronous call on the GPU (RTX 4080 SUPER). The FPGA values are projections without board transfers, and the GPU needs only 8.48 µs per call when calls run back to back. On the board, the two-DMA system needs 55.98 µs until the CPU can read the results, so a single call is slower there than on the CPU or the GPU. See the [platform report](Part3_Verification/multicore/PLATFORM_REPORT.md) and the [interactive latency calculator](Part3_Verification/multicore/results/platforms-v1/index.html).
+On the 512-channel VGG16 layer, eight cores with one data port take 3,842 cycles with a full weight load and 2,245 with resident weights. At 100 MHz this projects to 38.42 µs and 22.45 µs. The measured medians are 23.30 µs on the CPU (i7-14700KF) and 30.70 µs for one synchronous call on the GPU (RTX 4080 SUPER). The FPGA values are projections without board transfers, and the GPU needs only 8.48 µs per call when calls run back to back. On the board, the results of the two-DMA system are readable after 28.96 µs with resident weights. This is slower than the i7 and close to one synchronous GPU call. The ARM CPU has read all of them after 47.32 µs. See the [platform report](Part3_Verification/multicore/PLATFORM_REPORT.md) and the [interactive latency calculator](Part3_Verification/multicore/results/platforms-v1/index.html).
 
 ## Models
 
@@ -130,6 +131,7 @@ python -B Part3_Verification/multicore/verify_packed.py
 python -B Part3_Verification/multicore/run_dual_dma.py --verify dual-dma-v1
 python -B Part4_FPGA/dual_dma/scripts/build.py verify
 python -B Part4_FPGA/dual_dma/scripts/board.py verify
+python -B Part4_FPGA/dual_dma/scripts/cache_board.py verify
 
 # Simulate the baseline on the multicore workloads again
 python -B Part3_Verification/multicore/run_speedup.py
