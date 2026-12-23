@@ -1,0 +1,11 @@
+["wsl.exe", "-e", "/mnt/f/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dual_dma/dual-dma-v1/p2s/sim", "+INPUTS=/mnt/f/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dual_dma/dual-dma-v1/64", "+TILES=8", "+RUNS=2", "+WARM=2", "+LATE_OUT0=3000"]
+PORT run=0 port=0 release=442 output=3253 commands=256 stalls=185 starved=0 blocked=2679 rows=63 beats=256 mismatches=0 tlast=0 unstable=0 status=2
+PORT run=0 port=1 release=442 output=574 commands=256 stalls=185 starved=0 blocked=0 rows=33 beats=256 mismatches=0 tlast=0 unstable=0 status=2
+RUN run=0 warm=0 passed=1 release=442 output=3253
+PORT run=1 port=0 release=349 output=3253 commands=112 stalls=236 starved=0 blocked=2715 rows=63 beats=256 mismatches=0 tlast=0 unstable=0 status=2
+PORT run=1 port=1 release=349 output=538 commands=112 stalls=236 starved=0 blocked=0 rows=47 beats=256 mismatches=0 tlast=0 unstable=0 status=2
+RUN run=1 warm=1 passed=1 release=349 output=3253
+PASS dual_dma_tb runs=2 values=2048
+- /mnt/f/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dual_dma/dual-dma-v1/dual_dma_tb.v:498: Verilog $finish
+
+EXIT_CODE: 0

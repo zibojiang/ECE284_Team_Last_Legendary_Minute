@@ -1,0 +1,13 @@
+["wsl.exe", "-e", "/mnt/f/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dual_dma/dual-dma-v1/p2/sim", "+INPUTS=/mnt/f/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dual_dma/dual-dma-v1/64", "+TILES=8", "+RUNS=2", "+WARM=0", "+FAULT=4", "+RECOVER=1"]
+PORT run=0 port=0 release=442 output=574 commands=256 stalls=185 starved=0 blocked=0 rows=33 beats=256 mismatches=0 tlast=0 unstable=0 status=2
+PORT run=0 port=1 release=442 output=574 commands=256 stalls=185 starved=0 blocked=0 rows=33 beats=256 mismatches=0 tlast=0 unstable=0 status=34
+RUN run=0 warm=0 passed=0 release=442 output=574
+PORT run=1 port=0 release=442 output=574 commands=256 stalls=185 starved=0 blocked=0 rows=33 beats=256 mismatches=0 tlast=0 unstable=0 status=2
+PORT run=1 port=1 release=442 output=574 commands=256 stalls=185 starved=0 blocked=0 rows=33 beats=256 mismatches=0 tlast=0 unstable=0 status=2
+RUN run=1 warm=0 passed=1 release=442 output=574
+FAIL dual_dma_tb failed_runs=1 of 2
+[12540000] %Fatal: dual_dma_tb.v:501: Assertion failed in TOP.dual_dma_tb
+%Error: /mnt/f/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dual_dma/dual-dma-v1/dual_dma_tb.v:501: Verilog $stop
+Aborting...
+
+EXIT_CODE: 134

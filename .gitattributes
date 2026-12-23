@@ -50,6 +50,11 @@
 /Part3_Verification/multicore/results/multiport-*/** -text
 /Part3_Verification/evidence/fault-tests-32b-icarus102/** -text
 
+# Two-DMA system: simulation, implementation and board records with raw-byte hashes.
+/Part3_Verification/multicore/tb/dual_dma_tb.v -text
+/Part3_Verification/multicore/results/dual-dma-*/** -text
+/Part4_FPGA/dual_dma/** -text
+
 # Packed weights, platform baselines and signed readback evidence.
 /Part3_Verification/multicore/tb/packed_perf_tb.v -text
 /Part3_Verification/multicore/results/packed-*/** -text

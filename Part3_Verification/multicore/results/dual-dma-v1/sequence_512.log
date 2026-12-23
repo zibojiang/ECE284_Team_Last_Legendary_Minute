@@ -1,0 +1,23 @@
+["wsl.exe", "-e", "/mnt/f/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dual_dma/dual-dma-v1/p2/sim", "+INPUTS=/mnt/f/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dual_dma/dual-dma-v1/512", "+TILES=64", "+RUNS=6", "+WARM=44"]
+PORT run=0 port=0 release=2549 output=2618 commands=1796 stalls=752 starved=0 blocked=0 rows=17 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+PORT run=0 port=1 release=2549 output=2618 commands=1796 stalls=752 starved=0 blocked=0 rows=17 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+RUN run=0 warm=0 passed=1 release=2549 output=2618
+PORT run=1 port=0 release=2549 output=2618 commands=1796 stalls=752 starved=0 blocked=0 rows=17 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+PORT run=1 port=1 release=2549 output=2618 commands=1796 stalls=752 starved=0 blocked=0 rows=17 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+RUN run=1 warm=0 passed=1 release=2549 output=2618
+PORT run=2 port=0 release=2153 output=2330 commands=644 stalls=1508 starved=0 blocked=0 rows=44 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+PORT run=2 port=1 release=2153 output=2330 commands=644 stalls=1508 starved=0 blocked=0 rows=44 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+RUN run=2 warm=1 passed=1 release=2153 output=2330
+PORT run=3 port=0 release=2153 output=2330 commands=644 stalls=1508 starved=0 blocked=0 rows=44 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+PORT run=3 port=1 release=2153 output=2330 commands=644 stalls=1508 starved=0 blocked=0 rows=44 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+RUN run=3 warm=1 passed=1 release=2153 output=2330
+PORT run=4 port=0 release=2549 output=2618 commands=1796 stalls=752 starved=0 blocked=0 rows=17 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+PORT run=4 port=1 release=2549 output=2618 commands=1796 stalls=752 starved=0 blocked=0 rows=17 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+RUN run=4 warm=0 passed=1 release=2549 output=2618
+PORT run=5 port=0 release=2153 output=2330 commands=644 stalls=1508 starved=0 blocked=0 rows=44 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+PORT run=5 port=1 release=2153 output=2330 commands=644 stalls=1508 starved=0 blocked=0 rows=44 beats=2048 mismatches=0 tlast=0 unstable=0 status=2
+RUN run=5 warm=1 passed=1 release=2153 output=2330
+PASS dual_dma_tb runs=6 values=49152
+- /mnt/f/projects/zynq_research/ECE284_Team_Last_Legendary_Minute/Part3_Verification/work/dual_dma/dual-dma-v1/dual_dma_tb.v:498: Verilog $finish
+
+EXIT_CODE: 0
