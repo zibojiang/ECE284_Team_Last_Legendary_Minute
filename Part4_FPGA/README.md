@@ -6,6 +6,7 @@ The FPGA directory was renamed from `Part5_FPGA` to `Part4_FPGA`. Current comman
 
 - [pipelined/](pipelined/README.md): Quartus package builder and results of the single-core baseline.
 - [ax7020/](ax7020/README.md): Vivado board project with ROMs, self-test and JTAG tools. The single-core baseline has not run on the board yet.
+- [dual_dma/](dual_dma/README.md): complete Zynq system with eight cores and two AXI DMAs, runs on the AX7020 at 100 MHz.
 - [scripts/](scripts/), [config/](config/), [tests/](tests/): the shared Quartus flow described below.
 - [team/](team/README.md): board and Quartus projects of the team designs. Their results, and those of earlier designs, are in [EARLIER_DESIGNS.md](../docs/EARLIER_DESIGNS.md).
 
@@ -54,7 +55,10 @@ so these runs do not give a board frequency.
 | [4 cores, local accumulation](../Part3_Verification/multicore/results/local-ooc/local/summary.json) | 13,859 | 8,964 | 8 | +0.153 ns | +0.066 ns |
 | [4 cores, 64-bit weight writes](../Part3_Verification/multicore/results/packed-ooc/c4/summary.json) | 14,936 | 9,304 | 8 | +0.094 ns | +0.059 ns |
 | [8 cores, 64-bit weight writes](../Part3_Verification/multicore/results/packed-ooc/c8-idx/summary.json) | 29,895 | 18,682 | 16 | +0.028 ns | +0.066 ns |
+| [8 cores in two clusters, with stream logic](dual_dma/evidence/ooc-v1/summary.json) | 30,709 | 18,222 | 26 | +0.311 ns | +0.064 ns |
 | [4 cores for convolution and BERT layers](../Part3_Verification/multicore/results/unified-ooc/README.md) | 13,999 | 10,086 | 8 | +0.596 ns | +0.066 ns |
+
+The [complete system](dual_dma/evidence/system-v1/summary.json) with the two clusters, two AXI DMAs and the PS7 takes 34,907 LUT (65.6%), 24,173 FF and 32 BRAM. It is constrained with the real 100 MHz clock, has +0.488 ns setup and +0.022 ns hold slack, and has run on the board. See the [report](../Part3_Verification/multicore/DUAL_DMA_REPORT.md) (Chinese).
 
 ## 20% input activity: meaning and how it is applied
 

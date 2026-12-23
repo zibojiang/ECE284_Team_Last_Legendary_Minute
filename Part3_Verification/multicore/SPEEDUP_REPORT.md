@@ -21,6 +21,8 @@
 | 多核，64 位权重写入，一次提交 | 4 | 4,885 | 8.56× |
 | 多核，64 位权重写入，一次提交 | 8 | 3,842 | 10.88× |
 
+把同样的 8 个核分给 2 个数据口，64 通道是 442 拍（11.82×），512 通道首次加载是 2,549 拍（16.40×）。这个版本接了 2 个 DMA，已经上板，见 [8 核接 2 个 DMA](DUAL_DMA_REPORT.md)。
+
 [全部数据](results/speedup-32b/comparison.csv) · [汇总](results/speedup-32b/summary.json) · [多核设计的细节](LOCAL_ACCUM_REPORT.md) · [权重写入和八核](PLATFORM_REPORT.md)
 
 ## 为什么用流水线版作基准

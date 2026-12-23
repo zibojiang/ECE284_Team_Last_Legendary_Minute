@@ -2,7 +2,7 @@
 
 ## 以流水线单核为基准的加速比
 
-[对比报告](SPEEDUP_REPORT.md)把本项目的单核基准（流水线版）和多核放在同一个任务上，部分和都是 32 位。64 输出通道卷积上，四核是最快的流水线单核的 5.35 倍，八核是 8.79 倍。
+[对比报告](SPEEDUP_REPORT.md)把本项目的单核基准（流水线版）和多核放在同一个任务上，部分和都是 32 位。64 输出通道卷积上，四核是最快的流水线单核的 5.35 倍，八核是 8.79 倍，八核分给 2 个数据口后是 11.82 倍。
 
 ```powershell
 python -B Part3_Verification/multicore/run_speedup.py --verify speedup-32b
@@ -12,7 +12,17 @@ python -B Part3_Verification/multicore/run_speedup.py --verify speedup-32b
 
 ## 实验索引
 
-[八个核用几个数据口](MULTIPORT_REPORT.md)把同样的 8 个核分给 1、2、4、8 个独立的口。拆成 2 个口时，512 通道层首次加载从 3,842 拍降到 2,549 拍，核的 RTL 不变。这是仿真结果，还没有接 DMA。
+[8 核接 2 个 DMA](DUAL_DMA_REPORT.md) 把 8 个核分成两个簇，每个簇接一个 AXI DMA，已经在 AX7020 上以 100 MHz 运行，结果全部正确。512 通道层从启动到最后一个结果送出，仿真里首次加载是 2,618 拍，权重常驻是 2,330 拍，板上各多 11 拍。报告里有周期、面积、时序和上板时间。
+
+```powershell
+# 前三条只复核归档；最后一条重新仿真，需要 Verilator（Windows 上可以装在 WSL2 里）
+python -B Part3_Verification/multicore/run_dual_dma.py --verify dual-dma-v1
+python -B Part4_FPGA/dual_dma/scripts/build.py verify
+python -B Part4_FPGA/dual_dma/scripts/board.py verify
+python -B Part3_Verification/multicore/run_dual_dma.py --tag my-dual-dma
+```
+
+[八个核用几个数据口](MULTIPORT_REPORT.md)是选 2 个口的依据，把同样的 8 个核分给 1、2、4、8 个独立的口。拆成 2 个口时，512 通道层首次加载从 3,842 拍降到 2,549 拍，核的 RTL 不变。这个实验只有仿真，没有接 DMA。
 
 [统一四核验证与复现](unified/README.md)覆盖卷积、BERT FFN1 和 FFN2，比较同一实现使用双核和四核时的延迟。[实验报告](../../docs/research/unified.md)区分按命令和按时钟施加的两类停顿。
 
@@ -20,7 +30,7 @@ python -B Part3_Verification/multicore/run_speedup.py --verify speedup-32b
 
 ## CPU、GPU 和 FPGA 延迟对比
 
-查看[平台对比与复现方法](PLATFORM_REPORT.md)和[交互计算器](results/platforms-v1/index.html)。512 通道卷积的八核首次加载为 3,842 拍，复用权重为 2,245 拍。CPU 和 GPU 采用本机单请求计时。FPGA 延迟由 RTL 周期和独立模块时钟推算，尚未计入实板通信代价。
+查看[平台对比与复现方法](PLATFORM_REPORT.md)和[交互计算器](results/platforms-v1/index.html)。512 通道卷积的八核首次加载为 3,842 拍，复用权重为 2,245 拍。CPU 和 GPU 采用本机单请求计时。FPGA 延迟由 RTL 周期和独立模块时钟推算，尚未计入实板通信代价。板上实测见 [8 核接 2 个 DMA](DUAL_DMA_REPORT.md)。
 
 ```powershell
 python -B Part3_Verification/multicore/verify_packed.py

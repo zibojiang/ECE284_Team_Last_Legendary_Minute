@@ -6,6 +6,12 @@
 
 [packed_weights](packed_weights/rtl/autonomous_multicore.v) 在一个事务中写入相邻的两个权重字。四核使用 [rtl/core.v](packed_weights/rtl/core.v)，八核推荐 [indexed/core.v](packed_weights/indexed/core.v) 将本地累加地址与主机读取分离。两版共用 [local_accum 时序器](local_accum/rtl/tile_sequencer.v)，同名模块按变体择一编译。[平台报告](../../../Part3_Verification/multicore/PLATFORM_REPORT.md) 包含输入重装与权重失效约定、复现命令和布线结果。
 
+## 两个簇，两个 DMA
+
+[dual_dma](dual_dma/rtl/dual_dma_top.v) 放两个四核簇，每个簇由 [cluster_stream](dual_dma/rtl/cluster_stream.v) 接到一对 64 位 AXI-Stream，可以直接连一个 AXI DMA。核和簇内控制器用 `packed_weights` 的 indexed 版，没有改动。寄存器表和数据顺序写在两个文件的开头。[报告](../../../Part3_Verification/multicore/DUAL_DMA_REPORT.md)包含仿真、布线和上板结果，整机工程在 [Part4_FPGA/dual_dma](../../../Part4_FPGA/dual_dma/README.md)。
+
+## 来源
+
 来自 `alpha-scalable-multicore` @ `68d3ad6`；扩展 testbench 另来自 `multicore-testbench` @ `0dd7d0a`。两份来源均记录在 [provenance.json](provenance.json)。
 
 - `hardware/rtl/scalable_core.v`：例化多个团队基线 core 的原始 wrapper，RTL 保持来源字节。

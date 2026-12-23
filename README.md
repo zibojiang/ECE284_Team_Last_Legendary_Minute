@@ -15,10 +15,11 @@ The baseline is this repository's [pipelined single core](Part2_RTL/designs/pipe
 | Multicore design | 2 | 1,443 | 3.62× |
 | Multicore design | 4 | 977 | **5.35×** |
 | Multicore design, 64-bit weight writes | 8 | 594 | **8.79×** |
+| The same eight cores behind two data ports | 8 | 442 | **11.82×** |
 
-These are RTL simulation cycles at equal clock frequency; none of these configurations has run on the board. One core of the multicore design is already 1.96× faster because its sequencer overlaps reads, launches and accumulation, and going from one core to four adds 2.72×. The multicore design does not skip zero padding, so the comparison is conservative: with the same input vectors on both sides, four and eight cores are 6.07× and 9.98× faster.
+These are RTL simulation cycles at equal clock frequency. The last configuration also runs [on the board](#two-dmas-on-the-zynq-7020-board), the others do not. One core of the multicore design is already 1.96× faster because its sequencer overlaps reads, launches and accumulation, and going from one core to four adds 2.72×. The multicore design does not skip zero padding, so the comparison is conservative: with the same input vectors on both sides, four and eight cores are 6.07× and 9.98× faster.
 
-On the trained VGG16 layer with 512 output channels, eight cores are 10.88× faster. See the [comparison report](Part3_Verification/multicore/SPEEDUP_REPORT.md) for this layer, the baseline settings and the timing windows.
+On the trained VGG16 layer with 512 output channels, eight cores are 10.88× faster with one data port and 16.40× with two. See the [comparison report](Part3_Verification/multicore/SPEEDUP_REPORT.md) for this layer, the baseline settings and the timing windows.
 
 ## Single-core baseline
 
@@ -53,13 +54,30 @@ Module-level place and route on the XC7Z020 (Vivado 2018.3, 100 MHz constraint, 
 | [4 cores](Part3_Verification/multicore/results/local-ooc/local/summary.json) | 13,859 | 8,964 | 8 | +0.153 ns |
 | [4 cores, 64-bit weight writes](Part3_Verification/multicore/results/packed-ooc/c4/summary.json) | 14,936 | 9,304 | 8 | +0.094 ns |
 | [8 cores, 64-bit weight writes](Part3_Verification/multicore/results/packed-ooc/c8-idx/summary.json) | 29,895 | 18,682 | 16 | +0.028 ns |
+| [8 cores in two clusters, with stream logic](Part4_FPGA/dual_dma/evidence/ooc-v1/summary.json) | 30,709 | 18,222 | 26 | +0.311 ns |
 | [4 cores for convolution and BERT layers](Part3_Verification/multicore/results/unified-ooc/README.md) | 13,999 | 10,086 | 8 | +0.596 ns |
 
 Interface delays are not constrained in these runs, so they do not give a board frequency.
 
+## Two DMAs on the Zynq-7020 board
+
+The eight cores are split into two clusters of four. Each cluster has its own Xilinx AXI DMA and its own DDR port. The complete system runs at 100 MHz on the ALINX AX7020. It computed the 512-channel VGG16 layer 100 times with a full weight load and 100 times with the weights already in the cores, and all 1,638,400 results are correct.
+
+| 512-channel layer | Weight load | Resident weights |
+| --- | ---: | ---: |
+| Simulation, one DMA with 8 cores | 4,443 cycles | 4,382 cycles |
+| Simulation, two DMAs with 4 cores each | 2,618 cycles | 2,330 cycles |
+| Board, two DMAs, median | 2,629 cycles | 2,341 cycles |
+| Board, from DMA start until the results are in DDR, median | 29.19 µs | 26.66 µs |
+| Board, from DMA start until the CPU can read them, median | 58.51 µs | 55.98 µs |
+
+Cycles count from the start command to the last 64-bit beat of the results. The last two rows differ by 29.3 µs, which the CPU spends on invalidating the 32 KB result buffer in its cache. This step takes longer than the computation and has not been optimized.
+
+The system uses 34,907 LUT (65.6%), 24,173 FF (22.7%) and 32 BRAM (22.9%), with a setup slack of +0.488 ns. Each DMA takes about 1,640 LUT. A test version with one corrupted weight fails in all 200 runs, as it must. The [report](Part3_Verification/multicore/DUAL_DMA_REPORT.md) (Chinese) has the details, and [Part4_FPGA/dual_dma](Part4_FPGA/dual_dma/README.md) shows how to build and run the system.
+
 ## CPU, GPU and FPGA comparison
 
-On the 512-channel VGG16 layer, eight cores take 3,842 cycles with a full weight load and 2,245 with resident weights. At 100 MHz this projects to 38.42 µs and 22.45 µs. The measured medians are 23.30 µs on the CPU (i7-14700KF) and 30.70 µs for one synchronous call on the GPU (RTX 4080 SUPER). The FPGA values are projections without board transfers, and the GPU needs only 8.48 µs per call when calls run back to back. See the [platform report](Part3_Verification/multicore/PLATFORM_REPORT.md) and the [interactive latency calculator](Part3_Verification/multicore/results/platforms-v1/index.html).
+On the 512-channel VGG16 layer, eight cores with one data port take 3,842 cycles with a full weight load and 2,245 with resident weights. At 100 MHz this projects to 38.42 µs and 22.45 µs. The measured medians are 23.30 µs on the CPU (i7-14700KF) and 30.70 µs for one synchronous call on the GPU (RTX 4080 SUPER). The FPGA values are projections without board transfers, and the GPU needs only 8.48 µs per call when calls run back to back. On the board, the two-DMA system needs 55.98 µs until the CPU can read the results, so a single call is slower there than on the CPU or the GPU. See the [platform report](Part3_Verification/multicore/PLATFORM_REPORT.md) and the [interactive latency calculator](Part3_Verification/multicore/results/platforms-v1/index.html).
 
 ## Models
 
@@ -69,9 +87,9 @@ On the 512-channel VGG16 layer, eight cores take 3,842 cycles with a full weight
 
 ## Limits
 
-- The pipelined core and the multicore designs above have not run on the board. Power is a tool estimate, not a measurement.
+- The pipelined core has not run on the board. The multicore design has run there on one VGG16 layer only, with inputs and weights prepared in DDR. Power is a tool estimate, not a measurement.
 - The multicore controllers handle fixed shapes: 3×3 convolutions with 8 input channels and a 4×4 output, and the two BERT feed-forward layers.
-- There is no DDR or DMA path and no full-network frame rate.
+- There is no full-network frame rate.
 
 ## Source organization
 
@@ -86,11 +104,13 @@ Part2_RTL/designs/
     broadcast/                 shared input writes
     local_accum/               partial sums accumulated in the core
     packed_weights/            64-bit weight writes, reusable weights, eight cores
+    dual_dma/                  two clusters of four cores, one AXI DMA each
     unified/                   convolution and BERT layers on one instance
 Part3_Verification/
   pipelined/                   baseline testbench, regression and profiler
   multicore/                   benchmarks, comparisons and archived results
-Part4_FPGA/                    Quartus flow and results
+Part4_FPGA/                    Quartus and Vivado flows and results
+  dual_dma/                    two-DMA system on the AX7020 board
 docs/research/                 scheduling studies
 ```
 
@@ -105,6 +125,11 @@ Run from the repository root with Python 3.10 or later. RTL simulation also need
 python -B Part3_Verification/multicore/run_speedup.py --verify speedup-32b
 python -B Part3_Verification/multicore/verify_local_accum.py
 python -B Part3_Verification/multicore/verify_packed.py
+
+# Recheck the two-DMA simulation, implementation and board records
+python -B Part3_Verification/multicore/run_dual_dma.py --verify dual-dma-v1
+python -B Part4_FPGA/dual_dma/scripts/build.py verify
+python -B Part4_FPGA/dual_dma/scripts/board.py verify
 
 # Simulate the baseline on the multicore workloads again
 python -B Part3_Verification/multicore/run_speedup.py

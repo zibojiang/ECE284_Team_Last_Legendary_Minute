@@ -25,6 +25,7 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 - `designs/multicore/hardware/`：多核 wrapper 及它依赖的完整 core。
 - [`designs/multicore/autonomous/`](Part2_RTL/designs/multicore/autonomous/README.md)：新增的每核 RTL 控制器与单 host 事务入口；START 后各核独立执行固定卷积分块，复用原 core 算术逻辑。
 - [`designs/multicore/fused/`](Part2_RTL/designs/multicore/fused/README.md)：融合调度的每核时序器，替换 autonomous 的时序器文件；wrapper、主机协议和计算核不变。
+- [`designs/multicore/dual_dma/`](Part2_RTL/designs/multicore/dual_dma/rtl/)：两个四核簇，各接一对 64 位 AXI-Stream，加一组 AXI4-Lite 寄存器；核和簇内控制器沿用 `packed_weights`。
 - `designs/differential/hardware/`：差分帧所需 signed activation、SFU 和参考帧存储扩展。
 
 四个团队设计保留 `hardware/{rtl,tb,filelists}` 的自包含结构，另有必要小型输入和来源清单。原 Alpha2 的硬件、验证和综合入口分别放在 Part2、Part3、Part4 的 pipelined 目录。每次只使用一个设计的 filelist；不能递归收集全仓库 Verilog 文件一起编译。
@@ -44,6 +45,8 @@ BERT 的阵列 RTL 位于 `Part2_RTL/designs/team_baseline/hardware/rtl/`。NLP 
 - [`Part3_Verification/multicore/run_autonomous.py`](Part3_Verification/multicore/run_autonomous.py)：每核自主控制版本的同负载对比入口；原 `run_perf.py` 继续作为逐拍命令供给基准。[优化报告](Part3_Verification/multicore/AUTONOMOUS_REPORT.md) 分别列出新旧架构的周期和加速比。
 - [`Part3_Verification/multicore/run_fused.py`](Part3_Verification/multicore/run_fused.py)：融合调度的同负载对比入口，使用参数化测试平台 `tb/fused_perf_tb.v`，可选新旧时序器和两种主机顺序；配套的故障注入、综合和图表脚本在同一目录。[融合调度报告](Part3_Verification/multicore/FUSED_REPORT.md) 记录周期、瓶颈和综合结果。
 
+- [`Part3_Verification/multicore/run_dual_dma.py`](Part3_Verification/multicore/run_dual_dma.py)：8 核接 2 个 DMA 的流接口仿真，对照是 1 个 DMA 带 8 个核。[报告](Part3_Verification/multicore/DUAL_DMA_REPORT.md)还包含布线和上板结果。
+
 单核主线：`VGG16 导出 → 独立 golden → Part3 testbench → Part2 单核 RTL → 结果检查`。
 
 NLP：`BERT 整数矩阵调用 → nlpmap 分块/调度 → nlp_matmul_tb → 团队基线 B → 整数结果/闭环比较`。
@@ -56,6 +59,7 @@ NLP：`BERT 整数矩阵调用 → nlpmap 分块/调度 → nlp_matmul_tb → �
 - `results/`：原始 Quartus 归档结果。
 - `pipelined/`：单核基准（原 Alpha2）的 Quartus 打包器和综合归档，计算 RTL 来自 Part2。
 - `ax7020/`：原 Alpha3 的板级 RTL、约束、ROM 生成、仿真、构建和硬件操作工具及证据。上板的是初版 A。
+- [`dual_dma/`](Part4_FPGA/dual_dma/README.md)：8 核 + 2 个 AXI DMA 的完整 Zynq 系统，含 Vivado 脚本、裸机测试程序、JTAG 工具和证据，已在 AX7020 上以 100 MHz 运行。
 - `team/`：团队 Quartus 与 AX7020 工程、板级控制器、约束、脚本和归档证据；计算核心引用 Part2 的独立设计。
 
 综合、仿真和上板是三个不同检查范围。目录迁移与打包通过不构成新的 Fmax、功耗或实板测量。
